@@ -6868,7 +6868,7 @@
             <td style="color:var(--text-muted); font-size:0.75rem;">${econStr}</td>
             <td style="color:var(--solar); font-size:0.75rem;">₹${(t.tollCost || 0).toLocaleString('en-IN')}</td>
             <td style="font-size:0.72rem; color:var(--text-muted); max-width:180px;">${t.conditions || 'Standard transit'}</td>
-            <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('trip', '${String(t.id).replace(/'/g, "\'")}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteLifetimeTrip('${String(t.id).replace(/'/g, "\'")}')">Del</button></div></td>
+            <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('trip', '${String(t.id).replace(/'/g, "\\'")}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteLifetimeTrip('${String(t.id).replace(/'/g, "\\'")}')">Del</button></div></td>
           </tr>
         `;
       }).join('');
@@ -8106,7 +8106,7 @@
         totMins += (s.mins || 0);
         totCost += (s.netCost || 0);
         totSoc += dSoc;
-        const sid = String(s.id).replace(/'/g, "\'");
+        const sid = String(s.id).replace(/'/g, "\\'");
         return `
           <tr>
             <td><strong style="color:var(--primary);">${s.date || s.label}</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${s.label || ''}</span></td>
@@ -8198,7 +8198,7 @@
         const dSoc = Math.max(0, (s.socOut || 0) - (s.socIn || 0));
         totKwh += (s.kwh || 0);
         totWall += (s.wallUnits || 0);
-        const sid = String(s.id).replace(/'/g, "\'");
+        const sid = String(s.id).replace(/'/g, "\\'");
         return `
           <tr>
             <td><strong style="color:var(--success);">${s.date || s.label}</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${s.label || ''}</span></td>
@@ -8272,12 +8272,10 @@
     function exportDcSessionsCSV() {
       const list = getDcSessions();
       if (!list.length) return alert('No DC sessions to export.');
-      let csv = "Date,Label,Station,Odometer (km),Plug-In SoC (%),Unplug SoC (%),Net Energy (kWh),Duration (mins),Avg Power (kW),Net Cost (INR),Notes
-";
+      let csv = "Date,Label,Station,Odometer (km),Plug-In SoC (%),Unplug SoC (%),Net Energy (kWh),Duration (mins),Avg Power (kW),Net Cost (INR),Notes\n";
       list.forEach(s => {
         const avgKw = s.mins > 0 ? (s.kwh / (s.mins / 60.0)).toFixed(2) : "0.00";
-        csv += `"${s.date}","${s.label}","${(s.station||'').replace(/"/g,'""')}","${s.odo}","${s.socIn}","${s.socOut}","${s.kwh}","${s.mins}","${avgKw}","${s.netCost}","${(s.notes||'').replace(/"/g,'""')}"
-`;
+        csv += `"${s.date}","${s.label}","${(s.station||'').replace(/"/g,'""')}","${s.odo}","${s.socIn}","${s.socOut}","${s.kwh}","${s.mins}","${avgKw}","${s.netCost}","${(s.notes||'').replace(/"/g,'""')}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv' });
       const a = document.createElement('a');
@@ -8289,11 +8287,9 @@
     function exportAcSessionsCSV() {
       const list = getAcSessions();
       if (!list.length) return alert('No AC sessions to export.');
-      let csv = "Date,Label,Odometer (km),Plug-In SoC (%),Target SoC (%),Net Energy (kWh),Wall Units,Plug-In Time,Completion Time,Notes
-";
+      let csv = "Date,Label,Odometer (km),Plug-In SoC (%),Target SoC (%),Net Energy (kWh),Wall Units,Plug-In Time,Completion Time,Notes\n";
       list.forEach(s => {
-        csv += `"${s.date}","${s.label}","${s.odo}","${s.socIn}","${s.socOut}","${s.kwh}","${s.wallUnits}","${s.timeIn}","${s.timeOut}","${(s.notes||'').replace(/"/g,'""')}"
-`;
+        csv += `"${s.date}","${s.label}","${s.odo}","${s.socIn}","${s.socOut}","${s.kwh}","${s.wallUnits}","${s.timeIn}","${s.timeOut}","${(s.notes||'').replace(/"/g,'""')}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv' });
       const a = document.createElement('a');
@@ -8876,7 +8872,8 @@
     const dateInput = document.getElementById('maint-input-date');
     if (dateInput) dateInput.value = todayStr;
 
-    hydrateAutoSavedState();
+    function safeRun(fn) { try { if (typeof fn === 'function') fn(); } catch(e) { console.error('EV Boot Error:', e); } }
+    safeRun(hydrateAutoSavedState);
     renderLegsUI();
     calculateTrip();
     renderAeroTable();

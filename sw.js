@@ -1,9 +1,10 @@
-// EV Master Command Suite v41 — Offline-First PWA Service Worker
+// EV Master Command Suite v41.1 — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v41';
+const CACHE_NAME = 'ev-master-command-v41-1';
 const APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(APP_SHELL).catch(() => {});
@@ -25,13 +26,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  // Only handle same-origin GET requests (leave Google Maps embeds & external APIs untouched)
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first with cache: 'reload' for navigation so GitHub Pages updates apply immediately,
-  // falling back cleanly to the offline cached app shell in Airplane Mode / basements.
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
     event.respondWith(
       fetch(req, { cache: 'reload' })
@@ -50,7 +48,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets: Stale-While-Revalidate
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
