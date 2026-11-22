@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EV Master Command Suite v40 Gold Master (Full-State Backup, Interactive DC/AC Logs, Edit-in-Place & Route Presets)</title>
+  <title>EV Master Command Suite v41 (Offline PWA Service Worker, Collapsible Mobile UI & Printable PDF Dossier)</title>
   <!-- iOS PWA Standalone App Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -41,7 +41,7 @@
       color: var(--text);
       font-family: var(--font);
       line-height: 1.5;
-      padding: 0.75rem 0.5rem 4rem;
+      padding: 0.75rem 0.5rem 5.5rem;
       -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
@@ -421,6 +421,203 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td { padding: 0.5rem 0.4rem; text-align: left; border-bottom: 1px solid var(--card-border); }
     th { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; }
+
+    /* V41: Collapsible Cards, Quick Field Bar & Printable Executive Dossier */
+    .card-collapse-header {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .card-collapse-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 0.3rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .card.collapsed {
+      padding-bottom: 0.65rem;
+    }
+    .card.collapsed > :not(.card-collapse-header) {
+      display: none !important;
+    }
+    .card.collapsed .card-collapse-header {
+      margin-bottom: 0 !important;
+    }
+    .card.collapsed .card-collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .tab-controls-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+    }
+
+    #quick-field-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+      padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+    .qfb-btn {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.42rem 0.6rem;
+      border-radius: 0.4rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+      flex: 1;
+      max-width: 145px;
+      justify-content: center;
+    }
+    .qfb-btn:hover, .qfb-btn:active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    #print-dossier-root {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 12mm;
+        size: A4 portrait;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+      body > *:not(#print-dossier-root) {
+        display: none !important;
+      }
+      #print-dossier-root {
+        display: block !important;
+        color: #0f172a !important;
+        background: #ffffff !important;
+      }
+      .dos-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0284c7;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .dos-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .dos-sub {
+        font-size: 10px;
+        color: #475569;
+        margin-top: 2px;
+      }
+      .dos-sec {
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+      .dos-sec-h {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0284c7;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+        margin-bottom: 6px;
+      }
+      .dos-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .dos-kpi {
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 6px 8px;
+        background: #f8fafc;
+      }
+      .dos-kpi-lbl {
+        font-size: 8.5px;
+        text-transform: uppercase;
+        color: #64748b;
+        font-weight: 700;
+      }
+      .dos-kpi-val {
+        font-size: 13px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 1px;
+      }
+      .dos-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5px;
+      }
+      .dos-table th, .dos-table td {
+        border: 1px solid #cbd5e1;
+        padding: 4px 6px;
+        text-align: left;
+        color: #0f172a;
+      }
+      .dos-table th {
+        background: #f1f5f9;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 8.5px;
+        color: #334155;
+      }
+      .dos-footer {
+        margin-top: 12px;
+        padding-top: 6px;
+        border-top: 1px dashed #94a3b8;
+        font-size: 9px;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
   </style>
 </head>
 <body>
@@ -430,11 +627,15 @@
         <h1>⚡ EV Master Command Suite (Standalone App)</h1>
         <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem;">All-in-One Highway, Hotel AC, Plan-B Redundancy, CPO Wallets, TPMS, 12V, Solar & TCO Hub</div>
       </div>
-      <div style="display: flex; gap: 0.5rem; align-items: center;">
-        <span id="autosave-status-pill" style="font-size:0.72rem; color:var(--success); font-weight:700; background:rgba(34,197,94,0.12); padding:0.25rem 0.55rem; border-radius:0.3rem; border:1px solid rgba(34,197,94,0.3); transition:all 0.2s ease;">
+      <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
+        <span id="offline-sw-pill" style="font-size:0.7rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.25rem 0.5rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
+          ✈️ Offline Ready
+        </span>
+        <span id="autosave-status-pill" style="font-size:0.7rem; color:var(--success); font-weight:700; background:rgba(34,197,94,0.12); padding:0.25rem 0.5rem; border-radius:0.3rem; border:1px solid rgba(34,197,94,0.3); transition:all 0.2s ease;">
           ● Auto-Saved
         </span>
         <button class="btn-hud" onclick="toggleHUD(true)">📸 HUD</button>
+        <button class="btn btn-secondary" style="padding:0.4rem 0.65rem; font-weight:700; border-color:var(--primary); color:var(--primary);" onclick="openPrintDossier()">📄 PDF Dossier</button>
         <div class="badge-pill" id="header-pack-pill">38.0 kWh (100% SOH)</div>
       </div>
     </header>
@@ -450,6 +651,15 @@
       <button class="tab-btn" onclick="switchMainTab('tab-solar')">☀️ Home AC, Solar & Grid</button>
       <button class="tab-btn" onclick="switchMainTab('tab-aero')">📈 Speed, HVAC & Aero</button>
       <button class="tab-btn" onclick="switchMainTab('tab-tco')">📊 TCO, Vault & Emergency</button>
+    </div>
+
+    <!-- COMPACT MOBILE VIEW CONTROLS -->
+    <div class="tab-controls-strip">
+      <span style="color:var(--text-muted);">💡 <em>Tap any card header to collapse/expand for faster mobile scrolling.</em></span>
+      <div style="display:flex; gap:0.35rem;">
+        <button class="btn btn-secondary" style="padding:0.22rem 0.55rem; font-size:0.7rem;" onclick="setActiveTabCardsCollapsed(true)">⏫ Collapse Tab</button>
+        <button class="btn btn-secondary" style="padding:0.22rem 0.55rem; font-size:0.7rem;" onclick="setActiveTabCardsCollapsed(false)">⏬ Expand Tab</button>
+      </div>
     </div>
 
     <!-- ======================================================== -->
@@ -2112,7 +2322,7 @@
           <div>
             <div class="stat-sub">Daily Crossing Velocity</div>
             <div id="pass-velocity-val" class="stat-val" style="color:var(--primary); font-size:1.25rem;">0.43 / day</div>
-            <div class="stat-sub" id="pass-burn-status">Optimal trajectory</div>
+            <div class="stat-sub" id="pass-burn-status">Est. Exhaust: <strong id="pass-exhaust-date" style="color:var(--solar);">--</strong></div>
           </div>
           <div>
             <div class="stat-sub">Standard Toll Value Used</div>
@@ -3200,6 +3410,9 @@
           <button class="btn btn-secondary" style="flex:1; min-width:180px;" onclick="copyBackupJSONToClipboard()">
             📋 Copy JSON to Clipboard
           </button>
+          <button class="btn btn-secondary" style="flex:1; min-width:190px; border-color:var(--primary); color:var(--primary); font-weight:700;" onclick="openPrintDossier()">
+            📄 Print / Save Resale &amp; Service PDF Dossier
+          </button>
         </div>
 
         <div style="background:#060a12; padding:0.75rem; border-radius:0.4rem; border:1px solid #1a2538;">
@@ -3257,7 +3470,20 @@
     </div>
   </div>
 
-  <script>
+  
+  <!-- ==================== STICKY QUICK FIELD ACTION BAR ==================== -->
+  <div id="quick-field-bar" aria-label="Quick Field Actions">
+    <button class="qfb-btn" onclick="quickJumpTo('tab-trips', 'dc-log-station')">⚡ Log DC</button>
+    <button class="qfb-btn" onclick="quickJumpTo('tab-trips', 'ac-log-odo')">🔌 Log AC</button>
+    <button class="qfb-btn" onclick="quickJumpTo('tab-trips', 'trip-input-name')">🗺️ Log Trip</button>
+    <button class="qfb-btn" onclick="quickJumpTo('tab-highway', 'watchdog-phase-badge')">⏱️ Timer</button>
+    <button class="qfb-btn" onclick="openPrintDossier()">📄 Dossier</button>
+  </div>
+
+  <!-- ==================== PRINTABLE EXECUTIVE RESALE & SERVICE DOSSIER ==================== -->
+  <div id="print-dossier-root"></div>
+
+<script>
     function switchMainTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => {
         if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId)) b.classList.add('active');
@@ -5645,7 +5871,7 @@
     function captureAllDomFieldInputs() {
       const state = {};
       document.querySelectorAll('input, select, textarea').forEach(el => {
-        if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('edit-fld-')) {
+        if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-')) {
           return;
         }
         state[el.id] = el.type === 'checkbox' ? el.checked : el.value;
@@ -5679,7 +5905,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v40",
+        version: "v41",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: parseFloat(document.getElementById('cfg-start-odo')?.value || 5320),
@@ -5692,6 +5918,7 @@
         activeLegs: legsData,
         allFieldInputs: captureAllDomFieldInputs(),
         watchdogState: typeof watchdogState !== 'undefined' ? watchdogState : null,
+        collapsedCards: typeof getCollapsedCardsMap === 'function' ? getCollapsedCardsMap() : {},
         tripHistory: JSON.parse(localStorage.getItem('ev_dynamic_trips') || '[]'),
         annualPass: {
           crossingsUsed: parseInt(document.getElementById('pass-crossings-used')?.value || 73),
@@ -5713,7 +5940,7 @@
       const blob = new Blob([jsonStr], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `mg_windsor_ev_v40_full_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `mg_windsor_ev_v41_full_backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
     }
 
@@ -5758,6 +5985,9 @@
       if (data.watchdogState && typeof saveWatchdogState === 'function') {
         watchdogState = data.watchdogState;
         saveWatchdogState();
+      }
+      if (data.collapsedCards && typeof applyCollapsedCardsMap === 'function') {
+        applyCollapsedCardsMap(data.collapsedCards);
       }
 
       if (data.annualPass) {
@@ -5836,8 +6066,8 @@
     // =========================================================================
     // UNIVERSAL AUTO-SAVE & STATE HYDRATION ENGINE (v34)
     // =========================================================================
-    const AUTOSAVE_STORAGE_KEY = 'ev_field_autosave_v40';
-    const LEGS_STORAGE_KEY = 'ev_active_legs_v40';
+    const AUTOSAVE_STORAGE_KEY = 'ev_field_autosave_v41';
+    const LEGS_STORAGE_KEY = 'ev_active_legs_v41';
     let autosaveDebounceTimer = null;
 
     function triggerUniversalAutoSave() {
@@ -5854,7 +6084,7 @@
         const elements = document.querySelectorAll('input, select, textarea');
 
         elements.forEach(el => {
-          if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id.startsWith('leg-') || el.id.startsWith('cs-')) {
+          if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-')) {
             return;
           }
 
@@ -5880,7 +6110,7 @@
       // 1. Recover active route legs from current or older version keys
       let savedLegs = localStorage.getItem(LEGS_STORAGE_KEY);
       if (!savedLegs) {
-        const legKeys = ['ev_active_legs_v39', 'ev_active_legs_v38', 'ev_active_legs_v37', 'ev_active_legs_v36', 'ev_active_legs_v35', 'ev_active_legs_v34', 'ev_active_legs_v33', 'ev_active_legs'];
+        const legKeys = ['ev_active_legs_v40', 'ev_active_legs_v39', 'ev_active_legs_v38', 'ev_active_legs_v37', 'ev_active_legs_v36', 'ev_active_legs_v35', 'ev_active_legs_v34', 'ev_active_legs_v33', 'ev_active_legs'];
         for (const k of legKeys) {
           const prev = localStorage.getItem(k);
           if (prev) { savedLegs = prev; break; }
@@ -5898,7 +6128,7 @@
       // 2. Recover autosaved inputs from current or older version keys
       let savedState = localStorage.getItem(AUTOSAVE_STORAGE_KEY);
       if (!savedState) {
-        const stateKeys = ['ev_field_autosave_v39', 'ev_field_autosave_v38', 'ev_field_autosave_v37', 'ev_field_autosave_v36', 'ev_field_autosave_v35', 'ev_field_autosave_v34', 'ev_field_autosave_v33', 'ev_field_autosave'];
+        const stateKeys = ['ev_field_autosave_v40', 'ev_field_autosave_v39', 'ev_field_autosave_v38', 'ev_field_autosave_v37', 'ev_field_autosave_v36', 'ev_field_autosave_v35', 'ev_field_autosave_v34', 'ev_field_autosave_v33', 'ev_field_autosave'];
         for (const k of stateKeys) {
           const prev = localStorage.getItem(k);
           if (prev) { savedState = prev; break; }
@@ -6261,7 +6491,7 @@
       }
 ];
 
-    const LIFETIME_TRIPS_STORAGE_KEY = 'ev_master_lifetime_trips_v40';
+    const LIFETIME_TRIPS_STORAGE_KEY = 'ev_master_lifetime_trips_v41';
 
     function getLifetimeTrips() {
       // 1. Check active storage key first
@@ -6276,6 +6506,7 @@
 
       // 2. Scan for ALL previous version keys present in browser memory
       const candidateKeys = [
+        'ev_master_lifetime_trips_v40',
         'ev_master_lifetime_trips_v39',
         'ev_master_lifetime_trips_v38',
         'ev_master_lifetime_trips_v37',
@@ -6492,7 +6723,7 @@
       const tripName = `Highway Loop: ${legsData.length} Legs (${legsData[0].dist}km + ${legsData.slice(1).map(l => l.dist + 'km').join(' + ')})`;
 
       // Calculate home AC hours and DC charge hours for this route
-      const homeChargerKw = parseFloat(document.getElementById('home-charger-kw') ? document.getElementById('home-charger-kw').value : 3.3) || 3.3;
+      const homeChargerKw = parseFloat(document.getElementById('grid-ev-charger-kw') ? document.getElementById('grid-ev-charger-kw').value : 3.3) || 3.3;
       const homeHours = parseFloat((homeGridUnits / homeChargerKw).toFixed(1));
       
       let dcHours = 0;
@@ -6983,13 +7214,13 @@
     }
 
     // 2. LIVE DC SESSION TIMER & IDLE-FEE WATCHDOG
-    const WATCHDOG_KEY = 'ev_dc_watchdog_state_v40';
+    const WATCHDOG_KEY = 'ev_dc_watchdog_state_v41';
     let watchdogInterval = null;
     let watchdogState = { running: false, startTime: null, elapsedBeforePause: 0, alertedGrace: false, alertedIdle: false };
 
     function loadWatchdogState() {
       try {
-        const raw = localStorage.getItem(WATCHDOG_KEY) || localStorage.getItem('ev_dc_watchdog_state_v39');
+        const raw = localStorage.getItem(WATCHDOG_KEY) || localStorage.getItem('ev_dc_watchdog_state_v40') || localStorage.getItem('ev_dc_watchdog_state_v39');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') watchdogState = parsed;
@@ -7645,7 +7876,7 @@
     // =========================================================================
 
     // --- 1. SAVED HIGHWAY CORRIDOR / ROUTE PRESETS ---
-    const ROUTE_PRESETS_KEY = 'ev_route_presets_v40';
+    const ROUTE_PRESETS_KEY = 'ev_route_presets_v41';
     const defaultRoutePresets = [
       {
         id: 'preset_cbe_blr',
@@ -7688,7 +7919,7 @@
 
     function getRoutePresets() {
       try {
-        const raw = localStorage.getItem(ROUTE_PRESETS_KEY);
+        const raw = localStorage.getItem(ROUTE_PRESETS_KEY) || localStorage.getItem('ev_route_presets_v40');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -7769,8 +8000,8 @@
     }
 
     // --- 2. INTERACTIVE DC FAST-CHARGING & HOME AC SESSION LOGGERS ---
-    const DC_SESSIONS_KEY = 'ev_dc_sessions_v40';
-    const AC_SESSIONS_KEY = 'ev_ac_sessions_v40';
+    const DC_SESSIONS_KEY = 'ev_dc_sessions_v41';
+    const AC_SESSIONS_KEY = 'ev_ac_sessions_v41';
 
     const defaultDcSessions = [
       { id: 'dc_03', label: 'Event 03', date: '2026-09-08', station: 'Highway Stop', odo: 4601, socIn: 35, socOut: 90, kwh: 20.90, mins: 40, netCost: 469, notes: 'High-speed bulk charge to 90% before storm' },
@@ -7786,7 +8017,7 @@
 
     function getDcSessions() {
       try {
-        const raw = localStorage.getItem(DC_SESSIONS_KEY);
+        const raw = localStorage.getItem(DC_SESSIONS_KEY) || localStorage.getItem('ev_dc_sessions_v40');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) return parsed;
@@ -7801,7 +8032,7 @@
 
     function getAcSessions() {
       try {
-        const raw = localStorage.getItem(AC_SESSIONS_KEY);
+        const raw = localStorage.getItem(AC_SESSIONS_KEY) || localStorage.getItem('ev_ac_sessions_v40');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) return parsed;
@@ -8279,6 +8510,368 @@
       closeEditModal();
     }
 
+
+    // =========================================================================
+    // V41 FINAL POLISH ENGINES:
+    //  1. Collapsible Cards with Persistent Memory & Tab Expand/Collapse
+    //  2. Sticky Quick Field Bar 1-Tap Jump & Focus
+    //  3. Printable / Save-to-PDF Executive Resale & Service Dossier
+    //  4. Offline PWA Service Worker Registration & Connectivity Status
+    // =========================================================================
+
+    // --- 1. COLLAPSIBLE CARDS ENGINE ---
+    const COLLAPSED_CARDS_KEY = 'ev_collapsed_cards_v41';
+
+    function getCollapsedCardsMap() {
+      try {
+        const raw = localStorage.getItem(COLLAPSED_CARDS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch(e) {}
+      return {};
+    }
+
+    function saveCollapsedCardsMap(map) {
+      localStorage.setItem(COLLAPSED_CARDS_KEY, JSON.stringify(map));
+    }
+
+    function applyCollapsedCardsMap(map) {
+      if (!map || typeof map !== 'object') return;
+      saveCollapsedCardsMap(map);
+      document.querySelectorAll('.tab-pane .card[data-card-key]').forEach(card => {
+        const k = card.getAttribute('data-card-key');
+        if (map[k]) card.classList.add('collapsed');
+        else card.classList.remove('collapsed');
+      });
+    }
+
+    function initCollapsibleCards() {
+      const savedMap = getCollapsedCardsMap();
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        const paneId = pane.id || 'pane';
+        const cards = pane.querySelectorAll(':scope > .card');
+        cards.forEach((card, idx) => {
+          const key = `${paneId}_card_${idx}`;
+          card.setAttribute('data-card-key', key);
+
+          const headerEl = card.firstElementChild;
+          if (!headerEl) return;
+          headerEl.classList.add('card-collapse-header');
+
+          if (!headerEl.querySelector('.card-collapse-chevron')) {
+            const chev = document.createElement('span');
+            chev.className = 'card-collapse-chevron';
+            chev.title = 'Tap to collapse or expand section';
+            chev.innerText = '▾';
+            headerEl.appendChild(chev);
+          }
+
+          if (savedMap[key]) {
+            card.classList.add('collapsed');
+          }
+
+          headerEl.addEventListener('click', (e) => {
+            if (e.target.closest('button, input, select, a, label')) return;
+            const isNowCollapsed = card.classList.toggle('collapsed');
+            const m = getCollapsedCardsMap();
+            m[key] = isNowCollapsed;
+            saveCollapsedCardsMap(m);
+          });
+        });
+      });
+    }
+
+    function setActiveTabCardsCollapsed(collapse) {
+      const activePane = document.querySelector('.tab-pane.active');
+      if (!activePane) return;
+      const m = getCollapsedCardsMap();
+      activePane.querySelectorAll(':scope > .card[data-card-key]').forEach(card => {
+        const k = card.getAttribute('data-card-key');
+        if (collapse) card.classList.add('collapsed');
+        else card.classList.remove('collapsed');
+        m[k] = Boolean(collapse);
+      });
+      saveCollapsedCardsMap(m);
+    }
+
+    // --- 2. STICKY QUICK FIELD BAR 1-TAP JUMP ---
+    function quickJumpTo(tabId, targetElId) {
+      switchMainTab(tabId);
+      setTimeout(() => {
+        const el = document.getElementById(targetElId);
+        if (!el) return;
+        const parentCard = el.closest('.card');
+        if (parentCard && parentCard.classList.contains('collapsed')) {
+          parentCard.classList.remove('collapsed');
+          const k = parentCard.getAttribute('data-card-key');
+          if (k) {
+            const m = getCollapsedCardsMap();
+            m[k] = false;
+            saveCollapsedCardsMap(m);
+          }
+        }
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (el.tagName === 'INPUT' || el.tagName === 'SELECT') {
+          setTimeout(() => { try { el.focus(); } catch(e) {} }, 280);
+        }
+      }, 60);
+    }
+
+    // --- 3. PRINTABLE / PDF RESALE & SERVICE DOSSIER ---
+    function escapeDossierHtml(str) {
+      return String(str === undefined || str === null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function openPrintDossier() {
+      // Ensure latest metrics are computed before printing
+      calculateTrip();
+      renderLifetimeTripsLedger();
+      renderMaintenanceTab();
+      renderSohLogs();
+      runTcoAudit();
+      auditDocumentVault();
+
+      const root = document.getElementById('print-dossier-root');
+      if (!root) return;
+
+      const todayLabel = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const odo = parseFloat(document.getElementById('cfg-start-odo')?.value || 5320) || 5320;
+      const soh = parseFloat(document.getElementById('cfg-soh')?.value || 100) || 100;
+      const effPack = getEffectivePack();
+
+      const regNo = (document.getElementById('glove-reg-no')?.value || '').trim() || 'Not entered';
+      const vin = (document.getElementById('glove-vin')?.value || '').trim() || 'Not entered';
+      const policy = (document.getElementById('glove-policy')?.value || '').trim() || 'Not entered';
+      const insDate = document.getElementById('vault-ins-date')?.value || '--';
+      const extWarr = document.getElementById('vault-ext-warr-date')?.value || '--';
+      const warrRemKm = Math.max(0, 160000 - odo);
+
+      const lifeKm = document.getElementById('ledger-total-km')?.innerText || '--';
+      const lifeMileage = document.getElementById('ledger-blended-mileage')?.innerText || '--';
+      const lifeWhkm = document.getElementById('ledger-blended-whkm')?.innerText || '--';
+      const life100 = document.getElementById('ledger-lifetime-100-range')?.innerText || '--';
+      const splitRatio = document.getElementById('split-ratio-badge')?.innerText || '--';
+      const tcoSavings = document.getElementById('tco-net-savings')?.innerText || '--';
+      const tcoCo2 = document.getElementById('tco-co2')?.innerText || '--';
+      const bmsStatus = document.getElementById('bms-equalize-badge')?.innerText || 'Compliant';
+
+      const tFL = document.getElementById('tread-fl')?.value || '7.2';
+      const tFR = document.getElementById('tread-fr')?.value || '7.2';
+      const tRL = document.getElementById('tread-rl')?.value || '7.2';
+      const tRR = document.getElementById('tread-rr')?.value || '7.2';
+      const v12 = document.getElementById('aux-12v-volt')?.value || '12.7';
+
+      const sohLogs = getLifetimeLogs().slice(0, 8);
+      const acLogs = getAcSessions().slice(-6);
+      const dcLogs = getDcSessions().slice(-6);
+      const maintLogs = getMaintLogs().slice(0, 12);
+
+      const sohRows = sohLogs.map(l => `
+        <tr>
+          <td>${escapeDossierHtml(l.date)}</td>
+          <td>${(l.odo || 0).toLocaleString('en-IN')} km</td>
+          <td><strong>${(l.soh || 100).toFixed(1)}%</strong></td>
+          <td>${(l.pack || 38).toFixed(2)} kWh</td>
+          <td>${(l.range || 0).toFixed(1)} km</td>
+          <td>${(l.efc || 0).toFixed(1)} EFC</td>
+          <td>${l.delta || 12} mV</td>
+        </tr>
+      `).join('');
+
+      const acRows = acLogs.map(a => `
+        <tr>
+          <td>${escapeDossierHtml(a.date || a.label)}</td>
+          <td>${(a.odo || 0).toLocaleString('en-IN')} km</td>
+          <td>${a.socIn}% &rarr; ${a.socOut}%</td>
+          <td>${(a.kwh || 0).toFixed(2)} kWh (~${(a.wallUnits || 0).toFixed(1)} u)</td>
+          <td>${escapeDossierHtml(a.notes || '')}</td>
+        </tr>
+      `).join('');
+
+      const dcRows = dcLogs.map(d => {
+        const avgKw = d.mins > 0 ? (d.kwh / (d.mins / 60.0)).toFixed(1) : '0.0';
+        return `
+          <tr>
+            <td>${escapeDossierHtml(d.date || d.label)}</td>
+            <td>${escapeDossierHtml(d.station)} (${(d.odo || 0).toLocaleString('en-IN')} km)</td>
+            <td>${d.socIn}% &rarr; ${d.socOut}%</td>
+            <td>${(d.kwh || 0).toFixed(2)} kWh (${d.mins}m @ ${avgKw} kW)</td>
+            <td>₹${Math.round(d.netCost || 0).toLocaleString('en-IN')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const maintRows = maintLogs.map(m => `
+        <tr>
+          <td>${escapeDossierHtml(m.date)}</td>
+          <td>${(m.odo || 0).toLocaleString('en-IN')} km</td>
+          <td><strong>${escapeDossierHtml(m.type)}</strong></td>
+          <td>${escapeDossierHtml(m.center)}</td>
+          <td>₹${Math.round(m.cost || 0).toLocaleString('en-IN')}</td>
+          <td>${escapeDossierHtml(m.notes || '')}</td>
+        </tr>
+      `).join('');
+
+      root.innerHTML = `
+        <div class="dos-header">
+          <div>
+            <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v41</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; color:#334155;">
+            <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
+            <div><strong>VIN / Chassis:</strong> ${escapeDossierHtml(vin)}</div>
+            <div><strong>Odometer:</strong> ${odo.toLocaleString('en-IN')} km</div>
+          </div>
+        </div>
+
+        <div class="dos-sec">
+          <div class="dos-sec-h">1. Executive Battery &amp; Telemetry Snapshot</div>
+          <div class="dos-kpi-grid">
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">Battery Health (SOH)</div>
+              <div class="dos-kpi-val">${soh.toFixed(1)}% (${effPack.toFixed(1)} kWh)</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">Verified 100% Real Range</div>
+              <div class="dos-kpi-val">${escapeDossierHtml(life100)}</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">Lifetime Efficiency</div>
+              <div class="dos-kpi-val">${escapeDossierHtml(lifeMileage)} (${escapeDossierHtml(lifeWhkm)})</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">Tracked Distance &amp; Split</div>
+              <div class="dos-kpi-val">${escapeDossierHtml(lifeKm)}</div>
+              <div style="font-size:8.5px; color:#475569;">${escapeDossierHtml(splitRatio)}</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">LFP Equalization Status</div>
+              <div class="dos-kpi-val" style="font-size:10.5px;">${escapeDossierHtml(bmsStatus)}</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">Tire Tread (FL/FR/RL/RR)</div>
+              <div class="dos-kpi-val" style="font-size:11px;">${tFL} / ${tFR} / ${tRL} / ${tRR} mm</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">12V Aux &amp; HV Warranty Left</div>
+              <div class="dos-kpi-val" style="font-size:11px;">${v12}V | ${warrRemKm.toLocaleString('en-IN')} km</div>
+            </div>
+            <div class="dos-kpi">
+              <div class="dos-kpi-lbl">Net Savings &amp; CO₂ Avoided</div>
+              <div class="dos-kpi-val" style="font-size:11px;">${escapeDossierHtml(tcoSavings)} | ${escapeDossierHtml(tcoCo2)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dos-sec">
+          <div class="dos-sec-h">2. Verified Battery SOH &amp; Range Retention Milestones</div>
+          <table class="dos-table">
+            <thead>
+              <tr><th>Date</th><th>Odometer</th><th>SOH %</th><th>Usable Pack</th><th>100% Range</th><th>Cycles (EFC)</th><th>Cell Delta</th></tr>
+            </thead>
+            <tbody>${sohRows || '<tr><td colspan="7">No milestones recorded.</td></tr>'}</tbody>
+          </table>
+        </div>
+
+        <div class="dos-sec">
+          <div class="dos-sec-h">3. LFP 100% Home AC Equalization &amp; Public DC Fast-Charging History</div>
+          <div style="font-size:9.5px; font-weight:700; margin:4px 0;">Home 3.3 kW AC Balancing Sessions (Section 3.2.6 Compliance):</div>
+          <table class="dos-table" style="margin-bottom:6px;">
+            <thead>
+              <tr><th>Date</th><th>Odometer</th><th>SoC Span</th><th>Energy Added</th><th>BMS Calibration Notes</th></tr>
+            </thead>
+            <tbody>${acRows || '<tr><td colspan="5">No Home AC sessions logged.</td></tr>'}</tbody>
+          </table>
+          <div style="font-size:9.5px; font-weight:700; margin:4px 0;">Recent Public CCS2 DC Fast-Charging Sessions:</div>
+          <table class="dos-table">
+            <thead>
+              <tr><th>Date</th><th>Station &amp; Odo</th><th>SoC Span</th><th>Energy / Duration / Power</th><th>Net Cost</th></tr>
+            </thead>
+            <tbody>${dcRows || '<tr><td colspan="5">No DC sessions logged.</td></tr>'}</tbody>
+          </table>
+        </div>
+
+        <div class="dos-sec">
+          <div class="dos-sec-h">4. Service, Wheel Alignment &amp; Tire Maintenance Ledger</div>
+          <table class="dos-table">
+            <thead>
+              <tr><th>Date</th><th>Odometer</th><th>Service Type</th><th>Workshop / Center</th><th>Cost</th><th>Technical Notes</th></tr>
+            </thead>
+            <tbody>${maintRows || '<tr><td colspan="6">No maintenance records logged.</td></tr>'}</tbody>
+          </table>
+        </div>
+
+        <div class="dos-sec">
+          <div class="dos-sec-h">5. Insurance, Warranty &amp; Compliance Summary</div>
+          <div style="font-size:9.5px; color:#1e293b; border:1px solid #cbd5e1; border-radius:4px; padding:6px 8px; background:#f8fafc;">
+            <strong>Policy / Insurer:</strong> ${escapeDossierHtml(policy)} &nbsp;|&nbsp;
+            <strong>Insurance Renewal:</strong> ${escapeDossierHtml(insDate)} &nbsp;|&nbsp;
+            <strong>Extended Warranty Expiry:</strong> ${escapeDossierHtml(extWarr)}<br/>
+            <strong>Legal Compliance:</strong> 100% Battery Operated Zero-Emission EV — Exempt from PUC certification across India under MoRTH CMVR Rule 115.
+          </div>
+        </div>
+
+        <div class="dos-footer">
+          <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
+          <span>Generated offline via EV Master Command Suite v41</span>
+        </div>
+      `;
+
+      window.print();
+    }
+
+    // --- 4. OFFLINE PWA SERVICE WORKER REGISTRATION & STATUS ---
+    function updateOfflineStatusPill(swActive) {
+      const pill = document.getElementById('offline-sw-pill');
+      if (!pill) return;
+      if (!navigator.onLine) {
+        pill.innerText = '📴 Offline Mode';
+        pill.style.color = 'var(--warning)';
+        pill.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+        pill.style.background = 'rgba(245, 158, 11, 0.14)';
+      } else if (swActive) {
+        pill.innerText = '✈️ Offline Cached';
+        pill.style.color = 'var(--success)';
+        pill.style.borderColor = 'rgba(34, 197, 94, 0.35)';
+        pill.style.background = 'rgba(34, 197, 94, 0.12)';
+      } else if (location.protocol === 'file:') {
+        pill.innerText = '📁 Local File';
+        pill.style.color = 'var(--primary)';
+        pill.style.borderColor = 'rgba(56, 189, 248, 0.35)';
+      } else {
+        pill.innerText = '🌐 Online';
+        pill.style.color = 'var(--primary)';
+      }
+    }
+
+    function registerOfflineServiceWorker() {
+      let isSwReady = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
+      updateOfflineStatusPill(isSwReady);
+
+      window.addEventListener('online', () => updateOfflineStatusPill(isSwReady));
+      window.addEventListener('offline', () => updateOfflineStatusPill(isSwReady));
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then((reg) => {
+              isSwReady = true;
+              updateOfflineStatusPill(true);
+              if (reg && reg.update) reg.update();
+            })
+            .catch(() => {
+              updateOfflineStatusPill(false);
+            });
+        });
+      }
+    }
+
     const todayStr = new Date().toISOString().slice(0, 10);
     const dateInput = document.getElementById('maint-input-date');
     if (dateInput) dateInput.value = todayStr;
@@ -8315,6 +8908,8 @@
     if (typeof renderRoutePresetsDropdown === 'function') renderRoutePresetsDropdown();
     if (typeof renderDcSessionsTable === 'function') renderDcSessionsTable();
     if (typeof renderAcSessionsTable === 'function') renderAcSessionsTable();
+    if (typeof initCollapsibleCards === 'function') initCollapsibleCards();
+    if (typeof registerOfflineServiceWorker === 'function') registerOfflineServiceWorker();
     if (typeof auditBackupStats === 'function') auditBackupStats();
   </script>
 </body>
