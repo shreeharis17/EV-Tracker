@@ -1,6 +1,6 @@
-// EV Master Command Suite v46 Final Gold Master — Offline-First PWA Service Worker
+// EV Master Command Suite v48 Final Gold Master — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v46';
+const CACHE_NAME = 'ev-master-command-v48';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -63,4 +63,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v46-release
+// v48-release

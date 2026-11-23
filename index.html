@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EV Master Command Suite v46 Final (2026 TNPDCL Tariff, MG Warranty & Service, NHAI Pass & Sunlight Mode)</title>
+  <title>EV Master Command Suite v48 Final (MG eHUB 1,000u Offer, Two-Phase Break-Even, Lifetime AC/DC Split & 2026 TNPDCL Tariff)</title>
   <!-- iOS PWA Standalone App Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1674,10 +1674,106 @@
         </div>
       </div>
 
+      <!-- TRUE LIFETIME AC vs. DC SPLIT & MG eHUB 1,000-UNIT OFFER TRACKER (0 km -> CURRENT ODO) -->
+      <div class="card" style="border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(180deg, #0d1a26 0%, #0b1222 100%); margin-top: 0.85rem;">
+        <div class="card-title" style="color:var(--wallet); font-weight:700;">
+          <span>🔋 Lifetime AC vs. DC Charging Split &amp; MG eHUB 1,000-Unit Offer Tracker</span>
+          <span class="badge badge-wallet" id="ehub-lifetime-split-badge">AC: 41.5% | DC: 58.5% (55% Free eHUB)</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.75rem;">
+          Reconciles your complete charging history since delivery (<strong>0 km &rarr; Current Odometer</strong>) across <strong>MG eHUB Free DC (1,000-unit Jio-bp offer)</strong>, <strong>Paid Public DC (Zeon / CPOs)</strong>, and derived <strong>Home 3.3 kW AC</strong> wall charging. Automatically feeds your true lifetime ₹/km into TCO &amp; Break-Even.
+        </p>
+
+        <!-- INPUTS: VERIFIED CUMULATIVE COUNTERS -->
+        <div class="grid-inputs">
+          <div class="form-group">
+            <label>Lifetime Odometer (km)</label>
+            <input type="number" id="life-split-odo" value="8058" step="10" min="0" oninput="auditLifetimeSplitAndEhub()" />
+          </div>
+          <div class="form-group">
+            <label>MG eHUB Free Used (kWh)</label>
+            <input type="number" id="ehub-used-kwh" value="686" step="1" min="0" oninput="auditLifetimeSplitAndEhub()" />
+          </div>
+          <div class="form-group">
+            <label>MG eHUB Offer Cap (kWh)</label>
+            <input type="number" id="ehub-cap-kwh" value="1000" step="50" min="1" oninput="auditLifetimeSplitAndEhub()" />
+          </div>
+          <div class="form-group">
+            <label>Paid Public DC (Zeon, kWh)</label>
+            <input type="number" id="dc-paid-kwh" value="44" step="1" min="0" oninput="auditLifetimeSplitAndEhub()" />
+          </div>
+          <div class="form-group">
+            <label>Paid DC Net Spend (₹)</label>
+            <input type="number" id="dc-paid-cost" value="999" step="10" min="0" oninput="auditLifetimeSplitAndEhub()" />
+          </div>
+          <div class="form-group">
+            <label>Lifetime Avg Wh/km</label>
+            <input type="number" id="life-split-whkm" value="148" step="1" min="90" max="250" oninput="auditLifetimeSplitAndEhub()" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.5rem; margin-bottom:0.75rem;">
+          <button class="btn btn-secondary" style="border-color:var(--wallet); color:var(--wallet);" onclick="syncLifetimeOdoToAllTabs()">📥 Sync Lifetime Odo &amp; ₹108.63 Petrol Across All Tabs</button>
+          <button class="btn btn-secondary" onclick="syncSplitWhkmFromLedger()">🔄 Use Trip Ledger Avg Wh/km</button>
+        </div>
+
+        <!-- MG eHUB 1,000-UNIT OFFER PROGRESS BAR & METRICS -->
+        <div style="background:#060a12; border:1px solid rgba(16, 185, 129, 0.35); border-radius:0.45rem; padding:0.7rem 0.8rem; margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.35rem; font-size:0.78rem;">
+            <strong style="color:var(--wallet);">🎁 MG eHUB Complimentary Charging Quota (Jio-bp Network • 12-Mo / 1,000 u Cap)</strong>
+            <span id="ehub-quota-pill" class="badge badge-safe">314 kWh Remaining (68.6% Used)</span>
+          </div>
+          <div style="width:100%; height:10px; background:#11192b; border:1px solid #1e293b; border-radius:999px; overflow:hidden;">
+            <div id="ehub-progress-bar" style="width:68.6%; height:100%; background:linear-gradient(90deg, var(--wallet), var(--primary)); transition:width 0.3s ease;"></div>
+          </div>
+          <div class="grid-results" style="margin-top:0.55rem; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));">
+            <div>
+              <div class="stat-sub">eHUB Used / Cap</div>
+              <div id="ehub-used-display" class="stat-val" style="color:var(--wallet); font-size:1.15rem;">686 / 1,000 u</div>
+              <div class="stat-sub" id="ehub-pct-sub">68.6% consumed</div>
+            </div>
+            <div>
+              <div class="stat-sub">Free Units Left</div>
+              <div id="ehub-rem-display" class="stat-val" style="color:var(--primary); font-size:1.15rem;">314 kWh</div>
+              <div class="stat-sub" id="ehub-rem-km-sub">~2,029 free km left</div>
+            </div>
+            <div>
+              <div class="stat-sub">Free DC Value Used</div>
+              <div id="ehub-val-saved" class="stat-val" style="color:var(--success); font-size:1.15rem;">₹16,190</div>
+              <div class="stat-sub" id="ehub-val-rem-sub">₹7,410 value left (@ ₹23.6/u)</div>
+            </div>
+            <div>
+              <div class="stat-sub">True Lifetime Power Cost</div>
+              <div id="ehub-true-rate-km" class="stat-val" style="color:var(--solar); font-size:1.15rem;">₹0.71 / km</div>
+              <div class="stat-sub" id="ehub-true-spend-sub">₹5,686 total across 8,058 km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPLETE 3-STREAM LIFETIME AC vs. DC RECONCILIATION TABLE -->
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Lifetime Charging Stream</th>
+                <th>Units Billed / Wall</th>
+                <th>Net Pack Energy</th>
+                <th>Est. Distance</th>
+                <th>Share %</th>
+                <th>Out-of-Pocket Cost</th>
+                <th>Cost / km</th>
+              </tr>
+            </thead>
+            <tbody id="lifetime-reconciled-split-tbody"></tbody>
+          </table>
+        </div>
+        <div id="ehub-battery-note" style="margin-top:0.55rem; font-size:0.74rem; color:var(--text-muted);"></div>
+      </div>
+
       <!-- LIFETIME HOME AC VS PUBLIC DC CHARGING SPLIT CARD -->
       <div class="card" style="border-color: rgba(34, 197, 94, 0.4);">
         <div class="card-title" style="color:var(--success); font-weight:700;">
-          <span>⚡ Lifetime Charging Breakdown: Home AC vs. Public DC</span>
+          <span>📋 Logged Trip-Ledger Breakdown: Home AC vs. Public DC (Detailed Trips Only)</span>
           <span class="badge badge-safe" id="split-ratio-badge">Home: 58% | DC: 42%</span>
         </div>
 
@@ -2026,16 +2122,30 @@
               <input type="number" id="dc-log-mins" value="38" min="1" max="240" />
             </div>
             <div class="form-group">
+              <label>Actual Billed kWh (Opt.)</label>
+              <input type="number" id="dc-log-kwh" placeholder="Auto from SoC%" step="0.1" min="0.1" />
+            </div>
+            <div class="form-group">
+              <label>DC Billing Source</label>
+              <select id="dc-log-source" onchange="onDcLogSourceChange()">
+                <option value="ehub" selected>🎁 MG eHUB Free (₹0 / 1,000u Offer)</option>
+                <option value="paid">💳 Paid Public DC (Zeon / Tata / Jio-bp)</option>
+              </select>
+            </div>
+            <div class="form-group">
               <label>Net Bill Paid (₹)</label>
-              <input type="number" id="dc-log-cost" placeholder="Auto or actual ₹" step="1" />
+              <input type="number" id="dc-log-cost" value="0" placeholder="0 for eHUB or actual ₹" step="1" />
             </div>
             <div class="form-group">
               <label>Notes / Dynamics</label>
               <input type="text" id="dc-log-notes" placeholder="e.g. SBI 5% CB, smooth bulk curve" />
             </div>
           </div>
-          <div style="margin-top:0.5rem;">
-            <button class="btn" style="padding:0.48rem;" onclick="addDcSessionRecord()">⚡ Add DC Fast-Charge Session (Auto-Updates BMS Counter)</button>
+          <div style="margin-top:0.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <label style="display:flex; align-items:center; gap:0.35rem; margin:0; color:var(--text); font-size:0.76rem; cursor:pointer;">
+              <input type="checkbox" id="dc-log-sync-lifetime" checked style="width:auto;" /> Auto-add kWh to Lifetime eHUB / Paid DC Split Counter above
+            </label>
+            <button class="btn" style="padding:0.48rem; flex:1; min-width:240px;" onclick="addDcSessionRecord()">⚡ Add DC Fast-Charge Session (Updates eHUB, Split &amp; BMS)</button>
           </div>
         </div>
 
@@ -3128,7 +3238,7 @@
           </div>
           <div class="form-group">
             <label>Benchmark Petrol Price (₹/L)</label>
-            <input type="number" id="tco-petrol-price" value="103" step="0.5" min="50" max="200" oninput="runTcoAudit(); calculateTrip(); runSolarSim(); renderLifetimeTripsLedger();" />
+            <input type="number" id="tco-petrol-price" value="108.63" step="0.1" min="50" max="200" oninput="runTcoAudit(); calculateTrip(); runSolarSim(); renderLifetimeTripsLedger();" />
           </div>
           <div class="form-group">
             <label>Benchmark Petrol Mileage (km/L)</label>
@@ -3667,12 +3777,78 @@
 
     // --- V42 HELPERS: BENCHMARKS, LIVE EV RATE & SUNLIGHT THEME ---
     function getPetrolBenchmark() {
-      const price = Math.max(50, parseFloat(document.getElementById('tco-petrol-price')?.value || 103) || 103);
-      const kml = Math.max(5, parseFloat(document.getElementById('tco-ice-kml')?.value || 14.0) || 14.0);
+      const price = Math.max(50, readNum('tco-petrol-price', 108.63));
+      const kml = Math.max(5, readNum('tco-ice-kml', 14.0));
       return { price, kml, perKm: price / kml };
     }
 
+    function computeLifetimeSplitMetrics() {
+      const odo = Math.max(1, readNum('life-split-odo', 8058));
+      const ehubCap = Math.max(1, readNum('ehub-cap-kwh', 1000));
+      const ehubUsed = Math.max(0, readNum('ehub-used-kwh', 686));
+      const paidDcKwh = Math.max(0, readNum('dc-paid-kwh', 44));
+      const paidDcCost = Math.max(0, readNum('dc-paid-cost', 999));
+      const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
+      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const homeGridRate = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(30).effectiveRate : 8.40;
+      const effPack = typeof getEffectivePack === 'function' ? getEffectivePack() : 38.0;
+
+      const totalDcBilled = ehubUsed + paidDcKwh;
+      const dcOverheadFactor = 0.95; // ~5% thermal cooling & DC-DC conversion overhead
+      const ehubPackKwh = ehubUsed * dcOverheadFactor;
+      const paidDcPackKwh = paidDcKwh * dcOverheadFactor;
+      const totalDcPackKwh = totalDcBilled * dcOverheadFactor;
+
+      const totalPackKwh = Math.max(totalDcPackKwh, (odo * avgWhkm) / 1000.0);
+      const acPackKwh = Math.max(0, totalPackKwh - totalDcPackKwh);
+      const acWallUnits = acPackKwh / acEff;
+      const acCost = acWallUnits * homeGridRate;
+
+      const acSharePct = totalPackKwh > 0 ? (acPackKwh / totalPackKwh) * 100.0 : 0;
+      const ehubSharePct = totalPackKwh > 0 ? (ehubPackKwh / totalPackKwh) * 100.0 : 0;
+      const paidDcSharePct = totalPackKwh > 0 ? (paidDcPackKwh / totalPackKwh) * 100.0 : 0;
+      const totalDcSharePct = ehubSharePct + paidDcSharePct;
+
+      const ehubKm = Math.round(odo * (ehubSharePct / 100.0));
+      const paidDcKm = Math.round(odo * (paidDcSharePct / 100.0));
+      const totalDcKm = ehubKm + paidDcKm;
+      const acKm = Math.max(0, Math.round(odo - totalDcKm));
+
+      const totalUnits = acWallUnits + totalDcBilled;
+      const totalCost = acCost + paidDcCost;
+      const blendedCostPerKm = odo > 0 ? (totalCost / odo) : 0;
+      const efcTotal = effPack > 0 ? (totalPackKwh / effPack) : 0;
+      const efcDc = effPack > 0 ? (totalDcPackKwh / effPack) : 0;
+
+      const ehubRem = Math.max(0, ehubCap - ehubUsed);
+      const ehubPctUsed = Math.min(100, (ehubUsed / ehubCap) * 100.0);
+      const ehubRemKm = Math.round(((ehubRem * dcOverheadFactor) * 1000.0) / avgWhkm);
+      const paidDcRatePerKwh = (paidDcKwh > 0 && paidDcCost > 0) ? (paidDcCost / paidDcKwh) : 22.42;
+      const ehubValSaved = ehubUsed * 23.60;
+      const ehubValRem = ehubRem * 23.60;
+      const ehubCashCreditTotal = ehubCap * paidDcRatePerKwh;
+      const ehubCashCreditRem = ehubRem * paidDcRatePerKwh;
+      const homeDelivPerKwh = homeGridRate / acEff;
+      const paidDcDelivPerKwh = paidDcRatePerKwh / dcOverheadFactor;
+      const postOfferPowerPerKm = (((acSharePct / 100.0) * homeDelivPerKwh) + ((totalDcSharePct / 100.0) * paidDcDelivPerKwh)) * (avgWhkm / 1000.0);
+      const real100RangeKm = Math.round((effPack * 1000.0) / avgWhkm);
+
+      return {
+        odo, ehubCap, ehubUsed, ehubRem, ehubPctUsed, ehubRemKm, ehubValSaved, ehubValRem,
+        ehubCashCreditTotal, ehubCashCreditRem, paidDcRatePerKwh, postOfferPowerPerKm, real100RangeKm,
+        paidDcKwh, paidDcCost, totalDcBilled, avgWhkm, acEff, homeGridRate,
+        ehubPackKwh, paidDcPackKwh, totalDcPackKwh, totalPackKwh, acPackKwh, acWallUnits, acCost,
+        acSharePct, ehubSharePct, paidDcSharePct, totalDcSharePct,
+        ehubKm, paidDcKm, totalDcKm, acKm,
+        totalUnits, totalCost, blendedCostPerKm, efcTotal, efcDc
+      };
+    }
+
     function getLiveBlendedEvPowerPerKm() {
+      const m = computeLifetimeSplitMetrics();
+      if (m && m.odo > 0 && Number.isFinite(m.blendedCostPerKm)) {
+        return m.blendedCostPerKm;
+      }
       const trips = typeof getLifetimeTrips === 'function' ? getLifetimeTrips() : [];
       let km = 0, energySpend = 0;
       trips.forEach(t => {
@@ -3683,6 +3859,208 @@
         energySpend += (hCost + dCost);
       });
       return km > 0 && energySpend > 0 ? (energySpend / km) : 1.47;
+    }
+
+    function renderLifetimeSplitSvgChart(m) {
+      const wrap = document.getElementById('svg-split-chart-wrap');
+      if (!wrap || !m) return;
+      const acPct = m.acSharePct;
+      const ehubPct = m.ehubSharePct;
+      const paidPct = m.paidDcSharePct;
+      const totDcPct = m.totalDcSharePct;
+
+      const r = 46, cx = 62, cy = 62;
+      const circ = 2 * Math.PI * r;
+      const acDash = (acPct / 100) * circ;
+      const ehubDash = (ehubPct / 100) * circ;
+      const paidDash = Math.max(0, circ - acDash - ehubDash);
+
+      wrap.innerHTML = `
+        <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; justify-content:center; padding-top:0.25rem;">
+          <svg viewBox="0 0 124 124" style="width:128px; height:128px; flex-shrink:0;">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e2c47" stroke-width="14"/>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#38bdf8" stroke-width="14"
+              stroke-dasharray="${paidDash.toFixed(1)} ${circ.toFixed(1)}"
+              stroke-dashoffset="${(-(acDash + ehubDash)).toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#10b981" stroke-width="14"
+              stroke-dasharray="${ehubDash.toFixed(1)} ${circ.toFixed(1)}"
+              stroke-dashoffset="${(-acDash).toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c55e" stroke-width="14"
+              stroke-dasharray="${acDash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
+            <text x="${cx}" y="${cy - 4}" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="middle">${totDcPct.toFixed(0)}% DC</text>
+            <text x="${cx}" y="${cy + 11}" fill="#94a3b8" font-size="8.5" text-anchor="middle">${acPct.toFixed(0)}% Home AC</text>
+          </svg>
+          <div style="flex:1; min-width:165px; font-size:0.73rem; display:flex; flex-direction:column; gap:0.45rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.15rem;">
+                <span style="color:var(--success); font-weight:700;">🏠 Home 3.3 kW AC</span>
+                <span>${m.acKm.toLocaleString('en-IN')} km (${acPct.toFixed(1)}%)</span>
+              </div>
+              <div style="height:6px; background:#11192b; border-radius:99px; overflow:hidden;">
+                <div style="width:${acPct.toFixed(1)}%; height:100%; background:#22c55e;"></div>
+              </div>
+              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">~${Math.round(m.acWallUnits)} grid u | ₹${Math.round(m.acCost).toLocaleString('en-IN')} (@ ₹${m.homeGridRate.toFixed(2)}/u)</div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.15rem;">
+                <span style="color:var(--wallet); font-weight:700;">🎁 MG eHUB Free DC</span>
+                <span>${m.ehubKm.toLocaleString('en-IN')} km (${ehubPct.toFixed(1)}%)</span>
+              </div>
+              <div style="height:6px; background:#11192b; border-radius:99px; overflow:hidden;">
+                <div style="width:${ehubPct.toFixed(1)}%; height:100%; background:#10b981;"></div>
+              </div>
+              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">${m.ehubUsed.toFixed(0)} / ${m.ehubCap.toFixed(0)} kWh | ₹0 paid (~₹${Math.round(m.ehubValSaved).toLocaleString('en-IN')} saved)</div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.15rem;">
+                <span style="color:var(--primary); font-weight:700;">⚡ Paid DC (Zeon/CPO)</span>
+                <span>${m.paidDcKm.toLocaleString('en-IN')} km (${paidPct.toFixed(1)}%)</span>
+              </div>
+              <div style="height:6px; background:#11192b; border-radius:99px; overflow:hidden;">
+                <div style="width:${paidPct.toFixed(1)}%; height:100%; background:#38bdf8;"></div>
+              </div>
+              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">${m.paidDcKwh.toFixed(0)} kWh billed | ₹${Math.round(m.paidDcCost).toLocaleString('en-IN')} net</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function auditLifetimeSplitAndEhub() {
+      const m = computeLifetimeSplitMetrics();
+
+      const badge = document.getElementById('ehub-lifetime-split-badge');
+      if (badge) badge.innerText = `AC: ${m.acSharePct.toFixed(1)}% | DC: ${m.totalDcSharePct.toFixed(1)}% (${m.ehubSharePct.toFixed(0)}% Free eHUB)`;
+
+      const pill = document.getElementById('ehub-quota-pill');
+      if (pill) {
+        if (m.ehubRem <= 0) {
+          pill.className = 'badge badge-warn';
+          pill.innerText = `Offer Exhausted (100% of ${m.ehubCap} u used)`;
+        } else if (m.ehubRem <= 150) {
+          pill.className = 'badge badge-warn';
+          pill.innerText = `${m.ehubRem.toFixed(0)} kWh Left (${m.ehubPctUsed.toFixed(1)}% Used)`;
+        } else {
+          pill.className = 'badge badge-safe';
+          pill.innerText = `${m.ehubRem.toFixed(0)} kWh Remaining (${m.ehubPctUsed.toFixed(1)}% Used)`;
+        }
+      }
+
+      const bar = document.getElementById('ehub-progress-bar');
+      if (bar) {
+        bar.style.width = `${m.ehubPctUsed.toFixed(1)}%`;
+        bar.style.background = m.ehubPctUsed >= 95 ? 'var(--danger)' : (m.ehubPctUsed >= 80 ? 'var(--warning)' : 'linear-gradient(90deg, var(--wallet), var(--primary))');
+      }
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+      setTxt('ehub-used-display', `${m.ehubUsed.toFixed(0)} / ${m.ehubCap.toFixed(0)} u`);
+      setTxt('ehub-pct-sub', `${m.ehubPctUsed.toFixed(1)}% of free offer consumed`);
+      setTxt('ehub-rem-display', `${m.ehubRem.toFixed(0)} kWh`);
+      setTxt('ehub-rem-km-sub', `~${m.ehubRemKm.toLocaleString('en-IN')} free km @ ${m.avgWhkm} Wh/km`);
+      setTxt('ehub-val-saved', `₹${Math.round(m.ehubValSaved).toLocaleString('en-IN')}`);
+      setTxt('ehub-val-rem-sub', `₹${Math.round(m.ehubValRem).toLocaleString('en-IN')} value left (@ ₹23.6/u)`);
+      setTxt('ehub-true-rate-km', `₹${m.blendedCostPerKm.toFixed(2)} / km`);
+      setTxt('ehub-true-spend-sub', `₹${Math.round(m.totalCost).toLocaleString('en-IN')} across ${m.odo.toLocaleString('en-IN')} km`);
+
+      const tbody = document.getElementById('lifetime-reconciled-split-tbody');
+      if (tbody) {
+        const acRateKm = m.acKm > 0 ? (m.acCost / m.acKm) : 0;
+        const paidDcRateKm = m.paidDcKm > 0 ? (m.paidDcCost / m.paidDcKm) : 0;
+        const totDcRateKm = m.totalDcKm > 0 ? (m.paidDcCost / m.totalDcKm) : 0;
+
+        tbody.innerHTML = `
+          <tr>
+            <td><strong style="color:var(--success);">🏠 Home 3.3 kW AC (Derived)</strong></td>
+            <td><strong style="color:var(--success);">${m.acWallUnits.toFixed(1)} u</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(@ ${Math.round(m.acEff * 100)}% eff)</span></td>
+            <td>${m.acPackKwh.toFixed(1)} kWh</td>
+            <td>~${m.acKm.toLocaleString('en-IN')} km</td>
+            <td><strong style="color:var(--success);">${m.acSharePct.toFixed(1)}%</strong></td>
+            <td style="font-weight:700; color:var(--success);">₹${Math.round(m.acCost).toLocaleString('en-IN')}</td>
+            <td>₹${acRateKm.toFixed(2)} / km</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--wallet);">🎁 Public DC — MG eHUB Free</strong></td>
+            <td><strong style="color:var(--wallet);">${m.ehubUsed.toFixed(1)} kWh</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(Jio-bp)</span></td>
+            <td>${m.ehubPackKwh.toFixed(1)} kWh</td>
+            <td>~${m.ehubKm.toLocaleString('en-IN')} km</td>
+            <td><strong style="color:var(--wallet);">${m.ehubSharePct.toFixed(1)}%</strong></td>
+            <td style="font-weight:800; color:var(--wallet);">₹0</td>
+            <td style="color:var(--wallet); font-weight:700;">₹0.00 / km</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--primary);">⚡ Public DC — Paid (Zeon/CPO)</strong></td>
+            <td><strong style="color:var(--primary);">${m.paidDcKwh.toFixed(1)} kWh</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(billed)</span></td>
+            <td>${m.paidDcPackKwh.toFixed(1)} kWh</td>
+            <td>~${m.paidDcKm.toLocaleString('en-IN')} km</td>
+            <td><strong style="color:var(--primary);">${m.paidDcSharePct.toFixed(1)}%</strong></td>
+            <td style="font-weight:700; color:var(--primary);">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
+            <td>₹${paidDcRateKm.toFixed(2)} / km</td>
+          </tr>
+          <tr style="background:rgba(56, 189, 248, 0.05);">
+            <td><strong style="color:var(--primary);">⚡ Subtotal: All Public DC Fast Charging</strong></td>
+            <td><strong>${m.totalDcBilled.toFixed(1)} kWh</strong></td>
+            <td>${m.totalDcPackKwh.toFixed(1)} kWh</td>
+            <td>~${m.totalDcKm.toLocaleString('en-IN')} km</td>
+            <td><strong style="color:var(--primary);">${m.totalDcSharePct.toFixed(1)}%</strong></td>
+            <td style="font-weight:700;">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
+            <td style="color:var(--success); font-weight:700;">₹${totDcRateKm.toFixed(2)} / km</td>
+          </tr>
+          <tr style="border-top:2px solid var(--card-border); background:rgba(255,255,255,0.03);">
+            <td><strong style="color:#f8fafc;">🔌 Combined Lifetime Total (0 &rarr; ${m.odo.toLocaleString('en-IN')} km)</strong></td>
+            <td><strong style="color:#f8fafc;">${m.totalUnits.toFixed(1)} u</strong></td>
+            <td><strong>${m.totalPackKwh.toFixed(1)} kWh</strong></td>
+            <td><strong>${m.odo.toLocaleString('en-IN')} km</strong></td>
+            <td><strong>100.0%</strong></td>
+            <td style="font-weight:800; color:var(--success); font-size:0.95rem;">₹${Math.round(m.totalCost).toLocaleString('en-IN')}</td>
+            <td style="font-weight:800; color:var(--success); font-size:0.95rem;">₹${m.blendedCostPerKm.toFixed(2)} / km</td>
+          </tr>
+        `;
+      }
+
+      const noteEl = document.getElementById('ehub-battery-note');
+      if (noteEl) {
+        const lifeUsedPct = ((m.efcTotal / 3000.0) * 100.0).toFixed(2);
+        noteEl.innerHTML = `🛡️ <strong>LFP Pack &amp; Post-Offer Rate:</strong> Real 100% Range: <strong>~${m.real100RangeKm} km</strong> (${(1000/m.avgWhkm).toFixed(2)} km/kWh) &bull; ${m.efcTotal.toFixed(1)} total EFC (${m.efcDc.toFixed(1)} EFC DC &bull; ~${lifeUsedPct}% of LFP life) &bull; Post-eHUB Steady Power Rate: <strong>₹${m.postOfferPowerPerKm.toFixed(2)}/km</strong>.`;
+      }
+
+      renderLifetimeSplitSvgChart(m);
+      if (typeof runTcoAudit === 'function') runTcoAudit();
+    }
+
+    function syncLifetimeOdoToAllTabs() {
+      const targetOdo = Math.max(0, readNum('life-split-odo', 8058));
+      const cfgOdo = document.getElementById('cfg-start-odo');
+      if (cfgOdo) cfgOdo.value = targetOdo;
+      const petrolEl = document.getElementById('tco-petrol-price');
+      if (petrolEl && parseFloat(petrolEl.value) < 105) petrolEl.value = 108.63;
+      updateInitialOdo();
+      auditLifetimeSplitAndEhub();
+      triggerUniversalAutoSave();
+      alert(`✅ Synced ${targetOdo.toLocaleString('en-IN')} km odometer & updated petrol benchmark (₹${petrolEl ? petrolEl.value : '108.63'}/L) across all tabs!`);
+    }
+
+    function syncSplitWhkmFromLedger() {
+      const txt = document.getElementById('ledger-blended-whkm')?.innerText || '';
+      const val = parseFloat(txt);
+      if (val >= 90 && val <= 250) {
+        const el = document.getElementById('life-split-whkm');
+        if (el) el.value = Math.round(val);
+        auditLifetimeSplitAndEhub();
+        triggerUniversalAutoSave();
+      }
+    }
+
+    function onDcLogSourceChange() {
+      const src = document.getElementById('dc-log-source')?.value || 'ehub';
+      const costEl = document.getElementById('dc-log-cost');
+      const stationEl = document.getElementById('dc-log-station');
+      if (src === 'ehub') {
+        if (costEl) costEl.value = '0';
+        if (stationEl && !stationEl.value.trim()) stationEl.placeholder = 'e.g. Jio-bp Pulse (MG eHUB Free)';
+      } else {
+        if (costEl && costEl.value === '0') costEl.value = '';
+        if (stationEl && !stationEl.value.trim()) stationEl.placeholder = 'e.g. Zeon 60 kW Salem';
+      }
     }
 
     const THEME_STORAGE_KEY = 'ev_ui_theme_v42';
@@ -3990,6 +4368,8 @@
       if (lifeOdoElem) lifeOdoElem.value = start;
       const tcoOdoElem = document.getElementById('tco-odo');
       if (tcoOdoElem) tcoOdoElem.value = start;
+      const splitOdoElem = document.getElementById('life-split-odo');
+      if (splitOdoElem && document.activeElement !== splitOdoElem && start > 0) splitOdoElem.value = start;
       runLifetimeAudit();
       safeRun(auditServiceCountdown);
       safeRun(auditTireMatrix);
@@ -4985,6 +5365,7 @@
       document.getElementById('tot-cost-split-sub').innerText = `Energy: ₹${Math.round(cumulativeNetCost)} | Drv: ₹${Math.round(driverInfo.total)} | Toll: ₹${Math.round(cumulativeTolls)}`;
       if (typeof runContingencyRadar === 'function') runContingencyRadar();
       if (typeof runLfpTaperCalc === 'function') runLfpTaperCalc();
+      if (typeof auditLifetimeSplitAndEhub === 'function') auditLifetimeSplitAndEhub();
       const savPct = petrolTotalAllInclusive > 0 ? Math.round((netSavings / petrolTotalAllInclusive) * 100) : 0;
       const tripBenchLbl = document.getElementById('trip-petrol-bench-lbl');
       if (tripBenchLbl) tripBenchLbl.innerText = `Net Savings vs Petrol Car with Driver & Tolls (${bench.kml.toFixed(1)} km/L @ ₹${bench.price}/L + Driver + Tolls):`;
@@ -6433,7 +6814,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v46",
+        version: "v48",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: parseFloat(document.getElementById('cfg-start-odo')?.value || 5320),
@@ -6466,7 +6847,7 @@
     function exportFullJSONBackup() {
       const payload = generateBackupPayload();
       const jsonStr = JSON.stringify(payload, null, 2);
-      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v46_full_backup_${getLocalIsoDate()}.json`);
+      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v48_full_backup_${getLocalIsoDate()}.json`);
     }
 
     function copyBackupJSONToClipboard() {
@@ -6546,6 +6927,7 @@
       runHotelAudit();
       runSolarSim();
       renderLifetimeTripsLedger();
+      auditLifetimeSplitAndEhub();
       runLifetimeAudit();
       if (typeof renderDcSessionsTable === 'function') renderDcSessionsTable();
       if (typeof renderAcSessionsTable === 'function') renderAcSessionsTable();
@@ -7572,7 +7954,7 @@
         if (lifeWhkmInput && blendedWhkm > 0) lifeWhkmInput.value = blendedWhkm;
       }
       if (typeof renderEfficiencySvgChart === 'function') renderEfficiencySvgChart(trips);
-      if (typeof renderSplitSvgChart === 'function') renderSplitSvgChart(totalHomeKm, totalDcKm, totalHomeCost, totalDcCost);
+      if (typeof auditLifetimeSplitAndEhub === 'function') auditLifetimeSplitAndEhub();
       if (typeof renderDriveModeMatrix === 'function') renderDriveModeMatrix(trips);
       if (typeof renderEmpiricalStatsMatrix === 'function') renderEmpiricalStatsMatrix(trips);
     }
@@ -7983,59 +8365,6 @@
       `;
     }
 
-    function renderSplitSvgChart(homeKm, dcKm, homeCost, dcCost) {
-      const wrap = document.getElementById('svg-split-chart-wrap');
-      if (!wrap) return;
-      const totKm = Math.max(1, homeKm + dcKm);
-      const totCost = Math.max(1, homeCost + dcCost);
-      const homeKmPct = (homeKm / totKm) * 100;
-      const dcKmPct = 100 - homeKmPct;
-      const homeCostPct = (homeCost / totCost) * 100;
-      const dcCostPct = 100 - homeCostPct;
-
-      const r = 46, cx = 62, cy = 62;
-      const circ = 2 * Math.PI * r;
-      const homeDash = (homeKmPct / 100) * circ;
-      const dcDash = circ - homeDash;
-
-      wrap.innerHTML = `
-        <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; justify-content:center; padding-top:0.25rem;">
-          <svg viewBox="0 0 124 124" style="width:124px; height:124px; flex-shrink:0;">
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e2c47" stroke-width="14"/>
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#38bdf8" stroke-width="14"
-              stroke-dasharray="${dcDash.toFixed(1)} ${circ.toFixed(1)}"
-              stroke-dashoffset="${(-homeDash).toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c55e" stroke-width="14"
-              stroke-dasharray="${homeDash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
-            <text x="${cx}" y="${cy - 3}" fill="#22c55e" font-size="15" font-weight="800" text-anchor="middle">${Math.round(homeKmPct)}%</text>
-            <text x="${cx}" y="${cy + 12}" fill="#94a3b8" font-size="8.5" text-anchor="middle">Home AC km</text>
-          </svg>
-          <div style="flex:1; min-width:155px; font-size:0.74rem; display:flex; flex-direction:column; gap:0.55rem;">
-            <div>
-              <div style="display:flex; justify-content:space-between; margin-bottom:0.2rem;">
-                <span style="color:var(--success); font-weight:700;">🏠 Home AC</span>
-                <span>${homeKm.toLocaleString()} km (${homeKmPct.toFixed(0)}%)</span>
-              </div>
-              <div style="height:6px; background:#11192b; border-radius:99px; overflow:hidden;">
-                <div style="width:${homeKmPct.toFixed(1)}%; height:100%; background:var(--success);"></div>
-              </div>
-              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.15rem;">Spend: ₹${Math.round(homeCost).toLocaleString('en-IN')} (${homeCostPct.toFixed(0)}% of power bill)</div>
-            </div>
-            <div>
-              <div style="display:flex; justify-content:space-between; margin-bottom:0.2rem;">
-                <span style="color:var(--primary); font-weight:700;">⚡ Public DC</span>
-                <span>${dcKm.toLocaleString()} km (${dcKmPct.toFixed(0)}%)</span>
-              </div>
-              <div style="height:6px; background:#11192b; border-radius:99px; overflow:hidden;">
-                <div style="width:${dcKmPct.toFixed(1)}%; height:100%; background:var(--primary);"></div>
-              </div>
-              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.15rem;">Spend: ₹${Math.round(dcCost).toLocaleString('en-IN')} (${dcCostPct.toFixed(0)}% of power bill)</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     function renderSohSvgChart(logs) {
       const wrap = document.getElementById('svg-soh-chart-wrap');
       if (!wrap) return;
@@ -8324,33 +8653,63 @@
 
     // 7. CAPITAL BREAK-EVEN & EV PAYBACK CALCULATOR
     function runBreakEvenAudit() {
-      const evPrice = parseFloat(document.getElementById('be-ev-price')?.value || 1480000);
-      const icePrice = parseFloat(document.getElementById('be-ice-price')?.value || 1300000);
-      const loanDelta = parseFloat(document.getElementById('be-loan-delta')?.value || 0);
-      const monthlyKm = Math.max(100, parseFloat(document.getElementById('be-monthly-km')?.value || 1200));
-      const resaleDelta = parseFloat(document.getElementById('be-resale-delta')?.value || 0);
-      const currentOdo = Math.max(0, readNum('tco-odo', 5320));
+      const evPrice = readNum('be-ev-price', 1480000);
+      const icePrice = readNum('be-ice-price', 1300000);
+      const loanDelta = readNum('be-loan-delta', 0);
+      const monthlyKm = Math.max(100, readNum('be-monthly-km', 1200));
+      const resaleDelta = readNum('be-resale-delta', 0);
+      const currentOdo = Math.max(0, readNum('tco-odo', 8058));
 
       const netUpfrontDelta = (evPrice - icePrice) + loanDelta - resaleDelta;
 
       const bench = getPetrolBenchmark();
-      const liveEvPowerPerKm = getLiveBlendedEvPowerPerKm();
-      const tireCost = Math.max(0, readNum('tco-tire-cost', 42000));
-      const tireLife = Math.max(1000, parseFloat(document.getElementById('tco-tire-km')?.value || 45000) || 45000);
-      const passFee = Math.max(0, readNum('tco-pass-fee', 3075));
-      const icePerKm = bench.perKm + (9500 / 10000) + (32000 / 55000) + 0.55;
-      const evPerKm = liveEvPowerPerKm + 0.35 + (tireCost / tireLife) + (passFee / Math.max(12000, monthlyKm * 12));
-      const savingsPerKm = icePerKm - evPerKm;
+      const splitM = computeLifetimeSplitMetrics();
+      const actualPowerToDatePerKm = getLiveBlendedEvPowerPerKm();
+      const steadyPowerPerKm = splitM ? splitM.postOfferPowerPerKm : actualPowerToDatePerKm;
+      const ehubCreditTotal = splitM ? splitM.ehubCashCreditTotal : 0;
+      const ehubCreditRem = splitM ? splitM.ehubCashCreditRem : 0;
 
-      const hasPositiveSavings = savingsPerKm > 0.01;
-      const breakEvenKm = netUpfrontDelta <= 0 ? 0 : (hasPositiveSavings ? Math.round(netUpfrontDelta / savingsPerKm) : Infinity);
-      const monthlySavings = monthlyKm * savingsPerKm;
-      const totalRoundedMo = (hasPositiveSavings && netUpfrontDelta > 0) ? Math.round(netUpfrontDelta / monthlySavings) : 0;
+      const tireCost = Math.max(0, readNum('tco-tire-cost', 42000));
+      const tireLife = Math.max(1000, readNum('tco-tire-km', 45000));
+      const passFee = Math.max(0, readNum('tco-pass-fee', 3075));
+      const nonPowerEvPerKm = 0.35 + (tireCost / tireLife) + (passFee / Math.max(12000, monthlyKm * 12));
+
+      const icePerKm = bench.perKm + (9500 / 10000) + (32000 / 55000) + 0.55;
+      const actualEvToDatePerKm = actualPowerToDatePerKm + nonPowerEvPerKm;
+      const steadyEvPerKm = steadyPowerPerKm + nonPowerEvPerKm;
+
+      const actualSavingsPerKmToDate = icePerKm - actualEvToDatePerKm;
+      const steadySavingsPerKm = icePerKm - steadyEvPerKm;
+
+      // Two-Phase Payback: Actual banked savings to date (incl. free eHUB) + remaining eHUB credit + post-offer steady rate
+      const bankedSavingsToDate = Math.max(0, currentOdo * actualSavingsPerKmToDate);
+      const hasPositiveSteady = steadySavingsPerKm > 0.01;
+
+      let breakEvenKm = Infinity;
+      let kmLeftToBe = Infinity;
+      if (netUpfrontDelta <= 0) {
+        breakEvenKm = 0;
+        kmLeftToBe = 0;
+      } else if (bankedSavingsToDate >= netUpfrontDelta && actualSavingsPerKmToDate > 0.01) {
+        breakEvenKm = Math.round(netUpfrontDelta / actualSavingsPerKmToDate);
+        kmLeftToBe = 0;
+      } else if (hasPositiveSteady) {
+        const remainingAfterBanked = Math.max(0, netUpfrontDelta - bankedSavingsToDate - ehubCreditRem);
+        kmLeftToBe = Math.round(remainingAfterBanked / steadySavingsPerKm);
+        breakEvenKm = Math.round(currentOdo + kmLeftToBe);
+      }
+
+      const monthlySteadySavings = monthlyKm * steadySavingsPerKm;
+      const totalRoundedMo = (isFinite(kmLeftToBe) && kmLeftToBe > 0 && monthlyKm > 0)
+        ? Math.round(breakEvenKm / monthlyKm)
+        : 0;
       const paybackYrs = Math.floor(totalRoundedMo / 12);
       const paybackRemMo = totalRoundedMo % 12;
 
-      const wealth5Yr = (monthlyKm * 60 * savingsPerKm) - netUpfrontDelta;
-      const wealth10Yr = (monthlyKm * 120 * savingsPerKm) - netUpfrontDelta;
+      const km5Yr = monthlyKm * 60;
+      const km10Yr = monthlyKm * 120;
+      const wealth5Yr = (km5Yr * steadySavingsPerKm) + ehubCreditTotal - netUpfrontDelta;
+      const wealth10Yr = (km10Yr * steadySavingsPerKm) + ehubCreditTotal - netUpfrontDelta;
 
       const odoEl = document.getElementById('be-odometer-km');
       const premEl = document.getElementById('be-premium-sub');
@@ -8364,22 +8723,23 @@
       const progSubEl = document.getElementById('be-progress-sub');
 
       if (odoEl) odoEl.innerText = !isFinite(breakEvenKm) ? 'No Payback' : (breakEvenKm > 0 ? `${breakEvenKm.toLocaleString('en-IN')} km` : 'Day 1 Profit!');
-      if (premEl) premEl.innerText = `Net capital delta: ₹${Math.round(netUpfrontDelta).toLocaleString('en-IN')}`;
-      if (timeEl) timeEl.innerText = !isFinite(breakEvenKm) ? 'ICE Cheaper' : (breakEvenKm > 0 ? `${paybackYrs}y ${paybackRemMo}m` : 'Immediate');
-      if (moSaveEl) moSaveEl.innerText = `${savingsPerKm >= 0 ? 'Saving' : 'Diff'} ₹${Math.round(monthlySavings).toLocaleString('en-IN')}/mo (₹${savingsPerKm.toFixed(2)}/km)`;
+      if (premEl) premEl.innerText = `Capital delta: ₹${Math.round(netUpfrontDelta).toLocaleString('en-IN')} (incl. ₹${Math.round(ehubCreditTotal).toLocaleString('en-IN')} eHUB credit)`;
+      if (timeEl) timeEl.innerText = !isFinite(breakEvenKm) ? 'ICE Cheaper' : (kmLeftToBe === 0 ? 'Paid Off!' : `${paybackYrs}y ${paybackRemMo}m`);
+      if (moSaveEl) moSaveEl.innerText = `Post-eHUB: ₹${Math.round(monthlySteadySavings).toLocaleString('en-IN')}/mo (₹${steadySavingsPerKm.toFixed(2)}/km)`;
       if (w5El) w5El.innerText = `₹${Math.round(wealth5Yr).toLocaleString('en-IN')}`;
       if (w10El) w10El.innerText = `₹${Math.round(wealth10Yr).toLocaleString('en-IN')}`;
 
-      const recoveredPct = !isFinite(breakEvenKm) ? 0 : (breakEvenKm > 0 ? Math.min(100, (currentOdo / breakEvenKm) * 100) : 100);
-      const kmLeftToBe = !isFinite(breakEvenKm) ? Infinity : Math.max(0, breakEvenKm - currentOdo);
+      const recoveredPct = !isFinite(breakEvenKm)
+        ? 0
+        : (netUpfrontDelta > 0 ? Math.min(100, (bankedSavingsToDate / netUpfrontDelta) * 100) : 100);
       if (pctEl) pctEl.innerText = `${recoveredPct.toFixed(1)}% recovered`;
       if (barEl) barEl.style.width = `${recoveredPct.toFixed(1)}%`;
       if (progSubEl) {
         if (!isFinite(kmLeftToBe)) {
-          progSubEl.innerText = `EV running cost (₹${evPerKm.toFixed(2)}/km) exceeds benchmark ICE (₹${icePerKm.toFixed(2)}/km) under current inputs.`;
+          progSubEl.innerText = `Post-offer EV cost (₹${steadyEvPerKm.toFixed(2)}/km) exceeds benchmark ICE (₹${icePerKm.toFixed(2)}/km).`;
         } else {
           progSubEl.innerText = kmLeftToBe > 0
-            ? `Current Odo: ${currentOdo.toLocaleString('en-IN')} km — ${kmLeftToBe.toLocaleString('en-IN')} km left to full capital break-even`
+            ? `Banked ₹${Math.round(bankedSavingsToDate).toLocaleString('en-IN')} @ ${currentOdo.toLocaleString('en-IN')} km — ${kmLeftToBe.toLocaleString('en-IN')} km left (post-eHUB rate ₹${steadyPowerPerKm.toFixed(2)}/km)`
             : `🎉 Capital break-even PASSED! Every kilometer driven now is pure net wealth.`;
         }
       }
@@ -8631,16 +8991,25 @@
 
     function addDcSessionRecord() {
       const dateVal = document.getElementById('dc-log-date')?.value || getLocalIsoDate();
-      const station = (document.getElementById('dc-log-station')?.value || '').trim() || 'Public DC Charger';
-      const odo = parseFloat(document.getElementById('dc-log-odo')?.value || document.getElementById('cfg-start-odo')?.value || 5320) || 0;
-      const socIn = Math.max(0, Math.min(99, parseFloat(document.getElementById('dc-log-in')?.value || 25)));
-      const socOut = Math.max(socIn + 1, Math.min(100, parseFloat(document.getElementById('dc-log-out')?.value || 85)));
-      const mins = Math.max(1, parseFloat(document.getElementById('dc-log-mins')?.value || 35));
+      const source = document.getElementById('dc-log-source')?.value || 'ehub';
+      const defaultStation = source === 'ehub' ? 'Jio-bp Pulse (MG eHUB Free)' : 'Public DC Charger';
+      const station = (document.getElementById('dc-log-station')?.value || '').trim() || defaultStation;
+      const odo = parseFloat(document.getElementById('dc-log-odo')?.value || document.getElementById('life-split-odo')?.value || document.getElementById('cfg-start-odo')?.value || 8058) || 0;
+      const socIn = Math.max(0, Math.min(99, parseNum(document.getElementById('dc-log-in')?.value, 25)));
+      const socOut = Math.max(socIn + 1, Math.min(100, parseNum(document.getElementById('dc-log-out')?.value, 85)));
+      const mins = Math.max(1, parseNum(document.getElementById('dc-log-mins')?.value, 35));
       const effPack = getEffectivePack();
-      const kwh = parseFloat((((socOut - socIn) / 100.0) * effPack).toFixed(2));
+      const rawBilledKwh = document.getElementById('dc-log-kwh')?.value;
+      const kwh = (rawBilledKwh !== undefined && String(rawBilledKwh).trim() !== '' && parseFloat(rawBilledKwh) > 0)
+        ? parseFloat(parseFloat(rawBilledKwh).toFixed(2))
+        : parseFloat((((socOut - socIn) / 100.0) * effPack).toFixed(2));
       const rawCost = document.getElementById('dc-log-cost')?.value;
-      const netCost = (rawCost !== '' && !isNaN(parseFloat(rawCost))) ? Math.round(parseFloat(rawCost)) : Math.round(kwh * 22.42);
-      const notes = (document.getElementById('dc-log-notes')?.value || '').trim() || 'Highway CCS2 DC Fast Charge';
+      const netCost = source === 'ehub'
+        ? ((rawCost !== '' && !isNaN(parseFloat(rawCost))) ? Math.round(parseFloat(rawCost)) : 0)
+        : ((rawCost !== '' && !isNaN(parseFloat(rawCost))) ? Math.round(parseFloat(rawCost)) : Math.round(kwh * 22.42));
+      const notes = (document.getElementById('dc-log-notes')?.value || '').trim() || (source === 'ehub' ? 'MG eHUB Free 1,000u Offer (₹0)' : 'Highway CCS2 DC Fast Charge');
+      const syncChk = document.getElementById('dc-log-sync-lifetime');
+      const didSync = Boolean(syncChk && syncChk.checked);
 
       const list = getDcSessions();
       list.push({
@@ -8654,23 +9023,55 @@
         kwh,
         mins,
         netCost,
+        source,
+        syncedToLifetime: didSync,
         notes
       });
       saveDcSessions(list);
+
+      // Auto-increment Lifetime eHUB / Paid DC Split Counters if checked
+      if (didSync) {
+        applyDcDeltaToLifetimeCounters(source, kwh, netCost);
+        const splitOdoEl = document.getElementById('life-split-odo');
+        if (splitOdoEl && odo > readNum('life-split-odo', 8058)) splitOdoEl.value = odo;
+        auditLifetimeSplitAndEhub();
+        triggerUniversalAutoSave();
+      }
+
       if (document.getElementById('dc-log-station')) document.getElementById('dc-log-station').value = '';
-      if (document.getElementById('dc-log-cost')) document.getElementById('dc-log-cost').value = '';
+      if (document.getElementById('dc-log-kwh')) document.getElementById('dc-log-kwh').value = '';
+      if (document.getElementById('dc-log-cost')) document.getElementById('dc-log-cost').value = source === 'ehub' ? '0' : '';
       if (document.getElementById('dc-log-notes')) document.getElementById('dc-log-notes').value = '';
 
       renderDcSessionsTable();
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
-      alert(`✅ Logged DC Fast-Charge session (${socIn}% → ${socOut}%, ${kwh} kWh) and synced BMS counter!`);
+      alert(`✅ Logged ${source === 'ehub' ? 'MG eHUB Free ' : ''}DC session (${socIn}% → ${socOut}%, ${kwh} kWh, ₹${netCost}) & synced Lifetime Split + BMS!`);
+    }
+
+    function applyDcDeltaToLifetimeCounters(source, deltaKwh, deltaCost) {
+      if (source === 'ehub') {
+        const el = document.getElementById('ehub-used-kwh');
+        if (el) el.value = Math.max(0, readNum('ehub-used-kwh', 686) + deltaKwh).toFixed(1);
+      } else {
+        const elK = document.getElementById('dc-paid-kwh');
+        const elC = document.getElementById('dc-paid-cost');
+        if (elK) elK.value = Math.max(0, readNum('dc-paid-kwh', 44) + deltaKwh).toFixed(1);
+        if (elC) elC.value = Math.round(Math.max(0, readNum('dc-paid-cost', 999) + deltaCost));
+      }
     }
 
     function deleteDcSession(id) {
       if (!confirm('Delete this DC fast-charging session?')) return;
-      const list = getDcSessions().filter(s => String(s.id) !== String(id));
+      const current = getDcSessions();
+      const target = current.find(s => String(s.id) === String(id));
+      const list = current.filter(s => String(s.id) !== String(id));
       saveDcSessions(list);
+      if (target && target.syncedToLifetime) {
+        applyDcDeltaToLifetimeCounters(target.source || 'paid', -(Number(target.kwh) || 0), -(Number(target.netCost) || 0));
+        auditLifetimeSplitAndEhub();
+        triggerUniversalAutoSave();
+      }
       renderDcSessionsTable();
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
@@ -8699,7 +9100,7 @@
             <td style="color:var(--success); font-weight:700;">${(s.kwh || 0).toFixed(2)} kWh</td>
             <td>${s.mins} min</td>
             <td style="color:var(--primary); font-weight:700;">${avgKw.toFixed(2)} kW</td>
-            <td style="font-weight:700;">₹${Math.round(s.netCost || 0).toLocaleString('en-IN')}</td>
+            <td style="font-weight:700;">${(s.source === 'ehub' || (Number(s.netCost) === 0 && /ehub/i.test(String(s.station || '') + String(s.notes || '')))) ? '<span class="badge badge-wallet" style="margin:0;">🎁 ₹0 eHUB</span>' : '₹' + Math.round(s.netCost || 0).toLocaleString('en-IN')}</td>
             <td style="font-size:0.74rem; color:var(--text-muted); max-width:175px;">${escHtml(s.notes || '')}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('dc', '${sid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteDcSession('${sid}')">Del</button></div></td>
           </tr>
@@ -8932,6 +9333,7 @@
           buildEditField('whkm', 'Consumption (Wh/km)', t.whkm, 'number', 'step="0.1"') +
           buildEditField('homeCost', 'Home AC Cost (₹)', t.homeCost || 0, 'number') +
           buildEditField('dcCost', 'Public DC Cost (₹)', t.dcCost || 0, 'number') +
+          buildEditField('dcSharePct', 'Public DC Energy Share (% — set >0 for ₹0 eHUB)', Math.round(((Number(t.dcPackKwh) || 0) / Math.max(0.01, (Number(t.homePackKwh) || 0) + (Number(t.dcPackKwh) || 0))) * 100), 'number', 'min="0" max="100"') +
           buildEditField('driverCost', 'Driver Expense (₹)', t.driverCost || 0, 'number') +
           buildEditField('tollCost', 'Fastag Tolls (₹)', t.tollCost || 0, 'number') +
           buildEditSelect('driveMode', 'Drive Mode', t.driveMode || 'Eco', ['Eco+', 'Eco', 'Normal', 'Sport']) +
@@ -8949,6 +9351,7 @@
           buildEditField('socOut', 'Unplug SoC (%)', s.socOut, 'number') +
           buildEditField('kwh', 'Net Energy (kWh)', s.kwh, 'number', 'step="0.01"') +
           buildEditField('mins', 'Duration (mins)', s.mins, 'number') +
+          buildEditSelect('source', 'Billing Source', s.source || (Number(s.netCost) === 0 ? 'ehub' : 'paid'), ['ehub', 'paid']) +
           buildEditField('netCost', 'Net Bill Paid (₹)', s.netCost || 0, 'number') +
           buildEditField('notes', 'Notes / Dynamics', s.notes || '', 'text');
       } else if (type === 'ac') {
@@ -9028,8 +9431,11 @@
           const rawHomeGrid = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(30).effectiveRate : 8.40;
           const estHomeDelivRate = Math.max(1.0, (rawHomeGrid > 0 ? rawHomeGrid : 8.40) / acEff);
           const estDcDelivRate = 22.43; // Typical post-GST & 5% SBI cashback CCS2 rate
+          const rawDcSharePct = getEditVal('dcSharePct');
           let dcShare = 0;
-          if (t.dcCost > 0 && t.homeCost === 0) {
+          if (rawDcSharePct !== '' && !isNaN(parseFloat(rawDcSharePct))) {
+            dcShare = Math.max(0, Math.min(100, parseFloat(rawDcSharePct))) / 100.0;
+          } else if (t.dcCost > 0 && t.homeCost === 0) {
             dcShare = 1.0;
           } else if (t.dcCost === 0 && t.homeCost > 0) {
             dcShare = 0.0;
@@ -9057,6 +9463,9 @@
         const list = getDcSessions();
         const s = list.find(x => String(x.id) === String(id));
         if (s) {
+          const prevSource = s.source || 'paid';
+          const prevKwh = Number(s.kwh) || 0;
+          const prevCost = Number(s.netCost) || 0;
           s.date = getEditVal('date') || s.date;
           s.station = getEditVal('station') || s.station;
           s.odo = parseFloat(getEditVal('odo')) || 0;
@@ -9064,9 +9473,16 @@
           s.socOut = parseFloat(getEditVal('socOut')) || 0;
           s.kwh = parseFloat(getEditVal('kwh')) || 0;
           s.mins = Math.max(1, parseFloat(getEditVal('mins')) || 30);
+          s.source = getEditVal('source') || 'paid';
           s.netCost = parseFloat(getEditVal('netCost')) || 0;
           s.notes = getEditVal('notes');
           saveDcSessions(list);
+          if (s.syncedToLifetime) {
+            applyDcDeltaToLifetimeCounters(prevSource, -prevKwh, -prevCost);
+            applyDcDeltaToLifetimeCounters(s.source, s.kwh, s.netCost);
+            auditLifetimeSplitAndEhub();
+            triggerUniversalAutoSave();
+          }
           renderDcSessionsTable();
           syncBmsCounterFromChargingLogs(false);
         }
@@ -9229,9 +9645,10 @@
       const soh = parseFloat(document.getElementById('cfg-soh')?.value || 100) || 100;
       const regNo = (document.getElementById('glove-reg-no')?.value || '').trim() || 'N/A';
       const vin = (document.getElementById('glove-vin')?.value || '').trim() || 'N/A';
-      const lifeKm = document.getElementById('ledger-total-km')?.innerText || '--';
-      const lifeMileage = document.getElementById('ledger-blended-mileage')?.innerText || '--';
-      const life100 = document.getElementById('ledger-lifetime-100-range')?.innerText || '--';
+      const splitM = computeLifetimeSplitMetrics();
+      const lifeKm = `${splitM.odo.toLocaleString('en-IN')} km (AC ${splitM.acSharePct.toFixed(1)}% / DC ${splitM.totalDcSharePct.toFixed(1)}% | eHUB ${splitM.ehubUsed.toFixed(0)}/${splitM.ehubCap.toFixed(0)} u)`;
+      const lifeMileage = `${(1000.0 / splitM.avgWhkm).toFixed(2)} km/kWh @ ₹${splitM.blendedCostPerKm.toFixed(2)}/km`;
+      const life100 = `${splitM.real100RangeKm} km`;
       const bmsStatus = document.getElementById('bms-equalize-badge')?.innerText || 'Compliant';
       const tcoSavings = document.getElementById('tco-net-savings')?.innerText || '--';
 
@@ -9277,11 +9694,12 @@
       const extWarr = document.getElementById('vault-ext-warr-date')?.value || '--';
       const warrRemKm = Math.max(0, 160000 - odo);
 
-      const lifeKm = document.getElementById('ledger-total-km')?.innerText || '--';
-      const lifeMileage = document.getElementById('ledger-blended-mileage')?.innerText || '--';
-      const lifeWhkm = document.getElementById('ledger-blended-whkm')?.innerText || '--';
-      const life100 = document.getElementById('ledger-lifetime-100-range')?.innerText || '--';
-      const splitRatio = document.getElementById('split-ratio-badge')?.innerText || '--';
+      const splitM = computeLifetimeSplitMetrics();
+      const lifeKm = `${splitM.odo.toLocaleString('en-IN')} km`;
+      const lifeMileage = `${(1000.0 / splitM.avgWhkm).toFixed(2)} km/kWh`;
+      const lifeWhkm = `${Math.round(splitM.avgWhkm)} Wh/km`;
+      const life100 = `${splitM.real100RangeKm} km`;
+      const splitRatio = `${splitM.acSharePct.toFixed(1)}% AC / ${splitM.totalDcSharePct.toFixed(1)}% DC (eHUB: ${splitM.ehubUsed.toFixed(0)}/${splitM.ehubCap.toFixed(0)} u | ₹${splitM.blendedCostPerKm.toFixed(2)}/km)`;
       const tcoSavings = document.getElementById('tco-net-savings')?.innerText || '--';
       const tcoCo2 = document.getElementById('tco-co2')?.innerText || '--';
       const bmsStatus = document.getElementById('bms-equalize-badge')?.innerText || 'Compliant';
@@ -9347,7 +9765,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v46</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v48</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -9445,7 +9863,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v46</span>
+          <span>Generated offline via EV Master Command Suite v48</span>
         </div>
       `;
 
@@ -9520,6 +9938,7 @@
     safeRun(audit12vBattery);
     safeRun(auditGridLoad);
     safeRun(renderLifetimeTripsLedger);
+    safeRun(auditLifetimeSplitAndEhub);
     safeRun(runLifetimeAudit);
     safeRun(runContingencyRadar);
     safeRun(auditServiceCountdown);
@@ -9547,4 +9966,3 @@
   </script>
 </body>
 </html>
-<!-- v46-release -->

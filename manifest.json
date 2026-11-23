@@ -1,7 +1,7 @@
 {
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Telemetry, Highway Range, Tariff & TCO Command Suite",
+  "description": "Offline-First MG Windsor EV Telemetry, MG eHUB 1,000u Split, Highway Range, Tariff & TCO Suite",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -17,4 +17,3 @@
     }
   ]
 }
-
