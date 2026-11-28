@@ -1,6 +1,6 @@
-// EV Master Command Suite v71 Final Gold Master — Offline-First PWA Service Worker
+// EV Master Command Suite v81 Final Gold Master — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v71';
+const CACHE_NAME = 'ev-master-command-v81';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -10,6 +10,12 @@ self.addEventListener('install', (event) => {
       return cache.addAll(APP_SHELL).catch(() => {});
     })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -63,4 +69,5 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v71-gold-master
+// v81-gold-master
+// verified-final

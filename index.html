@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EV Master Command Suite v71 Final (Spotless Gold Master — 2-Way 12V Sync, Exact Overdue & Leap-Year Parity)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EV Master Command Suite v81 Final (Gold Master — Complete)</title>
   <!-- iOS PWA Standalone App Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -37,12 +37,13 @@
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100vh; }
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font);
       line-height: 1.5;
-      padding: 0.75rem 0.5rem 5.5rem;
+      padding: max(0.75rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
       -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
@@ -75,6 +76,8 @@
       margin-bottom: 0.75rem;
       font-size: 0.75rem;
     }
+    .action-radar-bar.collapsed .action-radar-chips { display: none !important; }
+    .action-radar-bar.collapsed .card-collapse-chevron { transform: rotate(-90deg); }
     .action-radar-chips {
       display: flex;
       flex-wrap: wrap;
@@ -838,27 +841,21 @@
       }
     }
 
-    /* V54: Floating Quick Log FAB, Quick Log Modal & Offline GPS Telemetry Strip */
-    #fab-quick-log {
-      position: fixed;
-      right: 1rem;
-      bottom: 1.1rem;
-      z-index: 9500;
-      background: linear-gradient(135deg, #0284c7, #10b981);
+    /* V74: Header Quick Log Toolbar Button, Quick Log Modal & Offline GPS Telemetry Strip */
+    .btn-quick-log {
+      background: linear-gradient(135deg, #059669, #10b981);
       color: #04130e;
-      border: 2px solid rgba(255,255,255,0.22);
-      border-radius: 9999px;
-      padding: 0.65rem 1.05rem;
       font-weight: 800;
-      font-size: 0.86rem;
+      border: none;
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.4rem;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
-      display: flex;
+      font-size: 0.8rem;
+      display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      letter-spacing: 0.01em;
+      gap: 0.25rem;
     }
-    #fab-quick-log:active { transform: scale(0.96); }
+    .btn-quick-log:active { transform: scale(0.97); }
 
     #quick-log-modal {
       display: none;
@@ -907,12 +904,85 @@
     .badge-biz { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
     .badge-pers { background: rgba(56, 189, 248, 0.16); color: var(--primary); }
     body.light-theme #quick-log-modal { background: rgba(15, 23, 42, 0.72) !important; }
-    body.light-theme #fab-quick-log { color: #ffffff !important; box-shadow: 0 6px 20px rgba(3, 105, 161, 0.35); }
+    body.light-theme .btn-quick-log { color: #ffffff !important; background: linear-gradient(135deg, #047857, #059669) !important; }
     body.light-theme .ql-tab-btn { background: #f8fafc !important; color: #334155 !important; border-color: #cbd5e1 !important; }
     body.light-theme .ql-tab-btn.active { background: #0284c7 !important; color: #ffffff !important; border-color: #0369a1 !important; }
     body.light-theme .badge-biz { background: rgba(126, 34, 206, 0.14); color: #7e22ce; }
     body.light-theme .badge-pers { background: rgba(3, 105, 161, 0.14); color: #0369a1; }
-    @media print { #fab-quick-log, #quick-log-modal { display: none !important; } }
+    @media print { #quick-log-modal, #sw-update-banner, #undo-toast-bar, #status-toast-bar { display: none !important; } }
+
+    /* V77: Live SW Update Banner, 6s Undo Toast & Compact Version Pill */
+    #sw-update-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(16, 185, 129, 0.22));
+      border: 1px solid var(--primary);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+    #undo-toast-bar {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.15rem + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 9997;
+      background: #0f172a;
+      border: 1.5px solid var(--primary);
+      color: var(--text);
+      border-radius: 0.55rem;
+      padding: 0.55rem 0.85rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      align-items: center;
+      gap: 0.65rem;
+      max-width: 92vw;
+      font-size: 0.78rem;
+    }
+    #status-toast-bar {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.15rem + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 10050;
+      background: #0f172a;
+      border: 1.5px solid var(--success);
+      color: var(--text);
+      border-radius: 0.55rem;
+      padding: 0.55rem 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 92vw;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    #status-toast-bar.toast-warn { border-color: var(--warning); }
+    #status-toast-bar.toast-error { border-color: var(--danger); }
+    #status-toast-bar.toast-info { border-color: var(--primary); }
+    body.light-theme #undo-toast-bar,
+    body.light-theme #status-toast-bar { background: #ffffff !important; color: #0f172a !important; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22); }
+    .wakelock-btn-active {
+      background: rgba(234, 179, 8, 0.2) !important;
+      border-color: var(--solar) !important;
+      color: var(--solar) !important;
+      font-weight: 800 !important;
+    }
+    .version-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--solar);
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      padding: 0.22rem 0.48rem;
+      border-radius: 0.3rem;
+      letter-spacing: 0.03em;
+    }
 
   </style>
 </head>
@@ -924,6 +994,7 @@
         <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem;">All-in-One Highway, Hotel AC, Plan-B Redundancy, CPO Wallets, TPMS, 12V, Solar & TCO Hub</div>
       </div>
       <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
+        <span class="version-pill" id="header-version-pill" title="Active App Build">v81</span>
         <span id="offline-sw-pill" style="font-size:0.7rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.25rem 0.5rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
           ✈️ Offline Ready
         </span>
@@ -932,10 +1003,20 @@
         </span>
         <button id="theme-toggle-btn" class="btn btn-secondary" style="padding:0.4rem 0.65rem; font-weight:700;" onclick="toggleThemeMode()">☀️ Sunlight</button>
         <button class="btn-hud" onclick="toggleHUD(true)">📸 HUD</button>
+        <button class="btn-quick-log" onclick="openQuickLogModal()" title="Quick Log Trip, DC Charge, Home AC or Odometer">⚡ Quick Log</button>
         <button class="btn btn-secondary" style="padding:0.4rem 0.65rem; font-weight:700; border-color:var(--primary); color:var(--primary);" onclick="openPrintDossier()">📄 PDF Dossier</button>
         <div class="badge-pill" id="header-pack-pill">38.0 kWh (100% SOH)</div>
       </div>
     </header>
+
+    <!-- LIVE PWA UPDATE AVAILABLE BANNER (AUTO-DETECTED BY SW) -->
+    <div id="sw-update-banner">
+      <div><strong>🔄 New EV Master Update Ready:</strong> Tap Activate to refresh with the latest features (your data stays safe).</div>
+      <div style="display:flex; gap:0.35rem;">
+        <button class="btn" style="width:auto; padding:0.28rem 0.7rem; font-size:0.74rem;" onclick="activatePendingSwUpdate()">⚡ Activate Now</button>
+        <button class="btn btn-secondary" style="padding:0.28rem 0.55rem; font-size:0.72rem;" onclick="document.getElementById('sw-update-banner').style.display='none'">Later</button>
+      </div>
+    </div>
 
     <!-- TOP TAB SWITCHER -->
     <div class="tabs-bar">
@@ -961,11 +1042,11 @@
 
     <!-- UNIFIED CROSS-TAB ACTION RADAR STRIP -->
     <div id="action-radar-strip" class="action-radar-bar">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+      <div class="card-collapse-header" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:nowrap;" onclick="toggleActionRadarDetails()">
+        <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; min-width:0;">
           <strong id="action-radar-title" style="color:var(--success);">✅ Action Radar: Scanning all 9 tabs...</strong>
         </div>
-        <button id="action-radar-toggle-btn" class="btn btn-secondary" style="padding:0.15rem 0.5rem; font-size:0.68rem;" onclick="toggleActionRadarDetails()">Hide</button>
+        <span id="action-radar-toggle-btn" class="card-collapse-chevron" title="Tap to collapse or expand Action Radar">▾</span>
       </div>
       <div id="action-radar-chips" class="action-radar-chips"></div>
     </div>
@@ -1095,6 +1176,7 @@
             <span>🔌 Pre-Trip Home 3.3 kW AC Session (Overnight Soak &amp; Balancing)</span>
             <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
               <button class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem; border-color:var(--success); color:var(--success);" onclick="autoSetHomePrePlugInTime()">⏰ Auto-Set Plug-In</button>
+              <button class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem; border-color:var(--primary); color:var(--primary); font-weight:700;" onclick="logPreTripHomeAcToLedger()" title="Save this Pre-Trip Home AC session straight to Tab 2 Ledger & reset BMS soak">📥 Log to AC Ledger</button>
               <span class="plug-metric-chip" id="home-pre-summary">Plug: 27% → 100% (+73%)</span>
             </div>
           </div>
@@ -1117,6 +1199,32 @@
             </div>
           </div>
 
+          <!-- MAIN EB METER READINGS & AUTO UNIT COST SLAB DEDUCTION -->
+          <div style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(34, 197, 94, 0.3);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.4rem; font-size:0.74rem;">
+              <strong style="color:var(--primary);">🧾 Main House EB Readings &amp; Unit Cost Slab</strong>
+              <button class="btn btn-secondary" style="padding:0.14rem 0.45rem; font-size:0.68rem;" onclick="clearPreHomeEbReadings()">↺ Clear EB</button>
+            </div>
+            <div class="grid-inputs">
+              <div class="form-group">
+                <label>Bi-Monthly Start EB (kWh)</label>
+                <input type="number" id="home-pre-eb-open" value="12400" step="1" min="0" placeholder="Cycle start reading" oninput="onPreHomeEbInput('open')" />
+              </div>
+              <div class="form-group">
+                <label>EB Reading at Plug-In (kWh)</label>
+                <input type="number" id="home-pre-eb-in" value="" step="1" min="0" placeholder="e.g. 12980" oninput="onPreHomeEbInput('in')" />
+              </div>
+              <div class="form-group">
+                <label>EB Reading at Plug-Out (kWh)</label>
+                <input type="number" id="home-pre-eb-out" value="" step="1" min="0" placeholder="Opt. after charge" oninput="onPreHomeEbInput('out')" />
+              </div>
+              <div class="form-group">
+                <label>Unit Cost Slab (Deduced)</label>
+                <input type="text" id="home-pre-slab-display" value="501–600u (₹8.40/u)" readonly style="color:var(--success); font-size:0.8rem;" />
+              </div>
+            </div>
+          </div>
+
           <div style="margin-top:0.5rem; background:#050912; padding:0.55rem 0.75rem; border-radius:0.35rem; border:1px solid #1a2538; font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
             <div>
               Plugged Duration: <strong id="home-pre-total-time" style="color:var(--text);">10h 00m</strong> | 
@@ -1126,6 +1234,12 @@
             <div>
               Energy Added: <strong id="home-pre-pack-kwh">27.74 kWh</strong> (<span id="home-pre-meter-units">31.52 grid units</span>) | 
               Cost: <strong id="home-pre-cost" style="color:var(--success);">₹264.79</strong> (<span id="home-pre-rate">₹9.55/kWh deliv</span>)
+            </div>
+            <div style="width:100%; border-top:1px dashed #1e293b; padding-top:0.35rem; font-size:0.74rem; color:var(--text-muted);" id="home-pre-eb-summary-line">
+              🧾 Bi-Monthly Start: <strong style="color:var(--text);">12,400</strong> | Plug-In EB: <strong>--</strong> | Plug-Out EB: <strong>--</strong>
+            </div>
+            <div style="width:100%; font-size:0.74rem; color:var(--success);" id="home-pre-slab-summary-line">
+              🏷️ Unit Cost Slab: <strong>501–600u (₹8.40/u)</strong>
             </div>
             <div style="width:100%; border-top:1px dashed #1e293b; padding-top:0.35rem; font-size:0.73rem; color:var(--text-muted);" id="home-pre-sched-rec">
               ⏰ Finish-by-Departure Target: Calculating ideal plug-in time (incl. 30m LFP soak)...
@@ -1295,48 +1409,84 @@
 
           <div class="grid-inputs" style="margin-top:0.4rem;">
             <div class="form-group" style="grid-column: 1 / -1;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label>5. Destination Elevation &amp; Hill-Climb Delta (m)</label>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.25rem;">
+                <label style="margin:0;">5. Destination Elevation, Hill-Climb &amp; 33 Trip Nature Profiles (m)</label>
                 <span id="quick-elev-lbl" style="font-size:0.72rem; color:var(--solar); font-weight:700;">Flat Plain / Highway (+0 m)</span>
               </div>
-              <div style="display:grid; grid-template-columns: 2fr 1fr; gap:0.5rem; margin-top:0.2rem;">
+              <div style="display:grid; grid-template-columns: 2fr 1fr auto; gap:0.4rem; margin-top:0.25rem; align-items:stretch;">
                 <select id="quick-elev-preset" onchange="setQuickElevPreset(this.value)">
                   <option value="0" selected>Plain / Flat Highway (+0 m | 0 kWh)</option>
-                  <option value="510">Coimbatore &rarr; Bengaluru (+510 m Rolling | +2.8 kWh)</option>
-                  <option value="1440">Mettupalayam &rarr; Coonoor (+1,440 m Ghat | +7.9 kWh)</option>
-                  <option value="1830">Mettupalayam &rarr; Ooty (+1,830 m Ghat Climb | +10.1 kWh)</option>
-                  <option value="780">Pollachi &rarr; Valparai (+780 m 40 Hairpins | +4.3 kWh)</option>
-                  <option value="1720">Batlagundu &rarr; Kodaikanal (+1,720 m Ghat | +9.5 kWh)</option>
-                  <option value="-1830">Ooty &rarr; Mettupalayam (-1,830 m Descent Regen | -6.4 kWh)</option>
-                  <option value="-510">Bengaluru &rarr; Coimbatore (-510 m Rolling Descent | -1.8 kWh)</option>
                   <option value="custom">Custom Elevation Difference (m)...</option>
                 </select>
-                <input type="number" id="quick-elev-m" value="0" step="50" placeholder="&plusmn; Meters" oninput="runContingencyRadar()" />
+                <input type="number" id="quick-elev-m" value="0" step="50" placeholder="&plusmn; Meters" oninput="onQuickElevManualInput()" />
+                <button class="btn btn-secondary" style="padding:0 0.55rem; font-size:0.74rem; font-weight:700; border-color:var(--solar); color:var(--solar); white-space:nowrap;" onclick="flipQuickElevReturn()" title="Invert elevation for return downhill/uphill leg">⇄ Flip</button>
+              </div>
+              <div id="quick-elev-profile-bar" style="display:none; margin-top:0.4rem; background:#080d18; border:1px solid rgba(16,185,129,0.35); border-radius:0.35rem; padding:0.4rem 0.6rem; font-size:0.72rem; align-items:center; justify-content:space-between; gap:0.45rem; flex-wrap:wrap;">
+                <span id="quick-elev-profile-text" style="color:var(--text-muted);"></span>
+                <button class="btn btn-secondary" style="padding:0.16rem 0.5rem; font-size:0.68rem; border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="applyQuickElevProfileDistPace()">⚡ Fill Dist &amp; Pace</button>
               </div>
             </div>
           </div>
 
-          <!-- 6. DYNAMIC LOAD, HVAC, WEATHER & PARKED IDLE-DRAIN MODIFIERS -->
+          <!-- 6. DYNAMIC DRIVE MODE, REGEN, LOAD, AC TEMP/FAN, HEAT, WEATHER & PARKED IDLE-DRAIN MODIFIERS -->
           <div style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed #1e293b;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem; flex-wrap:wrap; gap:0.3rem;">
-              <label style="margin:0; font-weight:700; color:var(--primary);">6. Real-World Load, HVAC, Weather &amp; Parked AC Idle Modifiers</label>
+              <label style="margin:0; font-weight:700; color:var(--primary);">6. Drive Mode, Regen Braking, AC Temp/Fan, Load &amp; Weather Modifiers</label>
               <span id="quick-mod-summary-pill" class="plug-metric-chip">Effective: 125 Wh/km (8.00 km/kWh)</span>
             </div>
             <div class="grid-inputs">
+              <div class="form-group">
+                <label>Drive Mode</label>
+                <select id="quick-mod-drive-mode" onchange="onQuickDriveRegenChange()">
+                  <option value="Eco+">Eco+ (-6% • 80 km/h Cap)</option>
+                  <option value="Eco" selected>Eco (0% • Highway Sweet Spot)</option>
+                  <option value="Normal">Normal (+4% • Balanced Flow)</option>
+                  <option value="Sport">Sport (+12% • Sharp 200 Nm)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Regen Braking Level</label>
+                <select id="quick-mod-regen-mode" onchange="onQuickDriveRegenChange()">
+                  <option value="Light">Light (Highway Coasting)</option>
+                  <option value="Normal" selected>Normal (0% • Balanced)</option>
+                  <option value="Heavy">Heavy (City / Ghat Max Regen)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Cabin AC Temp (&deg;C)</label>
+                <select id="quick-mod-ac-temp" onchange="runContingencyRadar()">
+                  <option value="off" selected>AC Off / Included in Pace</option>
+                  <option value="24">24&deg;C (Eco Comfort)</option>
+                  <option value="23">23&deg;C</option>
+                  <option value="22">22&deg;C</option>
+                  <option value="21">21&deg;C</option>
+                  <option value="20">20&deg;C (Max Chill)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>AC Fan Speed (1–5)</label>
+                <select id="quick-mod-ac-fan" onchange="onQuickAcFanChange()">
+                  <option value="1">Fan 1 (Quiet Low)</option>
+                  <option value="2" selected>Fan 2 (Gentle)</option>
+                  <option value="3">Fan 3 (Medium)</option>
+                  <option value="4">Fan 4 (High Flow)</option>
+                  <option value="5">Fan 5 (Max Airflow)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Outside Heat / Ambient</label>
+                <select id="quick-mod-hvac" onchange="runContingencyRadar()">
+                  <option value="0" selected>Mild / Baseline (~27&deg;C)</option>
+                  <option value="6">Warm Daytime (~33&deg;C)</option>
+                  <option value="14">Peak Summer (39&deg;C+)</option>
+                </select>
+              </div>
               <div class="form-group">
                 <label>Passenger &amp; Luggage Load</label>
                 <select id="quick-mod-load" onchange="runContingencyRadar()">
                   <option value="0" selected>1–2 Adults / Light (+0%)</option>
                   <option value="4">3–4 Adults + Bags (+4%)</option>
                   <option value="8">5 Adults + Full Boot (+8%)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Cabin AC / Summer Heat</label>
-                <select id="quick-mod-hvac" onchange="runContingencyRadar()">
-                  <option value="0" selected>Baseline / Included (+0%)</option>
-                  <option value="6">Warm Daytime 24&deg;C AC (+6%)</option>
-                  <option value="14">Peak Summer 38&deg;C+ Max AC (+14%)</option>
                 </select>
               </div>
               <div class="form-group">
@@ -1484,7 +1634,8 @@
 
 
       <!-- DYNAMIC LEGS CONTAINER -->
-            <!-- GOOGLE MAPS LIVE CORRIDOR & NAVIGATION DISPATCHER -->
+      <div id="optional-route-tools-wrap" style="display:none;">
+      <!-- GOOGLE MAPS LIVE CORRIDOR & NAVIGATION DISPATCHER -->
       <div class="card" style="border-color: rgba(56, 189, 248, 0.4); margin-top: 0.85rem;">
         <div class="card-title" style="color:var(--primary); font-weight:700;">
           <span>🗺️ Google Maps Live Route View &amp; Navigation Dispatcher</span>
@@ -1528,6 +1679,8 @@
           <button class="btn btn-secondary" style="flex:1; min-width:130px; padding:0.5rem; border-color:var(--primary); color:var(--primary);" onclick="saveCurrentRouteAsPreset()">💾 Save Current Route</button>
           <button class="btn-danger" style="padding:0.5rem 0.75rem;" onclick="deleteSelectedRoutePreset()">🗑️ Delete</button>
         </div>
+      </div>
+
       </div>
 
       <!-- LFP DC TAPER CURVE & LIVE IDLE-FEE WATCHDOG TIMER -->
@@ -1655,6 +1808,7 @@
             <button class="btn btn-secondary" style="flex:1; min-width:90px; padding:0.5rem;" onclick="pauseWatchdogTimer()">⏸ Pause</button>
             <button class="btn btn-secondary" style="flex:1; min-width:90px; padding:0.5rem;" onclick="resetWatchdogTimer()">↺ Reset</button>
             <button class="btn btn-secondary" style="padding:0.5rem;" onclick="playWatchdogChime()">🔔 Test Alert</button>
+            <button id="watchdog-wakelock-btn" class="btn btn-secondary" style="padding:0.5rem;" onclick="toggleScreenWakeLock('watchdog')" title="Keep screen awake while monitoring DC countdown">☀️ Keep Awake</button>
           </div>
         </div>
       </div>
@@ -1821,6 +1975,10 @@
             </select>
           </div>
           <div class="form-group" style="margin-bottom:0;">
+            <label>State / Non-NHAI Tolls (₹)</label>
+            <input type="number" id="active-route-state-tolls" value="0" min="0" step="10" placeholder="NICE Rd / Hill fee" oninput="calculateTrip()" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
             <label>Trip Purpose Tag (FY Expense)</label>
             <select id="active-route-trip-type">
               <option value="Personal" selected>🏠 Personal</option>
@@ -1855,6 +2013,9 @@
           <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><input type="checkbox" id="pt-chk-7" onchange="updatePreTripProgress()" style="width:auto;" /> Primary &amp; Plan-B chargers verified live</label>
           <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><input type="checkbox" id="pt-chk-8" onchange="updatePreTripProgress()" style="width:auto;" /> HUD screenshot / offline maps ready</label>
         </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:-0.25rem; margin-bottom:0.65rem;">
+        <button id="tab1-opt-tools-btn" class="btn btn-secondary" style="font-size:0.72rem; padding:0.25rem 0.6rem;" onclick="toggleOptionalRouteTools()">🗺️ Show Optional Tools (Google Maps &amp; Route Presets)</button>
       </div>
     </div>
 
@@ -2205,8 +2366,8 @@
         <div id="ehub-battery-note" style="margin-top:0.55rem; font-size:0.74rem; color:var(--text-muted);"></div>
       </div>
 
-      <!-- LIFETIME HOME AC VS PUBLIC DC CHARGING SPLIT CARD -->
-      <div class="card" style="border-color: rgba(34, 197, 94, 0.4);">
+      <!-- LIFETIME HOME AC VS PUBLIC DC CHARGING SPLIT CARD (DEFAULT COLLAPSED) -->
+      <div class="card" data-default-collapsed="1" style="border-color: rgba(34, 197, 94, 0.4);">
         <div class="card-title" style="color:var(--success); font-weight:700;">
           <span>📋 Logged Trip-Ledger Breakdown: Home AC vs. Public DC (Detailed Trips Only)</span>
           <span class="badge badge-safe" id="split-ratio-badge">Home: 58% | DC: 42%</span>
@@ -3654,6 +3815,40 @@
           </div>
         </div>
 
+        <!-- OBD-II LAB CELL TELEMETRY SNAPSHOT (OPTIONAL — SAVED WITH EACH SOH MILESTONE) -->
+        <div style="margin-top:0.65rem; padding:0.65rem 0.75rem; background:#060a12; border:1px solid rgba(56,189,248,0.28); border-radius:0.45rem;">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.45rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
+            <span>🔬 OBD-II Cell &amp; Pack Telemetry Snapshot (Auto-Computes Delta mV)</span>
+            <span class="stat-sub">Saved with + Record Milestone</span>
+          </div>
+          <div class="grid-inputs">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Pack Voltage (V)</label>
+              <input type="number" id="obd-pack-v" step="0.1" placeholder="e.g. 346.8" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Max Cell (mV)</label>
+              <input type="number" id="obd-max-mv" step="1" placeholder="e.g. 3342" oninput="syncObdCellDelta()" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Min Cell (mV)</label>
+              <input type="number" id="obd-min-mv" step="1" placeholder="e.g. 3330" oninput="syncObdCellDelta()" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Pack Temp (&deg;C)</label>
+              <input type="number" id="obd-pack-temp" step="0.5" placeholder="e.g. 31.5" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>OBD Cum. Charged (kWh)</label>
+              <input type="number" id="obd-cum-chg" step="1" placeholder="e.g. 1290" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>OBD Cum. Discharged (kWh)</label>
+              <input type="number" id="obd-cum-dis" step="1" placeholder="e.g. 1192" />
+            </div>
+          </div>
+        </div>
+
         <div id="diag-status-box" style="margin-top: 0.85rem; padding: 0.85rem; border-radius: 0.4rem; background: #060a12; border: 1px solid #1a2538;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
             <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Pack Health & Degradation Status</span>
@@ -3713,7 +3908,7 @@
                   <th>100% Range (85 km/h)</th>
                   <th>Range Lost</th>
                   <th>Full Cycles (EFC)</th>
-                  <th>Cell Delta</th>
+                  <th>Cell Delta / OBD</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -3724,7 +3919,29 @@
           </div>
         </div>
 
-<!-- MODULE 2 & 3: FACTORY EQUALIZATION & CONSECUTIVE DC THERMAL SOAK -->
+        <!-- Vehicle Firmware & BMS Software Version Ledger -->
+        <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed var(--card-border);">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
+            💻 BMS & Vehicle Control Unit (VCU) Firmware Ledger
+          </div>
+          <div class="grid-inputs">
+            <div class="form-group">
+              <label>BMS Firmware Version</label>
+              <input type="text" id="fw-bms" value="BMS-v2.1.04-LFP" />
+            </div>
+            <div class="form-group">
+              <label>VCU Software Version</label>
+              <input type="text" id="fw-vcu" value="VCU_REV_08_INDIA" />
+            </div>
+            <div class="form-group">
+              <label>Infotainment / MCU Version</label>
+              <input type="text" id="fw-mcu" value="OS_REL_11_2026" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2 & 3: FACTORY EQUALIZATION & CONSECUTIVE DC THERMAL SOAK -->
       <div class="card" style="border-color: rgba(34, 197, 94, 0.4); margin-top: 0.85rem;">
         <div class="card-title" style="color:var(--success); font-weight:700;">
           <span>⚡ LFP Equalization Counter &amp; DC Thermal Soak Auditor</span>
@@ -3759,28 +3976,6 @@
 
         <div id="bms-equalize-alert-box" style="margin-top:0.6rem; font-size:0.78rem;"></div>
         <div id="thermal-soak-advisory-box" style="margin-top:0.6rem; font-size:0.78rem;"></div>
-      </div>
-
-                <!-- Vehicle Firmware & BMS Software Version Ledger -->
-        <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed var(--card-border);">
-          <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
-            💻 BMS & Vehicle Control Unit (VCU) Firmware Ledger
-          </div>
-          <div class="grid-inputs">
-            <div class="form-group">
-              <label>BMS Firmware Version</label>
-              <input type="text" id="fw-bms" value="BMS-v2.1.04-LFP" />
-            </div>
-            <div class="form-group">
-              <label>VCU Software Version</label>
-              <input type="text" id="fw-vcu" value="VCU_REV_08_INDIA" />
-            </div>
-            <div class="form-group">
-              <label>Infotainment / MCU Version</label>
-              <input type="text" id="fw-mcu" value="OS_REL_11_2026" />
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- LFP LONG-TERM STORAGE & BASEMENT IDLE PLANNER -->
@@ -3946,6 +4141,17 @@
           <div class="form-group">
             <label>Planned Home EV Charge Units</label>
             <input type="number" id="tneb-planned-ev-units" value="65" step="5" min="0" oninput="auditTnebSlabCliff()" />
+          </div>
+          <div class="form-group">
+            <label>Bill Mode (LT-IA: ₹0 Fixed &bull; 0% Tax)</label>
+            <select id="tneb-full-bill-mode" onchange="auditTnebSlabCliff()">
+              <option value="energy" selected>Energy Slab Charge Only</option>
+              <option value="full">Energy + Optional FSA Adjustment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Optional FSA (₹/u, 0 if none)</label>
+            <input type="number" id="tneb-fsa-rate" value="0.00" step="0.05" min="0" max="2" oninput="auditTnebSlabCliff()" />
           </div>
         </div>
 
@@ -4157,30 +4363,6 @@
         <div id="upg-roi-advice" style="margin-top:0.6rem; font-size:0.78rem;"></div>
       </div>
 
-      <!-- MODULE 6: V2L 3 kVA REFERENCE SIMULATOR (PRO 52.9 kWh SPEC) -->
-      <div class="card" style="border-color: rgba(234, 179, 8, 0.4); margin-top: 0.85rem;">
-        <div class="card-title" style="color:var(--solar); font-weight:700;">
-          <span>🔌 MG Windsor V2L (Vehicle-to-Load) 3 kVA Reference Simulator</span>
-          <span class="badge" style="background:rgba(234, 179, 8, 0.18); color:var(--solar);">Pro 52.9 kWh Only (3 kVA)</span>
-        </div>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.75rem;">
-          <strong>Trim Note:</strong> Factory V2L (capped at <strong>3 kVA / 230V</strong> per MG Motor India official brochure) &amp; V2V are equipped on the <strong>52.9 kWh Pro</strong> variants; the <strong>38 kWh Excite</strong> trim does not ship with factory V2L hardware. Retained here as an offline appliance runtime simulator.
-        </p>
-
-        <div class="grid-inputs">
-          <div class="form-group"><label>Connected Appliance Load (Watts, max 3000W)</label><input type="number" id="v2l-watts" value="1200" step="50" min="50" max="3000" oninput="auditV2L()" /></div>
-          <div class="form-group"><label>Current Battery SoC (%)</label><input type="number" id="v2l-soc-in" value="80" min="15" max="100" oninput="auditV2L()" /></div>
-          <div class="form-group"><label>Discharge Cutoff Limit</label><select id="v2l-cutoff" onchange="auditV2L()"><option value="20" selected>20% SoC (Default Safe Reserve)</option><option value="10">10% SoC (Manual Minimum Limit)</option></select></div>
-          <div class="form-group"><label>Common Appliance Presets</label><div class="preset-group" style="margin-top:0.15rem;"><span class="preset-chip" onclick="setV2LWatts(1500)">Induction (1500W)</span><span class="preset-chip" onclick="setV2LWatts(800)">Kettle (800W)</span><span class="preset-chip" onclick="setV2LWatts(300)">Laptops (300W)</span><span class="preset-chip active" id="chip-v2l" onclick="setV2LWatts(1200)">Home (1200W)</span></div></div>
-        </div>
-
-        <div class="grid-results" style="margin-top:0.6rem;">
-          <div><div class="stat-sub">Usable V2L Energy</div><div id="v2l-avail-energy" class="stat-val" style="color:var(--solar); font-size:1.15rem;">22.80 kWh</div><div class="stat-sub" id="v2l-soc-span">80% &rarr; 20% (60% pack)</div></div>
-          <div><div class="stat-sub">Continuous Run Time</div><div id="v2l-runtime-val" class="stat-val" style="color:var(--success); font-size:1.15rem;">19h 00m</div><div class="stat-sub">1-hr cycle timer active</div></div>
-          <div><div class="stat-sub">Output Amperage (@ 220V)</div><div id="v2l-amps-val" class="stat-val" style="color:var(--primary); font-size:1.15rem;">5.5 Amps</div><div class="stat-sub">Within 3 kVA (~13A) V2L limit</div></div>
-          <div><div class="stat-sub">Equivalent Driving km Used</div><div id="v2l-km-equiv" class="stat-val" style="color:#f8fafc; font-size:1.15rem;">155 km</div><div class="stat-sub">At 147 Wh/km baseline</div></div>
-        </div>
-      </div>
     </div>
 
         <!-- ======================================================== -->
@@ -4539,9 +4721,17 @@
             <label>Vehicle &amp; Infotainment (3-Yr Warranty)</label>
             <input type="date" id="vault-3yr-veh-date" value="2029-08-20" onchange="auditDocumentVault()" />
           </div>
+          <div class="form-group">
+            <label>Traction Motor (8 Yr / 1.6L km)</label>
+            <input type="date" id="vault-motor-date" value="2034-08-20" onchange="auditDocumentVault()" />
+          </div>
+          <div class="form-group">
+            <label>Paintwork &amp; Anti-Corrosion (3 Yr)</label>
+            <input type="date" id="vault-paint-date" value="2029-08-20" onchange="auditDocumentVault()" />
+          </div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-top:0.45rem; font-size:0.72rem; color:var(--text-muted);">
-          <span>Factory MG Excite terms: 1 Yr (12V, Tyres, AC Charger) &bull; 3 Yr (Vehicle, Infotainment, RSA) &bull; Lifetime HV Battery (1st Owner).</span>
+          <span>Official MG Excite terms: 1 Yr (12V, Tyres, AC Charger) &bull; 3 Yr (Vehicle, Infotainment, Paint/Corrosion, RSA) &bull; 8 Yr/1.6L km (Motor) &bull; Lifetime HV Battery (1st Owner).</span>
           <button class="btn btn-secondary" style="padding:0.18rem 0.55rem; font-size:0.7rem;" onclick="autoFillVaultFromDeliveryDate()">📅 Auto-Fill From Delivery Date</button>
         </div>
 
@@ -4575,6 +4765,16 @@
             <div class="stat-sub">Vehicle &amp; Infotainment (3-Yr)</div>
             <div id="vault-3yr-veh-cd" class="stat-val" style="font-size:1.05rem; color:var(--primary);">-- days</div>
             <div id="vault-3yr-veh-badge" class="badge badge-safe">Active</div>
+          </div>
+          <div>
+            <div class="stat-sub">Traction Motor (8 Yr / 1.6L)</div>
+            <div id="vault-motor-cd" class="stat-val" style="font-size:1.05rem; color:var(--success);">-- days</div>
+            <div id="vault-motor-badge" class="badge badge-safe">Active</div>
+          </div>
+          <div>
+            <div class="stat-sub">Paint &amp; Anti-Corrosion (3-Yr)</div>
+            <div id="vault-paint-cd" class="stat-val" style="font-size:1.05rem; color:var(--primary);">-- days</div>
+            <div id="vault-paint-badge" class="badge badge-safe">Active</div>
           </div>
         </div>
 
@@ -4629,6 +4829,66 @@
               <input type="checkbox" id="ins-chk-rsa" checked style="width:auto;" /> Roadside EV Emergency Assistance
             </label>
           </div>
+        </div>
+      </div>
+
+<!-- INSURANCE RENEWAL, IDV, NCB & QUOTE COMPARATOR -->
+      <div class="card" style="border-color: rgba(16, 185, 129, 0.45); margin-top: 0.85rem;">
+        <div class="card-title" style="color:var(--wallet); font-weight:700;">
+          <span>🛡️ EV Insurance Renewal, IDV, NCB &amp; Quote Comparator</span>
+          <span class="badge badge-wallet" id="ins-best-quote-badge">Track Annual Quotes</span>
+        </div>
+        <div class="grid-inputs">
+          <div class="form-group">
+            <label>Current Policy IDV (₹)</label>
+            <input type="number" id="ins-curr-idv" value="1330000" step="10000" oninput="renderInsuranceQuotes()" />
+          </div>
+          <div class="form-group">
+            <label>Active NCB Slab (%)</label>
+            <select id="ins-curr-ncb" onchange="renderInsuranceQuotes()">
+              <option value="0" selected>0% (Year 1)</option>
+              <option value="20">20% (1 Claim-Free Yr)</option>
+              <option value="25">25% (2 Claim-Free Yrs)</option>
+              <option value="35">35% (3 Claim-Free Yrs)</option>
+              <option value="45">45% (4 Claim-Free Yrs)</option>
+              <option value="50">50% (5+ Claim-Free Yrs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Last Annual Premium Paid (₹)</label>
+            <input type="number" id="ins-last-prem" value="42000" step="500" oninput="renderInsuranceQuotes()" />
+          </div>
+          <div class="form-group">
+            <label>Next Renewal Est. IDV (-10%)</label>
+            <input type="text" id="ins-next-idv-est" value="₹11,97,000" readonly style="color:var(--primary);" />
+          </div>
+        </div>
+
+        <div style="margin-top:0.65rem; background:#060a12; border:1px solid #1a2538; border-radius:0.45rem; padding:0.65rem;">
+          <div style="font-size:0.72rem; font-weight:700; color:var(--wallet); text-transform:uppercase; margin-bottom:0.4rem;">+ Add Renewal Quote To Compare</div>
+          <div class="grid-inputs">
+            <div class="form-group" style="margin-bottom:0;"><label>Insurer Name</label><input type="text" id="inq-insurer" placeholder="e.g. Acko / HDFC Ergo / ICICI" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Quoted IDV (₹)</label><input type="number" id="inq-idv" step="10000" placeholder="e.g. 1200000" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Total Premium (₹, incl. GST)</label><input type="number" id="inq-prem" step="500" placeholder="e.g. 28500" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Add-Ons Included</label><input type="text" id="inq-addons" value="Nil Dep + Battery + RTI + RSA" /></div>
+          </div>
+          <button class="btn" style="margin-top:0.45rem; padding:0.42rem; background:var(--wallet); color:#04130e;" onclick="addInsuranceQuote()">💾 Add Quote to Comparison</button>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:0.6rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Insurer</th>
+                <th>IDV (₹)</th>
+                <th>Total Premium</th>
+                <th>Rate (% of IDV)</th>
+                <th>Add-Ons</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ins-quotes-tbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -4723,6 +4983,12 @@
           <span>💾 Comprehensive Offline JSON Backup &amp; Disaster Recovery Vault</span>
           <span class="badge badge-warn" id="backup-freshness-badge">Backup Status: Not Exported Yet</span>
         </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem; background:#060a12; border:1px solid #1a2538; border-radius:0.4rem; padding:0.45rem 0.65rem; margin-bottom:0.65rem; font-size:0.74rem;">
+          <span id="idb-mirror-status" style="color:var(--wallet); font-weight:700;">🛡️ Storage Guard: Checking IndexedDB Mirror &amp; Persistent Storage...</span>
+          <label style="display:flex; align-items:center; gap:0.35rem; margin:0; color:var(--text); cursor:pointer;">
+            <input type="checkbox" id="pref-show-opt-route-tools" onchange="applyOptionalRouteToolsVisibility()" style="width:auto;" /> Show Optional Tab 1 Tools (Google Maps &amp; Route Presets)
+          </label>
+        </div>
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.75rem;">
           <strong>100% Full-State Snapshot:</strong> Exports every dataset and field in one portable JSON file—Lifetime Trips, Interactive DC &amp; Home AC Sessions, Maintenance &amp; Alignment logs, SOH Milestones, Saved Route Presets, Active Route Legs, Digital Glovebox (VIN/Policy), CPO Wallets, TPMS/Tread readings, TANGEDCO Meter readings, Break-Even settings, and the FASTag Pass counter.
         </p>
@@ -4791,7 +5057,10 @@
           <h2 style="font-size: 1.15rem; color: var(--primary);">📸 Highway Road HUD Briefing</h2>
           <div id="hud-meta" style="font-size: 0.75rem; color: var(--text-muted);"></div>
         </div>
-        <button class="btn-secondary" style="padding: 0.3rem 0.7rem; font-weight: 700;" onclick="toggleHUD(false)">✕ Close</button>
+        <div style="display:flex; gap:0.35rem; align-items:center;">
+          <button id="hud-wakelock-btn" class="btn-secondary" style="padding: 0.3rem 0.6rem; font-weight: 700;" onclick="toggleScreenWakeLock('hud')" title="Keep screen awake while HUD is open">☀️ Awake</button>
+          <button class="btn-secondary" style="padding: 0.3rem 0.7rem; font-weight: 700;" onclick="toggleHUD(false)">✕ Close</button>
+        </div>
       </div>
 
       <!-- LIVE OFFLINE PHONE GPS TELEMETRY STRIP (SPEED, ALTITUDE & GRADE) -->
@@ -4869,11 +5138,7 @@
     </div>
   </div>
 
-  <!-- ==================== 1-TAP FLOATING + QUICK LOG BUTTON & DRAWER ==================== -->
-  <button id="fab-quick-log" onclick="openQuickLogModal()" title="Quick Log Trip, DC Charge, Home AC or Odometer">
-    <span>⚡</span><span>+ Quick Log</span>
-  </button>
-
+  <!-- ==================== QUICK LOG MODAL DRAWER ==================== -->
   <div id="quick-log-modal" onclick="if(event.target === this) closeQuickLogModal()">
     <div class="hud-box" style="max-width: 540px;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--card-border); padding-bottom:0.55rem; margin-bottom:0.75rem;">
@@ -4973,6 +5238,18 @@
     </div>
   </div>
 
+  <!-- ==================== 6-SECOND UNDO TOAST ==================== -->
+  <div id="undo-toast-bar">
+    <span id="undo-toast-msg">Record deleted.</span>
+    <button class="btn" style="width:auto; padding:0.25rem 0.65rem; font-size:0.74rem;" onclick="executePendingUndo()">↩️ Undo</button>
+    <button class="btn btn-secondary" style="padding:0.2rem 0.45rem; font-size:0.72rem;" onclick="dismissUndoToast()">✕</button>
+  </div>
+
+  <!-- ==================== NON-BLOCKING STATUS TOAST ==================== -->
+  <div id="status-toast-bar" onclick="dismissStatusToast()" title="Tap to dismiss">
+    <span id="status-toast-msg"></span>
+  </div>
+
   <!-- ==================== PRINTABLE EXECUTIVE RESALE & SERVICE DOSSIER ==================== -->
   <div id="print-dossier-root"></div>
 
@@ -5023,8 +5300,23 @@
       try { return localStorage.getItem(key); } catch (e) { return null; }
     }
 
+    let idbMirrorDebounceTimer = null;
+    function scheduleIndexedDBMirror() {
+      if (typeof idbMirrorReady === 'undefined' || !idbMirrorReady) return;
+      clearTimeout(idbMirrorDebounceTimer);
+      idbMirrorDebounceTimer = setTimeout(() => {
+        if (typeof mirrorFullStateToIndexedDB === 'function') mirrorFullStateToIndexedDB();
+      }, 350);
+    }
+
     function safeStorageSet(key, val) {
-      try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+      try {
+        localStorage.setItem(key, val);
+        if (key !== 'ev_last_backup_ts_v55') scheduleIndexedDBMirror();
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function safeJsonParse(raw, fallback) {
@@ -5053,13 +5345,13 @@
           ta.select();
           const ok = document.execCommand('copy');
           document.body.removeChild(ta);
-          alert(ok ? okMsg : failMsg);
+          showStatusToast(ok ? okMsg : failMsg);
         } catch (e) {
-          alert(failMsg);
+          showStatusToast(failMsg);
         }
       };
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(text).then(() => alert(okMsg)).catch(fallbackCopy);
+        navigator.clipboard.writeText(text).then(() => showStatusToast(okMsg)).catch(fallbackCopy);
       } else {
         fallbackCopy();
       }
@@ -5403,7 +5695,7 @@
       updateInitialOdo();
       auditLifetimeSplitAndEhub();
       triggerUniversalAutoSave();
-      alert(`✅ Synced ${targetOdo.toLocaleString('en-IN')} km odometer & updated petrol benchmark (₹${petrolEl ? petrolEl.value : '108.63'}/L) across all tabs!`);
+      showStatusToast(`✅ Synced ${targetOdo.toLocaleString('en-IN')} km odometer & updated petrol benchmark (₹${petrolEl ? petrolEl.value : '108.63'}/L) across all tabs!`);
     }
 
     function syncSplitWhkmFromLedger() {
@@ -5564,8 +5856,8 @@
       const pane = document.getElementById(tabId);
       if (pane) pane.classList.add('active');
       if (tabId === 'tab-aero') { safeRun(renderAeroTable); safeRun(runHvacAcMatrix); }
-      if (tabId === 'tab-solar') { safeRun(runSolarSim); safeRun(auditGridLoad); safeRun(runLifetimeAudit); safeRun(auditV2L); safeRun(auditTnebSlabCliff); safeRun(renderEbCyclesTable); safeRun(calcFinishByDeparture); safeRun(runChargerUpgradeRoi); }
-      if (tabId === 'tab-tco') { safeRun(runTcoAudit); safeRun(runBreakEvenAudit); safeRun(auditDocumentVault); safeRun(auditServiceCountdown); safeRun(auditBackupStats); }
+      if (tabId === 'tab-solar') { safeRun(runSolarSim); safeRun(auditGridLoad); safeRun(runLifetimeAudit); safeRun(auditTnebSlabCliff); safeRun(renderEbCyclesTable); safeRun(calcFinishByDeparture); safeRun(runChargerUpgradeRoi); }
+      if (tabId === 'tab-tco') { safeRun(runTcoAudit); safeRun(runBreakEvenAudit); safeRun(auditDocumentVault); safeRun(auditServiceCountdown); safeRun(renderInsuranceQuotes); safeRun(auditBackupStats); }
       if (tabId === 'tab-battery') { safeRun(auditCellDelta); safeRun(runLifetimeAudit); safeRun(renderSohLogs); safeRun(auditBmsEqualization); safeRun(auditThermalSoak); safeRun(runStoragePlanner); }
       if (tabId === 'tab-maint') { safeRun(renderMaintenanceTab); safeRun(auditTireMatrix); safeRun(audit12vParasitic); }
       if (tabId === 'tab-wallets') { safeRun(auditWallets); safeRun(auditAnnualPass); safeRun(renderChargerScorecardTable); safeRun(renderCardCheatSheet); }
@@ -5819,6 +6111,10 @@
       document.getElementById('home-pre-time-out').value = "07:15";
       document.getElementById('home-pre-soc-in').value = 27;
       document.getElementById('home-pre-soc-out').value = 100;
+      const preInRst = document.getElementById('home-pre-eb-in');
+      const preOutRst = document.getElementById('home-pre-eb-out');
+      if (preInRst) preInRst.value = '';
+      if (preOutRst) preOutRst.value = '';
       document.getElementById('drv-mode').value = "day";
       document.getElementById('drv-day-rate').value = 1000;
       document.getElementById('drv-days-count').value = 1;
@@ -5889,7 +6185,7 @@
     }
 
     function removeStop(index) {
-      if (legsData.length <= 1) return alert("Must have at least one driving leg.");
+      if (legsData.length <= 1) return showStatusToast("Must have at least one driving leg.");
       legsData.splice(index, 1);
       
       legsData[legsData.length - 1].isFinal = true;
@@ -5940,11 +6236,24 @@
       if (val === '5') legsData[idx].cashbackPct = 5.0;
       else if (val === '0') legsData[idx].cashbackPct = 0.0;
       else if (val === 'custom') {
-        const entered = prompt("Enter custom credit card cashback percentage (%):", legsData[idx].cashbackPct || 2.0);
-        if (entered !== null && !isNaN(parseFloat(entered))) {
-          legsData[idx].cashbackPct = Math.max(0, Math.min(25, parseFloat(entered)));
+        if (!Number.isFinite(legsData[idx].cashbackPct) || legsData[idx].cashbackPct <= 0) {
+          legsData[idx].cashbackPct = 2.0;
         }
       }
+      const box = document.getElementById(`cs-custom-cb-box-${idx}`);
+      const inp = document.getElementById(`cs-custom-cb-input-${idx}`);
+      if (box) box.style.display = val === 'custom' ? 'block' : 'none';
+      if (inp && val === 'custom') {
+        inp.value = legsData[idx].cashbackPct;
+        inp.focus();
+      }
+      calculateTrip();
+      if (typeof triggerUniversalAutoSave === 'function') triggerUniversalAutoSave();
+    }
+
+    function updateCustomCashbackPct(idx, val) {
+      const n = parseFloat(val);
+      legsData[idx].cashbackPct = Number.isFinite(n) ? Math.max(0, Math.min(25, n)) : 0;
       calculateTrip();
       if (typeof triggerUniversalAutoSave === 'function') triggerUniversalAutoSave();
     }
@@ -6135,6 +6444,7 @@
                   <div style="display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap;">
                     <span class="cashback-badge" id="cs-cb-badge-${idx}">💳 ${leg.cashbackMode === '5' ? 'SBI 5% Cashback' : (leg.cashbackMode === 'custom' ? ((leg.cashbackPct || 0) + '% Cashback') : '0% Cashback')}</span>
                     <span class="badge badge-warn">⚠️ 10m Idle Grace</span>
+                    <button class="btn btn-secondary" style="padding:0.15rem 0.45rem; font-size:0.68rem; border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="logLegDcStopToLedger(${idx})" title="Log this completed DC stop directly into Tab 2 DC Ledger & eHUB counter">⚡ Log DC</button>
                     <button class="btn btn-secondary" style="padding:0.15rem 0.45rem; font-size:0.68rem;" onclick="toggleLegChargeStop(${idx}, true)" title="Skip charging at this waypoint">Skip Charge</button>
                   </div>
                 </div>
@@ -6184,6 +6494,10 @@
                       <option value="0" ${leg.cashbackMode === '0' ? 'selected' : ''}>No Cashback (0%)</option>
                       <option value="custom" ${leg.cashbackMode === 'custom' ? 'selected' : ''}>Custom Cashback %</option>
                     </select>
+                  </div>
+                  <div class="form-group" id="cs-custom-cb-box-${idx}" style="display:${leg.cashbackMode === 'custom' ? 'block' : 'none'};">
+                    <label>Custom Cashback (%)</label>
+                    <input type="number" id="cs-custom-cb-input-${idx}" value="${Number.isFinite(leg.cashbackPct) ? leg.cashbackPct : 2}" min="0" max="25" step="0.5" oninput="updateCustomCashbackPct(${idx}, this.value)" />
                   </div>
                   <div class="form-group">
                     <label>Session / Parking Fee (₹)</label>
@@ -6316,6 +6630,68 @@
       calculateTrip();
     }
 
+    function onPreHomeEbInput(which) {
+      const openEl = document.getElementById('home-pre-eb-open');
+      const inEl = document.getElementById('home-pre-eb-in');
+      const outEl = document.getElementById('home-pre-eb-out');
+      const openVal = readNum('home-pre-eb-open', readNum('tneb-open-reading', 12400));
+
+      if (which === 'open' && openEl && String(openEl.value).trim() !== '' && openVal > 0) {
+        const tnebOpen = document.getElementById('tneb-open-reading');
+        const acOpen = document.getElementById('ac-log-eb-open');
+        if (tnebOpen && document.activeElement !== tnebOpen) tnebOpen.value = openVal;
+        if (acOpen && document.activeElement !== acOpen) acOpen.value = openVal;
+        if (typeof auditTnebSlabCliff === 'function') auditTnebSlabCliff();
+      }
+
+      if (which === 'in' || which === 'out') {
+        const rawIn = inEl?.value;
+        const rawOut = outEl?.value;
+        const inNum = (rawIn !== undefined && String(rawIn).trim() !== '') ? parseFloat(rawIn) : NaN;
+        const outNum = (rawOut !== undefined && String(rawOut).trim() !== '') ? parseFloat(rawOut) : NaN;
+        const latestReading = (Number.isFinite(outNum) && Number.isFinite(inNum) && outNum > inNum)
+          ? outNum
+          : (Number.isFinite(inNum) && inNum >= openVal ? inNum : NaN);
+        const tnebCurr = document.getElementById('tneb-curr-reading');
+        if (Number.isFinite(latestReading) && tnebCurr && document.activeElement !== tnebCurr) {
+          tnebCurr.value = Math.round(latestReading);
+          if (typeof auditTnebSlabCliff === 'function') auditTnebSlabCliff();
+        }
+      }
+
+      calculateTrip();
+      if (typeof triggerUniversalAutoSave === 'function') triggerUniversalAutoSave();
+    }
+
+    function clearPreHomeEbReadings() {
+      const inEl = document.getElementById('home-pre-eb-in');
+      const outEl = document.getElementById('home-pre-eb-out');
+      if (inEl) inEl.value = '';
+      if (outEl) outEl.value = '';
+      calculateTrip();
+      if (typeof triggerUniversalAutoSave === 'function') triggerUniversalAutoSave();
+    }
+
+    function getFallbackBillingSlabLabel(homeTariff) {
+      const mode = document.getElementById('cfg-tariff-mode')?.value || 'marginal';
+      if (mode === 'marginal') {
+        const sel = document.getElementById('cfg-marginal-slab');
+        const val = sel?.value || '8.40';
+        const map = {
+          '4.70': '101–400u (₹4.70/u)',
+          '6.30': '401–500u (₹6.30/u)',
+          '8.40': '501–600u (₹8.40/u)',
+          '9.45': '601–800u (₹9.45/u)',
+          '10.50': '801–1,000u (₹10.50/u)',
+          '11.55': 'Above 1,000u (₹11.55/u)'
+        };
+        return map[val] || `₹${homeTariff.toFixed(2)}/u Slab`;
+      }
+      if (mode === 'solar') return `Solar Net Meter (₹${homeTariff.toFixed(2)}/u)`;
+      if (mode === 'telescopic') return `Telescopic Avg (₹${homeTariff.toFixed(2)}/u)`;
+      return `Fixed Rate (₹${homeTariff.toFixed(2)}/u)`;
+    }
+
     function calculatePreHomeSession(packEffective, acEff, homeTariff) {
       const timeInStr = document.getElementById('home-pre-time-in').value || "21:15";
       const timeOutStr = document.getElementById('home-pre-time-out').value || "07:15";
@@ -6336,7 +6712,53 @@
       const activeDrawHours = meterUnits / 3.3;
       const soakHours = Math.max(0, totalHours - activeDrawHours);
 
-      const cost = meterUnits * homeTariff;
+      // Deduce TNPDCL Unit Cost Slab directly from Pre-Trip Main EB Readings if entered
+      const openVal = Math.max(0, readNum('home-pre-eb-open', readNum('tneb-open-reading', 12400)));
+      const rawIn = document.getElementById('home-pre-eb-in')?.value;
+      const rawOut = document.getElementById('home-pre-eb-out')?.value;
+      const hasIn = rawIn !== undefined && String(rawIn).trim() !== '';
+      const hasOut = rawOut !== undefined && String(rawOut).trim() !== '';
+      const ebInVal = hasIn ? parseFloat(rawIn) : NaN;
+      const ebOutVal = hasOut ? parseFloat(rawOut) : NaN;
+      const tierMode = document.getElementById('ac-log-eb-tier')?.value || 'above500';
+
+      let unitRate = homeTariff;
+      let slabLabel = getFallbackBillingSlabLabel(homeTariff);
+      let ebDeduced = false;
+      let ebSummaryHtml = `🧾 Bi-Monthly Start: <strong style="color:var(--text);">${openVal.toLocaleString('en-IN')}</strong> | Plug-In EB: <strong>--</strong> | Plug-Out EB: <strong>--</strong>`;
+      let slabSummaryHtml = `🏷️ Unit Cost Slab: <strong>${escHtml(slabLabel)}</strong> <span style="color:var(--text-muted); font-weight:normal;">(enter Plug-In EB above to auto-deduce from meter)</span>`;
+      let slabColor = 'var(--primary)';
+
+      if (hasIn && (!Number.isFinite(ebInVal) || ebInVal < openVal)) {
+        ebSummaryHtml = `⚠️ Bi-Monthly Start: <strong>${openVal.toLocaleString('en-IN')}</strong> | Plug-In EB must be &ge; ${openVal.toLocaleString('en-IN')} kWh`;
+        slabSummaryHtml = `🏷️ Fallback Unit Cost Slab: <strong>${escHtml(slabLabel)}</strong>`;
+        slabColor = 'var(--warning)';
+      } else if (hasIn && Number.isFinite(ebInVal) && ebInVal >= openVal && typeof deduceTnpdclSlabFromMeter === 'function') {
+        const outInvalid = hasOut && (!Number.isFinite(ebOutVal) || ebOutVal <= ebInVal);
+        const ded = deduceTnpdclSlabFromMeter(openVal, ebInVal, meterUnits, tierMode, outInvalid ? null : (hasOut ? ebOutVal : null));
+        if (ded.valid) {
+          ebDeduced = true;
+          unitRate = ded.effectiveRate;
+          slabLabel = ded.shortLabel;
+          slabColor = ded.crossed500Cliff ? 'var(--danger)' : (ded.isSplit ? 'var(--solar)' : 'var(--success)');
+
+          if (outInvalid) {
+            ebSummaryHtml = `🧾 Bi-Monthly Start: <strong style="color:var(--text);">${openVal.toLocaleString('en-IN')}</strong> | Plug-In: <strong style="color:var(--primary);">${Math.round(ebInVal).toLocaleString('en-IN')}</strong> | <span style="color:var(--warning);">Plug-Out must exceed ${Math.round(ebInVal).toLocaleString('en-IN')}</span> (Cycle: ${ded.usedUnits}→${Math.round(ded.endUnits)} u est.)`;
+          } else if (ded.hasValidOut) {
+            const housePart = ded.meterBelowEvEst
+              ? `Δ${ded.totalMeterDelta.toFixed(0)} u (&lt; est. ${meterUnits.toFixed(1)} u EV)`
+              : `Δ${ded.totalMeterDelta.toFixed(0)} u = ${meterUnits.toFixed(1)} u EV + ~${ded.houseLoadUnits.toFixed(1)} u House`;
+            ebSummaryHtml = `🧾 Bi-Monthly Start: <strong style="color:var(--text);">${openVal.toLocaleString('en-IN')}</strong> | Plug-In: <strong style="color:var(--primary);">${Math.round(ebInVal).toLocaleString('en-IN')}</strong> &rarr; Plug-Out: <strong style="color:var(--success);">${Math.round(ebOutVal).toLocaleString('en-IN')}</strong> (Cycle: ${ded.usedUnits}→${Math.round(ded.endUnits)} u | ${housePart})`;
+          } else {
+            const estOutReading = Math.round(ebInVal + meterUnits);
+            ebSummaryHtml = `🧾 Bi-Monthly Start: <strong style="color:var(--text);">${openVal.toLocaleString('en-IN')}</strong> | Plug-In: <strong style="color:var(--primary);">${Math.round(ebInVal).toLocaleString('en-IN')}</strong> &rarr; Est. Plug-Out: <strong>~${estOutReading.toLocaleString('en-IN')}</strong> (Cycle: ${ded.usedUnits}→${Math.round(ded.endUnits)} u est.)`;
+          }
+          const freeTag = tierMode === 'above500' ? '100u free tier' : 'auto ≤500u/200u tier';
+          slabSummaryHtml = `🏷️ Deduced Unit Cost Slab: <strong>${escHtml(slabLabel)}</strong> <span style="color:var(--text-muted); font-weight:normal;">(${freeTag} • EV ${meterUnits.toFixed(2)} u × ₹${unitRate.toFixed(2)}/u = ₹${(meterUnits * unitRate).toFixed(2)})</span>`;
+        }
+      }
+
+      const cost = meterUnits * unitRate;
       const delivRate = kwhPack > 0 ? (cost / kwhPack) : 0;
 
       document.getElementById('home-pre-summary').innerText = `Plug: ${socIn}% → ${socOut}% (+${deltaSoc}%)`;
@@ -6347,6 +6769,19 @@
       document.getElementById('home-pre-meter-units').innerText = `${meterUnits.toFixed(2)} grid units`;
       document.getElementById('home-pre-cost').innerText = `₹${cost.toFixed(2)}`;
       document.getElementById('home-pre-rate').innerText = `₹${delivRate.toFixed(2)}/kWh deliv`;
+
+      const slabDispEl = document.getElementById('home-pre-slab-display');
+      if (slabDispEl) {
+        slabDispEl.value = slabLabel;
+        slabDispEl.style.color = slabColor;
+      }
+      const ebSumEl = document.getElementById('home-pre-eb-summary-line');
+      if (ebSumEl) ebSumEl.innerHTML = ebSummaryHtml;
+      const slabSumEl = document.getElementById('home-pre-slab-summary-line');
+      if (slabSumEl) {
+        slabSumEl.innerHTML = slabSummaryHtml;
+        slabSumEl.style.color = slabColor;
+      }
 
       const schedRecEl = document.getElementById('home-pre-sched-rec');
       if (schedRecEl) {
@@ -6359,7 +6794,7 @@
         schedRecEl.innerHTML = `⏰ <strong>Finish-by-${timeOutStr} Target:</strong> Plug in at <strong style="color:var(--success);">${recH}:${recM}${overnightTag}</strong> (${formatHoursMins(activeDrawHours)} draw${soakTargetMins > 0 ? ' + 30m LFP soak' : ''}) — tap <em>Auto-Set Plug-In</em> above to apply.`;
       }
 
-      return { kwhPack, meterUnits, cost, delivRate };
+      return { kwhPack, meterUnits, cost, delivRate, unitRate, slabLabel, ebDeduced };
     }
 
     let lastTripReconciliation = null;
@@ -6375,7 +6810,8 @@
 
       const homeTariffBaseline = getHomeACRateInfo(30);
       const preHome = calculatePreHomeSession(effectivePack, acEff, homeTariffBaseline.effectiveRate);
-      const effectiveHomeKwhCost = preHome.delivRate > 0 ? preHome.delivRate : (homeTariffBaseline.effectiveRate / acEff);
+      const activeHomeUnitRate = preHome.ebDeduced ? preHome.unitRate : homeTariffBaseline.effectiveRate;
+      const effectiveHomeKwhCost = preHome.delivRate > 0 ? preHome.delivRate : (activeHomeUnitRate / acEff);
 
       const driverInfo = getDriverExpense();
 
@@ -6514,7 +6950,7 @@
         if (legSourceRateElem) {
           if (legDcPortion <= 0.001) {
             const acLossPct = Math.round((1 - acEff) * 100);
-            legSourceRateElem.innerText = `@ ₹${homeTariffBaseline.effectiveRate.toFixed(2)}/u (${acLossPct}% AC loss)`;
+            legSourceRateElem.innerText = `@ ₹${activeHomeUnitRate.toFixed(2)}/u (${acLossPct}% AC loss${preHome.ebDeduced ? ' • EB slab' : ''})`;
           } else if (legHomePortion <= 0.001) {
             legSourceRateElem.innerText = `@ net ₹${legEffectiveUnitCost.toFixed(2)}/kWh (DC pool)`;
           } else {
@@ -6795,7 +7231,9 @@
       const dcPackKwhForTrip = Math.min(totalDischarged, cumDcKwhAdded);
       const homePackKwhForTrip = Math.max(0, totalDischarged - dcPackKwhForTrip);
       const homeWallUnitsForTrip = homePackKwhForTrip / acEff;
-      const homeTripRateInfo = getHomeACRateInfo(homeWallUnitsForTrip);
+      const homeTripRateInfo = preHome.ebDeduced
+        ? { cost: homeWallUnitsForTrip * activeHomeUnitRate, effectiveRate: activeHomeUnitRate }
+        : getHomeACRateInfo(homeWallUnitsForTrip);
       const homeTripEnergyCost = homePackKwhForTrip > 0 ? homeTripRateInfo.cost : 0;
       const dcWeightedUnitRate = cumDcKwhAdded > 0 ? (cumDcNetPaid / cumDcKwhAdded) : 0;
       const dcTripEnergyCost = cumDcKwhAdded > totalDischarged
@@ -6958,27 +7396,29 @@
       }
 
       // Populate standard cost and toll outputs using exact energy-conserving total
+      const stateExtraTolls = Math.max(0, readNum('active-route-state-tolls', 0));
+      const totalAllTolls = cumulativeTolls + stateExtraTolls;
       const grandNetEnergyCostPerKm = combinedRoundTripCostPerKm;
-      const grandTotalAllInclusiveSpend = combinedRoundTripEnergyCost + driverInfo.total + cumulativeTolls;
+      const grandTotalAllInclusiveSpend = combinedRoundTripEnergyCost + driverInfo.total + totalAllTolls;
       const grandAllInclusiveCostPerKm = cumulativeDist > 0 ? (grandTotalAllInclusiveSpend / cumulativeDist) : 0;
 
       // Comparative math vs Petrol car with same driver and tolls:
       const bench = getPetrolBenchmark();
       const petrolFuelCost = (cumulativeDist / bench.kml) * bench.price;
-      const petrolTotalAllInclusive = petrolFuelCost + driverInfo.total + cumulativeTolls;
+      const petrolTotalAllInclusive = petrolFuelCost + driverInfo.total + totalAllTolls;
       const netSavings = petrolTotalAllInclusive - grandTotalAllInclusiveSpend;
 
       document.getElementById('tot-dist').innerText = cumulativeDist + " km";
       document.getElementById('tot-whkm').innerText = Math.round(overallWhkm) + " Wh/km";
       document.getElementById('tot-kmkwh').innerText = (totalDischarged > 0 ? cumulativeDist / totalDischarged : 0).toFixed(2) + " km/kWh";
-      document.getElementById('tot-tolls-banner').innerText = `₹${cumulativeTolls.toFixed(0)}`;
-      document.getElementById('tot-cashback-sub').innerText = `Tolls: ₹${cumulativeTolls} | CB: ₹${totalCashback.toFixed(0)}`;
+      document.getElementById('tot-tolls-banner').innerText = `₹${totalAllTolls.toFixed(0)}`;
+      document.getElementById('tot-cashback-sub').innerText = `NHAI ₹${cumulativeTolls}${stateExtraTolls > 0 ? ' + State ₹' + stateExtraTolls : ''} | CB: ₹${totalCashback.toFixed(0)}`;
       document.getElementById('tot-kwh').innerText = totalDischarged.toFixed(2) + " kWh";
       
       document.getElementById('tot-rate').innerText = "₹" + grandNetEnergyCostPerKm.toFixed(2) + " / km";
       document.getElementById('tot-all-inclusive-rate').innerText = "₹" + grandAllInclusiveCostPerKm.toFixed(2) + " / km";
       document.getElementById('tot-grand-cost').innerText = "₹" + Math.round(grandTotalAllInclusiveSpend);
-      document.getElementById('tot-cost-split-sub').innerText = `Energy: ₹${Math.round(combinedRoundTripEnergyCost)} (AC ₹${Math.round(homeTripEnergyCost)} + DC ₹${Math.round(dcTripEnergyCost)}) | Drv: ₹${Math.round(driverInfo.total)} | Toll: ₹${Math.round(cumulativeTolls)}`;
+      document.getElementById('tot-cost-split-sub').innerText = `Energy: ₹${Math.round(combinedRoundTripEnergyCost)} (AC ₹${Math.round(homeTripEnergyCost)} + DC ₹${Math.round(dcTripEnergyCost)}) | Drv: ₹${Math.round(driverInfo.total)} | Toll: ₹${Math.round(totalAllTolls)}`;
       if (typeof runContingencyRadar === 'function') runContingencyRadar();
       if (typeof runLfpTaperCalc === 'function') runLfpTaperCalc();
       if (typeof auditLifetimeSplitAndEhub === 'function') auditLifetimeSplitAndEhub();
@@ -7276,18 +7716,21 @@
       auditBackupStats();
       triggerUniversalAutoSave();
       renderActionRadar();
-      alert("✅ Maintenance record saved to ledger!");
+      showStatusToast("✅ Maintenance record saved to ledger!");
     }
 
     function deleteMaintRecord(id) {
       if (!confirm("Are you sure you want to delete this maintenance entry?")) return;
-      let logs = getMaintLogs();
-      logs = logs.filter(l => String(l.id) !== String(id));
-      saveMaintLogs(logs);
+      const prev = getMaintLogs();
+      const target = prev.find(l => String(l.id) === String(id));
+      saveMaintLogs(prev.filter(l => String(l.id) !== String(id)));
       renderMaintenanceTab();
       runTcoAudit();
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (target) showUndoToast(`Deleted service record (${target.type || target.date}).`, () => {
+        saveMaintLogs(prev); renderMaintenanceTab(); runTcoAudit(); auditBackupStats(); renderActionRadar();
+      });
     }
 
     function renderMaintenanceTab() {
@@ -7471,7 +7914,7 @@
 
     function exportMaintenanceCSV() {
       const logs = getMaintLogs();
-      if (!logs.length) return alert('No maintenance records to export.');
+      if (!logs.length) return showStatusToast('No maintenance records to export.');
       let csv = "Date,Odometer (km),Service Type,Workshop / Service Center,Cost (INR),Notes\n";
       logs.forEach(l => {
         csv += [l.date, l.odo, l.type, l.center, l.cost, l.notes].map(csvCell).join(',') + '\n';
@@ -7801,57 +8244,19 @@
     }
 
     function logLifetimeMilestone() {
-      const currentOdo = Math.max(0, readNum('life-odo-input', 8058));
-      const currentSoh = parseFloat(document.getElementById('diag-soh-input').value) || 100.0;
-      const deltaVal = Math.max(0, readNum('diag-cell-delta', 12));
-
-      const odoStr = prompt("Confirm current odometer reading (km):", currentOdo);
-      if (!odoStr) return;
-      const odo = parseFloat(odoStr) || currentOdo;
-
-      const sohStr = prompt("Confirm battery SOH (%):", currentSoh);
-      if (!sohStr) return;
-      const soh = parseFloat(sohStr) || currentSoh;
-
-      const nominalPack = parseFloat(document.getElementById('cfg-pack').value) || 38.0;
-      const effectivePack = nominalPack * (soh / 100.0);
-      const whkm = parseFloat(document.getElementById('life-whkm-input').value) || 125;
-
-      const factoryRange = (nominalPack * 1000.0) / whkm;
-      const currentRange = (effectivePack * 1000.0) / whkm;
-      const rangeLost = Math.max(0, factoryRange - currentRange);
-
-      const kwhThroughput = (odo * whkm) / 1000.0;
-      const efc = kwhThroughput / nominalPack;
-
-      const entry = {
-        id: Date.now(),
-        date: getLocalIsoDate(),
-        odo: odo,
-        soh: soh,
-        pack: parseFloat(effectivePack.toFixed(2)),
-        range: parseFloat(currentRange.toFixed(1)),
-        lost: parseFloat(rangeLost.toFixed(1)),
-        efc: parseFloat(efc.toFixed(1)),
-        delta: deltaVal
-      };
-
-      const logs = getLifetimeLogs();
-      logs.unshift(entry);
-      saveLifetimeLogs(logs);
-
-      renderSohLogs();
-      auditBackupStats();
-      alert("✅ Lifetime Range & SOH milestone successfully recorded!");
+      openEditModal('new_soh', 'new');
     }
 
     function deleteLifetimeRecord(id) {
       if (!confirm("Are you sure you want to delete this lifetime milestone record?")) return;
-      let logs = getLifetimeLogs();
-      logs = logs.filter(l => String(l.id) !== String(id));
-      saveLifetimeLogs(logs);
+      const prev = getLifetimeLogs();
+      const target = prev.find(l => String(l.id) === String(id));
+      saveLifetimeLogs(prev.filter(l => String(l.id) !== String(id)));
       renderSohLogs();
       auditBackupStats();
+      if (target) showUndoToast(`Deleted SOH milestone (${target.date}).`, () => {
+        saveLifetimeLogs(prev); renderSohLogs(); auditBackupStats();
+      });
     }
 
     function renderSohLogs() {
@@ -7871,7 +8276,7 @@
           <td><strong style="color:var(--success); font-size:0.95rem;">${(Number(l.range) || 0).toFixed(1)} km</strong></td>
           <td style="color:${l.lost > 0 ? 'var(--warning)' : 'var(--text-muted)'}; font-weight:700;">${Number(l.lost) > 0 ? '-' + Number(l.lost).toFixed(1) + ' km' : '0 km'}</td>
           <td>${(Number(l.efc) || 0).toFixed(1)} EFC</td>
-          <td style="color:var(--text);">${l.delta} mV</td>
+          <td style="color:var(--text);"><strong>${l.delta} mV</strong>${(l.packV || l.packTemp || l.maxMv) ? `<br><span style="font-size:0.67rem; color:var(--text-muted);">${[l.packV ? l.packV + 'V' : '', (l.maxMv && l.minMv) ? (l.maxMv + '/' + l.minMv + 'mV') : '', l.packTemp !== null && l.packTemp !== undefined ? l.packTemp + '°C' : ''].filter(Boolean).join(' • ')}</span>` : ''}</td>
           <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('soh', '${escapeJsArg(l.id)}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteLifetimeRecord('${escapeJsArg(l.id)}')">Del</button></div></td>
         </tr>
       `).join('');
@@ -7880,10 +8285,10 @@
 
     function exportLifetimeCSV() {
       const logs = getLifetimeLogs();
-      if (!logs.length) return alert('No lifetime records to export.');
-      let csv = "Date,Odometer (km),SOH (%),Usable Pack (kWh),100% Real Range at 85 kmh (km),Range Lost to Degradation (km),Equivalent Full Cycles (EFC),Cell Delta (mV)\n";
+      if (!logs.length) return showStatusToast('No lifetime records to export.');
+      let csv = "Date,Odometer (km),SOH (%),Usable Pack (kWh),100% Real Range (km),Range Lost (km),EFC,Cell Delta (mV),Pack Voltage (V),Max Cell (mV),Min Cell (mV),Pack Temp (C),OBD Cum Charged (kWh),OBD Cum Discharged (kWh)\n";
       logs.forEach(l => {
-        csv += [l.date, l.odo, l.soh, l.pack, l.range, l.lost, l.efc, l.delta].map(csvCell).join(',') + '\n';
+        csv += [l.date, l.odo, l.soh, l.pack, l.range, l.lost, l.efc, l.delta, l.packV ?? '', l.maxMv ?? '', l.minMv ?? '', l.packTemp ?? '', l.cumChgKwh ?? '', l.cumDisKwh ?? ''].map(csvCell).join(',') + '\n';
       });
       triggerBlobDownload(csv, 'text/csv', `ev_lifetime_range_logbook_${getLocalIsoDate()}.csv`);
     }
@@ -7939,17 +8344,50 @@
       const hvacPct = parseFloat(document.getElementById('quick-mod-hvac')?.value || 0) || 0;
       const weatherPct = parseFloat(document.getElementById('quick-mod-weather')?.value || 0) || 0;
       const idleMins = Math.max(0, parseFloat(document.getElementById('quick-mod-idle-mins')?.value || 0) || 0);
+      const acTempRaw = document.getElementById('quick-mod-ac-temp')?.value || 'off';
+      const acFanVal = Math.max(1, Math.min(5, Math.round(readNum('quick-mod-ac-fan', 2))));
+      const driveModeVal = document.getElementById('quick-mod-drive-mode')?.value || 'Eco';
+      const regenModeVal = document.getElementById('quick-mod-regen-mode')?.value || 'Normal';
+      const elevPreVal = document.getElementById('quick-elev-preset')?.value || '0';
+      const isCityMode = elevPreVal.startsWith('tn:city_') || basePacingWh >= 175;
+      const estCruiseSpeed = isCityMode ? 28.0 : (driveModeVal === 'Eco+' ? 72.0 : 78.0);
+      const dmMod = getQuickDriveRegenModifiers(driveModeVal, regenModeVal, isCityMode);
 
-      const modMultiplier = 1 + ((loadPct + hvacPct + weatherPct) / 100.0);
-      const pacingWh = Math.round(basePacingWh * modMultiplier);
-      const idleKwh = (idleMins / 60.0) * 1.25;
+      let acKw = 0;
+      let acAddedWh = 0;
+      let acActiveTag = '';
+      let pacingWh = basePacingWh;
+
+      if (acTempRaw !== 'off' && typeof calcHvacComboMetrics === 'function') {
+        const acTempNum = Math.max(20, Math.min(24, parseInt(acTempRaw, 10) || 24));
+        const ambientC = hvacPct >= 14 ? 39 : (hvacPct >= 6 ? 33 : 27);
+        const hvacRes = calcHvacComboMetrics(acTempNum, acFanVal, isCityMode, ambientC, true, effectivePack, basePacingWh, estCruiseSpeed);
+        acKw = hvacRes.totalKw;
+        acAddedWh = hvacRes.addedWhkm;
+        // Outside heat already factored into compressor ambientC — do NOT double-count hvacPct!
+        pacingWh = Math.max(55, Math.round(basePacingWh * (1 + ((loadPct + weatherPct + dmMod.totalPct) / 100.0)) + acAddedWh));
+        acActiveTag = ` | AC ${acTempNum}°C F${acFanVal}: +${Math.round(acAddedWh)} Wh/km (${acKw.toFixed(2)} kW)`;
+      } else {
+        const modMultiplier = 1 + ((loadPct + hvacPct + weatherPct + dmMod.totalPct) / 100.0);
+        pacingWh = Math.max(55, Math.round(basePacingWh * modMultiplier));
+      }
+
+      const idleDrawKw = acKw > 0 ? Math.max(0.45, acKw) : 1.25;
+      const idleKwh = (idleMins / 60.0) * idleDrawKw;
       const idleSocPct = (idleKwh / effectivePack) * 100.0;
+
+      const acFanEl = document.getElementById('quick-mod-ac-fan');
+      if (acFanEl) acFanEl.style.opacity = acTempRaw === 'off' ? '0.65' : '1';
+
+      const modeRegenTag = (dmMod.driveMode !== 'Eco' || dmMod.regenMode !== 'Normal')
+        ? ` | ${dmMod.driveMode} / ${dmMod.regenMode} Regen (${dmMod.totalPct >= 0 ? '+' : ''}${dmMod.totalPct}%)`
+        : '';
 
       const modSummaryPill = document.getElementById('quick-mod-summary-pill');
       if (modSummaryPill) {
         const effKmKwhMod = pacingWh > 0 ? (1000.0 / pacingWh).toFixed(2) : '0.00';
-        const idleTxt = idleMins > 0 ? ` | Idle AC: -${idleKwh.toFixed(1)} kWh (-${idleSocPct.toFixed(1)}%)` : '';
-        modSummaryPill.innerText = `Effective: ${pacingWh} Wh/km (${effKmKwhMod} km/kWh)${idleTxt}`;
+        const idleTxt = idleMins > 0 ? ` | Idle: -${idleKwh.toFixed(1)} kWh (-${idleSocPct.toFixed(1)}%)` : '';
+        modSummaryPill.innerText = `Effective: ${pacingWh} Wh/km (${effKmKwhMod} km/kWh)${modeRegenTag}${acActiveTag}${idleTxt}`;
       }
 
       const arrivalOdo = currOdo + targetDist;
@@ -7962,7 +8400,7 @@
       if (elevM > 0) {
         elevKwh = (elevM / 1000.0) * 5.5;
       } else if (elevM < 0) {
-        elevKwh = (elevM / 1000.0) * 3.5;
+        elevKwh = (elevM / 1000.0) * dmMod.descentRegenRate;
       }
 
       const rollingKwh = (targetDist * pacingWh) / 1000.0;
@@ -8011,7 +8449,8 @@
       // Calculate maximum safe speed / Wh/km to still arrive with >= 15% buffer
       let maxSafeWh = targetDist > 0 ? ((((startSoc - 15) / 100.0) * effectivePack - elevKwh - idleKwh) * 1000.0) / targetDist : 200;
       let maxSpeedText = "";
-      if (maxSafeWh >= 165) maxSpeedText = "Safe up to 110+ km/h cruise";
+      if (driveModeVal === 'Eco+' && maxSafeWh >= 120) maxSpeedText = "Eco+ active (capped @ 80 km/h max)";
+      else if (maxSafeWh >= 165) maxSpeedText = "Safe up to 110+ km/h cruise";
       else if (maxSafeWh >= 152) maxSpeedText = "Safe up to 100 km/h expressway";
       else if (maxSafeWh >= 132) maxSpeedText = "Safe up to 90 km/h cruise";
       else if (maxSafeWh >= 125) maxSpeedText = "Hold steady at 85 km/h sweet spot";
@@ -8095,10 +8534,11 @@
       const tbody = document.getElementById('radar-matrix-tbody');
       if (tbody) {
         tbody.innerHTML = waypoints.map(w => {
-          const soc75 = calcArrival(w.dist, 115);
-          const soc85 = calcArrival(w.dist, 125);
-          const soc90 = calcArrival(w.dist, 132);
-          const soc100 = calcArrival(w.dist, 152);
+          const acWhAt = (spd) => acKw > 0 ? ((acKw * 1000.0) / spd) : 0;
+          const soc75 = calcArrival(w.dist, 115 + acWhAt(75));
+          const soc85 = calcArrival(w.dist, 125 + acWhAt(85));
+          const soc90 = calcArrival(w.dist, 132 + acWhAt(90));
+          const soc100 = calcArrival(w.dist, 152 + acWhAt(100));
 
           let verdict = "";
           if (soc100 >= 15) {
@@ -8132,9 +8572,9 @@
       }
 
       // Dynamic Driver Guidance Advice Box
-      const tSoc100 = calcArrival(tDist, 152);
-      const tSoc85 = calcArrival(tDist, 125);
-      const tSoc75 = calcArrival(tDist, 115);
+      const tSoc100 = calcArrival(tDist, 152 + (acKw > 0 ? (acKw * 1000.0) / 100 : 0));
+      const tSoc85 = calcArrival(tDist, 125 + (acKw > 0 ? (acKw * 1000.0) / 85 : 0));
+      const tSoc75 = calcArrival(tDist, 115 + (acKw > 0 ? (acKw * 1000.0) / 75 : 0));
       const guidanceBox = document.getElementById('radar-guidance-box');
 
       if (guidanceBox) {
@@ -8549,41 +8989,6 @@
     // ==========================================
     // MODULE 6: V2L UTILITY CALCULATOR
     // ==========================================
-    function setV2LWatts(w, label) {
-      document.getElementById('v2l-watts').value = w;
-      const chip = document.getElementById('chip-v2l');
-      const grp = chip ? chip.closest('.preset-group') : null;
-      if (grp) {
-        grp.querySelectorAll('.preset-chip').forEach(c => {
-          if (c.innerText.includes(w.toString())) c.classList.add('active');
-          else c.classList.remove('active');
-        });
-      }
-      auditV2L();
-      triggerUniversalAutoSave();
-    }
-
-    function auditV2L() {
-      const watts = parseFloat(document.getElementById('v2l-watts').value) || 1200;
-      const startSoc = parseFloat(document.getElementById('v2l-soc-in').value) || 80;
-      const cutoff = parseFloat(document.getElementById('v2l-cutoff').value) || 20;
-
-      const effectivePack = getEffectivePack();
-      const deltaSoc = Math.max(0, startSoc - cutoff);
-      const availKwh = (deltaSoc / 100.0) * effectivePack;
-
-      const kwLoad = watts / 1000.0;
-      const runtimeHours = kwLoad > 0 ? (availKwh / kwLoad) : 0;
-      const amps = (watts / 220.0).toFixed(1);
-      const kmEquiv = Math.round((availKwh * 1000.0) / 147.0);
-
-      document.getElementById('v2l-avail-energy').innerText = `${availKwh.toFixed(2)} kWh`;
-      document.getElementById('v2l-soc-span').innerText = `${startSoc}% → ${cutoff}% (${deltaSoc}% pack)`;
-      document.getElementById('v2l-runtime-val').innerText = formatHoursMins(runtimeHours);
-      document.getElementById('v2l-amps-val').innerText = `${amps} Amps (${((watts / 3000.0) * 100).toFixed(0)}% of 3 kVA)`;
-      document.getElementById('v2l-km-equiv').innerText = `${kmEquiv} km`;
-    }
-
     // ==========================================
     // MODULE 8: FASTAG CORRIDOR TOLL AUDIT
     // ==========================================
@@ -8701,7 +9106,7 @@
         renderLegsUI();
         calculateTrip();
         triggerUniversalAutoSave();
-        alert(isPassActive 
+        showStatusToast(isPassActive 
           ? "✅ NHAI Annual Pass Active: Highway trip toll deductions set to ₹0.00!" 
           : "Standard plaza toll fees restored.");
       }
@@ -8713,7 +9118,7 @@
       const eligible = plazas.filter(p => /^NH|^NE/i.test(String(p.highway || '')));
       const count = eligible.length;
       if (count === 0) {
-        return alert("ℹ️ This corridor has only State Highway (SH) toll plazas, which are paid via regular FASTag balance and do NOT deduct from your NHAI 200-Trip Annual Pass.");
+        return showStatusToast("ℹ️ This corridor has only State Highway (SH) toll plazas, which are paid via regular FASTag balance and do NOT deduct from your NHAI 200-Trip Annual Pass.");
       }
 
       const usedInput = document.getElementById('pass-crossings-used');
@@ -8722,23 +9127,209 @@
         usedInput.value = Math.min(200, cur + count);
         auditAnnualPass();
         triggerUniversalAutoSave();
-        alert(`✅ Logged ${count} NH/NE corridor crossings. Total used: ${Math.min(200, cur + count)} / 200.`);
+        showStatusToast(`✅ Logged ${count} NH/NE corridor crossings. Total used: ${Math.min(200, cur + count)} / 200.`);
       }
     }
 
     // ==========================================
     // V32 ELEVATION, GOOGLE MAPS & BACKUP ENGINES
     // ==========================================
+    function renderQuickElevPresetDropdown() {
+      const sel = document.getElementById('quick-elev-preset');
+      if (!sel || typeof TRIP_NATURE_PROFILES === 'undefined') return;
+      const prevVal = sel.value || '0';
+
+      const standardHtml = `
+        <optgroup label="⛰️ Standard Elevation &amp; Ghat Presets">
+          <option value="0">Plain / Flat Highway (+0 m | 0 kWh)</option>
+          <option value="510">Coimbatore &rarr; Bengaluru (+510 m Rolling | +2.8 kWh)</option>
+          <option value="1440">Mettupalayam &rarr; Coonoor (+1,440 m Ghat | +7.9 kWh)</option>
+          <option value="1830">Mettupalayam &rarr; Ooty (+1,830 m Ghat Climb | +10.1 kWh)</option>
+          <option value="780">Pollachi &rarr; Valparai (+780 m 40 Hairpins | +4.3 kWh)</option>
+          <option value="1720">Batlagundu &rarr; Kodaikanal (+1,720 m Ghat | +9.5 kWh)</option>
+          <option value="-1830">Ooty &rarr; Mettupalayam (-1,830 m Descent Regen | -6.4 kWh)</option>
+          <option value="-510">Bengaluru &rarr; Coimbatore (-510 m Rolling Descent | -1.8 kWh)</option>
+          <option value="custom">Custom Elevation Difference (m)...</option>
+        </optgroup>
+      `;
+
+      const groups = [];
+      const groupMap = {};
+      TRIP_NATURE_PROFILES.forEach(p => {
+        if (!groupMap[p.group]) {
+          groupMap[p.group] = [];
+          groups.push(p.group);
+        }
+        groupMap[p.group].push(p);
+      });
+
+      const tnHtml = groups.map(g => {
+        const opts = groupMap[g].map(rawP => {
+          const p = typeof getCalibratedTripProfile === 'function' ? getCalibratedTripProfile(rawP) : rawP;
+          const elevTag = p.elevDelta === 0 ? '±0m' : `${p.elevDelta > 0 ? '+' : ''}${p.elevDelta}m`;
+          const calMark = p._calApplied ? '★' : '';
+          return `<option value="tn:${escHtml(p.id)}">${escHtml(p.name)} (${p.dist} km | ${elevTag} | ~${p.baseWhkm}${calMark} Wh)</option>`;
+        }).join('');
+        return `<optgroup label="${escHtml(g)}">${opts}</optgroup>`;
+      }).join('');
+
+      sel.innerHTML = standardHtml + tnHtml;
+      if (Array.from(sel.options).some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      } else {
+        sel.value = '0';
+      }
+      updateQuickElevProfileBar(sel.value);
+    }
+
+    function updateQuickElevProfileBar(val) {
+      const bar = document.getElementById('quick-elev-profile-bar');
+      const txt = document.getElementById('quick-elev-profile-text');
+      if (!bar || !txt) return;
+      if (val && String(val).startsWith('tn:') && typeof TRIP_NATURE_PROFILES !== 'undefined') {
+        const pid = String(val).slice(3);
+        const rawP = TRIP_NATURE_PROFILES.find(x => x.id === pid);
+        const p = rawP && typeof getCalibratedTripProfile === 'function' ? getCalibratedTripProfile(rawP) : rawP;
+        if (p) {
+          const eKwh = p.elevDelta > 0 ? (p.elevDelta / 1000.0) * 5.5 : (p.elevDelta < 0 ? (p.elevDelta / 1000.0) * 3.5 : 0);
+          const totKwh = (p.dist * p.baseWhkm) / 1000.0;
+          const rollWh = p.dist > 0 ? Math.max(95, Math.min(200, Math.round(((totKwh - eKwh) * 1000.0) / p.dist))) : p.baseWhkm;
+          const deltaStr = p.elevDelta === 0 ? '±0 m (Flat/Loop)' : `${p.elevDelta > 0 ? '+' : ''}${p.elevDelta} m`;
+          txt.innerHTML = `<strong style="color:var(--wallet);">🧭 ${escHtml(p.name)}</strong> • ${p.dist} km • ${p.startElev}m &rarr; ${p.endElev}m (${deltaStr}) • Calibrated Rolling ~${rollWh} Wh/km (Eff. ${p.baseWhkm} Wh/km)`;
+          bar.style.display = 'flex';
+          return;
+        }
+      }
+      bar.style.display = 'none';
+    }
+
+    function applyQuickElevProfileDistPace() {
+      const val = document.getElementById('quick-elev-preset')?.value || '';
+      if (!val.startsWith('tn:') || typeof TRIP_NATURE_PROFILES === 'undefined') return;
+      const rawP = TRIP_NATURE_PROFILES.find(x => x.id === val.slice(3));
+      const p = rawP && typeof getCalibratedTripProfile === 'function' ? getCalibratedTripProfile(rawP) : rawP;
+      if (!p) return;
+
+      const currOdo = Math.max(0, readNum('quick-curr-odo', 8058));
+      const isCityProf = p.category === 'city';
+      const dmInfo = getQuickDriveRegenModifiers(p.driveMode || 'Eco', p.regenMode || 'Normal', isCityProf);
+      const eKwh = p.elevDelta > 0 ? (p.elevDelta / 1000.0) * 5.5 : (p.elevDelta < 0 ? (p.elevDelta / 1000.0) * dmInfo.descentRegenRate : 0);
+      const totKwh = (p.dist * p.baseWhkm) / 1000.0;
+      const rawRollWh = p.dist > 0 ? (((totKwh - eKwh) * 1000.0) / p.dist) : p.baseWhkm;
+      const modeMult = Math.max(0.75, 1 + (dmInfo.totalPct / 100.0));
+      const rollWh = Math.max(85, Math.min(220, Math.round(rawRollWh / modeMult)));
+
+      const distEl = document.getElementById('quick-target-dist');
+      const destEl = document.getElementById('quick-dest-odo');
+      const whEl = document.getElementById('quick-pacing-whkm');
+      const whLbl = document.getElementById('quick-pacing-lbl');
+      const elevEl = document.getElementById('quick-elev-m');
+      const qDrvEl = document.getElementById('quick-mod-drive-mode');
+      const qRegEl = document.getElementById('quick-mod-regen-mode');
+      if (distEl) distEl.value = p.dist;
+      if (destEl) destEl.value = currOdo + p.dist;
+      if (whEl) whEl.value = rollWh;
+      if (elevEl) elevEl.value = p.elevDelta;
+      if (qDrvEl) qDrvEl.value = dmInfo.driveMode;
+      if (qRegEl) qRegEl.value = dmInfo.regenMode;
+      if (whLbl) whLbl.innerText = `${p.name} — ${dmInfo.driveMode} + ${dmInfo.regenMode} Regen (Target ${p.baseWhkm} Wh/km)`;
+
+      runContingencyRadar();
+      triggerUniversalAutoSave();
+    }
+
+    function onQuickElevManualInput() {
+      const elevM = readNum('quick-elev-m', 0);
+      const pre = document.getElementById('quick-elev-preset');
+      const lbl = document.getElementById('quick-elev-lbl');
+      if (pre && pre.value !== 'custom') {
+        pre.value = elevM === 0 ? '0' : 'custom';
+      }
+      if (lbl) {
+        const dRateNow = getQuickDriveRegenModifiers('Eco', document.getElementById('quick-mod-regen-mode')?.value || 'Normal', false).descentRegenRate;
+        const eKwh = elevM > 0 ? (elevM / 1000.0) * 5.5 : (elevM < 0 ? (elevM / 1000.0) * dRateNow : 0);
+        lbl.innerText = elevM === 0 ? 'Flat Plain / Highway (+0 m)' : `Custom: ${elevM > 0 ? '+' : ''}${elevM} m (${eKwh > 0 ? '+' : ''}${eKwh.toFixed(1)} kWh)`;
+      }
+      updateQuickElevProfileBar(pre ? pre.value : 'custom');
+      runContingencyRadar();
+    }
+
+    function getQuickDriveRegenModifiers(driveMode, regenMode, isCityMode) {
+      const dm = driveMode || 'Eco';
+      const rm = regenMode || 'Normal';
+      const drivePctMap = { 'Eco+': -6, 'Eco': 0, 'Normal': 4, 'Sport': 12 };
+      const drivePct = drivePctMap[dm] !== undefined ? drivePctMap[dm] : 0;
+
+      // Regen impact: Heavy recovers most in city stop-go & downhill ghats; Light coasts cleanly on flat open highways
+      let regenPct = 0;
+      if (isCityMode) {
+        regenPct = rm === 'Heavy' ? -6 : (rm === 'Light' ? 5 : 0);
+      } else {
+        regenPct = rm === 'Light' ? -2 : (rm === 'Heavy' ? 2 : 0);
+      }
+
+      // Downhill descent energy recovery (kWh per 1,000m elevation drop)
+      const descentRegenRate = rm === 'Heavy' ? 4.2 : (rm === 'Light' ? 2.6 : 3.5);
+      return { driveMode: dm, regenMode: rm, drivePct, regenPct, totalPct: drivePct + regenPct, descentRegenRate };
+    }
+
+    function onQuickDriveRegenChange() {
+      const elevM = readNum('quick-elev-m', 0);
+      const preVal = document.getElementById('quick-elev-preset')?.value || '0';
+      if (elevM < 0) {
+        const rm = document.getElementById('quick-mod-regen-mode')?.value || 'Normal';
+        const dRate = getQuickDriveRegenModifiers('Eco', rm, false).descentRegenRate;
+        const eKwh = (elevM / 1000.0) * dRate;
+        const lbl = document.getElementById('quick-elev-lbl');
+        if (lbl) {
+          if (preVal.startsWith('tn:') && typeof TRIP_NATURE_PROFILES !== 'undefined') {
+            const p = TRIP_NATURE_PROFILES.find(x => x.id === preVal.slice(3));
+            if (p) lbl.innerText = `${p.name}: ${elevM} m (${eKwh.toFixed(1)} kWh • ${rm} Regen)`;
+          } else {
+            lbl.innerText = `${elevM} m (${eKwh.toFixed(1)} kWh • ${rm} Regen)`;
+          }
+        }
+      }
+      runContingencyRadar();
+      triggerUniversalAutoSave();
+    }
+
+    function onQuickAcFanChange() {
+      const tempSel = document.getElementById('quick-mod-ac-temp');
+      if (tempSel && tempSel.value === 'off') {
+        tempSel.value = '24';
+      }
+      runContingencyRadar();
+      triggerUniversalAutoSave();
+    }
+
     function setQuickElevPreset(val) {
       const elevInput = document.getElementById('quick-elev-m');
       const lbl = document.getElementById('quick-elev-lbl');
-      if (val !== 'custom') {
-        elevInput.value = val;
-        const num = parseInt(val);
-        lbl.innerText = num === 0 ? "Flat Plain / Highway (+0 m)" : `${num > 0 ? '+' : ''}${num} m (${num > 0 ? '+' : ''}${(num * 0.0055).toFixed(1)} kWh)`;
+      if (val && String(val).startsWith('tn:') && typeof TRIP_NATURE_PROFILES !== 'undefined') {
+        const rawP = TRIP_NATURE_PROFILES.find(x => x.id === String(val).slice(3));
+        const p = rawP && typeof getCalibratedTripProfile === 'function' ? getCalibratedTripProfile(rawP) : rawP;
+        if (p) {
+          const num = Number(p.elevDelta) || 0;
+          const dRateP = getQuickDriveRegenModifiers('Eco', document.getElementById('quick-mod-regen-mode')?.value || 'Normal', false).descentRegenRate;
+          const eKwh = num > 0 ? (num / 1000.0) * 5.5 : (num < 0 ? (num / 1000.0) * dRateP : 0);
+          if (elevInput) elevInput.value = num;
+          if (lbl) {
+            lbl.innerText = num === 0
+              ? `${p.name}: ${p.startElev}m → ${p.endElev}m (±0 m)`
+              : `${p.name}: ${num > 0 ? '+' : ''}${num} m (${eKwh > 0 ? '+' : ''}${eKwh.toFixed(1)} kWh)`;
+          }
+        }
+      } else if (val !== 'custom') {
+        const num = parseInt(val, 10) || 0;
+        const dRateS = getQuickDriveRegenModifiers('Eco', document.getElementById('quick-mod-regen-mode')?.value || 'Normal', false).descentRegenRate;
+        const eKwh = num > 0 ? (num / 1000.0) * 5.5 : (num < 0 ? (num / 1000.0) * dRateS : 0);
+        if (elevInput) elevInput.value = num;
+        if (lbl) lbl.innerText = num === 0 ? "Flat Plain / Highway (+0 m)" : `${num > 0 ? '+' : ''}${num} m (${eKwh > 0 ? '+' : ''}${eKwh.toFixed(1)} kWh)`;
       } else {
-        lbl.innerText = "Custom Elevation Input";
+        if (lbl) lbl.innerText = "Custom Elevation Input";
       }
+      updateQuickElevProfileBar(val);
       runContingencyRadar();
       triggerUniversalAutoSave();
     }
@@ -8795,7 +9386,7 @@
     function captureAllDomFieldInputs() {
       const state = {};
       document.querySelectorAll('input, select, textarea').forEach(el => {
-        if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat') {
+        if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat' || el.id === 'home-pre-slab-display' || el.id === 'ins-next-idv-est' || el.id.startsWith('inq-')) {
           return;
         }
         state[el.id] = el.type === 'checkbox' ? el.checked : el.value;
@@ -8831,7 +9422,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v71",
+        version: "v81",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: getCurrentHighestOdo(),
@@ -8845,11 +9436,13 @@
         corridorCalibration: typeof loadCorridorCalibration === 'function' ? loadCorridorCalibration() : null,
         ebCycles: typeof getEbCycles === 'function' ? getEbCycles() : [],
         cardCheatSheet: typeof getCardCheatSheet === 'function' ? getCardCheatSheet() : [],
+        insuranceQuotes: typeof getInsuranceQuotes === 'function' ? getInsuranceQuotes() : [],
         activeLegs: legsData,
         allFieldInputs: captureAllDomFieldInputs(),
         watchdogState: typeof watchdogState !== 'undefined' ? watchdogState : null,
         collapsedCards: typeof getCollapsedCardsMap === 'function' ? getCollapsedCardsMap() : {},
         uiTheme: safeStorageGet(THEME_STORAGE_KEY) || 'dark',
+        lastBackupTs: safeStorageGet(LAST_BACKUP_TS_KEY) || null,
         tripHistory: safeJsonParse(safeStorageGet('ev_dynamic_trips'), []),
         annualPass: {
           crossingsUsed: Math.max(0, Math.min(200, Math.round(readNum('pass-crossings-used', 73)))),
@@ -8868,7 +9461,7 @@
     function exportFullJSONBackup() {
       const payload = generateBackupPayload();
       const jsonStr = JSON.stringify(payload, null, 2);
-      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v71_full_backup_${getLocalIsoDate()}.json`);
+      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v81_full_backup_${getLocalIsoDate()}.json`);
       if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
     }
 
@@ -8884,7 +9477,7 @@
 
     function applyRestoredPayload(data) {
       if (!data || (!data.lifetimeTrips && !data.maintenanceLogs && !data.allFieldInputs)) {
-        return alert("❌ Invalid backup file: Missing required EV datasets.");
+        return showStatusToast("❌ Invalid backup file: Missing required EV datasets.");
       }
 
       if (Array.isArray(data.lifetimeTrips)) saveLifetimeTrips(data.lifetimeTrips);
@@ -8897,6 +9490,7 @@
       if (data.corridorCalibration && typeof saveCorridorCalibration === 'function') saveCorridorCalibration(data.corridorCalibration);
       if (Array.isArray(data.ebCycles) && typeof saveEbCycles === 'function') saveEbCycles(data.ebCycles);
       if (Array.isArray(data.cardCheatSheet) && typeof saveCardCheatSheet === 'function') saveCardCheatSheet(data.cardCheatSheet);
+      if (Array.isArray(data.insuranceQuotes) && typeof saveInsuranceQuotes === 'function') saveInsuranceQuotes(data.insuranceQuotes);
       if (Array.isArray(data.activeLegs) && data.activeLegs.length > 0) {
         legsData = data.activeLegs;
         safeStorageSet(LEGS_STORAGE_KEY, JSON.stringify(legsData));
@@ -8925,6 +9519,10 @@
       if (data.uiTheme === 'light' || data.uiTheme === 'dark') {
         safeStorageSet(THEME_STORAGE_KEY, data.uiTheme);
         applyThemeMode(data.uiTheme);
+      }
+      if (data.lastBackupTs && Number.isFinite(Number(data.lastBackupTs))) {
+        const curTs = Number(safeStorageGet(LAST_BACKUP_TS_KEY) || 0);
+        if (Number(data.lastBackupTs) > curTs) safeStorageSet(LAST_BACKUP_TS_KEY, String(data.lastBackupTs));
       }
 
       if (data.annualPass) {
@@ -8969,6 +9567,8 @@
       if (typeof renderCardCheatSheet === 'function') renderCardCheatSheet();
       if (typeof calcFinishByDeparture === 'function') calcFinishByDeparture();
       if (typeof runChargerUpgradeRoi === 'function') runChargerUpgradeRoi();
+      if (typeof renderInsuranceQuotes === 'function') renderInsuranceQuotes();
+      if (typeof applyOptionalRouteToolsVisibility === 'function') applyOptionalRouteToolsVisibility(false);
       renderMaintenanceTab();
       renderSohLogs();
       auditWallets();
@@ -8991,14 +9591,13 @@
       audit12vParasitic();
       auditBmsEqualization();
       auditThermalSoak();
-      auditV2L();
       previewAcSessionCost();
       runStoragePlanner();
       auditBackupStats();
       renderActionRadar();
       triggerUniversalAutoSave();
 
-      alert(`✅ Full-State Backup Restored! Loaded ${data.lifetimeTrips ? data.lifetimeTrips.length : 0} trips, ${data.dcSessions ? data.dcSessions.length : 0} DC logs, ${data.acSessions ? data.acSessions.length : 0} AC logs, ${data.maintenanceLogs ? data.maintenanceLogs.length : 0} maint records, and all saved settings.`);
+      showStatusToast(`✅ Full-State Backup Restored! Loaded ${data.lifetimeTrips ? data.lifetimeTrips.length : 0} trips, ${data.dcSessions ? data.dcSessions.length : 0} DC logs, ${data.acSessions ? data.acSessions.length : 0} AC logs, ${data.maintenanceLogs ? data.maintenanceLogs.length : 0} maint records, and all saved settings.`);
     }
 
     function handleBackupFileUpload(e) {
@@ -9010,7 +9609,7 @@
           const parsed = JSON.parse(evt.target.result);
           applyRestoredPayload(parsed);
         } catch(err) {
-          alert("❌ Failed to parse JSON file: " + err.message);
+          showStatusToast("❌ Failed to parse JSON file: " + err.message);
         }
       };
       reader.readAsText(file);
@@ -9018,12 +9617,12 @@
 
     function restoreFromPastedJSON() {
       const text = document.getElementById('backup-paste-area').value.trim();
-      if (!text) return alert("Please paste backup JSON data into the text area first.");
+      if (!text) return showStatusToast("Please paste backup JSON data into the text area first.");
       try {
         const parsed = JSON.parse(text);
         applyRestoredPayload(parsed);
       } catch(err) {
-        alert("❌ Invalid JSON string: " + err.message);
+        showStatusToast("❌ Invalid JSON string: " + err.message);
       }
     }
 
@@ -9034,6 +9633,23 @@
     const LEGS_STORAGE_KEY = 'ev_active_legs_v41';
     let autosaveDebounceTimer = null;
 
+    function performUniversalAutoSaveNow() {
+      clearTimeout(autosaveDebounceTimer);
+      const state = captureAllDomFieldInputs();
+      safeStorageSet(AUTOSAVE_STORAGE_KEY, JSON.stringify(state));
+      safeStorageSet(LEGS_STORAGE_KEY, JSON.stringify(legsData));
+      if (typeof mirrorFullStateToIndexedDB === 'function') {
+        mirrorFullStateToIndexedDB();
+      }
+      const pill = document.getElementById('autosave-status-pill');
+      if (pill) {
+        pill.innerText = "● Auto-Saved";
+        pill.style.color = "var(--success)";
+        pill.style.borderColor = "rgba(34,197,94,0.3)";
+      }
+      if (typeof renderActionRadar === 'function') safeRun(renderActionRadar);
+    }
+
     function triggerUniversalAutoSave() {
       const pill = document.getElementById('autosave-status-pill');
       if (pill) {
@@ -9041,34 +9657,8 @@
         pill.style.color = "var(--solar)";
         pill.style.borderColor = "var(--solar)";
       }
-
       clearTimeout(autosaveDebounceTimer);
-      autosaveDebounceTimer = setTimeout(() => {
-        const state = {};
-        const elements = document.querySelectorAll('input, select, textarea');
-
-        elements.forEach(el => {
-          if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat') {
-            return;
-          }
-
-          if (el.type === 'checkbox') {
-            state[el.id] = el.checked;
-          } else {
-            state[el.id] = el.value;
-          }
-        });
-
-        safeStorageSet(AUTOSAVE_STORAGE_KEY, JSON.stringify(state));
-        safeStorageSet(LEGS_STORAGE_KEY, JSON.stringify(legsData));
-
-        if (pill) {
-          pill.innerText = "● Auto-Saved";
-          pill.style.color = "var(--success)";
-          pill.style.borderColor = "rgba(34,197,94,0.3)";
-        }
-        if (typeof renderActionRadar === 'function') safeRun(renderActionRadar);
-      }, 300);
+      autosaveDebounceTimer = setTimeout(performUniversalAutoSaveNow, 260);
     }
 
     function hydrateAutoSavedState() {
@@ -9138,6 +9728,9 @@
         if (typeof gpsWatchId !== 'undefined' && gpsWatchId !== null && typeof toggleLiveGpsTelemetry === 'function') {
           toggleLiveGpsTelemetry();
         }
+        if (typeof releaseWakeLockIfOwner === 'function') {
+          releaseWakeLockIfOwner('hud');
+        }
       }
     }
 
@@ -9199,11 +9792,26 @@
       const homeAcRateTxt = document.getElementById('tot-home-ac-rate')?.innerText || '--';
       const dcOnlyRateTxt = document.getElementById('tot-dc-only-rate')?.innerText || '--';
       const combEnergyTxt = document.getElementById('tot-combined-energy-rate')?.innerText || energyRate;
+      const hudDriveMode = document.getElementById('quick-mod-drive-mode')?.value || 'Eco';
+      const hudRegenMode = document.getElementById('quick-mod-regen-mode')?.value || 'Normal';
+      const hudAcTemp = document.getElementById('quick-mod-ac-temp')?.value || 'off';
+      const hudAcFan = document.getElementById('quick-mod-ac-fan')?.value || '2';
+      const hudAcLabel = hudAcTemp === 'off' ? 'AC Off / Base' : `${hudAcTemp}°C • Fan ${hudAcFan}`;
+      const hudElevM = readNum('quick-elev-m', 0);
+      const hudStateTolls = Math.max(0, readNum('active-route-state-tolls', 0));
+      const hudQuickArr = document.getElementById('quick-res-arrival-soc')?.innerText || '--%';
+      const hudQuickDist = readNum('quick-target-dist', 0);
 
       html += `
           </tbody>
         </table>
-        <div style="margin-top:0.75rem; background:#060a12; padding:0.6rem 0.7rem; border-radius:0.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.45rem; font-size:0.78rem; border:1px solid #1a2538;">
+        <div style="margin-top:0.75rem; background:#060a12; padding:0.55rem 0.7rem; border-radius:0.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; font-size:0.74rem; border:1px solid rgba(56,189,248,0.3);">
+          <span>🎛️ Mode: <strong style="color:var(--wallet);">${escHtml(hudDriveMode)} / ${escHtml(hudRegenMode)} Regen</strong></span>
+          <span>❄️ HVAC: <strong style="color:var(--primary);">${escHtml(hudAcLabel)}</strong></span>
+          <span>⛰️ Elev Δ: <strong style="color:var(--solar);">${hudElevM >= 0 ? '+' : ''}${hudElevM} m</strong></span>
+          <span>🎯 En-Route (${hudQuickDist} km): <strong style="color:var(--success);">${escHtml(hudQuickArr)}</strong></span>
+        </div>
+        <div style="margin-top:0.5rem; background:#060a12; padding:0.6rem 0.7rem; border-radius:0.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.45rem; font-size:0.78rem; border:1px solid #1a2538;">
           <span>🏠 Home AC: <strong style="color:var(--success);">${homeAcRateTxt}</strong></span>
           <span>⚡ DC Charges: <strong style="color:var(--primary);">${dcOnlyRateTxt}</strong></span>
           <span>🔌 Combined Trip: <strong style="color:var(--solar);">${combEnergyTxt}</strong></span>
@@ -9211,7 +9819,7 @@
         <div style="margin-top:0.5rem; background:#060a12; padding:0.6rem 0.7rem; border-radius:0.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; font-size:0.8rem;">
           <span>All-Inc Spend: <strong style="color:var(--primary);">${totalCost}</strong></span>
           <span>All-Inc Running: <strong style="color:var(--primary);">${allIncRate}</strong></span>
-          <span>Total Fastag Tolls: <strong style="color:var(--solar);">${tollsPaid}</strong></span>
+          <span>Total Tolls: <strong style="color:var(--solar);">${tollsPaid}${hudStateTolls > 0 ? ' (incl. ₹' + hudStateTolls + ' State)' : ''}</strong></span>
         </div>
       `;
 
@@ -9555,7 +10163,7 @@
       renderLifetimeTripsLedger();
       runTcoAudit();
       auditBackupStats();
-      alert("Ledger restored to verified 3,492 km executive telemetry baseline.");
+      showStatusToast("Ledger restored to verified 3,492 km executive telemetry baseline.");
     }
 
     function autoCalcTripFormDist() {
@@ -9582,7 +10190,7 @@
       const driverCostVal = parseFloat(document.getElementById('trip-input-driver-cost').value) || 0;
       const tollCostVal = parseFloat(document.getElementById('trip-input-toll-cost').value) || 0;
 
-      if (distVal <= 0) return alert("Trip distance must be greater than 0 km.");
+      if (distVal <= 0) return showStatusToast("Trip distance must be greater than 0 km.");
 
       // Split assumption if not logged leg-by-leg:
       // If trip <= 220 km, assume 100% Home AC. Otherwise assume ~50% Home AC / 50% DC.
@@ -9641,7 +10249,7 @@
       renderLifetimeTripsLedger();
       runTcoAudit();
       auditBackupStats();
-      alert(`✅ Trip "${nameVal}" (${distVal} km) added to Lifetime Ledger with Home AC & DC split!`);
+      showStatusToast(`✅ Trip "${nameVal}" (${distVal} km) added to Lifetime Ledger with Home AC & DC split!`);
     }
 
     function saveActiveRouteToLifetimeLedger() {
@@ -9652,7 +10260,7 @@
       const rec = lastTripReconciliation;
       const whkmVal = rec ? rec.overallWhkm : (parseFloat(document.getElementById('tot-whkm').innerText) || 136);
 
-      let tollCost = 0;
+      let tollCost = Math.max(0, readNum('active-route-state-tolls', 0));
       legsData.forEach(leg => { tollCost += (leg.tollFee || 0); });
 
       const acEff = parseFloat(document.getElementById('cfg-ac-eff').value) || 0.88;
@@ -9715,18 +10323,22 @@
       runTcoAudit();
       auditBackupStats();
 
-      alert(`✅ Highway Route (${dist} km) logged! Home AC: ₹${rec ? rec.homeCostPerKm.toFixed(2) : '0.00'}/km | DC: ₹${rec ? rec.dcCostPerKm.toFixed(2) : '0.00'}/km | Combined: ₹${rec ? rec.combinedRoundTripCostPerKm.toFixed(2) : '0.00'}/km.`);
+      showStatusToast(`✅ Highway Route (${dist} km) logged! Home AC: ₹${rec ? rec.homeCostPerKm.toFixed(2) : '0.00'}/km | DC: ₹${rec ? rec.dcCostPerKm.toFixed(2) : '0.00'}/km | Combined: ₹${rec ? rec.combinedRoundTripCostPerKm.toFixed(2) : '0.00'}/km.`);
     }
 
     function deleteLifetimeTrip(id) {
       if (!confirm("Are you sure you want to delete this trip from the lifetime ledger?")) return;
-      let trips = getLifetimeTrips();
-      trips = trips.filter(t => String(t.id) !== String(id));
+      const prev = getLifetimeTrips();
+      const target = prev.find(t => String(t.id) === String(id));
+      const trips = prev.filter(t => String(t.id) !== String(id));
       saveLifetimeTrips(trips);
       renderLifetimeTripsLedger();
       runTcoAudit();
       if (typeof auditBackupStats === 'function') auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (target) showUndoToast(`Deleted trip "${target.name || target.date}".`, () => {
+        saveLifetimeTrips(prev); renderLifetimeTripsLedger(); runTcoAudit(); auditBackupStats(); renderActionRadar();
+      });
     }
 
     function renderLifetimeTripsLedger() {
@@ -10010,7 +10622,7 @@
 
     function exportLifetimeTripsCSV() {
       const trips = getLifetimeTrips();
-      if (!trips.length) return alert('No trips to export.');
+      if (!trips.length) return showStatusToast('No trips to export.');
       trips.sort((a, b) => a.startOdo - b.startOdo);
 
       let csv = "Trip #,Date,Trip Purpose,Trip Route / Name,Start Odo (km),End Odo (km),Trip Distance (km),Cumulative Lifetime km,Wh/km,Real 100% Range (km),Home Km,Home Grid Units (u),Home Cost (INR),DC Km,DC Dispenser Units (kWh),DC Cost (INR),Driver Wages (INR),Fastag Tolls (INR),Total All-Inclusive Cost (INR),All-Inclusive Rate (INR/km)\n";
@@ -10038,7 +10650,7 @@
     }
 
     function exportCSV() {
-      if (!legsData || !legsData.length) return alert('No active route legs to export.');
+      if (!legsData || !legsData.length) return showStatusToast('No active route legs to export.');
       const todayIso = getLocalIsoDate();
       const effectivePack = getEffectivePack();
       let curSoc = readNum('cfg-depart-soc', 100);
@@ -10649,6 +11261,8 @@
       if (usedEl) usedEl.innerText = `${usedSoFar.toFixed(0)} u`;
       const acOpenSync = document.getElementById('ac-log-eb-open');
       if (acOpenSync && document.activeElement !== acOpenSync && openR > 0) acOpenSync.value = openR;
+      const preOpenSync = document.getElementById('home-pre-eb-open');
+      if (preOpenSync && document.activeElement !== preOpenSync && openR > 0) preOpenSync.value = openR;
       const liveSlabEl = document.getElementById('tneb-live-slab-readout');
       if (liveSlabEl && typeof deduceTnpdclSlabFromMeter === 'function') {
         const tierMode = document.getElementById('ac-log-eb-tier')?.value || 'above500';
@@ -10674,7 +11288,13 @@
         projEl.style.color = projFinal <= 500 ? 'var(--success)' : 'var(--danger)';
       }
       if (projEvEl) projEvEl.innerText = `Current + ${plannedEv}u EV = ${Math.round(usedSoFar + plannedEv)} u`;
-      if (billEl) billEl.innerText = `₹${Math.round(estBillNow).toLocaleString('en-IN')}`;
+      const isFullBillMode = (document.getElementById('tneb-full-bill-mode')?.value || 'energy') === 'full';
+      const fsaRate = Math.max(0, readNum('tneb-fsa-rate', 0));
+      // TNERC LT-IA Domestic Tariff: Bi-monthly Fixed Charge is ₹0 (Nil) & Electricity Tax is 0% (Exempt)
+      const fsaCharge = projFinal * fsaRate;
+      const totalDisplayedBill = isFullBillMode ? (estBillNow + fsaCharge) : estBillNow;
+
+      if (billEl) billEl.innerText = `₹${Math.round(totalDisplayedBill).toLocaleString('en-IN')}`;
 
       let topSlabRate = 0.00;
       if (projFinal > 1000) topSlabRate = 11.55;
@@ -10683,7 +11303,13 @@
       else if (projFinal > 500) topSlabRate = 8.40;
       else if (projFinal > 400) topSlabRate = 6.30;
       else if (projFinal > 200) topSlabRate = 4.70;
-      if (billSubEl) billSubEl.innerText = projFinal <= 200 ? '200 Free Units Tier (₹0 energy • 0% E-Tax)' : `Top slab: ₹${topSlabRate.toFixed(2)}/u (${projFinal <= 500 ? '200u' : '100u'} free • Energy charge only, 0% E-Tax)`;
+      if (billSubEl) {
+        if (isFullBillMode) {
+          billSubEl.innerText = `Energy ₹${Math.round(estBillNow)}${fsaCharge > 0 ? ' + FSA ₹' + Math.round(fsaCharge) : ''} • ₹0 Fixed (LT-IA) • 0% E-Tax`;
+        } else {
+          billSubEl.innerText = projFinal <= 200 ? '200 Free Units Tier (₹0 energy • ₹0 Fixed • 0% E-Tax)' : `Top slab: ₹${topSlabRate.toFixed(2)}/u (${projFinal <= 500 ? '200u' : '100u'} free • ₹0 Fixed • 0% E-Tax)`;
+        }
+      }
 
       if (barEl) {
         const barPct = Math.min(100, (usedSoFar / 600.0) * 100);
@@ -10868,7 +11494,9 @@
 
       const d1Yr = updateDocCountdown(document.getElementById('vault-1yr-comp-date')?.value, 'vault-1yr-comp-cd', 'vault-1yr-comp-badge');
       const d3Yr = updateDocCountdown(document.getElementById('vault-3yr-veh-date')?.value, 'vault-3yr-veh-cd', 'vault-3yr-veh-badge');
-      const minDays = Math.min(dIns, dExt, dRsa, dPass, d1Yr, d3Yr);
+      const dMot = updateDocCountdown(document.getElementById('vault-motor-date')?.value, 'vault-motor-cd', 'vault-motor-badge');
+      const dPnt = updateDocCountdown(document.getElementById('vault-paint-date')?.value, 'vault-paint-cd', 'vault-paint-badge');
+      const minDays = Math.min(dIns, dExt, dRsa, dPass, d1Yr, d3Yr, dMot, dPnt);
       const overall = document.getElementById('vault-overall-badge');
       if (overall) {
         if (minDays < 0) { overall.className = 'badge badge-danger'; overall.innerText = '🚨 Renewal Overdue!'; }
@@ -10880,13 +11508,15 @@
     function autoFillVaultFromDeliveryDate() {
       const delivStr = document.getElementById('srv-delivery-date')?.value || '2026-08-20';
       const d = parseLocalDate(delivStr);
-      if (isNaN(d.getTime())) return alert('Please set a valid Delivery Date in the Service Schedule card first.');
+      if (isNaN(d.getTime())) return showStatusToast('Please set a valid Delivery Date in the Service Schedule card first.');
       const addYrs = (n) => getLocalIsoDate(new Date(d.getFullYear() + n, d.getMonth(), d.getDate()));
       const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       setV('vault-ins-date', addYrs(1));
       setV('vault-1yr-comp-date', addYrs(1));
       setV('vault-3yr-veh-date', addYrs(3));
       setV('vault-rsa-date', addYrs(3));
+      setV('vault-motor-date', addYrs(8));
+      setV('vault-paint-date', addYrs(3));
       setV('vault-ext-warr-date', addYrs(5));
       auditDocumentVault();
       triggerUniversalAutoSave();
@@ -10988,13 +11618,13 @@
       renderLegsUI();
       calculateTrip();
       triggerUniversalAutoSave();
-      alert(`✅ Loaded route preset: ${found.name}`);
+      showStatusToast(`✅ Loaded route preset: ${found.name}`);
     }
 
     function saveCurrentRouteAsPreset() {
       const nameInput = document.getElementById('route-preset-new-name');
       const name = (nameInput?.value || '').trim();
-      if (!name) return alert('Please enter a name for this corridor preset first.');
+      if (!name) return showStatusToast('Please enter a name for this corridor preset first.');
       const presets = getRoutePresets();
       const newPreset = {
         id: 'preset_' + Date.now(),
@@ -11009,20 +11639,22 @@
       const sel = document.getElementById('route-preset-select');
       if (sel) sel.value = newPreset.id;
       auditBackupStats();
-      alert(`✅ Saved corridor preset "${name}"!`);
+      showStatusToast(`✅ Saved corridor preset "${name}"!`);
     }
 
     function deleteSelectedRoutePreset() {
       const sel = document.getElementById('route-preset-select');
       if (!sel) return;
-      let presets = getRoutePresets();
-      if (presets.length <= 1) return alert('Must retain at least one route preset.');
-      const target = presets.find(p => p.id === sel.value);
+      const prev = getRoutePresets();
+      if (prev.length <= 1) return showStatusToast('Must retain at least one route preset.');
+      const target = prev.find(p => p.id === sel.value);
       if (!target || !confirm(`Delete preset "${target.name}"?`)) return;
-      presets = presets.filter(p => p.id !== sel.value);
-      saveRoutePresets(presets);
+      saveRoutePresets(prev.filter(p => p.id !== sel.value));
       renderRoutePresetsDropdown();
       auditBackupStats();
+      showUndoToast(`Deleted route preset "${target.name}".`, () => {
+        saveRoutePresets(prev); renderRoutePresetsDropdown(); auditBackupStats();
+      });
     }
 
     // --- 2. INTERACTIVE DC FAST-CHARGING & HOME AC SESSION LOGGERS ---
@@ -11199,7 +11831,7 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
-      alert(`✅ Logged ${source === 'ehub' ? 'MG eHUB Free ' : ''}DC session (${socIn}% → ${socOut}%, ${kwh} kWh, ₹${netCost}) & synced Lifetime Split + BMS!`);
+      showStatusToast(`✅ Logged ${source === 'ehub' ? 'MG eHUB Free ' : ''}DC session (${socIn}% → ${socOut}%, ${kwh} kWh, ₹${netCost}) & synced Lifetime Split + BMS!`);
     }
 
     function applyDcDeltaToLifetimeCounters(source, deltaKwh, deltaCost) {
@@ -11229,6 +11861,15 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (target) showUndoToast(`Deleted DC session (${target.station || target.date}).`, () => {
+        saveDcSessions(current);
+        if (target.syncedToLifetime) {
+          applyDcDeltaToLifetimeCounters(target.source || 'paid', +(Number(target.kwh) || 0), +(Number(target.netCost) || 0));
+          auditLifetimeSplitAndEhub();
+          triggerUniversalAutoSave();
+        }
+        renderDcSessionsTable(); syncBmsCounterFromChargingLogs(false); auditBackupStats(); renderActionRadar();
+      });
     }
 
     function renderDcSessionsTable() {
@@ -11255,7 +11896,7 @@
         totEstKm += estKm;
 
         const isEhub = (s.source === 'ehub' || (netCost === 0 && /ehub/i.test(String(s.station || '') + String(s.notes || ''))));
-        const sid = String(s.id).replace(/'/g, "\\'");
+        const sid = escapeJsArg(s.id);
         return `
           <tr>
             <td><strong style="color:var(--primary);">${escHtml(s.date || s.label)}</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${escHtml(s.label || '')}</span></td>
@@ -11406,17 +12047,21 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
-      alert(`✅ Logged Home AC charge (${socIn}% → ${socOut}%, ${wallUnits} u @ ₹${slabRate.toFixed(2)}/u = ₹${cost.toFixed(0)} | ₹${costPerKm.toFixed(2)}/km) & synced BMS!`);
+      showStatusToast(`✅ Logged Home AC charge (${socIn}% → ${socOut}%, ${wallUnits} u @ ₹${slabRate.toFixed(2)}/u = ₹${cost.toFixed(0)} | ₹${costPerKm.toFixed(2)}/km) & synced BMS!`);
     }
 
     function deleteAcSession(id) {
       if (!confirm('Delete this Home AC charging session?')) return;
-      const list = getAcSessions().filter(s => String(s.id) !== String(id));
-      saveAcSessions(list);
+      const prev = getAcSessions();
+      const target = prev.find(s => String(s.id) === String(id));
+      saveAcSessions(prev.filter(s => String(s.id) !== String(id)));
       renderAcSessionsTable();
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (target) showUndoToast(`Deleted Home AC session (${target.date}).`, () => {
+        saveAcSessions(prev); renderAcSessionsTable(); syncBmsCounterFromChargingLogs(false); auditBackupStats(); renderActionRadar();
+      });
     }
 
     function renderAcSessionsTable() {
@@ -11444,7 +12089,7 @@
         totCost += cost;
         totEstKm += estKm;
 
-        const sid = String(s.id).replace(/'/g, "\\'");
+        const sid = escapeJsArg(s.id);
         const slabBadgeClass = rate === 0 ? 'badge-wallet' : (rate >= 9.45 ? 'badge-warn' : 'badge-safe');
         return `
           <tr>
@@ -11533,13 +12178,13 @@
         stripText.innerHTML = `<strong>BMS Auto-Sync:</strong> ${lastInfo} | <strong>${dcSinceLastAc} / 4</strong> DC charges since soak | <strong>${daysSinceLastAc} / 15</strong> days elapsed`;
       }
       if (showToast) {
-        alert(`✅ Synced BMS Equalization Counter: ${dcSinceLastAc} consecutive DC charges, ${daysSinceLastAc} days since last 100% AC soak.`);
+        showStatusToast(`✅ Synced BMS Equalization Counter: ${dcSinceLastAc} consecutive DC charges, ${daysSinceLastAc} days since last 100% AC soak.`);
       }
     }
 
     function exportDcSessionsCSV() {
       const list = getDcSessions();
-      if (!list.length) return alert('No DC sessions to export.');
+      if (!list.length) return showStatusToast('No DC sessions to export.');
       const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
       let csv = "Date,Label,Station,Odometer (km),Plug-In SoC (%),Unplug SoC (%),Net Energy (kWh),Duration (mins),Avg Power (kW),Net Cost (INR),Est Range Added (km),Cost per km (INR/km),Notes\n";
       list.forEach(s => {
@@ -11554,7 +12199,7 @@
 
     function exportAcSessionsCSV() {
       const list = getAcSessions();
-      if (!list.length) return alert('No AC sessions to export.');
+      if (!list.length) return showStatusToast('No AC sessions to export.');
       const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
       const fallbackRate = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(30).effectiveRate : 8.40;
       let csv = "Date,Label,Odometer (km),Plug-In SoC (%),Target SoC (%),Net Energy (kWh),Wall Units,EB Meter Plug-In (kWh),EB Meter Plug-Out (kWh),Cycle Units at Plug-In,Cycle Units at Plug-Out,Est Overnight House Load (u),Applicable Slab,Slab Rate (INR/u),Charge Cost (INR),Est Range Added (km),Cost per km (INR/km),Plug-In Time,Completion Time,Notes\n";
@@ -11694,6 +12339,21 @@
           buildEditField('bestCard', 'Best Card to Use', r.bestCard, 'text') +
           buildEditField('reward', 'Expected Return', r.reward, 'text') +
           buildEditField('tip', 'MCC & Gateway Notes', r.tip || '', 'text');
+      } else if (type === 'new_soh') {
+        const currentOdo = Math.max(0, readNum('life-odo-input', getCurrentHighestOdo()));
+        const currentSoh = parseFloat(document.getElementById('diag-soh-input')?.value) || 100.0;
+        const deltaVal = Math.max(0, readNum('diag-cell-delta', 12));
+        const readOptStr = (fid) => { const el = document.getElementById(fid); return el && String(el.value).trim() !== '' ? el.value : ''; };
+        titleEl.innerText = `🔋 Record New SOH & Range Milestone`;
+        fieldsEl.innerHTML =
+          buildEditField('date', 'Date', getLocalIsoDate(), 'date') +
+          buildEditField('odo', 'Odometer (km)', currentOdo, 'number') +
+          buildEditField('soh', 'Battery SOH (%)', currentSoh, 'number', 'step="0.1" min="60" max="100"') +
+          buildEditField('delta', 'Cell Delta (mV)', deltaVal, 'number', 'min="0"') +
+          buildEditField('packV', 'Pack Voltage (V, Opt.)', readOptStr('obd-pack-v'), 'number', 'step="0.1"') +
+          buildEditField('maxMv', 'Max Cell (mV, Opt.)', readOptStr('obd-max-mv'), 'number') +
+          buildEditField('minMv', 'Min Cell (mV, Opt.)', readOptStr('obd-min-mv'), 'number') +
+          buildEditField('packTemp', 'Pack Temp (°C, Opt.)', readOptStr('obd-pack-temp'), 'number', 'step="0.5"');
       } else if (type === 'soh') {
         const l = getLifetimeLogs().find(x => String(x.id) === String(id));
         if (!l) return;
@@ -11702,7 +12362,11 @@
           buildEditField('date', 'Date', normalizeDateForInput(l.date), 'date') +
           buildEditField('odo', 'Odometer (km)', l.odo, 'number') +
           buildEditField('soh', 'Battery SOH (%)', l.soh, 'number', 'step="0.1"') +
-          buildEditField('delta', 'Cell Delta (mV)', l.delta, 'number');
+          buildEditField('delta', 'Cell Delta (mV)', l.delta, 'number') +
+          buildEditField('packV', 'Pack Voltage (V)', l.packV ?? '', 'number', 'step="0.1"') +
+          buildEditField('maxMv', 'Max Cell (mV)', l.maxMv ?? '', 'number') +
+          buildEditField('minMv', 'Min Cell (mV)', l.minMv ?? '', 'number') +
+          buildEditField('packTemp', 'Pack Temp (°C)', l.packTemp ?? '', 'number', 'step="0.5"');
       }
 
       modal.style.display = 'flex';
@@ -11899,6 +12563,48 @@
           saveCardCheatSheet(list);
           renderCardCheatSheet();
         }
+      } else if (type === 'new_soh') {
+        const dateVal = getEditVal('date') || getLocalIsoDate();
+        const odo = Math.max(0, parseNum(getEditVal('odo'), getCurrentHighestOdo()));
+        const soh = Math.max(60, Math.min(100, parseNum(getEditVal('soh'), 100)));
+        let deltaVal = Math.max(0, parseNum(getEditVal('delta'), 12));
+        const optNum = (k) => { const v = getEditVal(k); return String(v).trim() !== '' && Number.isFinite(parseFloat(v)) ? parseFloat(v) : null; };
+        const readDomOpt = (fid) => { const rawV = document.getElementById(fid)?.value; return (rawV !== undefined && String(rawV).trim() !== '' && Number.isFinite(parseFloat(rawV))) ? parseFloat(rawV) : null; };
+        const packV = optNum('packV');
+        const maxMv = optNum('maxMv');
+        const minMv = optNum('minMv');
+        const packTemp = optNum('packTemp');
+        if (maxMv !== null && minMv !== null && maxMv >= minMv) deltaVal = Math.round(maxMv - minMv);
+
+        const nominalPack = parseFloat(document.getElementById('cfg-pack')?.value || 38.0) || 38.0;
+        const effectivePack = nominalPack * (soh / 100.0);
+        const whkm = Math.max(60, parseFloat(document.getElementById('life-whkm-input')?.value || 125) || 125);
+        const factoryRange = (nominalPack * 1000.0) / whkm;
+        const currentRange = (effectivePack * 1000.0) / whkm;
+        const rangeLost = Math.max(0, factoryRange - currentRange);
+        const efc = ((odo * whkm) / 1000.0) / nominalPack;
+
+        const logs = getLifetimeLogs();
+        logs.unshift({
+          id: Date.now(),
+          date: dateVal,
+          odo: odo,
+          soh: soh,
+          pack: parseFloat(effectivePack.toFixed(2)),
+          range: parseFloat(currentRange.toFixed(1)),
+          lost: parseFloat(rangeLost.toFixed(1)),
+          efc: parseFloat(efc.toFixed(1)),
+          delta: deltaVal,
+          packV: packV,
+          maxMv: maxMv,
+          minMv: minMv,
+          packTemp: packTemp,
+          cumChgKwh: readDomOpt('obd-cum-chg'),
+          cumDisKwh: readDomOpt('obd-cum-dis')
+        });
+        saveLifetimeLogs(logs);
+        renderSohLogs();
+        showStatusToast("✅ Lifetime Range & SOH milestone successfully recorded!");
       } else if (type === 'soh') {
         const list = getLifetimeLogs();
         const l = list.find(x => String(x.id) === String(id));
@@ -11907,6 +12613,12 @@
           l.odo = parseFloat(getEditVal('odo')) || 0;
           l.soh = parseFloat(getEditVal('soh')) || 100;
           l.delta = Math.max(0, parseNum(getEditVal('delta'), 12));
+          const optEditNum = (k) => { const v = getEditVal(k); return String(v).trim() !== '' && Number.isFinite(parseFloat(v)) ? parseFloat(v) : null; };
+          l.packV = optEditNum('packV');
+          l.maxMv = optEditNum('maxMv');
+          l.minMv = optEditNum('minMv');
+          l.packTemp = optEditNum('packTemp');
+          if (l.maxMv !== null && l.minMv !== null && l.maxMv >= l.minMv) l.delta = Math.round(l.maxMv - l.minMv);
           const nom = parseFloat(document.getElementById('cfg-pack')?.value || 38.0);
           const whkm = parseFloat(document.getElementById('life-whkm-input')?.value || 125);
           l.pack = parseFloat((nom * (l.soh / 100.0)).toFixed(2));
@@ -11957,13 +12669,16 @@
         if (map[k]) card.classList.add('collapsed');
         else card.classList.remove('collapsed');
       });
+      if (typeof setActionRadarCollapsed === 'function' && map['action_radar_strip'] !== undefined) {
+        setActionRadarCollapsed(Boolean(map['action_radar_strip']), false);
+      }
     }
 
     function initCollapsibleCards() {
       const savedMap = getCollapsedCardsMap();
       document.querySelectorAll('.tab-pane').forEach(pane => {
         const paneId = pane.id || 'pane';
-        const cards = Array.from(pane.children).filter(el => el.classList && el.classList.contains('card'));
+        const cards = Array.from(pane.querySelectorAll('.card'));
         cards.forEach((card, idx) => {
           const key = `${paneId}_card_${idx}`;
           card.setAttribute('data-card-key', key);
@@ -11980,7 +12695,7 @@
             headerEl.appendChild(chev);
           }
 
-          if (savedMap[key]) {
+          if (savedMap[key] === true || (savedMap[key] === undefined && card.getAttribute('data-default-collapsed') === '1')) {
             card.classList.add('collapsed');
           }
 
@@ -12002,14 +12717,18 @@
       const activePane = document.querySelector('.tab-pane.active');
       if (!activePane) return;
       const m = getCollapsedCardsMap();
-      const cards = Array.from(activePane.children).filter(el => el.classList && el.classList.contains('card'));
+      const cards = Array.from(activePane.querySelectorAll('.card'));
       cards.forEach(card => {
         const k = card.getAttribute('data-card-key');
         if (collapse) card.classList.add('collapsed');
         else card.classList.remove('collapsed');
         if (k) m[k] = Boolean(collapse);
       });
+      m['action_radar_strip'] = Boolean(collapse);
       saveCollapsedCardsMap(m);
+      if (typeof setActionRadarCollapsed === 'function') {
+        setActionRadarCollapsed(Boolean(collapse), false);
+      }
     }
 
     // --- 2. PRINTABLE / PDF EXECUTIVE RESALE & SERVICE DOSSIER (WITH iOS PREVIEW MODAL) ---
@@ -12050,6 +12769,7 @@
         `Next Service: ${document.getElementById('srv-next-target')?.innerText || '--'} (${document.getElementById('srv-next-date')?.innerText || '--'})`,
         `Wheel Care: Align ${document.getElementById('maint-wa-dist-val')?.innerText || '--'} | Balance ${document.getElementById('maint-wb-dist-val')?.innerText || '--'}`,
         `Est. Lifetime Savings vs Petrol: ${tcoSavings}`,
+        `Insurance: IDV ₹${Math.round(readNum('ins-curr-idv', 1330000)).toLocaleString('en-IN')} | NCB ${document.getElementById('ins-curr-ncb')?.value || '0'}% | Renewal ${document.getElementById('vault-ins-date')?.value || '--'} | Motor Warr: ${document.getElementById('vault-motor-date')?.value || '--'}`,
         `DC Sessions Logged: ${getDcSessions().length} | Home AC Soaks: ${getAcSessions().length} | Maint Logs: ${getMaintLogs().length}`
       ].join('\n');
 
@@ -12086,6 +12806,12 @@
       const rsaDate = document.getElementById('vault-rsa-date')?.value || '--';
       const comp1Yr = document.getElementById('vault-1yr-comp-date')?.value || '--';
       const veh3Yr = document.getElementById('vault-3yr-veh-date')?.value || '--';
+      const motor8Yr = document.getElementById('vault-motor-date')?.value || '--';
+      const paint3Yr = document.getElementById('vault-paint-date')?.value || '--';
+      const insIdv = Math.round(readNum('ins-curr-idv', 1330000));
+      const insNcb = document.getElementById('ins-curr-ncb')?.value || '0';
+      const insLastPrem = Math.round(readNum('ins-last-prem', 42000));
+      const insQuotes = typeof getInsuranceQuotes === 'function' ? getInsuranceQuotes() : [];
       const warrRemKm = Math.max(0, 160000 - odo);
 
       const splitM = computeLifetimeSplitMetrics();
@@ -12109,7 +12835,13 @@
       const dcLogs = [...getDcSessions()].sort((a, b) => (Number(a.odo) || 0) - (Number(b.odo) || 0)).slice(-6);
       const maintLogs = [...getMaintLogs()].sort((a, b) => (Number(b.odo) || 0) - (Number(a.odo) || 0)).slice(0, 12);
 
-      const sohRows = sohLogs.map(l => `
+      const sohRows = sohLogs.map(l => {
+        const obdBits = [];
+        if (l.packV !== null && l.packV !== undefined && l.packV !== '') obdBits.push(`${l.packV}V`);
+        if (l.maxMv && l.minMv) obdBits.push(`${l.maxMv}/${l.minMv}mV`);
+        if (l.packTemp !== null && l.packTemp !== undefined && l.packTemp !== '') obdBits.push(`${l.packTemp}°C`);
+        if (l.cumChgKwh || l.cumDisKwh) obdBits.push(`Chg ${l.cumChgKwh ?? '--'}/Dis ${l.cumDisKwh ?? '--'} kWh`);
+        return `
         <tr>
           <td>${escapeDossierHtml(l.date)}</td>
           <td>${(Number(l.odo) || 0).toLocaleString('en-IN')} km</td>
@@ -12117,9 +12849,14 @@
           <td>${(Number(l.pack) || 38).toFixed(2)} kWh</td>
           <td>${(Number(l.range) || 0).toFixed(1)} km</td>
           <td>${(Number(l.efc) || 0).toFixed(1)} EFC</td>
-          <td>${parseNum(l.delta, 12)} mV</td>
+          <td><strong>${parseNum(l.delta, 12)} mV</strong>${obdBits.length ? `<br><span style="font-size:8px; color:#475569;">${escapeDossierHtml(obdBits.join(' • '))}</span>` : ''}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+      const insQuoteRowsDos = insQuotes.slice(0, 6).map(q => {
+        const pct = (Number(q.idv) || 0) > 0 ? ((Number(q.prem) / Number(q.idv)) * 100).toFixed(2) : '0.00';
+        return `<tr><td><strong>${escapeDossierHtml(q.insurer)}</strong></td><td>₹${Math.round(Number(q.idv) || 0).toLocaleString('en-IN')}</td><td>₹${Math.round(Number(q.prem) || 0).toLocaleString('en-IN')}</td><td>${pct}%</td><td>${escapeDossierHtml(q.addons || '')}</td></tr>`;
+      }).join('');
 
       const acRows = acLogs.map(a => {
         const rate = (a.slabRate !== undefined && !isNaN(Number(a.slabRate))) ? Number(a.slabRate) : 8.40;
@@ -12198,7 +12935,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v71</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v81</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -12250,7 +12987,7 @@
           <div class="dos-sec-h">2. Verified Battery SOH &amp; Range Retention Milestones</div>
           <table class="dos-table">
             <thead>
-              <tr><th>Date</th><th>Odometer</th><th>SOH %</th><th>Usable Pack</th><th>100% Range</th><th>Cycles (EFC)</th><th>Cell Delta</th></tr>
+              <tr><th>Date</th><th>Odometer</th><th>SOH %</th><th>Usable Pack</th><th>100% Range</th><th>Cycles (EFC)</th><th>Cell Delta / OBD-II</th></tr>
             </thead>
             <tbody>${sohRows || '<tr><td colspan="7">No milestones recorded.</td></tr>'}</tbody>
           </table>
@@ -12321,21 +13058,34 @@
         </div>
 
         <div class="dos-sec">
-          <div class="dos-sec-h">8. Insurance, Component Warranties &amp; Compliance Summary</div>
+          <div class="dos-sec-h">8. Insurance, Complete Factory Warranties &amp; Compliance Summary</div>
           <div style="font-size:9.5px; color:#1e293b; border:1px solid #cbd5e1; border-radius:4px; padding:6px 8px; background:#f8fafc; line-height:1.5;">
             <div><strong>Policy / Insurer:</strong> ${escapeDossierHtml(policy)} &nbsp;|&nbsp;
-            <strong>Insurance Renewal:</strong> ${escapeDossierHtml(insDate)} &nbsp;|&nbsp;
-            <strong>RSA Renewal:</strong> ${escapeDossierHtml(rsaDate)}</div>
+            <strong>Renewal:</strong> ${escapeDossierHtml(insDate)} &nbsp;|&nbsp;
+            <strong>IDV:</strong> ₹${insIdv.toLocaleString('en-IN')} &nbsp;|&nbsp;
+            <strong>NCB:</strong> ${escapeDossierHtml(insNcb)}% &nbsp;|&nbsp;
+            <strong>Last Premium:</strong> ₹${insLastPrem.toLocaleString('en-IN')}</div>
             <div><strong>1-Yr (12V / Tyres / Charger):</strong> ${escapeDossierHtml(comp1Yr)} &nbsp;|&nbsp;
             <strong>3-Yr (Vehicle &amp; Infotainment):</strong> ${escapeDossierHtml(veh3Yr)} &nbsp;|&nbsp;
+            <strong>3-Yr (Paint &amp; Anti-Corrosion):</strong> ${escapeDossierHtml(paint3Yr)}</div>
+            <div><strong>8-Yr / 1.6L km (Traction Motor):</strong> ${escapeDossierHtml(motor8Yr)} &nbsp;|&nbsp;
+            <strong>RSA Renewal:</strong> ${escapeDossierHtml(rsaDate)} &nbsp;|&nbsp;
             <strong>Extended Warranty:</strong> ${escapeDossierHtml(extWarr)}</div>
             <div><strong>Legal Compliance:</strong> 100% Battery Operated Zero-Emission EV — Exempt from PUC certification across India under MoRTH CMVR Rule 115.</div>
           </div>
+          ${insQuoteRowsDos ? `
+          <div style="margin-top:6px;">
+            <div style="font-size:9px; font-weight:700; color:#334155; margin-bottom:3px;">Saved Insurance Renewal Quotes</div>
+            <table class="dos-table">
+              <thead><tr><th>Insurer</th><th>IDV</th><th>Premium</th><th>Rate %</th><th>Add-Ons</th></tr></thead>
+              <tbody>${insQuoteRowsDos}</tbody>
+            </table>
+          </div>` : ''}
         </div>
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v71</span>
+          <span>Generated offline via EV Master Command Suite v81</span>
         </div>
       `;
 
@@ -12373,6 +13123,18 @@
       }
     }
 
+    let pendingSwRegistration = null;
+    function showSwUpdateBanner() {
+      const b = document.getElementById('sw-update-banner');
+      if (b) b.style.display = 'flex';
+    }
+    function activatePendingSwUpdate() {
+      if (pendingSwRegistration && pendingSwRegistration.waiting) {
+        pendingSwRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }
+      setTimeout(() => window.location.reload(), 250);
+    }
+
     function registerOfflineServiceWorker() {
       let isSwReady = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
       updateOfflineStatusPill(isSwReady);
@@ -12381,10 +13143,31 @@
       window.addEventListener('offline', () => updateOfflineStatusPill(isSwReady));
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController || refreshing) return;
+          refreshing = true;
+          showSwUpdateBanner();
+        });
+
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
+            pendingSwRegistration = reg;
             isSwReady = true;
             updateOfflineStatusPill(true);
+            if (reg.waiting && navigator.serviceWorker.controller) {
+              showSwUpdateBanner();
+            }
+            reg.addEventListener('updatefound', () => {
+              const newWorker = reg.installing;
+              if (!newWorker) return;
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  showSwUpdateBanner();
+                }
+              });
+            });
             if (reg && reg.update) reg.update();
           })
           .catch(() => {
@@ -12913,6 +13696,7 @@
         sel.value = filtered[0].id;
       }
       previewSelectedTripNature();
+      if (typeof renderQuickElevPresetDropdown === 'function') renderQuickElevPresetDropdown();
     }
 
     function filterTripNatureProfiles(cat, chipEl) {
@@ -13000,11 +13784,12 @@
         cbe_chennai_rt: -138, madurai_cbe_rt: -280, cbe_ooty_rt: 1831, cbe_tirupati_rt: -138
       };
       const forecasterElev = (leg0ElevMap[p.id] !== undefined) ? leg0ElevMap[p.id] : p.elevDelta;
-      const leg0ElevKwh = forecasterElev > 0 ? (forecasterElev / 1000.0) * 5.5 : (forecasterElev < 0 ? (forecasterElev / 1000.0) * 3.5 : 0);
+      const dmProf = getQuickDriveRegenModifiers(p.driveMode || 'Eco', p.regenMode || 'Normal', p.category === 'city');
+      const leg0ElevKwh = forecasterElev > 0 ? (forecasterElev / 1000.0) * 5.5 : (forecasterElev < 0 ? (forecasterElev / 1000.0) * dmProf.descentRegenRate : 0);
       const leg0TotalKwh = (leg0Dist * leg0EffWh) / 1000.0;
-      const forecasterRollingWh = leg0Dist > 0
-        ? Math.max(95, Math.min(200, Math.round(((leg0TotalKwh - leg0ElevKwh) * 1000.0) / leg0Dist)))
-        : leg0EffWh;
+      const rawLeg0Roll = leg0Dist > 0 ? (((leg0TotalKwh - leg0ElevKwh) * 1000.0) / leg0Dist) : leg0EffWh;
+      const modeMultProf = Math.max(0.75, 1 + (dmProf.totalPct / 100.0));
+      const forecasterRollingWh = Math.max(85, Math.min(220, Math.round(rawLeg0Roll / modeMultProf)));
 
       const qDist = document.getElementById('quick-target-dist');
       if (qDist) qDist.value = leg0Dist;
@@ -13019,7 +13804,13 @@
       const qElevPre = document.getElementById('quick-elev-preset');
       const qElevLbl = document.getElementById('quick-elev-lbl');
       if (qElev) qElev.value = forecasterElev;
-      if (qElevPre) qElevPre.value = forecasterElev === 0 ? '0' : 'custom';
+      if (qElevPre) {
+        const tnVal = 'tn:' + p.id;
+        qElevPre.value = (forecasterElev === p.elevDelta && Array.from(qElevPre.options).some(o => o.value === tnVal))
+          ? tnVal
+          : (forecasterElev === 0 ? '0' : 'custom');
+        if (typeof updateQuickElevProfileBar === 'function') updateQuickElevProfileBar(qElevPre.value);
+      }
       if (qElevLbl) {
         qElevLbl.innerText = forecasterElev === 0
           ? `${p.startElev}m → ${p.endElev}m (Flat / ±0 m)`
@@ -13027,8 +13818,14 @@
       }
 
       // Reset modifiers cleanly so profile-calibrated Wh/km isn't double-penalized, while noting parked idle AC for severe city traffic
+      const qDrvMod = document.getElementById('quick-mod-drive-mode');
+      if (qDrvMod) qDrvMod.value = dmProf.driveMode;
+      const qRegMod = document.getElementById('quick-mod-regen-mode');
+      if (qRegMod) qRegMod.value = dmProf.regenMode;
       const qLoad = document.getElementById('quick-mod-load');
       if (qLoad) qLoad.value = '0';
+      const qAcTemp = document.getElementById('quick-mod-ac-temp');
+      if (qAcTemp) qAcTemp.value = 'off';
       const qHvac = document.getElementById('quick-mod-hvac');
       if (qHvac) qHvac.value = '0';
       const qWeather = document.getElementById('quick-mod-weather');
@@ -13057,7 +13854,7 @@
       calculateTrip();
       runContingencyRadar();
       triggerUniversalAutoSave();
-      alert(`✅ Applied Trip Nature: "${p.name}" (${p.dist} km | ${p.elevDelta >= 0 ? '+' : ''}${p.elevDelta}m | ${p.traffic} | ${p.driveMode} + ${p.regenMode} Regen) across Planner, Forecaster & Map!`);
+      showStatusToast(`✅ Applied Trip Nature: "${p.name}" (${p.dist} km | ${p.elevDelta >= 0 ? '+' : ''}${p.elevDelta}m | ${p.traffic} | ${p.driveMode} + ${p.regenMode} Regen) across Planner, Forecaster & Map!`);
     }
 
 
@@ -13089,7 +13886,7 @@
     function calibrateProfilesFromTrips(showToast = false) {
       const trips = getLifetimeTrips().filter(t => t && (Number(t.dist) || 0) >= 5 && (Number(t.whkm) || 0) >= 60 && (Number(t.whkm) || 0) <= 280);
       if (!trips.length) {
-        if (showToast) alert('Log at least one trip first to calibrate corridor profiles.');
+        if (showToast) showStatusToast('Log at least one trip first to calibrate corridor profiles.');
         return;
       }
 
@@ -13157,7 +13954,7 @@
       renderTripNatureDropdown(activeTripNatureFilter);
       triggerUniversalAutoSave();
       if (showToast) {
-        alert(`🧠 Calibrated all 33 Trip Profiles from ${trips.length} logged trips!\nYour empirical Highway avg: ${cal.hwyWhkm} Wh/km (×${cal.hwyFactor}) | City avg: ${cal.cityWhkm} Wh/km (×${cal.cityFactor}).`);
+        showStatusToast(`🧠 Calibrated all 33 Trip Profiles from ${trips.length} logged trips!\nYour empirical Highway avg: ${cal.hwyWhkm} Wh/km (×${cal.hwyFactor}) | City avg: ${cal.cityWhkm} Wh/km (×${cal.cityFactor}).`);
       }
     }
 
@@ -13166,7 +13963,7 @@
       updateCorridorCalUI();
       renderTripNatureDropdown(activeTripNatureFilter);
       triggerUniversalAutoSave();
-      alert('↺ Reset all 33 Trip Profiles to factory physics baselines.');
+      showStatusToast('↺ Reset all 33 Trip Profiles to factory physics baselines.');
     }
 
     function toggleCorridorCalibration() {
@@ -13256,7 +14053,7 @@
 
     function addChargerScorecardEntry() {
       const name = (document.getElementById('sc-name')?.value || '').trim();
-      if (!name) return alert('Please enter a station & landmark name.');
+      if (!name) return showStatusToast('Please enter a station & landmark name.');
       const list = getChargerScorecard();
       list.unshift({
         id: 'sc_' + Date.now(),
@@ -13276,15 +14073,19 @@
       if (document.getElementById('sc-food')) document.getElementById('sc-food').value = '';
       renderChargerScorecardTable();
       auditBackupStats();
-      alert(`⭐ Saved "${name}" to your Personal Charger Scorecard!`);
+      showStatusToast(`⭐ Saved "${name}" to your Personal Charger Scorecard!`);
     }
 
     function deleteChargerScorecardEntry(id) {
       if (!confirm('Remove this charger from your personal scorecard?')) return;
-      const list = getChargerScorecard().filter(s => String(s.id) !== String(id));
-      saveChargerScorecard(list);
+      const prev = getChargerScorecard();
+      const target = prev.find(s => String(s.id) === String(id));
+      saveChargerScorecard(prev.filter(s => String(s.id) !== String(id)));
       renderChargerScorecardTable();
       auditBackupStats();
+      if (target) showUndoToast(`Removed "${target.name}" from scorecard.`, () => {
+        saveChargerScorecard(prev); renderChargerScorecardTable(); auditBackupStats();
+      });
     }
 
     function assignScorecardToRoute(id, mode) {
@@ -13296,7 +14097,7 @@
         runContingencyRadar();
         triggerUniversalAutoSave();
         switchMainTab('tab-highway');
-        alert(`🛡️ Set "${s.name}" as your Plan-B Secondary Backup in Tab 1 Contingency Radar!`);
+        showStatusToast(`🛡️ Set "${s.name}" as your Plan-B Secondary Backup in Tab 1 Contingency Radar!`);
         return;
       }
       // Assign to first DC stop (or create one if single-leg)
@@ -13318,7 +14119,7 @@
       calculateTrip();
       triggerUniversalAutoSave();
       switchMainTab('tab-highway');
-      alert(`⚡ Assigned "${s.name}" (${s.ehubFree ? '₹0 MG eHUB Free' : '₹' + s.tariff + '/kWh'}) to Stop #${targetIdx + 1}!`);
+      showStatusToast(`⚡ Assigned "${s.name}" (${s.ehubFree ? '₹0 MG eHUB Free' : '₹' + s.tariff + '/kWh'}) to Stop #${targetIdx + 1}!`);
     }
 
     function renderChargerScorecardTable() {
@@ -13362,7 +14163,7 @@
 
     function exportScorecardCSV() {
       const list = getChargerScorecard();
-      if (!list.length) return alert('No charger scorecard stations to export.');
+      if (!list.length) return showStatusToast('No charger scorecard stations to export.');
       let csv = "Station Name,Corridor,CPO,Peak kW,CCS2 Guns,Tariff (INR/kWh),MG eHUB Free,Offline RFID,Veg Dining & Amenities,Reliability Stars\n";
       list.forEach(s => {
         csv += [s.name, s.corridor, s.cpo, s.peakKw, s.guns, s.tariff, s.ehubFree ? 'Yes' : 'No', s.rfid ? 'Yes' : 'No', s.vegFood, s.rating].map(csvCell).join(',') + '\n';
@@ -13375,11 +14176,7 @@
       const modal = document.getElementById('quick-log-modal');
       if (!modal) return;
       const today = getLocalIsoDate();
-      const curOdo = Math.max(
-        readNum('cfg-start-odo', 0),
-        readNum('life-split-odo', 0),
-        5320
-      );
+      const curOdo = getCurrentHighestOdo();
       ['ql-trip-date', 'ql-dc-date', 'ql-ac-date'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = today;
@@ -13421,7 +14218,7 @@
       const startOdo = readNum('ql-trip-start', 0);
       const endOdo = readNum('ql-trip-end', 0);
       const dist = Math.max(0, Math.round(endOdo - startOdo));
-      if (dist <= 0) return alert('End Odometer must be greater than Start Odometer.');
+      if (dist <= 0) return showStatusToast('End Odometer must be greater than Start Odometer.');
       const dateVal = document.getElementById('ql-trip-date')?.value || getLocalIsoDate();
       const nameVal = (document.getElementById('ql-trip-name')?.value || '').trim() || `Quick Trip (${dist} km)`;
       const whkmVal = Math.max(55, readNum('ql-trip-whkm', 140));
@@ -13474,7 +14271,7 @@
       if (document.getElementById('ql-trip-name')) document.getElementById('ql-trip-name').value = '';
       if (document.getElementById('ql-trip-cost')) document.getElementById('ql-trip-cost').value = '0';
       closeQuickLogModal();
-      alert(`✅ Quick-Logged ${tripType} Trip: "${nameVal}" (${dist} km @ ${whkmVal} Wh/km)!`);
+      showStatusToast(`✅ Quick-Logged ${tripType} Trip: "${nameVal}" (${dist} km @ ${whkmVal} Wh/km)!`);
     }
 
     function submitQuickLogDc() {
@@ -13552,7 +14349,7 @@
 
     function submitQuickLogOdo() {
       const val = readNum('ql-odo-val', 0);
-      if (val <= 0) return alert('Enter a valid odometer reading in km.');
+      if (val <= 0) return showStatusToast('Enter a valid odometer reading in km.');
       const splitEl = document.getElementById('life-split-odo');
       if (splitEl) splitEl.value = val;
       const cfgEl = document.getElementById('cfg-start-odo');
@@ -13561,7 +14358,7 @@
       auditLifetimeSplitAndEhub();
       triggerUniversalAutoSave();
       closeQuickLogModal();
-      alert(`📍 Odometer synced to ${val.toLocaleString('en-IN')} km across all tabs!`);
+      showStatusToast(`📍 Odometer synced to ${val.toLocaleString('en-IN')} km across all tabs!`);
     }
 
     // --- 4. LIVE OFFLINE PHONE GPS TELEMETRY (SPEED, ALTITUDE & CLIMB DELTA) ---
@@ -13826,7 +14623,7 @@
 
     function exportFyStatementCSV() {
       const { fy, type, filtered } = getFilteredFyTrips();
-      if (!filtered.length) return alert('No trips match the selected FY & Purpose filter.');
+      if (!filtered.length) return showStatusToast('No trips match the selected FY & Purpose filter.');
       let csv = "FY,Date,Purpose,Route,Start Odo,End Odo,Distance (km),Wh/km,Energy Cost (INR),Driver (INR),Tolls (INR),Total Expense (INR),Expense per km (INR/km)\n";
       filtered.forEach(t => {
         const hCost = t.homeCost !== undefined ? Number(t.homeCost) : Math.round((Number(t.energyCost) || 0) * 0.35);
@@ -13896,7 +14693,7 @@
           </table>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v71 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v81 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -14144,7 +14941,10 @@
       const tnebOpenEl = document.getElementById('tneb-open-reading');
       if (source === 'tab2' && tnebOpenEl && openEl && String(openEl.value).trim() !== '' && openVal > 0) {
         tnebOpenEl.value = openVal;
+        const preOpenSync = document.getElementById('home-pre-eb-open');
+        if (preOpenSync && document.activeElement !== preOpenSync) preOpenSync.value = openVal;
         if (typeof auditTnebSlabCliff === 'function') auditTnebSlabCliff();
+        if (typeof calculateTrip === 'function') calculateTrip();
       }
 
       const rawCurr = currEl?.value;
@@ -14307,7 +15107,7 @@
       const currR = Math.max(0, readNum('tneb-curr-reading', 12790));
       const tierMode = document.getElementById('ac-log-eb-tier')?.value || 'above500';
       const ded = deduceTnpdclSlabFromMeter(openR, currR, 30, tierMode);
-      if (!ded.valid) return alert('Current EB meter reading must be greater than or equal to the opening reading.');
+      if (!ded.valid) return showStatusToast('Current EB meter reading must be greater than or equal to the opening reading.');
 
       // Sync to Tab 1 Home AC Marginal Slab / Custom Rate
       const tariffModeEl = document.getElementById('cfg-tariff-mode');
@@ -14326,11 +15126,13 @@
       // Sync to Tab 2 AC Logger
       const acOpen = document.getElementById('ac-log-eb-open');
       const acCurr = document.getElementById('ac-log-eb-curr');
+      const preOpen = document.getElementById('home-pre-eb-open');
       if (acOpen) acOpen.value = openR;
       if (acCurr) acCurr.value = currR;
+      if (preOpen) preOpen.value = openR;
       onEbMeterInput('sync');
       triggerUniversalAutoSave();
-      alert(`⚡ Synced EB Meter (${ded.usedUnits} u used in cycle) → Deduced Slab: ${ded.shortLabel} across Tab 1 Route Planner & Tab 2 Home AC Logger!`);
+      showStatusToast(`⚡ Synced EB Meter (${ded.usedUnits} u used in cycle) → Deduced Slab: ${ded.shortLabel} across Tab 1 Route Planner & Tab 2 Home AC Logger!`);
     }
 
 
@@ -14361,7 +15163,7 @@
       const openReading = Math.max(0, Math.round(readNum('tneb-open-reading', 12400)));
       const closeReading = Math.max(0, Math.round(readNum('tneb-curr-reading', 12790)));
       if (closeReading <= openReading) {
-        return alert('Current Meter Reading must be greater than Opening Meter Reading before closing the cycle.');
+        return showStatusToast('Current Meter Reading must be greater than Opening Meter Reading before closing the cycle.');
       }
 
       const totalUnits = closeReading - openReading;
@@ -14412,10 +15214,16 @@
       const tnebOpenEl = document.getElementById('tneb-open-reading');
       const tnebCurrEl = document.getElementById('tneb-curr-reading');
       const acOpenEl = document.getElementById('ac-log-eb-open');
+      const preOpenEl = document.getElementById('home-pre-eb-open');
+      const preInEl = document.getElementById('home-pre-eb-in');
+      const preOutEl = document.getElementById('home-pre-eb-out');
       if (tnebStartEl) tnebStartEl.value = endDate;
       if (tnebOpenEl) tnebOpenEl.value = closeReading;
       if (tnebCurrEl) tnebCurrEl.value = closeReading;
       if (acOpenEl) acOpenEl.value = closeReading;
+      if (preOpenEl) preOpenEl.value = closeReading;
+      if (preInEl) preInEl.value = '';
+      if (preOutEl) preOutEl.value = '';
       if (document.getElementById('tneb-actual-bill-paid')) document.getElementById('tneb-actual-bill-paid').value = '';
       if (document.getElementById('tneb-cycle-notes')) document.getElementById('tneb-cycle-notes').value = '';
 
@@ -14423,14 +15231,19 @@
       renderEbCyclesTable();
       auditBackupStats();
       triggerUniversalAutoSave();
-      alert(`✅ Cycle archived! New bi-monthly cycle started at ${closeReading.toLocaleString('en-IN')} kWh (${endDate}).`);
+      showStatusToast(`✅ Cycle archived! New bi-monthly cycle started at ${closeReading.toLocaleString('en-IN')} kWh (${endDate}).`);
     }
 
     function deleteEbCycle(id) {
       if (!confirm('Delete this archived bi-monthly EB cycle?')) return;
-      saveEbCycles(getEbCycles().filter(c => String(c.id) !== String(id)));
+      const prev = getEbCycles();
+      const target = prev.find(c => String(c.id) === String(id));
+      saveEbCycles(prev.filter(c => String(c.id) !== String(id)));
       renderEbCyclesTable();
       auditBackupStats();
+      if (target) showUndoToast(`Deleted EB cycle (${target.startDate} → ${target.endDate}).`, () => {
+        saveEbCycles(prev); renderEbCyclesTable(); auditBackupStats();
+      });
     }
 
     function renderEbCyclesTable() {
@@ -14465,7 +15278,7 @@
 
     function exportEbCyclesCSV() {
       const list = getEbCycles();
-      if (!list.length) return alert('No archived EB cycles to export.');
+      if (!list.length) return showStatusToast('No archived EB cycles to export.');
       let csv = "Start Date,End Date,Opening Reading,Closing Reading,Total Units,EV Wall Units,EV Share (%),House Units,Total EB Bill (INR),EV Cost Share (INR),Notes\n";
       list.forEach(c => {
         const share = c.totalUnits > 0 ? ((c.evUnits / c.totalUnits) * 100).toFixed(1) : '0.0';
@@ -14543,7 +15356,7 @@
       if (document.getElementById('home-pre-soc-out')) document.getElementById('home-pre-soc-out').value = socOut;
       calculateTrip();
       triggerUniversalAutoSave();
-      alert(`✅ Synced ${startTime} → ${depTime} (${socIn}% → ${socOut}%) to Tab 1 Pre-Trip Home AC Session!`);
+      showStatusToast(`✅ Synced ${startTime} → ${depTime} (${socIn}% → ${socOut}%) to Tab 1 Pre-Trip Home AC Session!`);
     }
 
     // --- 3. 3.3 kW vs. 7.4 kW WALLBOX + TNPDCL LOAD UPGRADE ROI CALCULATOR ---
@@ -14633,7 +15446,7 @@
     function addCardCheatRow() {
       const merchant = (document.getElementById('cc-merchant')?.value || '').trim();
       const bestCard = (document.getElementById('cc-best-card')?.value || '').trim();
-      if (!merchant || !bestCard) return alert('Enter both CPO/Merchant and Best Card.');
+      if (!merchant || !bestCard) return showStatusToast('Enter both CPO/Merchant and Best Card.');
       const reward = (document.getElementById('cc-return')?.value || '').trim() || '1%–5%';
       const tip = (document.getElementById('cc-tip')?.value || '').trim();
 
@@ -14651,9 +15464,14 @@
 
     function deleteCardCheatRow(id) {
       if (!confirm('Delete this card cashback rule?')) return;
-      saveCardCheatSheet(getCardCheatSheet().filter(r => String(r.id) !== String(id)));
+      const prev = getCardCheatSheet();
+      const target = prev.find(r => String(r.id) === String(id));
+      saveCardCheatSheet(prev.filter(r => String(r.id) !== String(id)));
       renderCardCheatSheet();
       auditBackupStats();
+      if (target) showUndoToast(`Deleted card rule (${target.merchant}).`, () => {
+        saveCardCheatSheet(prev); renderCardCheatSheet(); auditBackupStats();
+      });
     }
 
     function renderCardCheatSheet() {
@@ -14784,13 +15602,26 @@
       }
     }
 
-    let actionRadarHidden = false;
-    function toggleActionRadarDetails() {
-      actionRadarHidden = !actionRadarHidden;
+    let actionRadarHidden = Boolean(getCollapsedCardsMap()['action_radar_strip']);
+    function setActionRadarCollapsed(collapse, persist = true) {
+      actionRadarHidden = Boolean(collapse);
+      const strip = document.getElementById('action-radar-strip');
       const chips = document.getElementById('action-radar-chips');
-      const btn = document.getElementById('action-radar-toggle-btn');
-      if (chips) chips.style.display = actionRadarHidden ? 'none' : 'flex';
-      if (btn) btn.innerText = actionRadarHidden ? 'Show' : 'Hide';
+      if (strip) strip.classList.toggle('collapsed', actionRadarHidden);
+      if (chips && chips.children.length > 0) {
+        chips.style.display = actionRadarHidden ? 'none' : 'flex';
+      }
+      if (persist) {
+        const m = getCollapsedCardsMap();
+        m['action_radar_strip'] = actionRadarHidden;
+        saveCollapsedCardsMap(m);
+      }
+    }
+
+    function toggleActionRadarDetails() {
+      const chips = document.getElementById('action-radar-chips');
+      if (!chips || chips.children.length === 0) return;
+      setActionRadarCollapsed(!actionRadarHidden, true);
     }
 
     function renderActionRadar() {
@@ -14847,6 +15678,8 @@
         { id: 'vault-1yr-comp-date', lbl: '12V/Tyre Warranty' },
         { id: 'vault-3yr-veh-date', lbl: '3-Yr Warranty' },
         { id: 'vault-rsa-date', lbl: 'RSA' },
+        { id: 'vault-motor-date', lbl: 'Motor Warranty' },
+        { id: 'vault-paint-date', lbl: 'Paint Warranty' },
         { id: 'vault-ext-warr-date', lbl: 'Ext. Warranty' }
       ];
       docChecks.forEach(dc => {
@@ -14932,6 +15765,8 @@
       if (!alerts.length) {
         titleEl.style.color = 'var(--success)';
         titleEl.innerText = '✅ Action Radar: All 9 tabs nominal — Service, Wheel Care, BMS, Warranties & Wallets clear.';
+        const stripEl = document.getElementById('action-radar-strip');
+        if (stripEl) stripEl.classList.remove('collapsed');
         chipsEl.innerHTML = '';
         chipsEl.style.display = 'none';
         if (toggleBtn) toggleBtn.style.display = 'none';
@@ -14949,13 +15784,470 @@
         chipsEl.innerHTML = alerts.map(a =>
           `<button class="radar-chip-btn radar-chip-${a.sev}" onclick="switchMainTab('${a.tab}')">${escHtml(a.txt)}</button>`
         ).join('');
+        const stripEl = document.getElementById('action-radar-strip');
+        if (stripEl) stripEl.classList.toggle('collapsed', actionRadarHidden);
         chipsEl.style.display = actionRadarHidden ? 'none' : 'flex';
         if (toggleBtn) {
-          toggleBtn.style.display = 'inline-block';
-          toggleBtn.innerText = actionRadarHidden ? 'Show' : 'Hide';
+          toggleBtn.style.display = 'inline-flex';
+          toggleBtn.innerText = '▾';
         }
       }
     }
+
+
+    // =========================================================================
+    // V77 ULTIMATE GOLD MASTER ENGINES:
+    //  1. 1-Tap Push Pre-Trip Home AC & Highway Leg DC Stops to Tab 2 Ledgers
+    //  2. 1-Tap Return-Leg Elevation Flip (En-Route Quick Calculator)
+    //  3. OBD-II Max/Min Cell Delta Auto-Sync
+    //  4. EV Insurance Renewal, IDV, NCB & Quote Comparator
+    //  5. 6-Second Undo Toast for Deletions
+    //  6. Optional Route Tools Visibility Toggle (Google Maps & Saved Presets)
+    //  7. iOS pagehide/visibilitychange Save Flush + IndexedDB Mirror + Storage Persist
+    // =========================================================================
+
+    function logPreTripHomeAcToLedger() {
+      const effPack = getEffectivePack();
+      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const homeTariffBaseline = getHomeACRateInfo(30);
+      const pre = calculatePreHomeSession(effPack, acEff, homeTariffBaseline.effectiveRate);
+
+      const socIn = Math.max(0, Math.min(99, readNum('home-pre-soc-in', 27)));
+      const socOut = Math.max(socIn + 1, Math.min(100, readNum('home-pre-soc-out', 100)));
+      const odo = getCurrentHighestOdo();
+      const timeIn = document.getElementById('home-pre-time-in')?.value || '21:15';
+      const timeOut = document.getElementById('home-pre-time-out')?.value || '07:15';
+      const openVal = readNum('home-pre-eb-open', readNum('tneb-open-reading', 12400));
+      const rawIn = document.getElementById('home-pre-eb-in')?.value;
+      const rawOut = document.getElementById('home-pre-eb-out')?.value;
+      const ebIn = (rawIn !== undefined && String(rawIn).trim() !== '') ? Math.round(parseFloat(rawIn)) : null;
+      const ebOut = (rawOut !== undefined && String(rawOut).trim() !== '') ? Math.round(parseFloat(rawOut)) : null;
+
+      const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
+      const estKm = (pre.kwhPack * 1000.0) / avgWhkm;
+      const costPerKm = estKm > 0 ? parseFloat((pre.cost / estKm).toFixed(2)) : 0;
+
+      const list = getAcSessions();
+      const ebNote = ebIn !== null ? ` [EB ${ebIn}${ebOut !== null ? '→' + ebOut : ''}]` : '';
+      list.unshift({
+        id: 'ac_' + Date.now(),
+        label: 'AC #' + (list.length + 1),
+        date: getLocalIsoDate(),
+        odo: odo,
+        socIn: socIn,
+        socOut: socOut,
+        kwh: parseFloat(pre.kwhPack.toFixed(2)),
+        wallUnits: parseFloat(pre.meterUnits.toFixed(2)),
+        slabVal: 'custom',
+        slabRate: parseFloat((pre.ebDeduced ? pre.unitRate : homeTariffBaseline.effectiveRate).toFixed(2)),
+        slabLabel: pre.slabLabel,
+        cost: parseFloat(pre.cost.toFixed(2)),
+        costPerKm: costPerKm,
+        ebOpen: openVal,
+        ebIn: ebIn,
+        ebOut: ebOut,
+        timeIn: timeIn,
+        timeOut: timeOut,
+        notes: (socOut >= 99 ? 'Pre-Trip 100% Home AC soak' : 'Pre-Trip Home AC top-up') + ebNote
+      });
+      saveAcSessions(list);
+      renderAcSessionsTable();
+      syncBmsCounterFromChargingLogs(false);
+      auditBackupStats();
+      performUniversalAutoSaveNow();
+      showStatusToast(`✅ Logged Pre-Trip Home AC (${socIn}% → ${socOut}%, ${pre.meterUnits.toFixed(1)} u, ₹${pre.cost.toFixed(0)} @ ${pre.slabLabel}) to Tab 2 AC Ledger & synced BMS!`);
+    }
+
+    function logLegDcStopToLedger(idx) {
+      const leg = legsData[idx];
+      if (!leg || leg.isFinal || leg.noCharge) return;
+      const effPack = getEffectivePack();
+      const plugInEl = document.getElementById(`cs-plugin-input-${idx}`);
+      const autoIn = plugInEl ? parseFloat(plugInEl.placeholder) : 30;
+      const socIn = leg.plugInSoc !== null ? leg.plugInSoc : (leg.actualSoc !== null ? leg.actualSoc : (Number.isFinite(autoIn) ? autoIn : 30));
+      const socOut = Math.max(socIn + 1, leg.plugOutSoc || 85);
+      const kwh = parseFloat((((socOut - socIn) / 100.0) * effPack).toFixed(2));
+      const mins = Math.max(1, leg.chargeMins || 35);
+      const baseCost = kwh * (leg.dcRate || 20);
+      const gst = leg.gstMode === 'exclusive' ? baseCost * 0.18 : 0;
+      const gross = baseCost + gst + (leg.miscFee || 0);
+      const cbPct = leg.cashbackMode === '5' ? 5.0 : (leg.cashbackMode === 'custom' ? (leg.cashbackPct || 0) : 0);
+      const estNet = Math.round(gross * (1 - cbPct / 100.0));
+
+      if (!confirm(`Log Stop #${idx + 1} (${leg.cpoName || 'Highway DC'}, ${socIn}%→${socOut}%, ${kwh} kWh) to Tab 2 DC Ledger?\n\nOK = Continue\nCancel = Abort`)) return;
+      const isEhub = confirm(`Select Billing Source for Stop #${idx + 1} (${kwh} kWh):\n\nOK = MG eHUB FREE (₹0, deducts from 1,000u offer)\nCancel = Paid Public DC (₹${estNet})`);
+      const source = isEhub ? 'ehub' : 'paid';
+      const netCost = isEhub ? 0 : estNet;
+
+      const list = getDcSessions();
+      list.unshift({
+        id: 'dc_' + Date.now(),
+        label: 'DC #' + (list.length + 1),
+        date: getLocalIsoDate(),
+        station: leg.cpoName || `Highway DC Stop #${idx + 1}`,
+        odo: leg.endOdo || getCurrentHighestOdo(),
+        socIn: socIn,
+        socOut: socOut,
+        kwh: kwh,
+        mins: mins,
+        source: source,
+        netCost: netCost,
+        syncedToLifetime: true,
+        notes: isEhub ? 'Logged from Highway Leg (MG eHUB Free ₹0)' : `Logged from Highway Leg (${cbPct}% CB)`
+      });
+      saveDcSessions(list);
+      applyDcDeltaToLifetimeCounters(source, kwh, netCost);
+      auditLifetimeSplitAndEhub();
+      renderDcSessionsTable();
+      syncBmsCounterFromChargingLogs(false);
+      auditBackupStats();
+      performUniversalAutoSaveNow();
+      showStatusToast(`⚡ Logged DC Stop #${idx + 1} (${kwh} kWh | ${isEhub ? 'MG eHUB ₹0' : 'Paid ₹' + netCost}) to Tab 2 Ledger & updated Lifetime Split!`);
+    }
+
+    function flipQuickElevReturn() {
+      const elevEl = document.getElementById('quick-elev-m');
+      const preEl = document.getElementById('quick-elev-preset');
+      if (!elevEl) return;
+      const curElev = parseFloat(elevEl.value) || 0;
+      const curPre = preEl ? preEl.value : '0';
+
+      let matchedRev = null;
+      if (curPre.startsWith('tn:') && typeof TRIP_NATURE_PROFILES !== 'undefined') {
+        const pid = curPre.slice(3);
+        const mTo = /^(.+)_to_(.+)$/.exec(pid);
+        if (mTo) {
+          const revId = `${mTo[2]}_to_${mTo[1]}`;
+          if (TRIP_NATURE_PROFILES.some(x => x.id === revId)) {
+            matchedRev = 'tn:' + revId;
+          }
+        }
+      }
+
+      if (matchedRev && preEl && Array.from(preEl.options).some(o => o.value === matchedRev)) {
+        preEl.value = matchedRev;
+        setQuickElevPreset(matchedRev);
+        return;
+      }
+
+      const flipped = -curElev;
+      elevEl.value = flipped;
+      if (preEl) {
+        const strVal = String(Math.round(flipped));
+        preEl.value = Array.from(preEl.options).some(o => o.value === strVal) ? strVal : (flipped === 0 ? '0' : 'custom');
+      }
+      onQuickElevManualInput();
+      triggerUniversalAutoSave();
+    }
+
+    function syncObdCellDelta() {
+      const maxV = parseFloat(document.getElementById('obd-max-mv')?.value);
+      const minV = parseFloat(document.getElementById('obd-min-mv')?.value);
+      if (Number.isFinite(maxV) && Number.isFinite(minV) && maxV >= minV) {
+        const deltaEl = document.getElementById('diag-cell-delta');
+        if (deltaEl) {
+          deltaEl.value = Math.round(maxV - minV);
+          auditCellDelta();
+        }
+      }
+    }
+
+    // --- EV INSURANCE QUOTE COMPARATOR ---
+    const INS_QUOTES_KEY = 'ev_insurance_quotes_v77';
+    function getInsuranceQuotes() {
+      const parsed = safeJsonParse(safeStorageGet(INS_QUOTES_KEY), null);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    function saveInsuranceQuotes(arr) {
+      safeStorageSet(INS_QUOTES_KEY, JSON.stringify(arr));
+    }
+    function renderInsuranceQuotes() {
+      const currIdv = Math.max(0, readNum('ins-curr-idv', 1330000));
+      const estNext = Math.round(currIdv * 0.90);
+      const estEl = document.getElementById('ins-next-idv-est');
+      if (estEl) estEl.value = `₹${estNext.toLocaleString('en-IN')}`;
+
+      const tbody = document.getElementById('ins-quotes-tbody');
+      const badge = document.getElementById('ins-best-quote-badge');
+      if (!tbody) return;
+      const quotes = getInsuranceQuotes();
+      if (!quotes.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No renewal quotes added yet. Add quotes above to compare IDV &amp; premium side by side.</td></tr>';
+        if (badge) badge.innerText = '0 Quotes Logged';
+        return;
+      }
+      const sorted = [...quotes].sort((a, b) => (Number(a.prem) || 0) - (Number(b.prem) || 0));
+      const bestId = sorted[0]?.id;
+      if (badge && sorted[0]) badge.innerText = `Best: ${sorted[0].insurer} (₹${Math.round(sorted[0].prem).toLocaleString('en-IN')})`;
+
+      tbody.innerHTML = quotes.map(q => {
+        const isBest = String(q.id) === String(bestId) && quotes.length > 1;
+        const pct = (Number(q.idv) || 0) > 0 ? ((Number(q.prem) / Number(q.idv)) * 100.0).toFixed(2) : '0.00';
+        return `
+          <tr style="${isBest ? 'background:rgba(16,185,129,0.08);' : ''}">
+            <td><strong>${escHtml(q.insurer)}</strong>${isBest ? ' <span class="badge badge-safe" style="margin:0;">Best Value</span>' : ''}</td>
+            <td>₹${Math.round(Number(q.idv) || 0).toLocaleString('en-IN')}</td>
+            <td style="font-weight:800; color:${isBest ? 'var(--success)' : 'var(--primary)'};">₹${Math.round(Number(q.prem) || 0).toLocaleString('en-IN')}</td>
+            <td>${pct}%</td>
+            <td style="font-size:0.74rem; color:var(--text-muted);">${escHtml(q.addons || '')}</td>
+            <td><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteInsuranceQuote('${escapeJsArg(q.id)}')">Del</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+    function addInsuranceQuote() {
+      const insurer = (document.getElementById('inq-insurer')?.value || '').trim();
+      const idv = Math.max(0, readNum('inq-idv', 0));
+      const prem = Math.max(0, readNum('inq-prem', 0));
+      const addons = (document.getElementById('inq-addons')?.value || '').trim();
+      if (!insurer || prem <= 0) return showStatusToast('Enter Insurer Name and Total Premium (₹).');
+      const list = getInsuranceQuotes();
+      list.push({ id: 'iq_' + Date.now(), insurer, idv, prem, addons });
+      saveInsuranceQuotes(list);
+      ['inq-insurer', 'inq-idv', 'inq-prem'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
+      renderInsuranceQuotes();
+      auditBackupStats();
+      performUniversalAutoSaveNow();
+    }
+    function deleteInsuranceQuote(id) {
+      if (!confirm('Delete this insurance renewal quote?')) return;
+      const prev = getInsuranceQuotes();
+      const target = prev.find(q => String(q.id) === String(id));
+      saveInsuranceQuotes(prev.filter(q => String(q.id) !== String(id)));
+      renderInsuranceQuotes();
+      auditBackupStats();
+      if (target) showUndoToast(`Deleted quote from "${target.insurer}".`, () => {
+        saveInsuranceQuotes(prev); renderInsuranceQuotes(); auditBackupStats();
+      });
+    }
+
+    // --- 6-SECOND UNDO TOAST ---
+    let pendingUndoAction = null;
+    let undoToastTimer = null;
+    function showUndoToast(msg, undoFn) {
+      if (typeof dismissStatusToast === 'function') dismissStatusToast();
+      pendingUndoAction = undoFn;
+      const bar = document.getElementById('undo-toast-bar');
+      const msgEl = document.getElementById('undo-toast-msg');
+      if (msgEl) msgEl.innerText = msg;
+      if (bar) bar.style.display = 'flex';
+      clearTimeout(undoToastTimer);
+      undoToastTimer = setTimeout(dismissUndoToast, 6500);
+    }
+    function executePendingUndo() {
+      const fn = pendingUndoAction;
+      dismissUndoToast();
+      if (typeof fn === 'function') safeRun(fn);
+    }
+    function dismissUndoToast() {
+      clearTimeout(undoToastTimer);
+      pendingUndoAction = null;
+      const bar = document.getElementById('undo-toast-bar');
+      if (bar) bar.style.display = 'none';
+    }
+
+    // --- OPTIONAL ROUTE TOOLS TOGGLE (GOOGLE MAPS & SAVED PRESETS) ---
+    function applyOptionalRouteToolsVisibility(shouldSave = true) {
+      const chk = document.getElementById('pref-show-opt-route-tools');
+      const show = Boolean(chk && chk.checked);
+      const wrap = document.getElementById('optional-route-tools-wrap');
+      const btn = document.getElementById('tab1-opt-tools-btn');
+      if (wrap) wrap.style.display = show ? 'block' : 'none';
+      if (btn) btn.innerText = show ? '🙈 Hide Optional Tools (Google Maps & Route Presets)' : '🗺️ Show Optional Tools (Google Maps & Route Presets)';
+      if (shouldSave) triggerUniversalAutoSave();
+    }
+    function toggleOptionalRouteTools() {
+      const chk = document.getElementById('pref-show-opt-route-tools');
+      if (chk) chk.checked = !chk.checked;
+      applyOptionalRouteToolsVisibility();
+    }
+
+    // --- iOS STORAGE HARDENING: INDEXEDDB MIRROR + STORAGE PERSIST + PAGEHIDE FLUSH ---
+    const IDB_NAME = 'ev_master_idb_v77';
+    const IDB_STORE = 'snapshots';
+    function openEvMirrorDb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') return reject('no-idb');
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    let idbMirrorReady = false;
+    function mirrorFullStateToIndexedDB() {
+      if (!idbMirrorReady) return;
+      openEvMirrorDb().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(generateBackupPayload(), 'latest');
+        tx.oncomplete = () => { db.close(); };
+      }).catch(() => {});
+    }
+    function initStorageDurabilityGuard() {
+      const statusEl = document.getElementById('idb-mirror-status');
+      let persistTxt = 'Standard';
+      const updateBadge = (idbOk) => {
+        if (!statusEl) return;
+        statusEl.innerText = idbOk
+          ? `🛡️ Storage Guard: IndexedDB Mirror Active • Persistence: ${persistTxt}`
+          : `🛡️ Storage Guard: localStorage Active • Persistence: ${persistTxt}`;
+      };
+
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        navigator.storage.persist().then(granted => {
+          persistTxt = granted ? 'Protected' : 'OS-Managed';
+          updateBadge(typeof indexedDB !== 'undefined');
+        }).catch(() => updateBadge(typeof indexedDB !== 'undefined'));
+      } else {
+        updateBadge(typeof indexedDB !== 'undefined');
+      }
+
+      const hasLocal = Boolean(safeStorageGet(AUTOSAVE_STORAGE_KEY) || safeStorageGet('ev_master_lifetime_trips_v41'));
+      if (!hasLocal) {
+        openEvMirrorDb().then(db => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get('latest');
+          req.onsuccess = () => {
+            idbMirrorReady = true;
+            if (req.result && req.result.allFieldInputs) {
+              applyRestoredPayload(req.result);
+              if (statusEl) statusEl.innerText = '🛡️ Storage Guard: Auto-Recovered from IndexedDB Mirror!';
+            }
+            db.close();
+          };
+          req.onerror = () => { idbMirrorReady = true; db.close(); };
+        }).catch(() => { idbMirrorReady = true; });
+      } else {
+        idbMirrorReady = true;
+        mirrorFullStateToIndexedDB();
+      }
+    }
+
+    window.addEventListener('pagehide', () => safeRun(performUniversalAutoSaveNow));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') safeRun(performUniversalAutoSaveNow);
+    });
+
+
+    // =========================================================================
+    // V78 CLEAN POLISH ENGINES:
+    //  1. Non-Blocking Floating Status Toast (replaces routine blocking alerts)
+    //  2. Screen Wake Lock API (HUD & DC Idle-Fee Watchdog + visibility re-acquire)
+    //  3. Global Escape Key Modal Dismissal
+    // =========================================================================
+
+    let statusToastTimer = null;
+    function showStatusToast(msg, durationMs = 3600) {
+      const bar = document.getElementById('status-toast-bar');
+      const msgEl = document.getElementById('status-toast-msg');
+      const text = String(msg ?? '').replace(/\n+/g, ' • ');
+      if (!bar || !msgEl) return;
+      msgEl.innerText = text;
+      bar.classList.remove('toast-warn', 'toast-error', 'toast-info');
+      if (/❌|failed|invalid|error|must/i.test(text)) bar.classList.add('toast-error');
+      else if (/⚠️|warning|cannot|no |please|enter/i.test(text)) bar.classList.add('toast-warn');
+      else if (/ℹ️|restored|standard/i.test(text)) bar.classList.add('toast-info');
+      const undoBar = document.getElementById('undo-toast-bar');
+      const undoVisible = Boolean(undoBar && undoBar.style.display && undoBar.style.display !== 'none');
+      bar.style.bottom = undoVisible ? 'calc(4.4rem + env(safe-area-inset-bottom))' : 'calc(1.15rem + env(safe-area-inset-bottom))';
+      bar.style.display = 'flex';
+      clearTimeout(statusToastTimer);
+      statusToastTimer = setTimeout(dismissStatusToast, Math.max(2200, durationMs));
+    }
+    function dismissStatusToast() {
+      clearTimeout(statusToastTimer);
+      const bar = document.getElementById('status-toast-bar');
+      if (bar) bar.style.display = 'none';
+    }
+
+    // --- SCREEN WAKE LOCK API (iOS 18.4+ PWA / Safari / Chrome / Android) ---
+    let wakeLockSentinel = null;
+    let wakeLockOwner = null;
+    let wakeLockDesired = false;
+
+    function updateWakeLockButtonsUI() {
+      const active = Boolean(wakeLockSentinel && !wakeLockSentinel.released);
+      const hudBtn = document.getElementById('hud-wakelock-btn');
+      const wdBtn = document.getElementById('watchdog-wakelock-btn');
+      if (hudBtn) {
+        hudBtn.innerText = active ? '☀️ Awake ON' : '☀️ Awake';
+        hudBtn.classList.toggle('wakelock-btn-active', active);
+      }
+      if (wdBtn) {
+        wdBtn.innerText = active ? '☀️ Awake ON' : '☀️ Keep Awake';
+        wdBtn.classList.toggle('wakelock-btn-active', active);
+      }
+    }
+
+    async function requestScreenWakeLock(owner, silent = false) {
+      if (!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+        if (!silent) showStatusToast('⚠️ Screen Wake Lock is not supported on this browser/OS version.');
+        return;
+      }
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockOwner = owner || 'app';
+        wakeLockDesired = true;
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+          updateWakeLockButtonsUI();
+        });
+        updateWakeLockButtonsUI();
+        if (!silent) showStatusToast('☀️ Screen Wake Lock enabled — display will stay awake.');
+      } catch (err) {
+        wakeLockDesired = false;
+        wakeLockOwner = null;
+        updateWakeLockButtonsUI();
+        if (!silent) showStatusToast('⚠️ Could not acquire Wake Lock (check Low Power Mode).');
+      }
+    }
+
+    async function releaseScreenWakeLock(silent = false) {
+      wakeLockDesired = false;
+      wakeLockOwner = null;
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+      updateWakeLockButtonsUI();
+      if (!silent) showStatusToast('ℹ️ Screen Wake Lock released.');
+    }
+
+    function releaseWakeLockIfOwner(owner) {
+      if (wakeLockDesired && wakeLockOwner === owner) {
+        releaseScreenWakeLock(true);
+      }
+    }
+
+    function toggleScreenWakeLock(owner) {
+      if (wakeLockDesired && wakeLockSentinel && !wakeLockSentinel.released) {
+        releaseScreenWakeLock(false);
+      } else {
+        requestScreenWakeLock(owner, false);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && wakeLockDesired && !wakeLockSentinel) {
+        requestScreenWakeLock(wakeLockOwner || 'app', true);
+      }
+    });
+
+    // --- GLOBAL ESCAPE KEY MODAL DISMISSAL ---
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const isVisible = (id) => {
+        const el = document.getElementById(id);
+        return Boolean(el && el.style.display && el.style.display !== 'none');
+      };
+      if (isVisible('edit-modal') && typeof closeEditModal === 'function') closeEditModal();
+      else if (isVisible('quick-log-modal') && typeof closeQuickLogModal === 'function') closeQuickLogModal();
+      else if (isVisible('dossier-modal') && typeof closeDossierModal === 'function') closeDossierModal();
+      else if (isVisible('hud-modal') && typeof toggleHUD === 'function') toggleHUD(false);
+    });
 
     const todayStr = getLocalIsoDate();
 
@@ -14963,6 +16255,7 @@
     safeRun(updateCorridorCalUI);
     safeRun(renderTripNatureDropdown);
     safeRun(hydrateAutoSavedState);
+    safeRun(() => updateQuickElevProfileBar(document.getElementById('quick-elev-preset')?.value || '0'));
     safeRun(previewSelectedTripNature);
 
     // Always default transient entry-form date pickers to today's local date
@@ -14971,53 +16264,68 @@
       if (el) el.value = todayStr;
     });
 
+    // Critical Immediate Boot Path (Tab 1 + Collapsible Layout + SW + Action Radar)
+    safeRun(() => applyOptionalRouteToolsVisibility(false));
     safeRun(renderLegsUI);
     safeRun(toggleDriverMode);
     safeRun(toggleTariffMode);
-    safeRun(renderAeroTable);
-    safeRun(renderSohLogs);
-    safeRun(renderMaintenanceTab);
-    safeRun(auditWallets);
-    safeRun(auditTpms);
-    safeRun(audit12vBattery);
-    safeRun(auditGridLoad);
-    safeRun(renderLifetimeTripsLedger);
-    safeRun(auditLifetimeSplitAndEhub);
-    safeRun(runLifetimeAudit);
     safeRun(runContingencyRadar);
-    safeRun(auditServiceCountdown);
-    safeRun(auditBmsEqualization);
-    safeRun(auditThermalSoak);
-    safeRun(auditTireMatrix);
-    safeRun(audit12vParasitic);
-    safeRun(auditV2L);
-    safeRun(auditAnnualPass);
     safeRun(runLfpTaperCalc);
     safeRun(loadWatchdogState);
-    safeRun(auditPortableElectrical);
-    safeRun(auditTnebSlabCliff);
-    safeRun(runSolarSim);
-    safeRun(runHotelAudit);
-    safeRun(runTcoAudit);
-    safeRun(runBreakEvenAudit);
-    safeRun(auditDocumentVault);
-    safeRun(renderRoutePresetsDropdown);
-    safeRun(renderDcSessionsTable);
-    safeRun(renderAcSessionsTable);
-    safeRun(previewAcSessionCost);
-    safeRun(renderChargerScorecardTable);
-    safeRun(renderFyBusinessStatement);
+    safeRun(updatePreTripProgress);
     safeRun(initCollapsibleCards);
     safeRun(registerOfflineServiceWorker);
-    safeRun(updatePreTripProgress);
-    safeRun(renderEbCyclesTable);
-    safeRun(calcFinishByDeparture);
-    safeRun(runChargerUpgradeRoi);
-    safeRun(renderCardCheatSheet);
-    safeRun(runStoragePlanner);
-    safeRun(auditBackupStats);
+    safeRun(auditServiceCountdown);
+    safeRun(auditWallets);
+    safeRun(auditTireMatrix);
+    safeRun(audit12vParasitic);
+    safeRun(auditBmsEqualization);
+    safeRun(auditDocumentVault);
+    safeRun(auditAnnualPass);
+    safeRun(auditTnebSlabCliff);
     safeRun(renderActionRadar);
+
+    // Deferred Idle Hydration for Secondary Tabs (faster mobile cold start)
+    const runDeferredTabsInit = () => {
+      safeRun(renderAeroTable);
+      safeRun(runHvacAcMatrix);
+      safeRun(renderSohLogs);
+      safeRun(renderMaintenanceTab);
+      safeRun(auditTpms);
+      safeRun(audit12vBattery);
+      safeRun(auditGridLoad);
+      safeRun(renderLifetimeTripsLedger);
+      safeRun(auditLifetimeSplitAndEhub);
+      safeRun(runLifetimeAudit);
+      safeRun(auditThermalSoak);
+      safeRun(auditPortableElectrical);
+      safeRun(runSolarSim);
+      safeRun(runHotelAudit);
+      safeRun(runTcoAudit);
+      safeRun(runBreakEvenAudit);
+      safeRun(renderInsuranceQuotes);
+      safeRun(renderRoutePresetsDropdown);
+      safeRun(renderDcSessionsTable);
+      safeRun(renderAcSessionsTable);
+      safeRun(previewAcSessionCost);
+      safeRun(renderChargerScorecardTable);
+      safeRun(renderFyBusinessStatement);
+      safeRun(renderEbCyclesTable);
+      safeRun(calcFinishByDeparture);
+      safeRun(runChargerUpgradeRoi);
+      safeRun(renderCardCheatSheet);
+      safeRun(runStoragePlanner);
+      safeRun(auditBackupStats);
+      safeRun(renderActionRadar);
+      safeRun(initStorageDurabilityGuard);
+    };
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(runDeferredTabsInit, { timeout: 350 });
+    } else {
+      setTimeout(runDeferredTabsInit, 30);
+    }
   </script>
 </body>
 </html>
-<!-- v71-final-release -->
+<!-- v81-final-release -->
+<!-- v81-verified-final -->
