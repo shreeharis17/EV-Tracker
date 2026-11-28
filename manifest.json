@@ -1,7 +1,7 @@
 {
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Excite Telemetry, MG eHUB 1,000u Split, Highway Range, Tariff & TCO Suite (v81)",
+  "description": "Offline-First MG Windsor EV Excite Telemetry, Cockpit, LT-VII Tariff, MG eHUB 1,000u Split & TCO Suite (v82 Magnum Opus)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

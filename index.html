@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>EV Master Command Suite v81 Final (Gold Master — Complete)</title>
+  <title>EV Master Command Suite v82 Magnum Opus (Gold Master)</title>
   <!-- iOS PWA Standalone App Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -43,8 +43,19 @@
       color: var(--text);
       font-family: var(--font);
       line-height: 1.5;
-      padding: max(0.75rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+      padding: calc(env(safe-area-inset-top, 0px) + 1.15rem) max(0.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
       -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background-color: var(--bg);
+      z-index: 9990;
+      pointer-events: none;
     }
     .container { max-width: 960px; margin: 0 auto; }
     
@@ -909,7 +920,7 @@
     body.light-theme .ql-tab-btn.active { background: #0284c7 !important; color: #ffffff !important; border-color: #0369a1 !important; }
     body.light-theme .badge-biz { background: rgba(126, 34, 206, 0.14); color: #7e22ce; }
     body.light-theme .badge-pers { background: rgba(3, 105, 161, 0.14); color: #0369a1; }
-    @media print { #quick-log-modal, #sw-update-banner, #undo-toast-bar, #status-toast-bar { display: none !important; } }
+    @media print { body::before, #quick-log-modal, #sw-update-banner, #undo-toast-bar, #status-toast-bar { display: none !important; } }
 
     /* V77: Live SW Update Banner, 6s Undo Toast & Compact Version Pill */
     #sw-update-banner {
@@ -984,28 +995,274 @@
       letter-spacing: 0.03em;
     }
 
+  
+    /* V82 MAGNUM OPUS: Native iOS Automotive HMI Polish */
+    html { scroll-behavior: smooth; }
+    .stat-val, .hero-val, .cost-stat-val, td, input[type="number"],
+    .cockpit-tile-val, #watchdog-clock-display, .badge-pill {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tighter Two-Tier Cockpit Header */
+    header {
+      flex-direction: column;
+      align-items: stretch !important;
+      gap: 0.5rem;
+      padding: 0.25rem 0.25rem 0.7rem;
+      margin-bottom: 0.55rem;
+    }
+    .hdr-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .hdr-brand h1 {
+      font-size: 1.12rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hdr-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+    .hdr-status-strip {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hdr-action-dock {
+      display: flex;
+      gap: 0.38rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hdr-action-dock > button {
+      min-height: 2.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.62rem;
+      font-size: 0.76rem;
+      border-radius: 0.42rem;
+    }
+
+    /* Sticky Frosted Tab Bar with Hidden Scrollbar */
+    .tabs-bar {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 900;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-left: -0.25rem;
+      margin-right: -0.25rem;
+      padding: 0.45rem 0.25rem 0.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    body.light-theme .tabs-bar {
+      background: rgba(241, 245, 249, 0.92);
+      border-bottom-color: #cbd5e1;
+    }
+
+    /* Fix Stacked Badge Wrapping in Card Headers */
+    .card {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+      scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 3.6rem);
+    }
+    .card-title {
+      flex-wrap: wrap;
+      gap: 0.4rem 0.55rem;
+    }
+    .card-title > span:first-child {
+      flex: 1 1 190px;
+      min-width: 0;
+      line-height: 1.35;
+    }
+    .card-title .badge,
+    .card-title .badge-pill,
+    .card-title .plug-metric-chip,
+    .card-collapse-header .badge {
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 0;
+    }
+    .card-collapse-header { flex-wrap: nowrap; }
+    .card-collapse-header.card-title { flex-wrap: wrap; }
+
+    /* Tactile Native Tap Feedback */
+    .btn, .btn-secondary, .btn-hud, .btn-quick-log, .tab-btn, .preset-chip, .radar-chip-btn, .cockpit-tile {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:active, .btn-secondary:active, .btn-hud:active, .btn-quick-log:active,
+    .tab-btn:active, .preset-chip:active, .radar-chip-btn:active, .cockpit-tile:active {
+      transform: scale(0.975);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* Executive 6-Tile Live Cockpit Strip */
+    .cockpit-bar {
+      background: linear-gradient(180deg, rgba(17, 25, 43, 0.95), rgba(11, 19, 36, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 0.55rem;
+      padding: 0.55rem 0.72rem;
+      margin-bottom: 0.75rem;
+    }
+    .cockpit-bar.collapsed .cockpit-grid { display: none !important; }
+    .cockpit-bar.collapsed .card-collapse-chevron { transform: rotate(-90deg); }
+    .cockpit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+    @media (max-width: 480px) {
+      .cockpit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .cockpit-tile {
+      background: #060a12;
+      border: 1px solid #1a2538;
+      border-radius: 0.45rem;
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      width: 100%;
+    }
+    .cockpit-tile:hover { border-color: var(--primary); }
+    .cockpit-tile-lbl {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .cockpit-tile-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .cockpit-tile-sub {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.light-theme .cockpit-bar {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+    body.light-theme .cockpit-tile {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    /* Command Jump Modal + Target Highlight Pulse */
+    #cmd-jump-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.92);
+      z-index: 10020;
+      padding: 0.85rem;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: max(2.5rem, env(safe-area-inset-top));
+    }
+    body.light-theme #cmd-jump-modal { background: rgba(15, 23, 42, 0.72) !important; }
+    .cmd-result-item {
+      width: 100%;
+      background: #060a12;
+      border: 1px solid #1a2538;
+      border-radius: 0.42rem;
+      padding: 0.55rem 0.7rem;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .cmd-result-item:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.08); }
+    body.light-theme .cmd-result-item { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    .card-jump-highlight {
+      outline: 2px solid var(--primary) !important;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    /* Floating Scroll-to-Top Pill */
+    #scroll-top-btn {
+      display: none;
+      position: fixed;
+      right: max(0.85rem, env(safe-area-inset-right));
+      bottom: calc(1.15rem + env(safe-area-inset-bottom));
+      z-index: 9500;
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    body.light-theme #scroll-top-btn {
+      background: rgba(255, 255, 255, 0.95) !important;
+      color: #0369a1 !important;
+      border-color: #94a3b8 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+    @media print { #cmd-jump-modal, #scroll-top-btn, .cockpit-bar { display: none !important; } }
+
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>⚡ EV Master Command Suite (Standalone App)</h1>
-        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem;">All-in-One Highway, Hotel AC, Plan-B Redundancy, CPO Wallets, TPMS, 12V, Solar & TCO Hub</div>
+      <div class="hdr-top-row">
+        <div class="hdr-brand">
+          <h1>⚡ EV Master Command Suite</h1>
+          <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
+        </div>
+        <div class="hdr-status-strip">
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v82</span>
+          <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
+            ✈️ Offline Ready
+          </span>
+          <span id="autosave-status-pill" style="font-size:0.68rem; color:var(--success); font-weight:700; background:rgba(34,197,94,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(34,197,94,0.3); transition:all 0.2s ease;">
+            ● Auto-Saved
+          </span>
+          <div class="badge-pill" id="header-pack-pill">38.0 kWh (100% SOH)</div>
+        </div>
       </div>
-      <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-        <span class="version-pill" id="header-version-pill" title="Active App Build">v81</span>
-        <span id="offline-sw-pill" style="font-size:0.7rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.25rem 0.5rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
-          ✈️ Offline Ready
-        </span>
-        <span id="autosave-status-pill" style="font-size:0.7rem; color:var(--success); font-weight:700; background:rgba(34,197,94,0.12); padding:0.25rem 0.5rem; border-radius:0.3rem; border:1px solid rgba(34,197,94,0.3); transition:all 0.2s ease;">
-          ● Auto-Saved
-        </span>
-        <button id="theme-toggle-btn" class="btn btn-secondary" style="padding:0.4rem 0.65rem; font-weight:700;" onclick="toggleThemeMode()">☀️ Sunlight</button>
+      <div class="hdr-action-dock">
+        <button id="theme-toggle-btn" class="btn btn-secondary" style="font-weight:700;" onclick="toggleThemeMode()">☀️ Sunlight</button>
         <button class="btn-hud" onclick="toggleHUD(true)">📸 HUD</button>
         <button class="btn-quick-log" onclick="openQuickLogModal()" title="Quick Log Trip, DC Charge, Home AC or Odometer">⚡ Quick Log</button>
-        <button class="btn btn-secondary" style="padding:0.4rem 0.65rem; font-weight:700; border-color:var(--primary); color:var(--primary);" onclick="openPrintDossier()">📄 PDF Dossier</button>
-        <div class="badge-pill" id="header-pack-pill">38.0 kWh (100% SOH)</div>
+        <button class="btn btn-secondary" style="font-weight:700; border-color:var(--wallet); color:var(--wallet);" onclick="openCommandJump()" title="Jump to any calculator or tool across all 9 tabs (Shortcut: /)">🔍 Find Tool</button>
+        <button class="btn btn-secondary" style="font-weight:700; border-color:var(--primary); color:var(--primary);" onclick="openPrintDossier()">📄 PDF Dossier</button>
       </div>
     </header>
 
@@ -1049,6 +1306,48 @@
         <span id="action-radar-toggle-btn" class="card-collapse-chevron" title="Tap to collapse or expand Action Radar">▾</span>
       </div>
       <div id="action-radar-chips" class="action-radar-chips"></div>
+    </div>
+
+    <!-- V82: LIVE 6-TILE EXECUTIVE COCKPIT STRIP (TAP ANY TILE TO JUMP) -->
+    <div id="cockpit-strip" class="cockpit-bar">
+      <div class="card-collapse-header" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:nowrap;" onclick="toggleCockpitStrip()">
+        <div style="display:flex; align-items:center; gap:0.4rem; min-width:0;">
+          <strong style="font-size:0.75rem; color:var(--primary); letter-spacing:0.03em; text-transform:uppercase;">🚘 Live Vehicle Cockpit (Tap Tile to Jump)</strong>
+        </div>
+        <span class="card-collapse-chevron" title="Tap to collapse or expand Cockpit Strip">▾</span>
+      </div>
+      <div class="cockpit-grid">
+        <button class="cockpit-tile" onclick="jumpToTabAndElement('tab-trips', 'life-split-odo')">
+          <span class="cockpit-tile-lbl">📍 Odometer</span>
+          <span class="cockpit-tile-val" id="cp-odo-val">8,058 km</span>
+          <span class="cockpit-tile-sub" id="cp-odo-sub">Sync across 9 tabs</span>
+        </button>
+        <button class="cockpit-tile" onclick="jumpToTabAndElement('tab-battery', 'diag-soh-input')">
+          <span class="cockpit-tile-lbl">🔋 SOH &amp; Range</span>
+          <span class="cockpit-tile-val" id="cp-soh-val" style="color:var(--success);">100% &bull; 257 km</span>
+          <span class="cockpit-tile-sub" id="cp-soh-sub">38.0 kWh usable</span>
+        </button>
+        <button class="cockpit-tile" onclick="jumpToTabAndElement('tab-trips', 'ehub-used-kwh')">
+          <span class="cockpit-tile-lbl">🎁 MG eHUB Left</span>
+          <span class="cockpit-tile-val" id="cp-ehub-val" style="color:var(--wallet);">314 kWh</span>
+          <span class="cockpit-tile-sub" id="cp-ehub-sub">~2,029 free km left</span>
+        </button>
+        <button class="cockpit-tile" onclick="jumpToTabAndElement('tab-solar', 'tneb-curr-reading')">
+          <span class="cockpit-tile-lbl">🧾 EB 60d Cycle</span>
+          <span class="cockpit-tile-val" id="cp-eb-val" style="color:var(--solar);">390 u</span>
+          <span class="cockpit-tile-sub" id="cp-eb-sub">110u to 500u cliff</span>
+        </button>
+        <button class="cockpit-tile" onclick="jumpToTabAndElement('tab-wallets', 'pass-crossings-used')">
+          <span class="cockpit-tile-lbl">🛣️ FASTag Pass</span>
+          <span class="cockpit-tile-val" id="cp-pass-val" style="color:var(--warning);">127 / 200</span>
+          <span class="cockpit-tile-sub" id="cp-pass-sub">NHAI Annual Pass</span>
+        </button>
+        <button class="cockpit-tile" onclick="jumpToTabAndElement('tab-tco', 'tco-ev-total')">
+          <span class="cockpit-tile-lbl">💰 True Power ₹/km</span>
+          <span class="cockpit-tile-val" id="cp-rate-val" style="color:var(--success);">₹0.71 / km</span>
+          <span class="cockpit-tile-sub" id="cp-rate-sub">vs ₹7.76/km petrol</span>
+        </button>
+      </div>
     </div>
 
     <!-- ======================================================== -->
@@ -2588,7 +2887,7 @@
 
       <!-- REAL-WORLD 5-TIER OPERATING BENCHMARKS & RANGE MATRIX CARD -->
       <div class="card" style="border-color: rgba(56, 189, 248, 0.4); margin-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
           <span style="font-size:0.85rem; font-weight:700; color:var(--primary);">🎯 Real-World Operating Benchmarks & Range Matrix (38 kWh LFP)</span>
           <span class="badge badge-safe">5 Calibrated Operating Tiers</span>
         </div>
@@ -2659,6 +2958,11 @@
             <button class="btn btn-secondary" onclick="exportLifetimeTripsCSV()">Export Trips CSV</button>
             <button class="btn-danger" style="padding:0.35rem 0.7rem;" onclick="resetTripsToDefaults()">Reset Defaults</button>
           </div>
+        </div>
+
+        <!-- V82: ODOMETER CHAIN GAP & UNLOGGED-KM AUDITOR -->
+        <div id="odo-gap-auditor-strip" style="background:#060a12; border:1px solid #1a2538; border-radius:0.42rem; padding:0.55rem 0.7rem; margin-bottom:0.65rem; font-size:0.75rem;">
+          <span style="color:var(--text-muted);">Scanning odometer continuity...</span>
         </div>
 
         <div class="grid-inputs" style="margin-bottom:0.65rem;">
@@ -3401,6 +3705,81 @@
           </table>
         </div>
       </div>
+
+      <!-- V82: POST-eHUB PUBLIC DC SUBSCRIPTION BREAK-EVEN CALCULATOR -->
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.48); margin-top: 0.85rem;">
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>🎟️ Post-eHUB Public DC Subscription Break-Even (Jio-bp Pulse Saver vs. PAYG)</span>
+          <span class="badge badge-safe" id="dcsub-verdict-badge">Comparing...</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem;">
+          Models whether prepaid DC saver plans (such as <strong>Jio-bp Pulse Lite 300 kWh / 3 mo @ ₹20.75+GST</strong> or <strong>Pulse Max 600 kWh / 5 mo @ ₹20.25+GST</strong>) actually beat pay-as-you-go + 5% credit card cashback once your 1,000u free MG eHUB quota ends—factoring in <strong>unused-unit expiry loss</strong>.
+        </p>
+
+        <div class="grid-inputs">
+          <div class="form-group">
+            <label>CPO Subscription Preset</label>
+            <select id="dcsub-preset" onchange="applyDcSubPreset()">
+              <option value="pulse_lite" selected>Jio-bp Pulse Lite (300 kWh / 3 mo @ ₹20.75)</option>
+              <option value="pulse_max">Jio-bp Pulse Max (600 kWh / 5 mo @ ₹20.25)</option>
+              <option value="pulse_promo">Jio-bp Regional Saver (300 kWh / 3 mo @ ₹18.25)</option>
+              <option value="custom">Custom CPO Saver Plan...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Monthly Public DC (kWh/mo)</label>
+            <input type="number" id="dcsub-monthly-kwh" value="85" min="5" max="1000" step="5" oninput="runDcSubBreakEven()" />
+          </div>
+          <div class="form-group">
+            <label>Plan Quota (kWh)</label>
+            <input type="number" id="dcsub-pack-kwh" value="300" min="10" max="3000" step="10" oninput="runDcSubBreakEven()" />
+          </div>
+          <div class="form-group">
+            <label>Validity (Months)</label>
+            <input type="number" id="dcsub-months" value="3" min="1" max="12" step="1" oninput="runDcSubBreakEven()" />
+          </div>
+          <div class="form-group">
+            <label>Plan Rate (₹/kWh, excl. GST)</label>
+            <input type="number" id="dcsub-plan-rate" value="20.75" min="5" max="35" step="0.25" oninput="runDcSubBreakEven()" />
+          </div>
+          <div class="form-group">
+            <label>Retail PAYG Rate (₹/kWh, excl. GST)</label>
+            <input type="number" id="dcsub-retail-rate" value="23.00" min="5" max="40" step="0.25" oninput="runDcSubBreakEven()" />
+          </div>
+          <div class="form-group">
+            <label>PAYG Card Cashback (%)</label>
+            <input type="number" id="dcsub-payg-cb" value="5" min="0" max="20" step="0.5" oninput="runDcSubBreakEven()" />
+          </div>
+          <div class="form-group">
+            <label>Plan Purchase Cashback (%)</label>
+            <input type="number" id="dcsub-plan-cb" value="5" min="0" max="20" step="0.5" oninput="runDcSubBreakEven()" />
+          </div>
+        </div>
+
+        <div class="grid-results" style="margin-top:0.6rem;">
+          <div>
+            <div class="stat-sub">Plan Utilization</div>
+            <div id="dcsub-util-val" class="stat-val" style="color:var(--primary); font-size:1.15rem;">85.0%</div>
+            <div class="stat-sub" id="dcsub-util-sub">255 / 300 kWh used</div>
+          </div>
+          <div>
+            <div class="stat-sub">Effective Plan Rate (Net)</div>
+            <div id="dcsub-eff-plan" class="stat-val" style="color:var(--warning); font-size:1.15rem;">₹--/kWh</div>
+            <div class="stat-sub" id="dcsub-plan-total">Incl. 18% GST &amp; expiry loss</div>
+          </div>
+          <div>
+            <div class="stat-sub">Effective PAYG Rate (Net)</div>
+            <div id="dcsub-eff-payg" class="stat-val" style="color:var(--success); font-size:1.15rem;">₹--/kWh</div>
+            <div class="stat-sub" id="dcsub-payg-total">Incl. 18% GST - card CB</div>
+          </div>
+          <div>
+            <div class="stat-sub">Min Usage to Beat PAYG</div>
+            <div id="dcsub-breakeven-mo" class="stat-val" style="color:var(--solar); font-size:1.15rem;">-- kWh/mo</div>
+            <div class="stat-sub" id="dcsub-net-diff">Net delta over term</div>
+          </div>
+        </div>
+        <div id="dcsub-advice-box" style="margin-top:0.6rem; font-size:0.78rem;"></div>
+      </div>
     </div>
 
     <!-- ======================================================== -->
@@ -3599,7 +3978,7 @@
       <div class="card" style="border-color: rgba(249, 115, 22, 0.4); margin-top: 0.85rem;">
         <div class="card-title" style="color:var(--maint); font-weight:700;">
           <span>🛞 Michelin Primacy 5 Wear &amp; Rotation Matrix (215/60 R17 100V XL)</span>
-          <span class="badge badge-safe" id="tire-rotation-badge">Rotation: 2,680 km to go</span>
+          <span class="badge badge-safe" id="tire-rotation-badge">Rotation: Calculating...</span>
         </div>
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.75rem;">
           Instant EV front-wheel-drive torque creates uneven tread wear. Tracks independent 4-wheel tread depths, rotation countdowns (8,000–10,000 km), and temperature-compensated cold PSI.
@@ -3617,7 +3996,7 @@
         <div class="grid-results" style="margin-top:0.6rem;">
           <div><div class="stat-sub">Temp-Compensated Cold Target</div><div id="tire-target-psi" class="stat-val" style="color:var(--primary); font-size:1.15rem;">34.2 PSI</div><div class="stat-sub">34 PSI @ 25&deg;C base</div></div>
           <div><div class="stat-sub">Front / Rear Tread Delta</div><div id="tire-tread-delta" class="stat-val" style="color:var(--success); font-size:1.15rem;">0.0 mm</div><div class="stat-sub">Even wear</div></div>
-          <div><div class="stat-sub">Next Rotation Milestone</div><div id="tire-next-rotation" class="stat-val" style="color:var(--maint); font-size:1.15rem;">8,000 km</div><div class="stat-sub" id="tire-rotation-sub">2,680 km remaining</div></div>
+          <div><div class="stat-sub">Next Rotation Milestone</div><div id="tire-next-rotation" class="stat-val" style="color:var(--maint); font-size:1.15rem;">8,000 km</div><div class="stat-sub" id="tire-rotation-sub">-- km remaining</div></div>
           <div><div class="stat-sub">Tread Wear Rate</div><div id="tire-wear-rate" class="stat-val" style="color:#f8fafc; font-size:1.15rem;">0.00 mm/10k</div><div class="stat-sub">Projected: 45,000 km</div></div>
         </div>
       </div>
@@ -4361,6 +4740,69 @@
           </div>
         </div>
         <div id="upg-roi-advice" style="margin-top:0.6rem; font-size:0.78rem;"></div>
+      </div>
+
+      <!-- V82: SEPARATE TNPDCL EV SUB-METER (LT-VII ToD) vs. DOMESTIC (LT-IA) COMPARATOR -->
+      <div class="card" style="border-color: rgba(16, 185, 129, 0.5); margin-top: 0.85rem;">
+        <div class="card-title" style="color:var(--wallet); font-weight:700;">
+          <span>⚡ Separate TNPDCL EV Sub-Meter (LT-VII ToD) vs. Domestic Meter (LT-IA)</span>
+          <span class="badge badge-safe" id="lt7-verdict-badge">Comparing...</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem;">
+          Under <strong>TNERC Tariff Order No. 6 of 2025</strong>, you may charge on your existing domestic <code>LT-IA</code> meter (₹0 fixed charge) or opt for a separate <code>LT-VII</code> EV ToD smart meter: <strong>₹6.50/u</strong> (Solar 09:00–16:00), <strong>₹8.10/u</strong> (Off-Peak 16:00–18:00 &amp; 22:00–06:00), <strong>₹9.75/u</strong> (Peak 06:00–09:00 &amp; 18:00–22:00), plus <strong>₹55/kW/month</strong> fixed charge (&le;50 kW).
+        </p>
+
+        <div class="grid-inputs">
+          <div class="form-group">
+            <label>Bi-Monthly House Load (Non-EV u)</label>
+            <input type="number" id="lt7-house-units" value="440" min="0" max="3000" step="10" oninput="runEvSubMeterAudit()" />
+          </div>
+          <div class="form-group">
+            <label>Bi-Monthly EV Wall Units (u / 60d)</label>
+            <input type="number" id="lt7-ev-units" value="180" min="10" max="2000" step="10" oninput="runEvSubMeterAudit()" />
+          </div>
+          <div class="form-group">
+            <label>Preferred EV Charging Window</label>
+            <select id="lt7-tod-slot" onchange="runEvSubMeterAudit()">
+              <option value="solar">☀️ Solar Hours (09:00–16:00 @ ₹6.50/u)</option>
+              <option value="offpeak" selected>🌙 Overnight Off-Peak (22:00–06:00 @ ₹8.10/u)</option>
+              <option value="mixed">⚖️ 50% Solar / 50% Night (₹7.30/u avg)</option>
+              <option value="peak">🔴 Peak Hours (06–09 / 18–22h @ ₹9.75/u)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>EV Sub-Meter Sanctioned Load (kW)</label>
+            <input type="number" id="lt7-load-kw" value="4" min="1" max="50" step="0.5" oninput="runEvSubMeterAudit()" />
+          </div>
+          <div class="form-group">
+            <label>One-Time Meter + Wiring Setup (₹)</label>
+            <input type="number" id="lt7-setup-cost" value="12000" min="0" max="100000" step="1000" oninput="runEvSubMeterAudit()" />
+          </div>
+        </div>
+
+        <div class="grid-results" style="margin-top:0.6rem;">
+          <div>
+            <div class="stat-sub">Existing Domestic LT-IA (EV Share)</div>
+            <div id="lt7-dom-cost" class="stat-val" style="color:var(--primary); font-size:1.15rem;">₹-- / 2mo</div>
+            <div class="stat-sub" id="lt7-dom-rate">₹-- / unit marginal (₹0 fixed)</div>
+          </div>
+          <div>
+            <div class="stat-sub">Separate LT-VII EV Meter (2 mo)</div>
+            <div id="lt7-sep-cost" class="stat-val" style="color:var(--solar); font-size:1.15rem;">₹-- / 2mo</div>
+            <div class="stat-sub" id="lt7-sep-rate">Energy + ₹440 fixed (2 mo)</div>
+          </div>
+          <div>
+            <div class="stat-sub">Annual Difference (6 Cycles)</div>
+            <div id="lt7-annual-diff" class="stat-val" style="color:var(--success); font-size:1.15rem;">₹-- / yr</div>
+            <div class="stat-sub" id="lt7-payback-sub">Setup payback check</div>
+          </div>
+          <div>
+            <div class="stat-sub">Sub-Meter Break-Even Volume</div>
+            <div id="lt7-be-units" class="stat-val" style="color:#f8fafc; font-size:1.15rem;">-- u/mo</div>
+            <div class="stat-sub" id="lt7-be-km">~-- km/mo home AC</div>
+          </div>
+        </div>
+        <div id="lt7-advice-box" style="margin-top:0.6rem; font-size:0.78rem;"></div>
       </div>
 
     </div>
@@ -5238,6 +5680,36 @@
     </div>
   </div>
 
+  <!-- ==================== V82: 1-TAP COMMAND JUMP MODAL ==================== -->
+  <div id="cmd-jump-modal" onclick="if(event.target === this) closeCommandJump()">
+    <div class="hud-box" style="max-width: 560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--card-border); padding-bottom:0.5rem; margin-bottom:0.7rem;">
+        <div>
+          <h2 style="font-size:1.02rem; color:var(--primary);">🔍 Instant Command Jump (All 9 Tabs &amp; Tools)</h2>
+          <div style="font-size:0.7rem; color:var(--text-muted);">Type any keyword — opens tab, expands card &amp; scrolls directly into view</div>
+        </div>
+        <button class="btn-secondary" style="padding:0.25rem 0.65rem; font-weight:700;" onclick="closeCommandJump()">✕ Close</button>
+      </div>
+      <div class="form-group" style="margin-bottom:0.5rem;">
+        <input type="text" id="cmd-jump-input" placeholder="Search: 500u cliff, LT-VII, Ooty, 15A cord, eHUB, flatbed, insurance, SOH, tire..." oninput="filterCommandJumpList()" onkeydown="handleCommandJumpKey(event)" />
+      </div>
+      <div class="preset-group" style="margin-bottom:0.65rem;">
+        <span class="preset-chip" onclick="quickFillCommandJump('500-Unit')">500u Cliff</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('LT-VII')">LT-VII Meter</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('eHUB')">MG eHUB</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('Subscription')">DC Saver</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('15A')">15A Cord</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('Flatbed')">Flatbed Rescue</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('Wheel')">Wheel Align</span>
+        <span class="preset-chip" onclick="quickFillCommandJump('Insurance')">Insurance</span>
+      </div>
+      <div id="cmd-jump-results" style="display:flex; flex-direction:column; gap:0.4rem; max-height:52vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL-TO-TOP PILL -->
+  <button id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top">↑ Top</button>
+
   <!-- ==================== 6-SECOND UNDO TOAST ==================== -->
   <div id="undo-toast-bar">
     <span id="undo-toast-msg">Record deleted.</span>
@@ -5730,6 +6202,7 @@
       if (btn) btn.innerText = isLight ? '🌙 Dark' : '☀️ Sunlight';
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f1f5f9' : '#070b14');
+      document.documentElement.style.backgroundColor = isLight ? '#f1f5f9' : '#070b14';
     }
 
     function toggleThemeMode() {
@@ -5848,21 +6321,30 @@
     }
 
     function switchMainTab(tabId) {
+      let activeBtn = null;
       document.querySelectorAll('.tab-btn').forEach(b => {
-        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId)) b.classList.add('active');
-        else b.classList.remove('active');
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId)) {
+          b.classList.add('active');
+          activeBtn = b;
+        } else {
+          b.classList.remove('active');
+        }
       });
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        try { activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
+      }
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const pane = document.getElementById(tabId);
       if (pane) pane.classList.add('active');
       if (tabId === 'tab-aero') { safeRun(renderAeroTable); safeRun(runHvacAcMatrix); }
-      if (tabId === 'tab-solar') { safeRun(runSolarSim); safeRun(auditGridLoad); safeRun(runLifetimeAudit); safeRun(auditTnebSlabCliff); safeRun(renderEbCyclesTable); safeRun(calcFinishByDeparture); safeRun(runChargerUpgradeRoi); }
+      if (tabId === 'tab-solar') { safeRun(runSolarSim); safeRun(auditGridLoad); safeRun(runLifetimeAudit); safeRun(auditTnebSlabCliff); safeRun(renderEbCyclesTable); safeRun(calcFinishByDeparture); safeRun(runChargerUpgradeRoi); safeRun(runEvSubMeterAudit); }
       if (tabId === 'tab-tco') { safeRun(runTcoAudit); safeRun(runBreakEvenAudit); safeRun(auditDocumentVault); safeRun(auditServiceCountdown); safeRun(renderInsuranceQuotes); safeRun(auditBackupStats); }
       if (tabId === 'tab-battery') { safeRun(auditCellDelta); safeRun(runLifetimeAudit); safeRun(renderSohLogs); safeRun(auditBmsEqualization); safeRun(auditThermalSoak); safeRun(runStoragePlanner); }
       if (tabId === 'tab-maint') { safeRun(renderMaintenanceTab); safeRun(auditTireMatrix); safeRun(audit12vParasitic); }
-      if (tabId === 'tab-wallets') { safeRun(auditWallets); safeRun(auditAnnualPass); safeRun(renderChargerScorecardTable); safeRun(renderCardCheatSheet); }
+      if (tabId === 'tab-wallets') { safeRun(auditWallets); safeRun(auditAnnualPass); safeRun(renderChargerScorecardTable); safeRun(renderCardCheatSheet); safeRun(runDcSubBreakEven); }
       if (tabId === 'tab-hotel') { safeRun(runHotelAudit); safeRun(auditPortableElectrical); }
       if (tabId === 'tab-trips') { safeRun(renderLifetimeTripsLedger); safeRun(renderDcSessionsTable); safeRun(renderAcSessionsTable); }
+      safeRun(updateCockpitStrip);
     }
 
     function toggleDriverMode() {
@@ -9386,7 +9868,7 @@
     function captureAllDomFieldInputs() {
       const state = {};
       document.querySelectorAll('input, select, textarea').forEach(el => {
-        if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat' || el.id === 'home-pre-slab-display' || el.id === 'ins-next-idv-est' || el.id.startsWith('inq-')) {
+        if (!el.id || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat' || el.id === 'home-pre-slab-display' || el.id === 'ins-next-idv-est' || el.id === 'cmd-jump-input' || el.id.startsWith('inq-')) {
           return;
         }
         state[el.id] = el.type === 'checkbox' ? el.checked : el.value;
@@ -9422,7 +9904,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v81",
+        version: "v82",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: getCurrentHighestOdo(),
@@ -9461,7 +9943,7 @@
     function exportFullJSONBackup() {
       const payload = generateBackupPayload();
       const jsonStr = JSON.stringify(payload, null, 2);
-      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v81_full_backup_${getLocalIsoDate()}.json`);
+      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v82_full_backup_${getLocalIsoDate()}.json`);
       if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
     }
 
@@ -9567,6 +10049,9 @@
       if (typeof renderCardCheatSheet === 'function') renderCardCheatSheet();
       if (typeof calcFinishByDeparture === 'function') calcFinishByDeparture();
       if (typeof runChargerUpgradeRoi === 'function') runChargerUpgradeRoi();
+      if (typeof runEvSubMeterAudit === 'function') runEvSubMeterAudit();
+      if (typeof runDcSubBreakEven === 'function') runDcSubBreakEven();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       if (typeof renderInsuranceQuotes === 'function') renderInsuranceQuotes();
       if (typeof applyOptionalRouteToolsVisibility === 'function') applyOptionalRouteToolsVisibility(false);
       renderMaintenanceTab();
@@ -9648,6 +10133,7 @@
         pill.style.borderColor = "rgba(34,197,94,0.3)";
       }
       if (typeof renderActionRadar === 'function') safeRun(renderActionRadar);
+      if (typeof updateCockpitStrip === 'function') safeRun(updateCockpitStrip);
     }
 
     function triggerUniversalAutoSave() {
@@ -10618,6 +11104,7 @@
       safeRun(() => { if (typeof renderEmpiricalStatsMatrix === 'function') renderEmpiricalStatsMatrix(trips); });
       safeRun(() => { if (typeof renderMonthlySeasonalAnalytics === 'function') renderMonthlySeasonalAnalytics(trips); });
       safeRun(() => { if (typeof renderFyBusinessStatement === 'function') renderFyBusinessStatement(); });
+      safeRun(() => { if (typeof renderOdoGapAuditor === 'function') renderOdoGapAuditor(trips); });
     }
 
     function exportLifetimeTripsCSV() {
@@ -12631,6 +13118,8 @@
       }
 
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       closeEditModal();
     }
 
@@ -12671,6 +13160,9 @@
       });
       if (typeof setActionRadarCollapsed === 'function' && map['action_radar_strip'] !== undefined) {
         setActionRadarCollapsed(Boolean(map['action_radar_strip']), false);
+      }
+      if (typeof setCockpitStripCollapsed === 'function' && map['cockpit_strip'] !== undefined) {
+        setCockpitStripCollapsed(Boolean(map['cockpit_strip']), false);
       }
     }
 
@@ -12935,7 +13427,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v81</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v82</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -13085,7 +13577,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v81</span>
+          <span>Generated offline via EV Master Command Suite v82</span>
         </div>
       `;
 
@@ -14693,7 +15185,7 @@
           </table>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v81 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v82 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -16236,18 +16728,454 @@
       }
     });
 
-    // --- GLOBAL ESCAPE KEY MODAL DISMISSAL ---
+    // --- GLOBAL KEYBOARD SHORTCUTS (ESC DISMISS + / OR CMD+K COMMAND JUMP) ---
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
       const isVisible = (id) => {
         const el = document.getElementById(id);
         return Boolean(el && el.style.display && el.style.display !== 'none');
       };
-      if (isVisible('edit-modal') && typeof closeEditModal === 'function') closeEditModal();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (typeof openCommandJump === 'function') openCommandJump();
+        return;
+      }
+      if (e.key === '/' && document.activeElement && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        if (typeof openCommandJump === 'function') openCommandJump();
+        return;
+      }
+      if (e.key !== 'Escape') return;
+      if (isVisible('cmd-jump-modal') && typeof closeCommandJump === 'function') closeCommandJump();
+      else if (isVisible('edit-modal') && typeof closeEditModal === 'function') closeEditModal();
       else if (isVisible('quick-log-modal') && typeof closeQuickLogModal === 'function') closeQuickLogModal();
       else if (isVisible('dossier-modal') && typeof closeDossierModal === 'function') closeDossierModal();
       else if (isVisible('hud-modal') && typeof toggleHUD === 'function') toggleHUD(false);
     });
+
+
+    // =========================================================================
+    // V82 MAGNUM OPUS: COCKPIT STRIP, COMMAND JUMP, ODO GAPS, LT-VII & DC SUB
+    // =========================================================================
+    let cockpitStripHidden = false;
+
+    function setCockpitStripCollapsed(collapse, persist = true) {
+      cockpitStripHidden = Boolean(collapse);
+      const strip = document.getElementById('cockpit-strip');
+      if (strip) strip.classList.toggle('collapsed', cockpitStripHidden);
+      if (persist) {
+        const m = getCollapsedCardsMap();
+        m['cockpit_strip'] = cockpitStripHidden;
+        saveCollapsedCardsMap(m);
+      }
+    }
+
+    function toggleCockpitStrip() {
+      setCockpitStripCollapsed(!cockpitStripHidden, true);
+    }
+
+    function jumpToTabAndElement(tabId, elemId) {
+      switchMainTab(tabId);
+      setTimeout(() => {
+        const targetEl = document.getElementById(elemId);
+        if (!targetEl) return;
+        const card = targetEl.closest('.card');
+        if (card) {
+          if (card.classList.contains('collapsed')) {
+            card.classList.remove('collapsed');
+            const k = card.getAttribute('data-card-key');
+            if (k) { const m = getCollapsedCardsMap(); m[k] = false; saveCollapsedCardsMap(m); }
+          }
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          card.classList.add('card-jump-highlight');
+          setTimeout(() => card.classList.remove('card-jump-highlight'), 1400);
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function updateCockpitStrip() {
+      const m = typeof computeLifetimeSplitMetrics === 'function' ? computeLifetimeSplitMetrics() : null;
+      const bench = getPetrolBenchmark();
+      const odo = getCurrentHighestOdo();
+      const soh = readNum('cfg-soh', 100);
+      const effPack = getEffectivePack();
+
+      const setT = (id, txt, col) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerText = txt;
+        if (col) el.style.color = col;
+      };
+
+      setT('cp-odo-val', `${odo.toLocaleString('en-IN')} km`);
+      setT('cp-odo-sub', `${getLifetimeTrips().length} trips logged`);
+
+      const realRange = m ? m.real100RangeKm : Math.round((effPack * 1000) / 148);
+      setT('cp-soh-val', `${soh.toFixed(1)}% • ${realRange} km`, soh >= 92 ? 'var(--success)' : 'var(--warning)');
+      setT('cp-soh-sub', `${effPack.toFixed(1)} kWh usable`);
+
+      if (m) {
+        setT('cp-ehub-val', `${Math.round(m.ehubRem)} kWh`, m.ehubRem <= 100 ? 'var(--warning)' : 'var(--wallet)');
+        setT('cp-ehub-sub', `~${m.ehubRemKm.toLocaleString('en-IN')} free km left`);
+        setT('cp-rate-val', `₹${m.blendedCostPerKm.toFixed(2)} / km`, 'var(--success)');
+        setT('cp-rate-sub', `vs ₹${bench.perKm.toFixed(2)}/km petrol`);
+      }
+
+      const openR = Math.max(0, readNum('tneb-open-reading', 12400));
+      const currR = Math.max(openR, readNum('tneb-curr-reading', 12790));
+      const ebUsed = Math.max(0, currR - openR);
+      const toCliff = 500 - ebUsed;
+      setT('cp-eb-val', `${Math.round(ebUsed)} u`, toCliff < 0 ? 'var(--danger)' : (toCliff <= 80 ? 'var(--warning)' : 'var(--success)'));
+      setT('cp-eb-sub', toCliff >= 0 ? `${Math.round(toCliff)}u to 500u cliff` : `+${Math.abs(Math.round(toCliff))}u over 500u`);
+
+      const passUsed = Math.max(0, Math.min(200, Math.round(readNum('pass-crossings-used', 73))));
+      const passLeft = Math.max(0, 200 - passUsed);
+      setT('cp-pass-val', `${passLeft} / 200`, passLeft <= 20 ? 'var(--danger)' : (passLeft <= 50 ? 'var(--warning)' : 'var(--solar)'));
+      setT('cp-pass-sub', document.getElementById('toll-mode-select')?.value === 'pass_200' ? 'Annual Pass active' : 'Pay-per-plaza mode');
+    }
+
+    // --- 1-TAP COMMAND JUMP SEARCH ENGINE ---
+    const TAB_LABEL_MAP = {
+      'tab-highway': 'Tab 1 • Highway',
+      'tab-trips': 'Tab 2 • Lifetime Trips',
+      'tab-hotel': 'Tab 3 • Hotel AC',
+      'tab-wallets': 'Tab 4 • Wallets & Pass',
+      'tab-maint': 'Tab 5 • Wheel & 12V',
+      'tab-battery': 'Tab 6 • SOH & Battery',
+      'tab-solar': 'Tab 7 • Solar & Grid',
+      'tab-aero': 'Tab 8 • Speed & AC',
+      'tab-tco': 'Tab 9 • TCO & Vault'
+    };
+
+    function buildCommandJumpIndex() {
+      const items = [];
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        const tabId = pane.id;
+        const tabLabel = TAB_LABEL_MAP[tabId] || tabId;
+        pane.querySelectorAll('.card[data-card-key]').forEach(card => {
+          const key = card.getAttribute('data-card-key');
+          const hdr = card.querySelector('.card-collapse-header');
+          let title = '';
+          if (hdr) {
+            const firstSpan = hdr.querySelector('span:not(.card-collapse-chevron)');
+            title = (firstSpan ? firstSpan.textContent : hdr.textContent) || '';
+          }
+          title = title.replace(/\s+/g, ' ').replace(/[▾▸]$/, '').trim();
+          if (!title) return;
+          const kwText = (title + ' ' + tabLabel + ' ' + (card.querySelector('p')?.textContent || '').slice(0, 140)).toLowerCase();
+          items.push({ key, tabId, tabLabel, title, kwText });
+        });
+      });
+      return items;
+    }
+
+    function openCommandJump() {
+      const modal = document.getElementById('cmd-jump-modal');
+      const inp = document.getElementById('cmd-jump-input');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 40); }
+      filterCommandJumpList();
+    }
+
+    function closeCommandJump() {
+      const modal = document.getElementById('cmd-jump-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function handleCommandJumpKey(e) {
+      if (e && e.key === 'Enter') {
+        const firstBtn = document.querySelector('#cmd-jump-results .cmd-result-item');
+        if (firstBtn) { e.preventDefault(); firstBtn.click(); }
+      }
+    }
+
+    function quickFillCommandJump(term) {
+      const inp = document.getElementById('cmd-jump-input');
+      if (inp) { inp.value = term; inp.focus(); }
+      filterCommandJumpList();
+    }
+
+    function filterCommandJumpList() {
+      const wrap = document.getElementById('cmd-jump-results');
+      if (!wrap) return;
+      const q = (document.getElementById('cmd-jump-input')?.value || '').trim().toLowerCase();
+      const all = buildCommandJumpIndex();
+      const matched = q ? all.filter(it => it.kwText.includes(q)) : all.slice(0, 14);
+      if (!matched.length) {
+        wrap.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); padding:0.75rem; text-align:center;">No matching tools found. Try "cliff", "LT-VII", "Ooty", "15A", "eHUB", "SOH", or "flatbed".</div>';
+        return;
+      }
+      wrap.innerHTML = matched.map(it => `
+        <button class="cmd-result-item" onclick="executeCommandJump('${escapeJsArg(it.tabId)}', '${escapeJsArg(it.key)}')">
+          <span style="font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis;">${escHtml(it.title)}</span>
+          <span class="plug-metric-chip" style="flex-shrink:0; font-size:0.65rem;">${escHtml(it.tabLabel)}</span>
+        </button>
+      `).join('');
+    }
+
+    function executeCommandJump(tabId, cardKey) {
+      closeCommandJump();
+      // Reveal optional Tab 1 tools automatically if user jumps to Maps or Presets
+      if (tabId === 'tab-highway') {
+        const card = document.querySelector(`.card[data-card-key="${cardKey}"]`);
+        const optWrap = document.getElementById('optional-route-tools-wrap');
+        if (card && optWrap && optWrap.contains(card) && optWrap.style.display === 'none') {
+          const chk = document.getElementById('pref-show-opt-route-tools');
+          if (chk) chk.checked = true;
+          applyOptionalRouteToolsVisibility(false);
+        }
+      }
+      switchMainTab(tabId);
+      setTimeout(() => {
+        const card = document.querySelector(`.card[data-card-key="${cardKey}"]`);
+        if (!card) return;
+        if (card.classList.contains('collapsed')) {
+          card.classList.remove('collapsed');
+          const m = getCollapsedCardsMap();
+          m[cardKey] = false;
+          saveCollapsedCardsMap(m);
+        }
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.add('card-jump-highlight');
+        setTimeout(() => card.classList.remove('card-jump-highlight'), 1500);
+      }, 65);
+    }
+
+    // --- ODOMETER CHAIN GAP & UNLOGGED-KM AUDITOR (TAB 2) ---
+    function renderOdoGapAuditor(trips) {
+      const strip = document.getElementById('odo-gap-auditor-strip');
+      if (!strip) return;
+      const list = Array.isArray(trips) ? [...trips].filter(t => (Number(t.endOdo) || 0) > (Number(t.startOdo) || 0)) : [];
+      list.sort((a, b) => (Number(a.startOdo) || 0) - (Number(b.startOdo) || 0));
+      if (!list.length) {
+        strip.innerHTML = '<span style="color:var(--text-muted);">Log trips to activate Odometer Chain Continuity auditing.</span>';
+        return;
+      }
+
+      const gaps = [];
+      for (let i = 0; i < list.length - 1; i++) {
+        const prevEnd = Math.round(Number(list[i].endOdo) || 0);
+        const nextStart = Math.round(Number(list[i + 1].startOdo) || 0);
+        if (nextStart - prevEnd >= 10) {
+          gaps.push({ from: prevEnd, to: nextStart, dist: nextStart - prevEnd, label: 'Between Trips' });
+        }
+      }
+      const lastEnd = Math.round(Number(list[list.length - 1].endOdo) || 0);
+      const activeOdo = Math.round(getCurrentHighestOdo());
+      if (activeOdo - lastEnd >= 15) {
+        gaps.push({ from: lastEnd, to: activeOdo, dist: activeOdo - lastEnd, label: 'To Current Odo' });
+      }
+
+      if (!gaps.length) {
+        strip.style.borderColor = 'rgba(34, 197, 94, 0.35)';
+        strip.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;"><span style="color:var(--success); font-weight:700;">✅ Airtight Odometer Chain (${Number(list[0].startOdo).toLocaleString('en-IN')} → ${lastEnd.toLocaleString('en-IN')} km • 0 unlogged gaps)</span><span class="badge badge-safe" style="margin:0;">Audit Ready</span></div>`;
+        return;
+      }
+
+      const totalGapKm = gaps.reduce((s, g) => s + g.dist, 0);
+      strip.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+      const chipsHtml = gaps.map(g => `
+        <div style="display:inline-flex; align-items:center; gap:0.4rem; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); border-radius:0.35rem; padding:0.25rem 0.5rem;">
+          <span style="color:var(--warning); font-weight:700;">${g.from.toLocaleString('en-IN')} → ${g.to.toLocaleString('en-IN')} km (+${g.dist.toLocaleString('en-IN')} km)</span>
+          <button class="btn-edit" style="padding:0.15rem 0.45rem; font-size:0.68rem;" onclick="fillOdoGapAsCityRun(${g.from}, ${g.to})">+ Fill Gap</button>
+        </div>
+      `).join('');
+
+      strip.innerHTML = `
+        <div style="color:var(--warning); font-weight:700; margin-bottom:0.4rem;">⚠️ Odometer Chain Auditor: Found ${gaps.length} unlogged gap${gaps.length > 1 ? 's' : ''} totaling ${totalGapKm.toLocaleString('en-IN')} km</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">${chipsHtml}</div>
+      `;
+    }
+
+    function fillOdoGapAsCityRun(fromOdo, toOdo) {
+      const dist = Math.round(toOdo - fromOdo);
+      if (dist <= 0) return;
+      const prev = getLifetimeTrips();
+      const whkm = Math.max(90, Math.round(readNum('life-split-whkm', 148)));
+      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const packKwh = parseFloat(((dist * whkm) / 1000.0).toFixed(2));
+      const gridUnits = parseFloat((packKwh / acEff).toFixed(2));
+      const homeRate = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(gridUnits).effectiveRate : 8.40;
+      const cost = Math.round(gridUnits * homeRate);
+      const effPack = getEffectivePack();
+
+      const gapTrip = {
+        id: 'gap_' + Date.now(),
+        date: getLocalIsoDate(),
+        name: `Unlogged City / Mixed Runs (${fromOdo} → ${toOdo} km)`,
+        tripType: 'Personal',
+        startOdo: fromOdo,
+        endOdo: toOdo,
+        dist: dist,
+        startSoc: 'Various',
+        endSoc: 'Various',
+        socDelta: '-',
+        whkm: whkm,
+        kmPerPct: parseFloat(((effPack * 10.0) / whkm).toFixed(2)),
+        economy: parseFloat((1000.0 / whkm).toFixed(2)),
+        homeKm: dist,
+        homePackKwh: packKwh,
+        homeGridUnits: gridUnits,
+        homeCost: cost,
+        homeHours: parseFloat((gridUnits / 3.3).toFixed(1)),
+        dcKm: 0,
+        dcPackKwh: 0,
+        dcDispenserUnits: 0,
+        dcCost: 0,
+        dcHours: 0,
+        driverCost: 0,
+        tollCost: 0,
+        driveMode: 'Eco',
+        regenMode: 'Heavy',
+        conditions: 'Auto-filled odometer gap (mixed city/local driving)'
+      };
+
+      const next = [...prev, gapTrip];
+      saveLifetimeTrips(next);
+      renderLifetimeTripsLedger();
+      runTcoAudit();
+      auditBackupStats();
+      updateCockpitStrip();
+      showUndoToast(`Filled ${dist.toLocaleString('en-IN')} km odometer gap (${fromOdo} → ${toOdo} km).`, () => {
+        saveLifetimeTrips(prev); renderLifetimeTripsLedger(); runTcoAudit(); auditBackupStats(); updateCockpitStrip();
+      });
+    }
+
+    // --- TNPDCL SEPARATE EV SUB-METER (LT-VII ToD) vs. DOMESTIC (LT-IA) ---
+    function runEvSubMeterAudit() {
+      const houseUnits = Math.max(0, readNum('lt7-house-units', 440));
+      const evUnits = Math.max(1, readNum('lt7-ev-units', 180));
+      const slot = document.getElementById('lt7-tod-slot')?.value || 'offpeak';
+      const loadKw = Math.max(1, readNum('lt7-load-kw', 4));
+      const setupCost = Math.max(0, readNum('lt7-setup-cost', 12000));
+
+      // Domestic LT-IA marginal bi-monthly EV cost (includes exact 500u cliff jump if triggered!)
+      const domBaseBill = calculateTNEBEnergyCharge(houseUnits);
+      const domTotalBill = calculateTNEBEnergyCharge(houseUnits + evUnits);
+      const domEvCost = Math.max(0, domTotalBill - domBaseBill);
+      const domMarginalRate = domEvCost / evUnits;
+      const crossedCliff = (houseUnits <= 500 && (houseUnits + evUnits) > 500);
+
+      // LT-VII ToD Rates (TNERC Order No. 6 of 2025): Solar ₹6.50, Off-Peak ₹8.10, Peak ₹9.75; Fixed ₹55/kW/month (₹110/kW per 2mo)
+      let todRate = 8.10;
+      if (slot === 'solar') todRate = 6.50;
+      else if (slot === 'mixed') todRate = 7.30;
+      else if (slot === 'peak') todRate = 9.75;
+
+      const fixedRatePerKwMo = loadKw <= 50 ? 55.0 : (loadKw <= 112 ? 165.0 : 304.0);
+      const fixed2Mo = loadKw * fixedRatePerKwMo * 2.0; // TNERC Order 6/2025: ₹55/kW/mo (≤50kW)
+      const lt7Energy2Mo = evUnits * todRate;
+      const lt7Total2Mo = lt7Energy2Mo + fixed2Mo;
+      const lt7EffRate = lt7Total2Mo / evUnits;
+
+      const diff2Mo = domEvCost - lt7Total2Mo; // positive => LT-VII saves money
+      const annualDiff = diff2Mo * 6.0;
+
+      // Break-even monthly EV units where LT-VII beats Domestic marginal slab
+      const totUnits = houseUnits + evUnits;
+      const topDomSlab = totUnits > 1000 ? 11.55 : (totUnits > 800 ? 10.50 : (totUnits > 600 ? 9.45 : (totUnits > 500 ? 8.40 : (totUnits > 400 ? 6.30 : (totUnits > 200 ? 4.70 : 0.0)))));
+      const unitSpread = topDomSlab - todRate;
+      const fixed1Mo = loadKw * fixedRatePerKwMo;
+      const beMonthlyUnits = unitSpread > 0.05 ? Math.ceil(fixed1Mo / unitSpread) : Infinity;
+      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const whkm = Math.max(90, readNum('life-split-whkm', 148));
+      const beMonthlyKm = isFinite(beMonthlyUnits) ? Math.round(((beMonthlyUnits * acEff) * 1000.0) / whkm) : Infinity;
+
+      const setT = (id, txt, col) => { const el = document.getElementById(id); if (el) { el.innerText = txt; if (col) el.style.color = col; } };
+      setT('lt7-dom-cost', `₹${Math.round(domEvCost).toLocaleString('en-IN')} / 2mo`);
+      setT('lt7-dom-rate', `₹${domMarginalRate.toFixed(2)}/u marginal${crossedCliff ? ' (500u cliff!)' : ' (₹0 fixed)'}`);
+      setT('lt7-sep-cost', `₹${Math.round(lt7Total2Mo).toLocaleString('en-IN')} / 2mo`);
+      setT('lt7-sep-rate', `₹${lt7EffRate.toFixed(2)}/u eff (incl. ₹${Math.round(fixed2Mo)} fixed)`);
+
+      const badge = document.getElementById('lt7-verdict-badge');
+      const adv = document.getElementById('lt7-advice-box');
+      if (annualDiff > 0) {
+        const paybackYrs = setupCost > 0 ? (setupCost / annualDiff) : 0;
+        setT('lt7-annual-diff', `Saves ₹${Math.round(annualDiff).toLocaleString('en-IN')}/yr`, 'var(--success)');
+        setT('lt7-payback-sub', setupCost > 0 ? `Setup payback: ${paybackYrs.toFixed(1)} yrs` : 'Immediate savings');
+        if (badge) { badge.className = paybackYrs <= 3.5 ? 'badge badge-safe' : 'badge badge-warn'; badge.innerText = paybackYrs <= 3.5 ? `LT-VII Saves ₹${Math.round(annualDiff).toLocaleString('en-IN')}/yr` : `Slow Payback (${paybackYrs.toFixed(1)}y)`; }
+        if (adv) adv.innerHTML = `<div style="background:rgba(16,185,129,0.12); border:1px solid var(--wallet); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--wallet);">✅ <strong>LT-VII EV Sub-Meter Saves ₹${Math.round(diff2Mo).toLocaleString('en-IN')}/cycle (₹${Math.round(annualDiff).toLocaleString('en-IN')}/yr)</strong>${crossedCliff ? ' — mainly by keeping your house meter under the 500-unit cliff!' : '.'} At ₹${setupCost.toLocaleString('en-IN')} setup cost, break-even takes <strong>${paybackYrs.toFixed(1)} years</strong>.</div>`;
+      } else {
+        setT('lt7-annual-diff', `Costs +₹${Math.abs(Math.round(annualDiff)).toLocaleString('en-IN')}/yr`, 'var(--warning)');
+        setT('lt7-payback-sub', 'Domestic LT-IA is cheaper');
+        if (badge) { badge.className = 'badge badge-safe'; badge.innerText = 'Keep Domestic LT-IA'; }
+        if (adv) adv.innerHTML = `<div style="background:rgba(56,189,248,0.1); border:1px solid var(--primary); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--primary);">🏠 <strong>Keep Your Existing Domestic LT-IA Meter:</strong> At ${evUnits} EV units per 60 days, domestic charging is <strong>₹${Math.abs(Math.round(annualDiff)).toLocaleString('en-IN')}/yr cheaper</strong> because LT-IA has ₹0 fixed charges (vs. ₹${Math.round(fixed2Mo * 6).toLocaleString('en-IN')}/yr LT-VII fixed fee).</div>`;
+      }
+      setT('lt7-be-units', isFinite(beMonthlyUnits) ? `${beMonthlyUnits} u/mo` : 'Never (Slab ≤ ToD)');
+      setT('lt7-be-km', isFinite(beMonthlyKm) ? `~${beMonthlyKm.toLocaleString('en-IN')} km/mo Home AC` : 'Domestic rate is lower');
+    }
+
+    // --- POST-eHUB PUBLIC DC SUBSCRIPTION BREAK-EVEN (TAB 4) ---
+    function applyDcSubPreset() {
+      const p = document.getElementById('dcsub-preset')?.value || 'pulse_lite';
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      if (p === 'pulse_lite') { setV('dcsub-pack-kwh', 300); setV('dcsub-months', 3); setV('dcsub-plan-rate', 20.75); }
+      else if (p === 'pulse_max') { setV('dcsub-pack-kwh', 600); setV('dcsub-months', 5); setV('dcsub-plan-rate', 20.25); }
+      else if (p === 'pulse_promo') { setV('dcsub-pack-kwh', 300); setV('dcsub-months', 3); setV('dcsub-plan-rate', 18.25); }
+      runDcSubBreakEven();
+      triggerUniversalAutoSave();
+    }
+
+    function runDcSubBreakEven() {
+      const monthlyKwh = Math.max(1, readNum('dcsub-monthly-kwh', 85));
+      const packKwh = Math.max(1, readNum('dcsub-pack-kwh', 300));
+      const months = Math.max(1, readNum('dcsub-months', 3));
+      const planRate = Math.max(1, readNum('dcsub-plan-rate', 20.75));
+      const retailRate = Math.max(1, readNum('dcsub-retail-rate', 23.00));
+      const paygCb = Math.max(0, Math.min(25, readNum('dcsub-payg-cb', 5)));
+      const planCb = Math.max(0, Math.min(25, readNum('dcsub-plan-cb', 5)));
+
+      const totalNeedInTerm = monthlyKwh * months;
+      const unitsUsedFromPack = Math.min(packKwh, totalNeedInTerm);
+      const wastedUnits = Math.max(0, packKwh - totalNeedInTerm);
+      const overflowUnits = Math.max(0, totalNeedInTerm - packKwh);
+      const utilPct = (unitsUsedFromPack / packKwh) * 100.0;
+
+      // Net out-of-pocket costs incl. 18% GST minus card cashback
+      const paygNetUnit = retailRate * 1.18 * (1 - paygCb / 100.0);
+      const planPackNetCost = (packKwh * planRate * 1.18) * (1 - planCb / 100.0);
+      const totalWithPlan = planPackNetCost + (overflowUnits * paygNetUnit);
+      const totalWithPayg = totalNeedInTerm * paygNetUnit;
+
+      const effPlanUnit = totalWithPlan / totalNeedInTerm;
+      const netSavings = totalWithPayg - totalWithPlan;
+
+      // Minimum monthly kWh so planPackNetCost <= (minTotal * paygNetUnit); impossible if plan unit rate >= PAYG unit rate
+      const planNetUnit = planRate * 1.18 * (1 - planCb / 100.0);
+      const canEverBeatPayg = planNetUnit < paygNetUnit - 0.001;
+      const minTotalKwh = (canEverBeatPayg && paygNetUnit > 0) ? (planPackNetCost / paygNetUnit) : Infinity;
+      const minMonthlyKwh = (isFinite(minTotalKwh) && minTotalKwh <= packKwh) ? (minTotalKwh / months) : Infinity;
+
+      const setT = (id, txt, col) => { const el = document.getElementById(id); if (el) { el.innerText = txt; if (col) el.style.color = col; } };
+      setT('dcsub-util-val', `${utilPct.toFixed(0)}%`, utilPct >= 95 ? 'var(--success)' : (utilPct >= 80 ? 'var(--warning)' : 'var(--danger)'));
+      setT('dcsub-util-sub', wastedUnits > 0 ? `${Math.round(unitsUsedFromPack)}/${packKwh} used (${Math.round(wastedUnits)}u expire!)` : `100% used (+${Math.round(overflowUnits)}u overflow)`);
+      setT('dcsub-eff-plan', `₹${effPlanUnit.toFixed(2)}/kWh`, netSavings > 0 ? 'var(--success)' : 'var(--danger)');
+      setT('dcsub-plan-total', `Total: ₹${Math.round(totalWithPlan).toLocaleString('en-IN')} (${months} mo)`);
+      setT('dcsub-eff-payg', `₹${paygNetUnit.toFixed(2)}/kWh`, 'var(--primary)');
+      setT('dcsub-payg-total', `Total: ₹${Math.round(totalWithPayg).toLocaleString('en-IN')} (${months} mo)`);
+      setT('dcsub-breakeven-mo', isFinite(minMonthlyKwh) ? `${Math.ceil(minMonthlyKwh)} kWh/mo` : 'Never (PAYG cheaper)');
+      setT('dcsub-net-diff', netSavings >= 0 ? `Plan saves ₹${Math.round(netSavings).toLocaleString('en-IN')}` : `PAYG saves ₹${Math.abs(Math.round(netSavings)).toLocaleString('en-IN')}`);
+
+      const badge = document.getElementById('dcsub-verdict-badge');
+      const adv = document.getElementById('dcsub-advice-box');
+      if (netSavings > 100) {
+        if (badge) { badge.className = 'badge badge-safe'; badge.innerText = `Subscribe (Saves ₹${Math.round(netSavings).toLocaleString('en-IN')})`; }
+        if (adv) adv.innerHTML = `<div style="background:rgba(34,197,94,0.12); border:1px solid var(--success); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--success);">✅ <strong>Saver Pack Pays Off:</strong> At ${monthlyKwh} kWh/mo of public DC, this ${months}-month pack saves <strong>₹${Math.round(netSavings).toLocaleString('en-IN')}</strong> (effective ₹${effPlanUnit.toFixed(2)}/kWh vs. ₹${paygNetUnit.toFixed(2)}/kWh PAYG).</div>`;
+      } else {
+        if (badge) { badge.className = 'badge badge-warn'; badge.innerText = 'Stick to PAYG + 5% Card'; }
+        if (adv) adv.innerHTML = `<div style="background:rgba(245,158,11,0.12); border:1px solid var(--warning); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--warning);">⚠️ <strong>Skip Subscription — Stick to PAYG:</strong> ${wastedUnits > 0 ? `${Math.round(wastedUnits)} prepaid kWh would expire unused, pushing your true rate to <strong>₹${effPlanUnit.toFixed(2)}/kWh</strong>!` : 'Net discount does not beat your PAYG + card cashback rate.'} ${isFinite(minMonthlyKwh) ? `You need at least <strong>${Math.ceil(minMonthlyKwh)} kWh/mo</strong> of DC charging to break even.` : 'At these rates and cashback %, PAYG always wins regardless of volume.'}</div>`;
+      }
+    }
+
+    // Floating Scroll-to-Top Visibility Listener
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scroll-top-btn');
+      if (!btn) return;
+      btn.style.display = (window.scrollY || document.documentElement.scrollTop || 0) > 420 ? 'block' : 'none';
+    }, { passive: true });
+
 
     const todayStr = getLocalIsoDate();
 
@@ -16284,6 +17212,8 @@
     safeRun(auditAnnualPass);
     safeRun(auditTnebSlabCliff);
     safeRun(renderActionRadar);
+    safeRun(() => { const m = getCollapsedCardsMap(); if (m['cockpit_strip'] !== undefined) setCockpitStripCollapsed(Boolean(m['cockpit_strip']), false); });
+    safeRun(updateCockpitStrip);
 
     // Deferred Idle Hydration for Secondary Tabs (faster mobile cold start)
     const runDeferredTabsInit = () => {
@@ -16316,7 +17246,10 @@
       safeRun(renderCardCheatSheet);
       safeRun(runStoragePlanner);
       safeRun(auditBackupStats);
+      safeRun(runEvSubMeterAudit);
+      safeRun(runDcSubBreakEven);
       safeRun(renderActionRadar);
+      safeRun(updateCockpitStrip);
       safeRun(initStorageDurabilityGuard);
     };
     if (typeof requestIdleCallback === 'function') {
@@ -16327,5 +17260,4 @@
   </script>
 </body>
 </html>
-<!-- v81-final-release -->
-<!-- v81-verified-final -->
+<!-- v82-magnum-opus-gold-master -->
