@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>EV Master Command Suite v86 Magnum Opus (Gold Master)</title>
+  <title>EV Master Command Suite v95 Magnum Opus (Gold Master)</title>
   <!-- iOS PWA Standalone App Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -744,11 +744,22 @@
     body.light-theme svg rect[fill='#080d18'] { fill: #ffffff !important; }
     body.light-theme [style*="background:#11192b"],
     body.light-theme [style*="background: #11192b"] { background: #e2e8f0 !important; }
-    body.light-theme svg line[stroke='#1e2c47'] { stroke: #cbd5e1 !important; }
+    body.light-theme svg line[stroke='#1e2c47'],
+    body.light-theme svg circle[stroke='#1e2c47'] { stroke: #cbd5e1 !important; }
     body.light-theme svg text[fill='#eab308'] { fill: #a16207 !important; }
     body.light-theme svg text[fill='#38bdf8'] { fill: #0369a1 !important; }
     body.light-theme svg text[fill='#22c55e'] { fill: #15803d !important; }
     body.light-theme svg text[fill='#10b981'] { fill: #047857 !important; }
+    body.light-theme [style*="border-top:1px dashed #1e293b"],
+    body.light-theme [style*="border-top: 1px dashed #1e293b"],
+    body.light-theme [style*="border-bottom:1px solid #1a2538"],
+    body.light-theme [style*="border-top:1px solid #1a2538"],
+    body.light-theme [style*="border:1px solid #1e293b"],
+    body.light-theme [style*="border: 1px solid #1e293b"],
+    body.light-theme [style*="border:1px solid #1a2538"],
+    body.light-theme [style*="border: 1px solid #1a2538"] { border-color: #cbd5e1 !important; }
+    body.light-theme tr[style*="rgba(255,255,255,0.02)"],
+    body.light-theme tr[style*="rgba(255,255,255,0.03)"] { background: #f1f5f9 !important; }
 
     #print-dossier-root {
       display: none;
@@ -1345,7 +1356,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v86</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v95</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -1633,7 +1644,7 @@
           <div style="margin-top:0.5rem; background:#050912; padding:0.55rem 0.75rem; border-radius:0.35rem; border:1px solid #1a2538; font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
             <div>
               Plugged Duration: <strong id="home-pre-total-time" style="color:var(--text);">10h 00m</strong> | 
-              Active 3.3 kW Draw: <strong id="home-pre-active-time" style="color:var(--primary);">9h 33m</strong> | 
+              Active <span id="home-pre-kw-lbl">3.3</span> kW Draw: <strong id="home-pre-active-time" style="color:var(--primary);">9h 33m</strong> | 
               Top-Balancing Soak: <strong id="home-pre-soak-time" style="color:var(--success);">27m</strong>
             </div>
             <div>
@@ -3997,7 +4008,7 @@
           <div>
             <div class="stat-sub">Tire Tread Depth</div>
             <div id="maint-tread-val" class="stat-val" style="font-size:1.15rem; color:var(--primary);">7.2 mm</div>
-            <div class="stat-sub">Healthy (&gt;4.0 mm)</div>
+            <div class="stat-sub" id="maint-tread-status">Healthy (&gt;4.5 mm)</div>
           </div>
           <div>
             <div class="stat-sub">Lifetime Maintenance Spend</div>
@@ -4651,7 +4662,7 @@
             <div class="stat-sub" id="stor-12v-sub">Boot READY mode 15m weekly</div>
           </div>
           <div>
-            <div class="stat-sub">Pre-Trip 3.3 kW Top-Up</div>
+            <div class="stat-sub" id="stor-topup-kw-lbl">Pre-Trip 3.3 kW Top-Up</div>
             <div id="stor-topup-time" class="stat-val" style="color:var(--success); font-size:1.15rem;">--h --m</div>
             <div class="stat-sub" id="stor-topup-sub">To 100% + 30m LFP soak</div>
           </div>
@@ -6243,6 +6254,10 @@
       return parseNum(el.value, fallback);
     }
 
+    function getActiveHomeChargerKw() {
+      return Math.max(1.5, readNum('grid-ev-charger-kw', 3.3));
+    }
+
     // --- V42 HELPERS: BENCHMARKS, LIVE EV RATE & SUNLIGHT THEME ---
     function getPetrolBenchmark() {
       const price = Math.max(50, readNum('tco-petrol-price', 108.63));
@@ -6852,7 +6867,9 @@
       const soh = document.getElementById('cfg-soh').value;
       document.getElementById('diag-soh-input').value = soh;
       calculateTrip();
+      auditCellDelta();
       runLifetimeAudit();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
     }
 
     function updateSohFromTab() {
@@ -6860,6 +6877,8 @@
       document.getElementById('cfg-soh').value = soh;
       calculateTrip();
       auditCellDelta();
+      runLifetimeAudit();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
     }
 
     function updateInitialOdo() {
@@ -7074,15 +7093,24 @@
     function setLegChargeMode(idx, mode) {
       const leg = legsData[idx];
       if (!leg || leg.isFinal) return;
+      const prevType = leg.noCharge ? 'skip' : (leg.chargeType === 'ac' ? 'ac' : 'dc');
       if (mode === 'skip') {
+        if (prevType === 'dc' && leg.dcRate !== undefined && leg.dcRate !== null && Number.isFinite(Number(leg.dcRate))) {
+          leg._savedDcRate = Number(leg.dcRate);
+        }
         leg.noCharge = true;
         leg.chargeType = 'skip';
       } else if (mode === 'ac') {
+        if (prevType === 'dc' && leg.dcRate !== undefined && leg.dcRate !== null && Number.isFinite(Number(leg.dcRate))) {
+          leg._savedDcRate = Number(leg.dcRate);
+        }
         leg.noCharge = false;
         leg.chargeType = 'ac';
         if (![2.4, 3.3, 7.2].includes(Number(leg.chargerKw))) leg.chargerKw = 3.3;
         if ((leg.plugOutSoc || 0) < 60) leg.plugOutSoc = 90;
-        if ((leg.dcRate || 0) >= 18 || (leg.dcRate || 0) < 0) leg.dcRate = 10.00;
+        if (leg.dcRate === undefined || leg.dcRate === null || !Number.isFinite(Number(leg.dcRate)) || Number(leg.dcRate) >= 18 || Number(leg.dcRate) < 0) {
+          leg.dcRate = 10.00;
+        }
         leg.gstMode = 'inclusive';
         leg.cashbackMode = '0';
         leg.cashbackPct = 0;
@@ -7095,7 +7123,11 @@
         leg.chargeType = 'dc';
         if (![30, 45, 50, 60, 120].includes(Number(leg.chargerKw))) leg.chargerKw = 60;
         if ((leg.plugOutSoc || 0) < 60) leg.plugOutSoc = 85;
-        if ((leg.dcRate || 0) <= 12) leg.dcRate = 21.00;
+        if (leg._savedDcRate !== undefined && leg._savedDcRate !== null && Number.isFinite(Number(leg._savedDcRate))) {
+          leg.dcRate = Number(leg._savedDcRate);
+        } else if (leg.dcRate === undefined || leg.dcRate === null || !Number.isFinite(Number(leg.dcRate)) || (Number(leg.dcRate) === 0 && !/ehub|free/i.test(leg.cpoName || '')) || (prevType === 'ac' && Number(leg.dcRate) > 0 && Number(leg.dcRate) <= 12)) {
+          leg.dcRate = 21.00;
+        }
         if ((leg.chargeMins || 0) <= 1 || (leg.chargeMins || 0) > 120) leg.chargeMins = 35;
       }
       renderLegsUI();
@@ -7277,13 +7309,22 @@
       const packKwh = ((socOut - socIn) / 100.0) * effPack;
       const hasManualWall = leg.homeWallUnits !== null && leg.homeWallUnits !== undefined && Number.isFinite(Number(leg.homeWallUnits)) && Number(leg.homeWallUnits) > 0;
       const wallUnits = hasManualWall ? Number(leg.homeWallUnits) : (packKwh / acEff);
-      const homeResult = getHomeACRateInfo(wallUnits);
+      const useEbSlab = Boolean(lastTripReconciliation && lastTripReconciliation.ebDeduced);
+      const homeResult = useEbSlab
+        ? {
+            cost: wallUnits * lastTripReconciliation.activeHomeUnitRate,
+            effectiveRate: lastTripReconciliation.activeHomeUnitRate
+          }
+        : getHomeACRateInfo(wallUnits);
+      const resetSlabLabel = useEbSlab
+        ? (lastTripReconciliation.preHomeSlabLabel || getFallbackBillingSlabLabel(homeResult.effectiveRate))
+        : getFallbackBillingSlabLabel(homeResult.effectiveRate);
       const odo = leg.endOdo || getCurrentHighestOdo();
       const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
       const estKm = (packKwh * 1000.0) / avgWhkm;
       const costPerKm = estKm > 0 ? parseFloat((homeResult.cost / estKm).toFixed(2)) : 0;
 
-      if (!confirm(`Log Post-Trip Home AC Reset (${socIn}% → ${socOut}%, ${wallUnits.toFixed(1)} wall u, ₹${homeResult.cost.toFixed(0)}) to Tab 2 AC Ledger?`)) return;
+      if (!confirm(`Log Post-Trip Home AC Reset (${socIn}% → ${socOut}%, ${wallUnits.toFixed(1)} wall u, ₹${homeResult.cost.toFixed(0)} @ ${resetSlabLabel}) to Tab 2 AC Ledger?`)) return;
 
       const list = getAcSessions();
       list.unshift({
@@ -7297,7 +7338,7 @@
         wallUnits: parseFloat(wallUnits.toFixed(2)),
         slabVal: 'custom',
         slabRate: parseFloat(homeResult.effectiveRate.toFixed(2)),
-        slabLabel: getFallbackBillingSlabLabel(homeResult.effectiveRate),
+        slabLabel: resetSlabLabel,
         cost: parseFloat(homeResult.cost.toFixed(2)),
         costPerKm: costPerKm,
         ebMeterIn: null,
@@ -7306,13 +7347,15 @@
         cycleUnitsOut: null,
         houseLoadUnits: null,
         timeIn: 'Post-Trip',
-        timeOut: `~${(wallUnits / 3.3).toFixed(1)}h`,
+        timeOut: `~${(wallUnits / getActiveHomeChargerKw()).toFixed(1)}h`,
         notes: (socOut >= 99 ? 'Post-Trip 100% Home AC Reset & BMS Soak' : 'Post-Trip Home AC Top-up') + (hasManualWall ? ' (manual wall u)' : '')
       });
       saveAcSessions(list);
       renderAcSessionsTable();
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       performUniversalAutoSaveNow();
       showStatusToast(`🔌 Logged Post-Trip Home AC (${socIn}%→${socOut}% | ${wallUnits.toFixed(1)} u | ₹${homeResult.cost.toFixed(0)}) to Tab 2 AC Ledger!`);
     }
@@ -7699,7 +7742,7 @@
                     <div id="home-replenish-cost" style="font-weight:700; font-size:1.1rem; color:var(--success); margin-top:0.35rem;">₹--</div>
                   </div>
                   <div>
-                    <div class="stat-sub">Estimated 3.3 kW AC Time</div>
+                    <div class="stat-sub" id="home-ac-time-lbl">Estimated ${getActiveHomeChargerKw().toFixed(1)} kW AC Time</div>
                     <div id="home-ac-time" style="font-weight:700; font-size:1.1rem; color:var(--text); margin-top:0.35rem;">-- hrs</div>
                   </div>
                 </div>
@@ -7817,7 +7860,7 @@
         manualPreEl.placeholder = `${autoMeterUnits.toFixed(2)} kWh (auto @ ${Math.round(acEff * 100)}%)`;
       }
       
-      const activeDrawHours = meterUnits / 3.3;
+      const activeDrawHours = meterUnits / getActiveHomeChargerKw();
       const soakHours = Math.max(0, totalHours - activeDrawHours);
 
       // Deduce TNPDCL Unit Cost Slab directly from Pre-Trip Main EB Readings if entered
@@ -7871,6 +7914,8 @@
 
       document.getElementById('home-pre-summary').innerText = `Plug: ${socIn}% → ${socOut}% (+${deltaSoc}%)`;
       document.getElementById('home-pre-total-time').innerText = formatHoursMins(totalHours);
+      const preKwLbl = document.getElementById('home-pre-kw-lbl');
+      if (preKwLbl) preKwLbl.innerText = getActiveHomeChargerKw().toFixed(1);
       document.getElementById('home-pre-active-time').innerText = formatHoursMins(activeDrawHours);
       document.getElementById('home-pre-soak-time').innerText = `${Math.round(soakHours * 60)}m`;
       document.getElementById('home-pre-pack-kwh').innerText = `${kwhPack.toFixed(2)} kWh`;
@@ -7932,6 +7977,7 @@
       let breakdownHtml = "";
 
       // Exact energy-conserving accumulators for Home AC vs. DC vs. Combined Round-Trip Cost/km
+      let cumHomeKwhConsumed = 0;
       let cumDcKwhAdded = 0;
       let cumDcBilledUnits = 0;
       let cumDcNetPaid = 0;
@@ -7945,6 +7991,30 @@
       let dcStopRecords = [];
       let midAcStopRecords = [];
       const socProfilePoints = [{ km: 0, soc: Math.round(currentSoC), label: 'Start', type: 'start' }];
+
+      // Pass 0: Pre-resolve every leg's actualSoc-derived Wh/km before main pass
+      // Prevents 1-cycle stale lag when Stop #idx reads legsData[idx + 1].whkm
+      let simSoC = currentSoC;
+      legsData.forEach((leg, idx) => {
+        if (leg.actualSoc !== null && leg.dist > 0 && simSoC > leg.actualSoc) {
+          const deltaSocActual = simSoC - leg.actualSoc;
+          const kwhActual = (deltaSocActual / 100.0) * effectivePack;
+          leg.whkm = Math.max(55, Math.round((kwhActual * 1000.0) / leg.dist));
+          const whkmInput = document.getElementById(`leg-whkm-input-${idx}`);
+          if (whkmInput && document.activeElement !== whkmInput) whkmInput.value = leg.whkm;
+        }
+        const safeSimWh = Math.max(55, Math.abs(leg.whkm || 125));
+        const simEnergy = (leg.dist * safeSimWh) / 1000.0;
+        const simArrival = Math.round(simSoC - ((simEnergy / effectivePack) * 100.0));
+        if (!leg.isFinal) {
+          if (leg.noCharge) {
+            simSoC = leg.actualSoc !== null ? leg.actualSoc : simArrival;
+          } else {
+            const simPlugIn = leg.plugInSoc !== null ? leg.plugInSoc : (leg.actualSoc !== null ? leg.actualSoc : simArrival);
+            simSoC = Math.max(simPlugIn, Number(leg.plugOutSoc) || 0);
+          }
+        }
+      });
 
       let initialDepartRange = 0;
       let totalRangeAddedByCharging = 0;
@@ -7971,7 +8041,7 @@
         computedArrivals[idx] = arrivalSoC;
 
         if (idx === 0) {
-          const startSocVal = parseFloat(document.getElementById('cfg-depart-soc')?.value || 100);
+          const startSocVal = Math.max(0, Math.min(100, readNum('cfg-depart-soc', 100)));
           initialDepartRange = Math.round((startSocVal / 100.0) * ((effectivePack * 1000) / safeLegWhkm));
           rangeStagesHtml += `
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.2rem 0.5rem; border-bottom:1px dashed #1e293b; padding-bottom:0.25rem;">
@@ -8021,6 +8091,7 @@
           dcEnergyBankCost = 0;
         }
 
+        cumHomeKwhConsumed += legHomePortion;
         cumulativeNetCost += legCost;
         cumulativeGrossCost += legCost;
 
@@ -8131,7 +8202,7 @@
           currentSoC = turnaroundSoc;
         } else if (!leg.isFinal) {
           const activePlugIn = leg.plugInSoc !== null ? leg.plugInSoc : (leg.actualSoc !== null ? leg.actualSoc : arrivalSoC);
-          const activePlugOut = Math.max(activePlugIn, leg.plugOutSoc);
+          const activePlugOut = Math.max(activePlugIn, Number(leg.plugOutSoc) || 0);
           const deltaSoc = Math.max(0, activePlugOut - activePlugIn);
           const isAcStop = leg.chargeType === 'ac';
           const autoPackKwh = (deltaSoc / 100) * effectivePack;
@@ -8174,7 +8245,6 @@
           totalRangeAddedByCharging += rangeAddedThisStop;
 
           // Exact Cost/km for THIS stop (separating Mid-Trip AC vs. Public DC cleanly) + Running Blended Cost/km
-          const prevEnRouteKwhBeforeThisStop = cumDcKwhAdded + cumMidAcKwhAdded;
           if (packKwhForDriving > 0.01 || unitsAdded > 0.01) {
             if (isAcStop) {
               cumMidAcKwhAdded += packKwhForDriving;
@@ -8192,11 +8262,11 @@
           }
 
           const thisStopCostPerKm = rangeAddedExact > 0 ? (netInvoice / rangeAddedExact) : 0;
-          const homeKwhConsumedBeforeThisStop = Math.max(0, totalDischarged - prevEnRouteKwhBeforeThisStop);
-          const homeCostSoFar = homeKwhConsumedBeforeThisStop * effectiveHomeKwhCost;
+          const homeCostSoFar = cumHomeKwhConsumed * effectiveHomeKwhCost;
           const totalEnRoutePaidSoFar = cumDcNetPaid + cumMidAcNetPaid;
           const totalEnergyCostAfterStop = homeCostSoFar + totalEnRoutePaidSoFar;
-          const totalKmCoveredAndUnlockedAfterStop = cumulativeDist + rangeAddedExact;
+          const bankUnlockedRangeExact = (dcEnergyBankKwh * 1000.0) / nextLegPacing;
+          const totalKmCoveredAndUnlockedAfterStop = cumulativeDist + bankUnlockedRangeExact;
           const runningBlendedCostPerKmAfterStop = totalKmCoveredAndUnlockedAfterStop > 0
             ? (totalEnergyCostAfterStop / totalKmCoveredAndUnlockedAfterStop)
             : 0;
@@ -8336,8 +8406,14 @@
           const hasManualHomeUnits = leg.homeWallUnits !== null && leg.homeWallUnits !== undefined && Number.isFinite(Number(leg.homeWallUnits)) && Number(leg.homeWallUnits) > 0;
           const homeMeterUnits = hasManualHomeUnits ? Number(leg.homeWallUnits) : autoHomeMeterUnits;
           
-          const homeResult = getHomeACRateInfo(homeMeterUnits);
-          const homeHours = (homeMeterUnits / 3.3).toFixed(1);
+          const homeResult = preHome.ebDeduced
+            ? {
+                cost: homeMeterUnits * activeHomeUnitRate,
+                effectiveRate: activeHomeUnitRate,
+                explanation: `Main House EB Meter Deduced Slab: <strong>${escHtml(preHome.slabLabel)}</strong> (₹${activeHomeUnitRate.toFixed(2)}/unit — active override while Pre-Trip EB readings are entered).`
+              }
+            : getHomeACRateInfo(homeMeterUnits);
+          const homeHours = (homeMeterUnits / getActiveHomeChargerKw()).toFixed(1);
 
           const homePlugInInput = document.getElementById('home-plugin-input');
           if (homePlugInInput && leg.plugInSoc === null) {
@@ -8382,12 +8458,18 @@
         `;
       }
 
-      // Add Fastag Tolls breakdown line
-      if (cumulativeTolls > 0) {
+      const stateExtraTolls = Math.max(0, readNum('active-route-state-tolls', 0));
+      const totalAllTolls = cumulativeTolls + stateExtraTolls;
+
+      // Add Fastag & State Tolls breakdown line
+      if (totalAllTolls > 0) {
+        const tollSplitNote = (cumulativeTolls > 0 && stateExtraTolls > 0)
+          ? ` (NHAI ₹${cumulativeTolls.toFixed(0)} + State ₹${stateExtraTolls.toFixed(0)})`
+          : (stateExtraTolls > 0 ? ' (State / Non-NHAI)' : '');
         breakdownHtml += `
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.2rem 0.5rem; padding:0.25rem 0; border-bottom:1px solid #1a2538; color:var(--solar);">
-            <span>🛣️ Total Fastag Highway Tolls Paid:</span>
-            <span style="font-weight:700;">₹${cumulativeTolls.toFixed(2)}</span>
+            <span>🛣️ Total Highway &amp; State Tolls Paid${tollSplitNote}:</span>
+            <span style="font-weight:700;">₹${totalAllTolls.toFixed(2)}</span>
           </div>
         `;
       }
@@ -8455,6 +8537,9 @@
       const combinedBlendedPerKwh = totalDischarged > 0 ? (combinedRoundTripEnergyCost / totalDischarged) : 0;
 
       lastTripReconciliation = {
+        ebDeduced: preHome.ebDeduced,
+        activeHomeUnitRate,
+        preHomeSlabLabel: preHome.slabLabel,
         totalDist: cumulativeDist,
         totalDischarged,
         overallWhkm: Math.round(overallWhkm),
@@ -8607,8 +8692,6 @@
       }
 
       // Populate standard cost and toll outputs using exact energy-conserving total
-      const stateExtraTolls = Math.max(0, readNum('active-route-state-tolls', 0));
-      const totalAllTolls = cumulativeTolls + stateExtraTolls;
       const grandNetEnergyCostPerKm = combinedRoundTripCostPerKm;
       const grandTotalAllInclusiveSpend = combinedRoundTripEnergyCost + driverInfo.total + totalAllTolls;
       const grandAllInclusiveCostPerKm = cumulativeDist > 0 ? (grandTotalAllInclusiveSpend / cumulativeDist) : 0;
@@ -8780,11 +8863,24 @@
           </div>
         `;
       }
+      if (typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     // ==========================================
     // TPMS & 12V AUXILIARY HEALTH
     // ==========================================
+    function updateMaintTreadDisplay(treadMm) {
+      const valEl = document.getElementById('maint-tread-val');
+      const subEl = document.getElementById('maint-tread-status');
+      if (valEl) {
+        valEl.innerText = `${treadMm.toFixed(1)} mm`;
+        valEl.style.color = treadMm < 3.0 ? 'var(--danger)' : (treadMm < 4.5 ? 'var(--warning)' : 'var(--primary)');
+      }
+      if (subEl) {
+        subEl.innerText = treadMm < 3.0 ? 'Replace Urgently (<3.0 mm)' : (treadMm < 4.5 ? 'Plan Replacement (<4.5 mm)' : 'Healthy (>4.5 mm)');
+      }
+    }
+
     function auditTpms() {
       const fl = parseFloat(document.getElementById('tpms-fl').value) || 34;
       const fr = parseFloat(document.getElementById('tpms-fr').value) || 34;
@@ -8792,7 +8888,7 @@
       const rr = parseFloat(document.getElementById('tpms-rr').value) || 34;
       const tread = parseFloat(document.getElementById('tpms-tread').value) || 7.2;
 
-      document.getElementById('maint-tread-val').innerText = `${tread.toFixed(1)} mm`;
+      updateMaintTreadDisplay(tread);
 
       const strip = document.getElementById('tpms-status-strip');
       const minPsi = Math.min(fl, fr, rl, rr);
@@ -8800,13 +8896,18 @@
       const psiSpread = maxPsi - minPsi;
 
       if (minPsi < 32) {
-        strip.innerHTML = `<span style="color:var(--danger); font-weight:700;">⚠️ Low Pressure Alert:</span> One or more tires are below 32 PSI. Cold tire target is 34-36 PSI to protect rolling range and tread wear.`;
+        strip.innerHTML = `<span style="color:var(--danger); font-weight:700;">⚠️ Low Pressure Alert:</span> One or more tires are below 32 PSI (${minPsi.toFixed(1)} PSI). Cold tire target is 34–36 PSI to protect rolling range and tread wear.`;
+      } else if (maxPsi > 39) {
+        strip.innerHTML = `<span style="color:var(--danger); font-weight:700;">🚨 Over-Inflation Alert:</span> Max tire pressure is ${maxPsi.toFixed(1)} PSI (&gt;39 PSI). Bleed down to 34–36 PSI cold to prevent harsh ride and center-tread wear.`;
+      } else if (maxPsi > 37) {
+        strip.innerHTML = `<span style="color:var(--warning); font-weight:700;">⚠️ High Pressure Notice:</span> Max tire pressure is ${maxPsi.toFixed(1)} PSI (&gt;37 PSI). Ideal cold target is 34–36 PSI.`;
       } else if (psiSpread > 2) {
-        strip.innerHTML = `<span style="color:var(--warning); font-weight:700;">⚠️ Pressure Imbalance:</span> ${psiSpread} PSI variance across tires. Equalize to 34 PSI cold for even wear.`;
+        strip.innerHTML = `<span style="color:var(--warning); font-weight:700;">⚠️ Pressure Imbalance:</span> ${psiSpread.toFixed(1)} PSI variance across tires. Equalize to 34 PSI cold for even wear.`;
       } else {
-        strip.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ TPMS Status Optimal:</span> All 4 wheels balanced at ~${Math.round(minPsi)} PSI cold. Rolling resistance minimal.`;
+        strip.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ TPMS Status Optimal:</span> All 4 wheels balanced at ~${Math.round(minPsi)}–${Math.round(maxPsi)} PSI cold. Rolling resistance minimal.`;
       }
       if (typeof renderTpmsCarSvg === 'function') renderTpmsCarSvg();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     function audit12vBattery(fromParasitic = false) {
@@ -8830,6 +8931,7 @@
         valElem.style.color = "var(--danger)";
         statusElem.innerText = "Degraded (Replace Immediately!)";
       }
+      if (!fromParasitic && typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     // ==========================================
@@ -8847,6 +8949,10 @@
       } else {
         box.innerHTML = `<span style="color:var(--danger); font-weight:700;">⚠️ Sanctioned Overload Risk:</span> Total demand is ${totalLoad.toFixed(1)} kW exceeding ${sanctioned.toFixed(1)} kW limit. Shift geysers/pumps away from EV charging window.`;
       }
+      const homeAcLbl = document.getElementById('home-ac-time-lbl');
+      if (homeAcLbl) homeAcLbl.innerText = `Estimated ${evDraw.toFixed(1)} kW AC Time`;
+      if (typeof calculateTrip === 'function') safeRun(calculateTrip);
+      if (typeof runStoragePlanner === 'function') safeRun(runStoragePlanner);
     }
 
     // ==========================================
@@ -8943,8 +9049,9 @@
       auditServiceCountdown();
       runTcoAudit();
       auditBackupStats();
-      triggerUniversalAutoSave();
       renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
+      performUniversalAutoSaveNow();
       showStatusToast("✅ Maintenance record saved to ledger!");
     }
 
@@ -8957,8 +9064,9 @@
       runTcoAudit();
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       if (target) showUndoToast(`Deleted service record (${target.type || target.date}).`, () => {
-        saveMaintLogs(prev); renderMaintenanceTab(); runTcoAudit(); auditBackupStats(); renderActionRadar();
+        saveMaintLogs(prev); renderMaintenanceTab(); runTcoAudit(); auditBackupStats(); renderActionRadar(); updateCockpitStrip();
       });
     }
 
@@ -9295,7 +9403,9 @@
       const monthlyKm = Math.max(0, readNum('sol-monthly-km', 1200));
       const whkm = parseFloat(document.getElementById('sol-whkm').value) || 125;
       const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
-      const liveGridRate = getHomeACRateInfo(30).effectiveRate || 8.40;
+      const selectedSlabRate = parseFloat(document.getElementById('cfg-marginal-slab')?.value || 8.40) || 8.40;
+      const activeHomeRate = getHomeACRateInfo(30).effectiveRate;
+      const liveGridRate = activeHomeRate > 0 ? activeHomeRate : selectedSlabRate;
       const bench = getPetrolBenchmark();
 
       const monthlyBatteryKwh = (monthlyKm * whkm) / 1000;
@@ -9358,10 +9468,16 @@
       if (typeof runBreakEvenAudit === 'function') runBreakEvenAudit();
     }
 
-    function auditCellDelta() {
+    function auditCellDelta(fromBms = false) {
       const delta = Math.max(0, readNum('diag-cell-delta', 12));
-      const daysAc = parseFloat(document.getElementById('diag-days-ac').value) || 0;
+      const daysAc = Math.max(0, Math.round(readNum('diag-days-ac', 0)));
       const soh = parseFloat(document.getElementById('diag-soh-input').value) || 100;
+
+      const bmsDaysEl = document.getElementById('bms-days-since-ac');
+      if (!fromBms && bmsDaysEl && document.activeElement !== bmsDaysEl) {
+        bmsDaysEl.value = daysAc;
+        if (typeof auditBmsEqualization === 'function') auditBmsEqualization(true);
+      }
 
       const badge = document.getElementById('diag-status-badge');
       const desc = document.getElementById('diag-status-desc');
@@ -9370,16 +9486,25 @@
         badge.className = "badge badge-safe";
         badge.innerText = "Pristine Balancing (<15 mV)";
         desc.innerHTML = `Pack cells are tightly balanced (${delta} mV deviation). Active SOH is at ${soh.toFixed(1)}%. Top-balancing is fully calibrated.`;
+      } else if (delta <= 15 && daysAc < 15) {
+        badge.className = "badge badge-safe";
+        badge.innerText = `Balanced (<15 mV • ${daysAc}d since AC)`;
+        desc.innerHTML = `Pack cells remain tightly balanced (${delta} mV deviation, ${soh.toFixed(1)}% SOH). Next scheduled 100% AC soak is due within ${15 - daysAc} day${15 - daysAc === 1 ? '' : 's'} (Section 3.2.6).`;
+      } else if (delta <= 15) {
+        badge.className = "badge badge-warn";
+        badge.innerText = `Balanced (<15 mV) — 100% AC Soak Due`;
+        desc.innerHTML = `Cell spread is still tight (${delta} mV), but ${daysAc} days have passed since your last 100% AC charge. Complete an overnight 100% slow AC soak soon to zero BMS Coulomb drift.`;
       } else if (delta <= 30) {
         badge.className = "badge badge-warn";
-        badge.innerText = "Normal Wear (15-30 mV)";
-        desc.innerHTML = `Cell delta is ${delta} mV. If more than 7 days have passed since a full AC charge, plug in your 3.3 kW home charger overnight to 100% to allow passive top-balancing.`;
+        badge.innerText = "Normal Wear (15–30 mV)";
+        desc.innerHTML = `Cell delta is ${delta} mV (${daysAc}d since last 100% AC). Plug in your home AC charger overnight to 100% with a 30–60 min passive balance soak.`;
       } else {
         badge.className = "badge badge-danger";
         badge.innerText = "Balancing Drift (>30 mV)";
         desc.innerHTML = `Cell delta is elevated (${delta} mV). Complete two consecutive 100% slow AC charging cycles and leave plugged in for 60 minutes after full charge to reset BMS Coulomb drift.`;
       }
       runLifetimeAudit();
+      if (!fromBms && typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     function runLifetimeAudit() {
@@ -9506,7 +9631,7 @@
           <td><strong style="color:var(--success); font-size:0.95rem;">${(Number(l.range) || 0).toFixed(1)} km</strong></td>
           <td style="color:${l.lost > 0 ? 'var(--warning)' : 'var(--text-muted)'}; font-weight:700;">${Number(l.lost) > 0 ? '-' + Number(l.lost).toFixed(1) + ' km' : '0 km'}</td>
           <td>${(Number(l.efc) || 0).toFixed(1)} EFC</td>
-          <td style="color:var(--text);"><strong>${l.delta} mV</strong>${(l.packV || l.packTemp || l.maxMv) ? `<br><span style="font-size:0.67rem; color:var(--text-muted);">${[l.packV ? l.packV + 'V' : '', (l.maxMv && l.minMv) ? (l.maxMv + '/' + l.minMv + 'mV') : '', l.packTemp !== null && l.packTemp !== undefined ? l.packTemp + '°C' : ''].filter(Boolean).join(' • ')}</span>` : ''}</td>
+          <td style="color:var(--text);"><strong>${Number.isFinite(Number(l.delta)) ? Number(l.delta) : 0} mV</strong>${(l.packV || l.packTemp || l.maxMv) ? `<br><span style="font-size:0.67rem; color:var(--text-muted);">${[l.packV ? l.packV + 'V' : '', (l.maxMv && l.minMv) ? (l.maxMv + '/' + l.minMv + 'mV') : '', l.packTemp !== null && l.packTemp !== undefined ? l.packTemp + '°C' : ''].filter(Boolean).join(' • ')}</span>` : ''}</td>
           <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('soh', '${escapeJsArg(l.id)}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteLifetimeRecord('${escapeJsArg(l.id)}')">Del</button></div></td>
         </tr>
       `).join('');
@@ -10050,9 +10175,14 @@
     // ==========================================
     // MODULE 2 & 3: BMS EQUALIZATION & THERMAL SOAK
     // ==========================================
-    function auditBmsEqualization() {
-      const dcConsecutive = parseInt(document.getElementById('bms-dc-consecutive').value) || 0;
-      const daysSinceAc = parseInt(document.getElementById('bms-days-since-ac').value) || 0;
+    function auditBmsEqualization(fromCellDelta = false) {
+      const dcConsecutive = Math.max(0, parseInt(document.getElementById('bms-dc-consecutive').value, 10) || 0);
+      const daysSinceAc = Math.max(0, parseInt(document.getElementById('bms-days-since-ac').value, 10) || 0);
+      const diagDaysEl = document.getElementById('diag-days-ac');
+      if (!fromCellDelta && diagDaysEl && document.activeElement !== diagDaysEl) {
+        diagDaysEl.value = daysSinceAc;
+        if (typeof auditCellDelta === 'function') auditCellDelta(true);
+      }
       const badge = document.getElementById('bms-equalize-badge');
       const box = document.getElementById('bms-equalize-alert-box');
 
@@ -10084,6 +10214,7 @@
           `;
         }
       }
+      if (!fromCellDelta && typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     function auditThermalSoak() {
@@ -10159,9 +10290,9 @@
       const avgTread = (fl + fr + rl + rr) / 4.0;
       const tpmsTreadEl = document.getElementById('tpms-tread');
       if (tpmsTreadEl && document.activeElement !== tpmsTreadEl) tpmsTreadEl.value = avgTread.toFixed(1);
-      const maintTreadEl = document.getElementById('maint-tread-val');
-      if (maintTreadEl) maintTreadEl.innerText = `${avgTread.toFixed(1)} mm`;
+      updateMaintTreadDisplay(avgTread);
       if (typeof renderTpmsCarSvg === 'function') renderTpmsCarSvg();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     function audit12vParasitic(fromBattery = false) {
@@ -10226,6 +10357,7 @@
           `;
         }
       }
+      if (!fromBattery && typeof renderActionRadar === 'function') renderActionRadar();
     }
 
     // ==========================================
@@ -10664,7 +10796,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v86",
+        version: "v95",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: getCurrentHighestOdo(),
@@ -10694,8 +10826,8 @@
         },
         config: {
           startOdo: Math.max(0, readNum('cfg-start-odo', 8058)),
-          nominalPack: parseFloat(document.getElementById('cfg-pack')?.value || 38.0),
-          soh: parseFloat(document.getElementById('cfg-soh')?.value || 100.0)
+          nominalPack: Math.max(10, readNum('cfg-pack', 38.0)),
+          soh: Math.max(50, Math.min(100, readNum('cfg-soh', 100.0)))
         }
       };
     }
@@ -10703,7 +10835,7 @@
     function exportFullJSONBackup() {
       const payload = generateBackupPayload();
       const jsonStr = JSON.stringify(payload, null, 2);
-      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v86_full_backup_${getLocalIsoDate()}.json`);
+      triggerBlobDownload(jsonStr, 'application/json', `mg_windsor_ev_v95_full_backup_${getLocalIsoDate()}.json`);
       if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
     }
 
@@ -10809,9 +10941,6 @@
       if (typeof renderCardCheatSheet === 'function') renderCardCheatSheet();
       if (typeof calcFinishByDeparture === 'function') calcFinishByDeparture();
       if (typeof runChargerUpgradeRoi === 'function') runChargerUpgradeRoi();
-      if (typeof runEvSubMeterAudit === 'function') runEvSubMeterAudit();
-      if (typeof runDcSubBreakEven === 'function') runDcSubBreakEven();
-      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       if (typeof renderInsuranceQuotes === 'function') renderInsuranceQuotes();
       if (typeof applyOptionalRouteToolsVisibility === 'function') applyOptionalRouteToolsVisibility(false);
       renderMaintenanceTab();
@@ -10853,7 +10982,7 @@
     }
 
     function handleBackupFileUpload(e) {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(evt) {
@@ -10862,7 +10991,13 @@
           applyRestoredPayload(parsed);
         } catch(err) {
           showStatusToast("❌ Failed to parse JSON file: " + err.message);
+        } finally {
+          if (e && e.target) e.target.value = '';
         }
+      };
+      reader.onerror = function() {
+        showStatusToast("❌ Could not read the selected backup file.");
+        if (e && e.target) e.target.value = '';
       };
       reader.readAsText(file);
     }
@@ -10988,6 +11123,7 @@
     }
 
     function renderHUDContent() {
+      calculateTrip();
       const effectivePack = getEffectivePack();
       const soh = document.getElementById('cfg-soh').value;
       const totalDist = document.getElementById('tot-dist').innerText;
@@ -11028,7 +11164,7 @@
         const cumCostKm = document.getElementById(`leg-cum-cost-km-${i}`) ? document.getElementById(`leg-cum-cost-km-${i}`).innerText : "--";
         
         const plugIn = leg.plugInSoc !== null ? leg.plugInSoc : (leg.actualSoc !== null ? leg.actualSoc : arrival);
-        const plugOut = (!leg.isFinal && leg.noCharge) ? plugIn : leg.plugOutSoc;
+        const plugOut = leg.isFinal ? (Number(leg.plugOutSoc) || 0) : (leg.noCharge ? plugIn : Math.max(plugIn, Number(leg.plugOutSoc) || 0));
 
         let stopCell = '';
         let billCell = '₹0';
@@ -11036,7 +11172,9 @@
           const homePack = Math.max(0, ((plugOut - plugIn) / 100.0) * effectivePack);
           const hasManWall = leg.homeWallUnits !== null && leg.homeWallUnits !== undefined && Number(leg.homeWallUnits) > 0;
           const hWall = hasManWall ? Number(leg.homeWallUnits) : (homePack / acEffHud);
-          const hCost = getHomeACRateInfo(hWall).cost;
+          const hCost = (lastTripReconciliation && lastTripReconciliation.ebDeduced)
+            ? (hWall * lastTripReconciliation.activeHomeUnitRate)
+            : getHomeACRateInfo(hWall).cost;
           stopCell = `<span style="color:var(--success); font-weight:700;">🏠 Home AC</span><br>${plugIn}% → ${plugOut}%`;
           billCell = `${hWall.toFixed(1)} u<br><strong style="color:var(--success);">₹${Math.round(hCost)}</strong>`;
         } else if (leg.noCharge) {
@@ -11483,7 +11621,7 @@
       let dcCost = 0;
 
       const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
-      const liveHomeDelivRate = (getHomeACRateInfo(30).effectiveRate || 8.40) / acEff;
+      const liveHomeDelivRate = Math.max(0, getHomeACRateInfo(30).effectiveRate) / acEff;
       if (distVal > 220) {
         homeKm = 200;
         dcKm = distVal - homeKm;
@@ -11512,7 +11650,7 @@
         homePackKwh: parseFloat(homePackKwh.toFixed(2)),
         homeGridUnits: homeGridUnits,
         homeCost: homeCost,
-        homeHours: parseFloat((homeGridUnits / 3.3).toFixed(1)),
+        homeHours: parseFloat((homeGridUnits / getActiveHomeChargerKw()).toFixed(1)),
         dcKm: dcKm,
         dcPackKwh: parseFloat(dcPackKwh.toFixed(2)),
         dcDispenserUnits: dcDispenserUnits,
@@ -11536,9 +11674,19 @@
         const el = document.getElementById(fid);
         if (el) el.value = '';
       });
+      if (endOdo > readNum('cfg-start-odo', 0)) {
+        document.getElementById('cfg-start-odo').value = endOdo;
+        updateInitialOdo();
+      }
+      const splitOdoM = document.getElementById('life-split-odo');
+      if (splitOdoM && endOdo > readNum('life-split-odo', 0)) splitOdoM.value = endOdo;
+      auditLifetimeSplitAndEhub();
       renderLifetimeTripsLedger();
       runTcoAudit();
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
+      performUniversalAutoSaveNow();
       showStatusToast(`✅ Trip "${nameVal}" (${distVal} km) added to Lifetime Ledger with Home AC & DC split!`);
     }
 
@@ -11620,9 +11768,13 @@
       const actTollsClear = document.getElementById('active-route-state-tolls');
       if (actTollsClear) actTollsClear.value = '0';
       updateInitialOdo();
+      auditLifetimeSplitAndEhub();
       renderLifetimeTripsLedger();
       runTcoAudit();
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
+      performUniversalAutoSaveNow();
 
       showStatusToast(`✅ Highway Route (${dist} km) logged! Home AC: ₹${rec ? rec.homeCostPerKm.toFixed(2) : '0.00'}/km | DC: ₹${rec ? rec.dcCostPerKm.toFixed(2) : '0.00'}/km | Combined: ₹${rec ? rec.combinedRoundTripCostPerKm.toFixed(2) : '0.00'}/km.`);
     }
@@ -11637,8 +11789,9 @@
       runTcoAudit();
       if (typeof auditBackupStats === 'function') auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       if (target) showUndoToast(`Deleted trip "${target.name || target.date}".`, () => {
-        saveLifetimeTrips(prev); renderLifetimeTripsLedger(); runTcoAudit(); auditBackupStats(); renderActionRadar();
+        saveLifetimeTrips(prev); renderLifetimeTripsLedger(); runTcoAudit(); auditBackupStats(); renderActionRadar(); updateCockpitStrip();
       });
     }
 
@@ -11712,9 +11865,23 @@
         if (t.startOdo < minOdo) minOdo = t.startOdo;
         if (t.endOdo > maxOdo) maxOdo = t.endOdo;
 
-        const socStr = t.startSoc && t.endSoc && t.startSoc !== 'Various' 
-          ? `<strong style="color:var(--text);">${t.startSoc}</strong> &rarr; <strong style="color:var(--success);">${t.endSoc}</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(${t.socDelta})</span>` 
-          : `<span style="color:var(--text-muted);">&mdash;</span>`;
+        const hasStartSoc = t.startSoc !== undefined && t.startSoc !== null && String(t.startSoc).trim() !== '' && t.startSoc !== 'Various';
+        const hasEndSoc = t.endSoc !== undefined && t.endSoc !== null && String(t.endSoc).trim() !== '' && t.endSoc !== 'Various';
+        let socStr = `<span style="color:var(--text-muted);">&mdash;</span>`;
+        if (hasStartSoc && hasEndSoc) {
+          const sRaw = String(t.startSoc).trim();
+          const eRaw = String(t.endSoc).trim();
+          const sDisp = sRaw.endsWith('%') ? sRaw : `${sRaw}%`;
+          const eDisp = eRaw.endsWith('%') ? eRaw : `${eRaw}%`;
+          const sNum = parseFloat(sRaw);
+          const eNum = parseFloat(eRaw);
+          const deltaDisp = (t.socDelta !== undefined && t.socDelta !== null && String(t.socDelta).trim() !== '')
+            ? String(t.socDelta).trim()
+            : ((Number.isFinite(sNum) && Number.isFinite(eNum))
+              ? `${(eNum - sNum) > 0 ? '+' : ''}${Math.round(eNum - sNum)}%`
+              : '');
+          socStr = `<strong style="color:var(--text);">${escHtml(sDisp)}</strong> &rarr; <strong style="color:var(--success);">${escHtml(eDisp)}</strong>${deltaDisp ? ` <span style="font-size:0.7rem; color:var(--text-muted);">(${escHtml(deltaDisp)})</span>` : ''}`;
+        }
 
         const safeWh = Number(t.whkm) || 0;
         const safeStartOdo = Number(t.startOdo) || 0;
@@ -11765,11 +11932,11 @@
       trips.forEach(t => {
         const safeHomeU = Number(t.homeGridUnits) || 0;
         const safeDcU = Number(t.dcDispenserUnits) || 0;
-        totalHomeHours += (t.homeHours !== undefined && Number.isFinite(Number(t.homeHours)) ? Number(t.homeHours) : (safeHomeU / 3.3));
+        totalHomeHours += (t.homeHours !== undefined && Number.isFinite(Number(t.homeHours)) ? Number(t.homeHours) : (safeHomeU / getActiveHomeChargerKw()));
         totalDcHours += (t.dcHours !== undefined && Number.isFinite(Number(t.dcHours)) ? Number(t.dcHours) : (safeDcU / 35.0));
       });
 
-      const avgHomeAcSpeed = totalHomeHours > 0 ? (totalHomeGridUnits / totalHomeHours) : 3.3;
+      const avgHomeAcSpeed = totalHomeHours > 0 ? (totalHomeGridUnits / totalHomeHours) : getActiveHomeChargerKw();
       const avgPublicDcSpeed = totalDcHours > 0 ? (totalDcDispenserUnits / totalDcHours) : 35.0;
       const totalPlugTime = totalHomeHours + totalDcHours;
 
@@ -11953,6 +12120,7 @@
 
     function exportCSV() {
       if (!legsData || !legsData.length) return showStatusToast('No active route legs to export.');
+      calculateTrip();
       const todayIso = getLocalIsoDate();
       const effectivePack = getEffectivePack();
       const acEffCsv = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
@@ -11964,7 +12132,7 @@
         const energy = (leg.dist * safeWh) / 1000.0;
         const arrSoc = Math.round(curSoc - ((energy / effectivePack) * 100.0));
         const plugIn = leg.plugInSoc !== null ? leg.plugInSoc : (leg.actualSoc !== null ? leg.actualSoc : arrSoc);
-        const plugOut = (!leg.isFinal && leg.noCharge) ? plugIn : leg.plugOutSoc;
+        const plugOut = leg.isFinal ? (Number(leg.plugOutSoc) || 0) : (leg.noCharge ? plugIn : Math.max(plugIn, Number(leg.plugOutSoc) || 0));
         const legRateText = document.getElementById(`leg-cost-km-${i}`)?.innerText || '';
         const kmPerKwh = (1000.0 / safeWh).toFixed(2);
 
@@ -11978,7 +12146,9 @@
           const hPack = Math.max(0, ((plugOut - plugIn) / 100.0) * effectivePack);
           const hasManWall = leg.homeWallUnits !== null && leg.homeWallUnits !== undefined && Number(leg.homeWallUnits) > 0;
           stopUnits = hasManWall ? Number(leg.homeWallUnits) : (hPack / acEffCsv);
-          stopNetBill = getHomeACRateInfo(stopUnits).cost;
+          stopNetBill = (lastTripReconciliation && lastTripReconciliation.ebDeduced)
+            ? (stopUnits * lastTripReconciliation.activeHomeUnitRate)
+            : getHomeACRateInfo(stopUnits).cost;
         } else if (leg.noCharge) {
           modeLbl = 'Skip / Turnaround';
           chargerLbl = 'No Charge';
@@ -12045,9 +12215,9 @@
     function runLfpTaperCalc() {
       const effectivePack = getEffectivePack();
       const socIn = Math.max(0, Math.min(99, readNum('lfp-soc-in', 25)));
-      const socOut = Math.max(socIn + 1, Math.min(100, parseFloat(document.getElementById('lfp-soc-out')?.value || 85)));
-      const gunKw = parseFloat(document.getElementById('lfp-gun-kw')?.value || 60);
-      const nextWh = Math.max(90, parseFloat(document.getElementById('lfp-next-whkm')?.value || 130));
+      const socOut = Math.max(socIn + 1, Math.min(100, readNum('lfp-soc-out', 85)));
+      const gunKw = Math.max(10, readNum('lfp-gun-kw', 60));
+      const nextWh = Math.max(90, readNum('lfp-next-whkm', 130));
 
       const res = computeLfpChargeSegment(socIn, socOut, gunKw, effectivePack);
       const rangeAdded = (res.kwh * 1000.0) / nextWh;
@@ -12215,7 +12385,7 @@
     }
 
     function renderWatchdogUI() {
-      const targetMins = Math.max(1, parseFloat(document.getElementById('watchdog-charge-mins')?.value || 35));
+      const targetMins = Math.max(1, readNum('watchdog-charge-mins', 35));
       const graceMins = Math.max(0, readNum('watchdog-grace-mins', 10));
       const idleRate = Math.max(0, readNum('watchdog-idle-rate', 3));
 
@@ -12320,7 +12490,7 @@
         const v = 1000.0 / t.whkm;
         const x = padL + (plotTrips.length > 1 ? i * xStep : chartW / 2);
         const y = padT + chartH - ((v - minV) / span) * chartH;
-        const lbl = t.id ? `#${String(t.id).slice(-2)}` : `T${i+1}`;
+        const lbl = (t.date && /^\d{4}-\d{2}-\d{2}$/.test(String(t.date))) ? String(t.date).slice(5) : `#${i + 1}`;
         return { x, y, v, wh: t.whkm, lbl, name: t.name };
       });
 
@@ -12389,13 +12559,17 @@
         grid += `<text x="${padL - 5}" y="${(gy + 3).toFixed(1)}" fill="${v === 80 ? '#ef4444' : '#94a3b8'}" font-size="9" text-anchor="end">${v}%</text>`;
       });
 
-      const dots = pts.map(p => `
+      const dots = pts.map(p => {
+        const odoNum = Number(p.odo) || 0;
+        const sohNum = Number(p.soh) || 100;
+        return `
         <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#22c55e" stroke="#060a12" stroke-width="1.5">
-          <title>${p.odo.toLocaleString()} km: ${p.soh.toFixed(1)}% SOH (${p.range} km)</title>
+          <title>${odoNum.toLocaleString('en-IN')} km: ${sohNum.toFixed(1)}% SOH (${p.range} km)</title>
         </circle>
-        <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="#f1f5f9" font-size="8.5" font-weight="700" text-anchor="middle">${p.soh.toFixed(1)}%</text>
-        <text x="${p.x.toFixed(1)}" y="${h - 10}" fill="#94a3b8" font-size="8.5" text-anchor="middle">${p.odo >= 1000 ? (p.odo/1000).toFixed(1) + 'k' : p.odo}</text>
-      `).join('');
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="#f1f5f9" font-size="8.5" font-weight="700" text-anchor="middle">${sohNum.toFixed(1)}%</text>
+        <text x="${p.x.toFixed(1)}" y="${h - 10}" fill="#94a3b8" font-size="8.5" text-anchor="middle">${odoNum >= 1000 ? (odoNum/1000).toFixed(1) + 'k' : odoNum}</text>
+      `;
+      }).join('');
 
       wrap.innerHTML = `
         <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
@@ -12464,10 +12638,10 @@
     // 5. OUTSTATION 15A PORTABLE CHARGER ELECTRICAL DIAGNOSTIC
     function auditPortableElectrical() {
       const neVolt = Math.max(0, readNum('diag-ne-volt', 0.8));
-      const lenM = Math.max(1, parseFloat(document.getElementById('diag-cord-len')?.value || 15));
-      const gauge = parseFloat(document.getElementById('diag-wire-gauge')?.value || 2.5);
-      const drawA = parseFloat(document.getElementById('diag-draw-amps')?.value || 13);
-      const mcbA = parseFloat(document.getElementById('diag-mcb-amps')?.value || 16);
+      const lenM = Math.max(1, readNum('diag-cord-len', 15));
+      const gauge = Math.max(0.75, readNum('diag-wire-gauge', 2.5));
+      const drawA = Math.max(1, readNum('diag-draw-amps', 13));
+      const mcbA = Math.max(6, readNum('diag-mcb-amps', 16));
 
       const loopR = (0.0172 * (2 * lenM)) / gauge;
       const vDrop = drawA * loopR;
@@ -12703,9 +12877,20 @@
       const actualSavingsPerKmToDate = icePerKm - actualEvToDatePerKm;
       const steadySavingsPerKm = icePerKm - steadyEvPerKm;
 
-      // Two-Phase Payback: Actual banked savings to date (incl. free eHUB) + remaining eHUB credit + post-offer steady rate
+      // Exact Two-Phase Payback:
+      // Phase 1: Actual banked savings to date at currentOdo
+      // Phase 2a: Remaining free eHUB burn window (earns ehubPhaseSavingsPerKm until ehubWindowKm exhausted)
+      // Phase 2b: Post-eHUB steady savings rate (steadySavingsPerKm)
       const bankedSavingsToDate = Math.max(0, currentOdo * actualSavingsPerKmToDate);
       const hasPositiveSteady = steadySavingsPerKm > 0.01;
+      const ehubRemKm = splitM ? splitM.ehubRemKm : 0;
+      const dcShareFrac = splitM ? (splitM.totalDcSharePct / 100.0) : 0;
+      const ehubWindowKm = (ehubCreditRem > 0 && ehubRemKm > 0)
+        ? (dcShareFrac > 0.01 ? (ehubRemKm / dcShareFrac) : ehubRemKm)
+        : 0;
+      const ehubPhaseSavingsPerKm = ehubWindowKm > 0
+        ? (steadySavingsPerKm + (ehubCreditRem / ehubWindowKm))
+        : steadySavingsPerKm;
 
       let breakEvenKm = Infinity;
       let kmLeftToBe = Infinity;
@@ -12715,10 +12900,17 @@
       } else if (bankedSavingsToDate >= netUpfrontDelta && actualSavingsPerKmToDate > 0.01) {
         breakEvenKm = Math.round(netUpfrontDelta / actualSavingsPerKmToDate);
         kmLeftToBe = 0;
-      } else if (hasPositiveSteady) {
-        const remainingAfterBanked = Math.max(0, netUpfrontDelta - bankedSavingsToDate - ehubCreditRem);
-        kmLeftToBe = Math.round(remainingAfterBanked / steadySavingsPerKm);
-        breakEvenKm = Math.round(currentOdo + kmLeftToBe);
+      } else {
+        const remDelta = netUpfrontDelta - bankedSavingsToDate;
+        const maxEhubPhaseSavings = ehubWindowKm > 0 ? (ehubWindowKm * Math.max(0, ehubPhaseSavingsPerKm)) : 0;
+        if (ehubWindowKm > 0 && ehubPhaseSavingsPerKm > 0.01 && remDelta <= maxEhubPhaseSavings) {
+          kmLeftToBe = Math.max(1, Math.round(remDelta / ehubPhaseSavingsPerKm));
+          breakEvenKm = Math.round(currentOdo + kmLeftToBe);
+        } else if (hasPositiveSteady) {
+          const remainingAfterEhub = Math.max(0, remDelta - ehubCreditRem);
+          kmLeftToBe = Math.max(1, Math.round(remainingAfterEhub / steadySavingsPerKm));
+          breakEvenKm = Math.round(currentOdo + kmLeftToBe);
+        }
       }
 
       const monthlySteadySavings = monthlyKm * steadySavingsPerKm;
@@ -12777,7 +12969,7 @@
       if (typeof renderBreakEvenSvgChart === 'function') {
         renderBreakEvenSvgChart({
           evPrice, icePrice, loanDelta, resaleDelta, monthlyKm, currentOdo,
-          actualEvToDatePerKm, steadyEvPerKm, icePerKm, ehubCreditRem,
+          actualEvToDatePerKm, steadyEvPerKm, icePerKm, ehubCreditRem, ehubWindowKm,
           beOdoKm: breakEvenKm
         });
       }
@@ -13170,6 +13362,8 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
+      performUniversalAutoSaveNow();
       showStatusToast(`✅ Logged ${source === 'ehub' ? 'MG eHUB Free ' : ''}DC session (${socIn}% → ${socOut}%, ${kwh} kWh, ₹${netCost}) & synced Lifetime Split + BMS!`);
     }
 
@@ -13200,6 +13394,7 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       if (target) showUndoToast(`Deleted DC session (${target.station || target.date}).`, () => {
         saveDcSessions(current);
         if (target.syncedToLifetime) {
@@ -13207,7 +13402,7 @@
           auditLifetimeSplitAndEhub();
           triggerUniversalAutoSave();
         }
-        renderDcSessionsTable(); syncBmsCounterFromChargingLogs(false); auditBackupStats(); renderActionRadar();
+        renderDcSessionsTable(); syncBmsCounterFromChargingLogs(false); auditBackupStats(); renderActionRadar(); updateCockpitStrip();
       });
     }
 
@@ -13386,6 +13581,8 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
+      performUniversalAutoSaveNow();
       showStatusToast(`✅ Logged Home AC charge (${socIn}% → ${socOut}%, ${wallUnits} u @ ₹${slabRate.toFixed(2)}/u = ₹${cost.toFixed(0)} | ₹${costPerKm.toFixed(2)}/km) & synced BMS!`);
     }
 
@@ -13398,8 +13595,9 @@
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       if (target) showUndoToast(`Deleted Home AC session (${target.date}).`, () => {
-        saveAcSessions(prev); renderAcSessionsTable(); syncBmsCounterFromChargingLogs(false); auditBackupStats(); renderActionRadar();
+        saveAcSessions(prev); renderAcSessionsTable(); syncBmsCounterFromChargingLogs(false); auditBackupStats(); renderActionRadar(); updateCockpitStrip();
       });
     }
 
@@ -13651,7 +13849,7 @@
           buildEditField('cpo', 'CPO Network', s.cpo || 'Zeon', 'text') +
           buildEditField('peakKw', 'Observed Peak (kW)', s.peakKw || 44, 'number') +
           buildEditField('guns', 'CCS2 Guns', s.guns || 2, 'number') +
-          buildEditField('tariff', 'Tariff (₹/kWh)', s.tariff || 21, 'number', 'step="0.5"') +
+          buildEditField('tariff', 'Tariff (₹/kWh)', (s.tariff !== undefined && s.tariff !== null && Number.isFinite(Number(s.tariff))) ? Number(s.tariff) : 21, 'number', 'step="0.5" min="0"') +
           buildEditSelect('ehubFree', 'MG eHUB Free?', s.ehubFree ? 'Yes' : 'No', ['No', 'Yes']) +
           buildEditSelect('rfid', 'Offline RFID Tap?', s.rfid ? 'Yes' : 'No', ['Yes', 'No']) +
           buildEditSelect('rating', 'Reliability (1-5)', String(s.rating || 5), ['5', '4', '3', '2', '1']) +
@@ -13731,8 +13929,8 @@
         if (t) {
           t.date = getEditVal('date') || t.date;
           t.name = getEditVal('name') || t.name;
-          t.startOdo = parseFloat(getEditVal('startOdo')) || 0;
-          t.endOdo = parseFloat(getEditVal('endOdo')) || t.startOdo;
+          t.startOdo = Math.max(0, parseFloat(getEditVal('startOdo')) || 0);
+          t.endOdo = Math.max(t.startOdo, parseFloat(getEditVal('endOdo')) || t.startOdo);
           t.dist = Math.max(0, Math.round(t.endOdo - t.startOdo));
           t.whkm = Math.max(55, parseFloat(getEditVal('whkm')) || 135);
           t.homeCost = parseFloat(getEditVal('homeCost')) || 0;
@@ -13767,7 +13965,7 @@
           t.homePackKwh = parseFloat((totKwh - t.dcPackKwh).toFixed(2));
           t.dcDispenserUnits = t.dcPackKwh;
           t.homeGridUnits = parseFloat((t.homePackKwh / acEff).toFixed(2));
-          t.homeHours = parseFloat((t.homeGridUnits / 3.3).toFixed(1));
+          t.homeHours = parseFloat((t.homeGridUnits / getActiveHomeChargerKw()).toFixed(1));
           t.dcHours = parseFloat((t.dcDispenserUnits / 35.0).toFixed(2));
           t.dcKm = Math.round(t.dist * dcShare);
           t.homeKm = t.dist - t.dcKm;
@@ -13787,13 +13985,13 @@
           const prevCost = Number(s.netCost) || 0;
           s.date = getEditVal('date') || s.date;
           s.station = getEditVal('station') || s.station;
-          s.odo = parseFloat(getEditVal('odo')) || 0;
-          s.socIn = parseFloat(getEditVal('socIn')) || 0;
-          s.socOut = parseFloat(getEditVal('socOut')) || 0;
-          s.kwh = parseFloat(getEditVal('kwh')) || 0;
+          s.odo = Math.max(0, parseFloat(getEditVal('odo')) || 0);
+          s.socIn = Math.max(0, Math.min(99, parseFloat(getEditVal('socIn')) || 0));
+          s.socOut = Math.max(s.socIn, Math.min(100, parseFloat(getEditVal('socOut')) || s.socIn));
+          s.kwh = Math.max(0, parseFloat(getEditVal('kwh')) || 0);
           s.mins = Math.max(1, parseFloat(getEditVal('mins')) || 30);
           s.source = getEditVal('source') || 'paid';
-          s.netCost = parseFloat(getEditVal('netCost')) || 0;
+          s.netCost = Math.max(0, parseFloat(getEditVal('netCost')) || 0);
           s.notes = getEditVal('notes');
           saveDcSessions(list);
           if (s.syncedToLifetime) {
@@ -13833,9 +14031,14 @@
             s.cycleUnitsOut = null;
             s.houseLoadUnits = null;
           }
+          s.slabVal = slabVal;
           s.slabRate = rateVal;
-          s.slabLabel = getSlabLabelForRate(rateVal, slabVal);
+          const keepOutstationLbl = Boolean(s.isOutstationAc || /^mid-trip ac/i.test(String(s.slabLabel || ''))) && slabVal === 'custom';
+          s.slabLabel = keepOutstationLbl ? s.slabLabel : getSlabLabelForRate(rateVal, slabVal);
           s.cost = parseFloat((s.wallUnits * rateVal).toFixed(2));
+          const avgWhkmEdit = Math.max(90, readNum('life-split-whkm', 148));
+          const estKmEdit = (s.kwh * 1000.0) / avgWhkmEdit;
+          s.costPerKm = estKmEdit > 0 ? parseFloat((s.cost / estKmEdit).toFixed(2)) : 0;
           s.timeIn = getEditVal('timeIn');
           s.timeOut = getEditVal('timeOut');
           s.notes = getEditVal('notes');
@@ -13855,6 +14058,8 @@
           m.notes = getEditVal('notes');
           saveMaintLogs(list);
           renderMaintenanceTab();
+          if (typeof auditTireMatrix === 'function') auditTireMatrix();
+          if (typeof auditServiceCountdown === 'function') auditServiceCountdown();
           runTcoAudit();
         }
       } else if (type === 'scorecard') {
@@ -13958,8 +14163,8 @@
           l.minMv = optEditNum('minMv');
           l.packTemp = optEditNum('packTemp');
           if (l.maxMv !== null && l.minMv !== null && l.maxMv >= l.minMv) l.delta = Math.round(l.maxMv - l.minMv);
-          const nom = parseFloat(document.getElementById('cfg-pack')?.value || 38.0);
-          const whkm = parseFloat(document.getElementById('life-whkm-input')?.value || 125);
+          const nom = Math.max(10, readNum('cfg-pack', 38.0));
+          const whkm = Math.max(60, readNum('life-whkm-input', 125));
           l.pack = parseFloat((nom * (l.soh / 100.0)).toFixed(2));
           l.range = parseFloat(((l.pack * 1000.0) / whkm).toFixed(1));
           l.lost = parseFloat(Math.max(0, ((nom * 1000.0) / whkm) - l.range).toFixed(1));
@@ -14279,7 +14484,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v86</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v95</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -14429,7 +14634,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v86</span>
+          <span>Generated offline via EV Master Command Suite v95</span>
         </div>
       `;
 
@@ -15119,6 +15324,7 @@
           lastLeg.cashbackPct = 5.0;
           lastLeg.chargeMins = 32;
           lastLeg.chargerKw = 60;
+          if (!lastLeg.planBDist) lastLeg.planBDist = 25;
           lastLeg.cpoName = (p.radar && p.radar.p && p.radar.p[0]) ? p.radar.p[0] : 'En-Route Fast Charger';
         }
         legsData.push({
@@ -15617,7 +15823,7 @@
       const dcKm = Math.max(0, dist - homeKm);
       const homePackKwh = parseFloat(((homeKm * whkmVal) / 1000.0).toFixed(2));
       const dcPackKwh = parseFloat(Math.max(0, totKwh - homePackKwh).toFixed(2));
-      const homeCost = dcKm === 0 ? energyCost : Math.min(energyCost, Math.round(homePackKwh * ((getHomeACRateInfo(30).effectiveRate || 8.4) / acEff)));
+      const homeCost = dcKm === 0 ? energyCost : Math.min(energyCost, Math.round(homePackKwh * (Math.max(0, getHomeACRateInfo(30).effectiveRate) / acEff)));
       const dcCost = Math.max(0, energyCost - homeCost);
 
       const trips = getLifetimeTrips();
@@ -15633,7 +15839,7 @@
         homePackKwh,
         homeGridUnits: parseFloat((homePackKwh / acEff).toFixed(2)),
         homeCost,
-        homeHours: parseFloat(((homePackKwh / acEff) / 3.3).toFixed(1)),
+        homeHours: parseFloat(((homePackKwh / acEff) / getActiveHomeChargerKw()).toFixed(1)),
         dcKm,
         dcPackKwh,
         dcDispenserUnits: dcPackKwh,
@@ -15650,9 +15856,14 @@
         document.getElementById('cfg-start-odo').value = endOdo;
         updateInitialOdo();
       }
+      const splitOdoQl = document.getElementById('life-split-odo');
+      if (splitOdoQl && endOdo > readNum('life-split-odo', 0)) splitOdoQl.value = endOdo;
+      auditLifetimeSplitAndEhub();
       renderLifetimeTripsLedger();
       runTcoAudit();
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       triggerUniversalAutoSave();
       if (document.getElementById('ql-trip-name')) document.getElementById('ql-trip-name').value = '';
       if (document.getElementById('ql-trip-cost')) document.getElementById('ql-trip-cost').value = '0';
@@ -16079,7 +16290,7 @@
           </table>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v86 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v95 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -16560,12 +16771,19 @@
         ? Math.round(parseFloat(rawActualBill))
         : estEnergyBill;
 
-      // Aggregate logged Home AC sessions falling within [startDate .. endDate]
+      // Aggregate logged Home AC sessions falling within [startDate .. endDate] (exclude outstation/mid-trip AC!)
       const acLogs = getAcSessions();
-      let evUnits = 0, evCost = 0, acCount = 0;
+      let evUnits = 0, evCost = 0, acCount = 0, outstationSkipped = 0;
       acLogs.forEach(s => {
         const dStr = normalizeDateForInput(s.date);
         if (dStr >= startDate && dStr <= endDate) {
+          const isOutstation = Boolean(s.isOutstationAc)
+            || String(s.timeIn || '').trim().toLowerCase() === 'mid-trip'
+            || /^mid-trip ac/i.test(String(s.slabLabel || '').trim());
+          if (isOutstation) {
+            outstationSkipped++;
+            return;
+          }
           evUnits += (Number(s.wallUnits) || 0);
           const r = (s.slabRate !== undefined && s.slabRate !== null && !isNaN(Number(s.slabRate))) ? Number(s.slabRate) : 8.40;
           evCost += (s.cost !== undefined && s.cost !== null && !isNaN(Number(s.cost))) ? Number(s.cost) : ((Number(s.wallUnits) || 0) * r);
@@ -16574,7 +16792,7 @@
       });
 
       const houseUnits = Math.max(0, parseFloat((totalUnits - evUnits).toFixed(1)));
-      const notes = (document.getElementById('tneb-cycle-notes')?.value || '').trim() || `${acCount} logged Home AC charges`;
+      const notes = (document.getElementById('tneb-cycle-notes')?.value || '').trim() || `${acCount} logged Home AC charges${outstationSkipped > 0 ? ` (${outstationSkipped} outstation AC excluded)` : ''}`;
 
       if (!confirm(`Archive bi-monthly cycle (${startDate} → ${endDate})?\n\nMeter: ${openReading} → ${closeReading} (${totalUnits} u)\nLogged EV AC: ${evUnits.toFixed(1)} u (₹${Math.round(evCost)})\nHouse Load: ~${houseUnits.toFixed(1)} u\nEB Bill: ₹${actualBill}\n\nNext cycle will start today (${endDate}) at ${closeReading} kWh.`)) {
         return;
@@ -16684,9 +16902,11 @@
       const [outH, outM] = timeOutStr.split(':').map(Number);
 
       const kwh = ((socOut - socIn) / 100.0) * effPack;
-      const wallUnits = kwh / acEff;
+      const rawManUnits = document.getElementById('home-pre-manual-units')?.value;
+      const parsedManUnits = (rawManUnits !== undefined && String(rawManUnits).trim() !== '') ? parseFloat(rawManUnits) : NaN;
+      const wallUnits = (Number.isFinite(parsedManUnits) && parsedManUnits > 0) ? parsedManUnits : (kwh / acEff);
       const soakMins = socOut >= 99 ? 30 : 0;
-      const totalMins = Math.round(((wallUnits / 3.3) * 60) + soakMins);
+      const totalMins = Math.round(((wallUnits / getActiveHomeChargerKw()) * 60) + soakMins);
       const startMins = (((outH * 60 + outM) - totalMins) % 1440 + 1440) % 1440;
       const hh = String(Math.floor(startMins / 60)).padStart(2, '0');
       const mm = String(startMins % 60).padStart(2, '0');
@@ -16973,10 +17193,12 @@
       const deltaToTarget = Math.max(0, targetPreTrip - returnSoc);
       const packKwhNeed = (deltaToTarget / 100.0) * pack;
       const wallUnitsNeed = packKwhNeed / acEff;
-      const activeHrs = wallUnitsNeed / 3.3;
+      const activeHrs = wallUnitsNeed / getActiveHomeChargerKw();
       const soakMins = targetPreTrip >= 99 ? 30 : 0;
       const totalTopupHrs = activeHrs + (soakMins / 60.0);
 
+      const storKwLbl = document.getElementById('stor-topup-kw-lbl');
+      if (storKwLbl) storKwLbl.innerText = `Pre-Trip ${getActiveHomeChargerKw().toFixed(1)} kW Top-Up`;
       if (topEl) topEl.innerText = deltaToTarget > 0.5 ? formatHoursMins(totalTopupHrs) : 'Ready Now';
       if (topSubEl) topSubEl.innerText = deltaToTarget > 0.5
         ? `${returnSoc.toFixed(0)}% → ${targetPreTrip}% (${wallUnitsNeed.toFixed(1)} u${soakMins ? ' + 30m soak' : ''})`
@@ -17105,8 +17327,11 @@
         readNum('tpms-rr', 34)
       ];
       const tpmsMin = Math.min(...tpmsVals);
-      const tpmsSpread = Math.max(...tpmsVals) - tpmsMin;
+      const tpmsMax = Math.max(...tpmsVals);
+      const tpmsSpread = tpmsMax - tpmsMin;
       if (tpmsMin < 32) alerts.push({ sev: 'danger', tab: 'tab-maint', txt: `🚗 Low Tire PSI (${tpmsMin.toFixed(1)} PSI)` });
+      else if (tpmsMax > 39) alerts.push({ sev: 'danger', tab: 'tab-maint', txt: `🚗 Over-Inflated Tire (${tpmsMax.toFixed(1)} PSI)` });
+      else if (tpmsMax > 37) alerts.push({ sev: 'warn', tab: 'tab-maint', txt: `🚗 High Tire PSI (${tpmsMax.toFixed(1)} PSI)` });
       else if (tpmsSpread > 2) alerts.push({ sev: 'warn', tab: 'tab-maint', txt: `🚗 Tire PSI Spread (${tpmsSpread.toFixed(1)} PSI)` });
 
       // 8. NHAI FASTag 200-Trip Annual Pass Quota & Expiry
@@ -17251,6 +17476,8 @@
       renderAcSessionsTable();
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       performUniversalAutoSaveNow();
       showStatusToast(`✅ Logged Pre-Trip Home AC (${socIn}% → ${socOut}%, ${pre.meterUnits.toFixed(1)} u, ₹${pre.cost.toFixed(0)} @ ${pre.slabLabel}) to Tab 2 AC Ledger & synced BMS!`);
     }
@@ -17301,6 +17528,7 @@
           cost: acCost,
           costPerKm: estKm > 0 ? parseFloat((acCost / estKm).toFixed(2)) : 0,
           ebMeterIn: null, ebMeterOut: null, cycleUnits: null, cycleUnitsOut: null, houseLoadUnits: null,
+          isOutstationAc: true,
           timeIn: 'Mid-Trip',
           timeOut: formatHoursMins(mins / 60),
           notes: `Logged from Leg ${idx + 1} (${leg.cpoName || 'Outstation AC'})`
@@ -17309,6 +17537,8 @@
         renderAcSessionsTable();
         syncBmsCounterFromChargingLogs(false);
         auditBackupStats();
+        if (typeof renderActionRadar === 'function') renderActionRadar();
+        if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
         performUniversalAutoSaveNow();
         showStatusToast(`🔌 Logged Mid-Trip AC Stop #${idx + 1} (${wallUnitsAc} u | ₹${Math.round(acCost)}) to Tab 2 AC Ledger!`);
         return;
@@ -17341,6 +17571,8 @@
       renderDcSessionsTable();
       syncBmsCounterFromChargingLogs(false);
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
+      if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       performUniversalAutoSaveNow();
       showStatusToast(`⚡ Logged DC Stop #${idx + 1} (${kwh} kWh | ${isEhub ? 'MG eHUB ₹0' : 'Paid ₹' + netCost}) to Tab 2 Ledger & updated Lifetime Split!`);
     }
@@ -17967,7 +18199,7 @@
         homePackKwh: packKwh,
         homeGridUnits: gridUnits,
         homeCost: cost,
-        homeHours: parseFloat((gridUnits / 3.3).toFixed(1)),
+        homeHours: parseFloat((gridUnits / getActiveHomeChargerKw()).toFixed(1)),
         dcKm: 0,
         dcPackKwh: 0,
         dcDispenserUnits: 0,
@@ -17985,9 +18217,11 @@
       renderLifetimeTripsLedger();
       runTcoAudit();
       auditBackupStats();
+      if (typeof renderActionRadar === 'function') renderActionRadar();
       updateCockpitStrip();
+      performUniversalAutoSaveNow();
       showUndoToast(`Filled ${dist.toLocaleString('en-IN')} km odometer gap (${fromOdo} → ${toOdo} km).`, () => {
-        saveLifetimeTrips(prev); renderLifetimeTripsLedger(); runTcoAudit(); auditBackupStats(); updateCockpitStrip();
+        saveLifetimeTrips(prev); renderLifetimeTripsLedger(); runTcoAudit(); auditBackupStats(); renderActionRadar(); updateCockpitStrip(); performUniversalAutoSaveNow();
       });
     }
 
@@ -18129,92 +18363,6 @@
       btn.style.display = (window.scrollY || document.documentElement.scrollTop || 0) > 420 ? 'block' : 'none';
     }, { passive: true });
 
-
-    const todayStr = getLocalIsoDate();
-
-    safeRun(initThemeMode);
-    safeRun(updateCorridorCalUI);
-    safeRun(renderTripNatureDropdown);
-    safeRun(hydrateAutoSavedState);
-    safeRun(loadWatchdogState);
-    safeRun(initStorageDurabilityGuard);
-    safeRun(() => updateQuickElevProfileBar(document.getElementById('quick-elev-preset')?.value || '0'));
-    safeRun(previewSelectedTripNature);
-
-    // Always default transient entry-form date pickers to today's local date
-    ['maint-input-date', 'trip-input-date', 'dc-log-date', 'ac-log-date'].forEach(did => {
-      const el = document.getElementById(did);
-      if (el) el.value = todayStr;
-    });
-
-    // Critical Immediate Boot Path (Tab 1 + Collapsible Layout + SW + Action Radar)
-    safeRun(() => applyOptionalRouteToolsVisibility(false));
-    safeRun(renderLegsUI);
-    safeRun(toggleDriverMode);
-    safeRun(toggleTariffMode);
-    safeRun(runContingencyRadar);
-    safeRun(runLfpTaperCalc);
-    safeRun(updatePreTripProgress);
-    safeRun(initCollapsibleCards);
-    safeRun(registerOfflineServiceWorker);
-    safeRun(auditServiceCountdown);
-    safeRun(auditWallets);
-    safeRun(auditTireMatrix);
-    safeRun(audit12vParasitic);
-    safeRun(auditBmsEqualization);
-    safeRun(auditDocumentVault);
-    safeRun(auditAnnualPass);
-    safeRun(auditTnebSlabCliff);
-    safeRun(renderActionRadar);
-    safeRun(() => { const m = getCollapsedCardsMap(); if (m['cockpit_strip'] !== undefined) setCockpitStripCollapsed(Boolean(m['cockpit_strip']), false); });
-    safeRun(updateCockpitStrip);
-
-    // Deferred Idle Hydration for Secondary Tabs (faster mobile cold start)
-    const runDeferredTabsInit = () => {
-      safeRun(renderAeroTable);
-      safeRun(runHvacAcMatrix);
-      safeRun(renderSohLogs);
-      safeRun(renderMaintenanceTab);
-      safeRun(auditTpms);
-      safeRun(audit12vBattery);
-      safeRun(auditGridLoad);
-      safeRun(renderLifetimeTripsLedger);
-      safeRun(auditLifetimeSplitAndEhub);
-      safeRun(runLifetimeAudit);
-      safeRun(auditThermalSoak);
-      safeRun(auditPortableElectrical);
-      safeRun(runSolarSim);
-      safeRun(runHotelAudit);
-      safeRun(runTcoAudit);
-      safeRun(runBreakEvenAudit);
-      safeRun(renderInsuranceQuotes);
-      safeRun(renderRoutePresetsDropdown);
-      safeRun(renderDcSessionsTable);
-      safeRun(renderAcSessionsTable);
-      safeRun(previewAcSessionCost);
-      safeRun(renderChargerScorecardTable);
-      safeRun(renderFyBusinessStatement);
-      safeRun(renderEbCyclesTable);
-      safeRun(calcFinishByDeparture);
-      safeRun(runChargerUpgradeRoi);
-      safeRun(renderCardCheatSheet);
-      safeRun(runStoragePlanner);
-      safeRun(auditBackupStats);
-      safeRun(runEvSubMeterAudit);
-      safeRun(runDcSubBreakEven);
-      safeRun(runSolarSubsidyAudit);
-      safeRun(runEmpiricalSohEstimator);
-      safeRun(renderTpmsCarSvg);
-      safeRun(runCustomAeroSpeed);
-      safeRun(renderActionRadar);
-      safeRun(updateCockpitStrip);
-      safeRun(loadGistSyncCredentials);
-    };
-    if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(runDeferredTabsInit, { timeout: 350 });
-    } else {
-      setTimeout(runDeferredTabsInit, 30);
-    }
   
     // =========================================================================
     // V83 MAGNUM OPUS ENGINES
@@ -18470,7 +18618,10 @@
         const km = y * annualKm;
         const banked = Math.min(km, d.currentOdo) * d.actualEvToDatePerKm;
         const futureKm = Math.max(0, km - d.currentOdo);
-        const futureCost = Math.max(0, (futureKm * d.steadyEvPerKm) - (km > d.currentOdo ? Math.min(d.ehubCreditRem, futureKm * d.steadyEvPerKm) : 0));
+        const creditApplied = (futureKm > 0 && d.ehubCreditRem > 0)
+          ? (d.ehubWindowKm > 0 ? (d.ehubCreditRem * Math.min(1, futureKm / d.ehubWindowKm)) : Math.min(d.ehubCreditRem, futureKm * d.steadyEvPerKm))
+          : 0;
+        const futureCost = Math.max(0, (futureKm * d.steadyEvPerKm) - creditApplied);
         return evBase + banked + futureCost;
       });
       const icePts = years.map(y => iceBase + (y * annualKm * d.icePerKm));
@@ -18489,9 +18640,9 @@
       const iceLine = years.map((y, i) => `${xOf(y).toFixed(1)},${yOf(icePts[i]).toFixed(1)}`).join(' ');
 
       const currYr = Math.min(10, d.currentOdo / annualKm);
-      const beYr = isFinite(d.beOdoKm) ? (d.beOdoKm / annualKm) : -1;
+      const beYr = (isFinite(d.beOdoKm) && d.beOdoKm > 0) ? (d.beOdoKm / annualKm) : -1;
       let beMarker = '';
-      if (beYr >= 0 && beYr <= 10) {
+      if (beYr > 0 && beYr <= 10) {
         const bx = xOf(beYr).toFixed(1);
         const by = yOf(iceBase + d.beOdoKm * d.icePerKm).toFixed(1);
         beMarker = `
@@ -18500,8 +18651,20 @@
           <text x="${Math.min(W - pR - 44, Math.max(pL + 44, Number(bx))).toFixed(1)}" y="${Math.max(pT + 10, Number(by) - 9)}" fill="#eab308" font-size="8.5" font-weight="800" text-anchor="middle">Break-Even (${beYr.toFixed(1)}y)</text>
         `;
       }
+      const currKmClamped = Math.min(d.currentOdo, 10 * annualKm);
       const cxNow = xOf(currYr).toFixed(1);
-      const cyNow = yOf(evBase + d.currentOdo * d.actualEvToDatePerKm).toFixed(1);
+      const cyNow = yOf(evBase + currKmClamped * d.actualEvToDatePerKm).toFixed(1);
+      let iceLblY = Math.max(pT + 9, Math.min(H - pB - 14, yOf(icePts[10]) - 4));
+      let evLblY = Math.max(pT + 9, Math.min(H - pB - 3, yOf(evPts[10]) + 11));
+      if (Math.abs(evLblY - iceLblY) < 12) {
+        if (evPts[10] <= icePts[10]) {
+          iceLblY = Math.max(pT + 9, evLblY - 12);
+          evLblY = Math.min(H - pB - 3, iceLblY + 12);
+        } else {
+          evLblY = Math.max(pT + 9, iceLblY - 12);
+          iceLblY = Math.min(H - pB - 3, evLblY + 12);
+        }
+      }
 
       wrap.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:310px; height:auto; display:block;">
@@ -18521,8 +18684,8 @@
           ${beMarker}
           <circle cx="${cxNow}" cy="${cyNow}" r="4.2" fill="#38bdf8" stroke="#060a12" stroke-width="1.5"/>
           <text x="${Math.min(W - 42, Math.max(pL + 26, Number(cxNow)))}" y="${Math.min(H - pB - 4, Number(cyNow) + 14)}" fill="#38bdf8" font-size="8" font-weight="700" text-anchor="middle">Now (${(d.currentOdo/1000).toFixed(1)}k)</text>
-          <text x="${W - pR - 2}" y="${(yOf(icePts[10]) - 4).toFixed(1)}" fill="#ef4444" font-size="8.5" font-weight="700" text-anchor="end">Petrol ₹${(icePts[10]/100000).toFixed(1)}L</text>
-          <text x="${W - pR - 2}" y="${(yOf(evPts[10]) + 11).toFixed(1)}" fill="#22c55e" font-size="8.5" font-weight="700" text-anchor="end">EV ₹${(evPts[10]/100000).toFixed(1)}L</text>
+          <text x="${W - pR - 2}" y="${iceLblY.toFixed(1)}" fill="#ef4444" font-size="8.5" font-weight="700" text-anchor="end">Petrol ₹${(icePts[10]/100000).toFixed(1)}L</text>
+          <text x="${W - pR - 2}" y="${evLblY.toFixed(1)}" fill="#22c55e" font-size="8.5" font-weight="700" text-anchor="end">EV ₹${(evPts[10]/100000).toFixed(1)}L</text>
         </svg>
       `;
     }
@@ -18592,7 +18755,7 @@
       try {
         const payload = generateBackupPayload();
         const body = {
-          description: `EV Master Command Suite v86 Private Sync (Odo ${payload.currentOdo} km)`,
+          description: `EV Master Command Suite v95 Private Sync (Odo ${payload.currentOdo} km)`,
           public: false,
           files: {
             'ev_master_cloud_sync.json': {
@@ -18626,7 +18789,7 @@
         saveGistSyncCredentials(label);
         if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
         if (meta) meta.innerText = label;
-        showStatusToast(`☁️ Pushed full v86 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
+        showStatusToast(`☁️ Pushed full v95 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
       } catch (err) {
         if (badge) { badge.className = 'badge badge-danger'; badge.innerText = '❌ Push Failed'; }
         showStatusToast('❌ Gist Push failed: ' + err.message);
@@ -18686,7 +18849,95 @@ This will replace current device data.`)) {
       }
     }
 
+    // =========================================================================
+    // MASTER BOOT SEQUENCE (ALL DECLARATIONS & ENGINES INITIALIZED ABOVE)
+    // =========================================================================
+    const todayStr = getLocalIsoDate();
+
+    safeRun(initThemeMode);
+    safeRun(updateCorridorCalUI);
+    safeRun(renderTripNatureDropdown);
+    safeRun(hydrateAutoSavedState);
+    safeRun(loadWatchdogState);
+    safeRun(initStorageDurabilityGuard);
+    safeRun(() => updateQuickElevProfileBar(document.getElementById('quick-elev-preset')?.value || '0'));
+    safeRun(previewSelectedTripNature);
+
+    // Always default transient entry-form date pickers to today's local date
+    ['maint-input-date', 'trip-input-date', 'dc-log-date', 'ac-log-date'].forEach(did => {
+      const el = document.getElementById(did);
+      if (el) el.value = todayStr;
+    });
+
+    // Critical Immediate Boot Path (Tab 1 + Collapsible Layout + SW + Action Radar)
+    safeRun(() => applyOptionalRouteToolsVisibility(false));
+    safeRun(renderLegsUI);
+    safeRun(toggleDriverMode);
+    safeRun(toggleTariffMode);
+    safeRun(runContingencyRadar);
+    safeRun(runLfpTaperCalc);
+    safeRun(updatePreTripProgress);
+    safeRun(initCollapsibleCards);
+    safeRun(registerOfflineServiceWorker);
+    safeRun(auditServiceCountdown);
+    safeRun(auditWallets);
+    safeRun(auditTireMatrix);
+    safeRun(audit12vParasitic);
+    safeRun(auditBmsEqualization);
+    safeRun(auditDocumentVault);
+    safeRun(auditAnnualPass);
+    safeRun(auditTnebSlabCliff);
+    safeRun(renderActionRadar);
+    safeRun(() => { const m = getCollapsedCardsMap(); if (m['cockpit_strip'] !== undefined) setCockpitStripCollapsed(Boolean(m['cockpit_strip']), false); });
+    safeRun(updateCockpitStrip);
+
+    // Deferred Idle Hydration for Secondary Tabs (faster mobile cold start)
+    const runDeferredTabsInit = () => {
+      safeRun(renderAeroTable);
+      safeRun(runHvacAcMatrix);
+      safeRun(renderSohLogs);
+      safeRun(renderMaintenanceTab);
+      safeRun(auditTpms);
+      safeRun(audit12vBattery);
+      safeRun(auditGridLoad);
+      safeRun(renderLifetimeTripsLedger);
+      safeRun(auditLifetimeSplitAndEhub);
+      safeRun(runLifetimeAudit);
+      safeRun(auditThermalSoak);
+      safeRun(auditPortableElectrical);
+      safeRun(runSolarSim);
+      safeRun(runHotelAudit);
+      safeRun(runTcoAudit);
+      safeRun(runBreakEvenAudit);
+      safeRun(renderInsuranceQuotes);
+      safeRun(renderRoutePresetsDropdown);
+      safeRun(renderDcSessionsTable);
+      safeRun(renderAcSessionsTable);
+      safeRun(previewAcSessionCost);
+      safeRun(renderChargerScorecardTable);
+      safeRun(renderFyBusinessStatement);
+      safeRun(renderEbCyclesTable);
+      safeRun(calcFinishByDeparture);
+      safeRun(runChargerUpgradeRoi);
+      safeRun(renderCardCheatSheet);
+      safeRun(runStoragePlanner);
+      safeRun(auditBackupStats);
+      safeRun(runEvSubMeterAudit);
+      safeRun(runDcSubBreakEven);
+      safeRun(runSolarSubsidyAudit);
+      safeRun(runEmpiricalSohEstimator);
+      safeRun(renderTpmsCarSvg);
+      safeRun(runCustomAeroSpeed);
+      safeRun(renderActionRadar);
+      safeRun(updateCockpitStrip);
+      safeRun(loadGistSyncCredentials);
+    };
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(runDeferredTabsInit, { timeout: 350 });
+    } else {
+      setTimeout(runDeferredTabsInit, 30);
+    }
   </script>
 </body>
 </html>
-<!-- v86-magnum-opus-gold-master -->
+<!-- v95-magnum-opus-gold-master -->

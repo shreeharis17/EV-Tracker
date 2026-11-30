@@ -1,6 +1,6 @@
-// EV Master Command Suite v86 Magnum Opus Gold Master — Offline-First PWA Service Worker
+// EV Master Command Suite v95 Magnum Opus Gold Master — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v86';
+const CACHE_NAME = 'ev-master-command-v95';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -69,5 +69,5 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v86-magnum-opus
-// v86-gold-master-verified
+// v95-magnum-opus
+// v95-gold-master-verified
