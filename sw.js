@@ -1,6 +1,6 @@
-// EV Master Command Suite v95 Magnum Opus Gold Master — Offline-First PWA Service Worker
+// EV Master Command Suite v102 Magnum Opus Gold Master — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v95';
+const CACHE_NAME = 'ev-master-command-v102';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -41,14 +41,20 @@ self.addEventListener('fetch', (event) => {
       fetch(req, { cache: 'reload' })
         .then((res) => {
           if (res && res.ok) {
-            const copy = res.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)));
+            const copyIndex = res.clone();
+            const copyRoot = res.clone();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((c) => Promise.all([
+                c.put('./index.html', copyIndex),
+                c.put('./', copyRoot)
+              ]))
+            );
           }
           return res;
         })
         .catch(() =>
-          caches.match(req)
-            .then((cached) => cached || caches.match('./index.html') || caches.match('./'))
+          caches.match('./index.html')
+            .then((cached) => cached || caches.match(req) || caches.match('./'))
         )
     );
     return;
@@ -69,5 +75,6 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v95-magnum-opus
-// v95-gold-master-verified
+// v102-magnum-opus
+// v102-gold-master-verified
+// v102-final-gold-master-release
