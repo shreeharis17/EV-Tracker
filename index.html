@@ -1293,15 +1293,25 @@
       z-index: 2;
     }
     .leg-title-input {
+      width: 100%;
       background: transparent !important;
       border: 1px dashed transparent !important;
+      border-radius: 0.35rem;
       color: var(--primary) !important;
-      font-size: 0.85rem !important;
+      font-family: var(--font);
+      font-size: 0.86rem !important;
       font-weight: 700 !important;
-      padding: 0.15rem 0.35rem !important;
+      line-height: 1.35 !important;
+      padding: 0.2rem 0.35rem !important;
       min-height: 1.75rem !important;
-      flex: 1 1 200px;
-      min-width: 140px;
+      flex: 1 1 220px;
+      min-width: 0;
+      resize: none;
+      overflow: hidden;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      display: block;
     }
     .leg-title-input:hover, .leg-title-input:focus {
       background: #080d18 !important;
@@ -1309,8 +1319,17 @@
     }
     body.light-theme .soc-bar-wrap { background: #f8fafc !important; border-color: #cbd5e1 !important; }
     body.light-theme .soc-bar-track { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
-    body.light-theme .leg-title-input { color: #0369a1 !important; }
-    body.light-theme .leg-title-input:focus { background: #ffffff !important; }
+    body.light-theme .leg-title-input {
+      background: transparent !important;
+      border-color: transparent !important;
+      color: #0369a1 !important;
+    }
+    body.light-theme .leg-title-input:hover,
+    body.light-theme .leg-title-input:focus {
+      background: #ffffff !important;
+      border-color: #0284c7 !important;
+      color: #0369a1 !important;
+    }
     .mode-pill-group {
       display: inline-flex;
       gap: 0.22rem;
@@ -6259,13 +6278,13 @@
           <span class="badge badge-safe" id="vault-overall-badge">All Docs Active</span>
         </div>
         <div class="grid-inputs">
-          <div class="form-group">
+          <div class="form-group" style="grid-column: span 2;">
             <label>HV Battery Warranty (1st Owner / Transfer)</label>
-            <input type="text" value="Lifetime (1st Owner) | 8 Yr / 1.6L km (2nd)" disabled style="color:var(--primary);" />
+            <input type="text" value="Lifetime (1st Owner) | 8 Yr / 1.6L km (2nd)" disabled style="color:var(--primary); font-size:0.84rem;" />
           </div>
-          <div class="form-group">
+          <div class="form-group" style="grid-column: span 2;">
             <label>Transferable 2nd-Owner Warranty Cap</label>
-            <input type="text" id="vault-warranty-km" disabled style="color:var(--success); font-weight:700;" value="1,51,942 km left (of 1.6L km)" />
+            <input type="text" id="vault-warranty-km" disabled style="color:var(--success); font-weight:700; font-size:0.84rem;" value="1,51,942 km left (of 1.6L km)" />
           </div>
           <div class="form-group">
             <label>EV Insurance Renewal Date</label>
@@ -7539,6 +7558,7 @@
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const pane = document.getElementById(tabId);
       if (pane) pane.classList.add('active');
+      if (tabId === 'tab-highway' && typeof resizeAllLegTitles === 'function') { safeRun(resizeAllLegTitles); }
       if (tabId === 'tab-aero') { safeRun(renderAeroTable); safeRun(runHvacAcMatrix); }
       if (tabId === 'tab-solar') { safeRun(runSolarSim); safeRun(runSolarSubsidyAudit); safeRun(auditGridLoad); safeRun(runLifetimeAudit); safeRun(auditTnebSlabCliff); safeRun(renderEbCyclesTable); safeRun(calcFinishByDeparture); safeRun(runChargerUpgradeRoi); safeRun(runEvSubMeterAudit); }
       document.querySelectorAll('#mobile-bottom-dock .dock-nav-btn').forEach(db => {
@@ -7973,7 +7993,7 @@
 
     function updateLegName(idx, val) {
       if (!legsData[idx]) return;
-      legsData[idx].name = val;
+      legsData[idx].name = String(val || '').replace(/[\r\n]+/g, ' ');
       if (typeof triggerUniversalAutoSave === 'function') triggerUniversalAutoSave();
     }
 
@@ -8259,7 +8279,7 @@
         return `
           <div class="leg-card">
             <div class="leg-tag" style="flex-wrap:wrap; gap:0.35rem;">
-              <input type="text" class="leg-title-input" value="${escHtml(leg.name)}" aria-label="Leg Name" oninput="updateLegName(${idx}, this.value)" />
+              <textarea rows="1" class="leg-title-input" aria-label="Leg Name" oninput="autoResizeLegTitle(this); updateLegName(${idx}, this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${escHtml(leg.name)}</textarea>
               <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
                 <span id="leg-depart-lbl-${idx}" style="color:var(--text-muted); font-size:0.74rem; font-weight:normal;"></span>
                 ${!isFirst && legsData.length > 1 ? `<button class="btn-danger" onclick="removeStop(${idx})">Delete</button>` : ''}
@@ -8588,7 +8608,22 @@
           </div>
         `;
       }).join('');
+      resizeAllLegTitles();
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(resizeAllLegTitles);
     }
+
+    function autoResizeLegTitle(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      if (el.scrollHeight > 0) {
+        el.style.height = Math.max(28, el.scrollHeight) + 'px';
+      }
+    }
+
+    function resizeAllLegTitles() {
+      document.querySelectorAll('.leg-title-input').forEach(autoResizeLegTitle);
+    }
+    window.addEventListener('resize', resizeAllLegTitles);
 
     function updateVal(idx, key, val) {
       if (key === 'gstMode' || key === 'cpoName' || key === 'cashbackMode') {
@@ -20978,4 +21013,5 @@ This will replace current device data.`)) {
 </html>
 <!-- v102-final-gold-master -->
 <!-- v102-final-gold-master-release -->
-<!-- v102-4-gold-master -->
+<!-- v102-5-gold-master -->
+<!-- v102-5-bundle -->
