@@ -1904,13 +1904,14 @@
       .life-matrix-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
       .life-matrix-table td:nth-child(4) strong { font-size: 0.76rem !important; }
 
-      /* 5. Tab 4: Credit Card Cashback Cheat Sheet (4 crisp cols, MCC tips tucked under Portal) */
+      /* 5. Tab 4: Credit Card Cashback Cheat Sheet (3 crisp cols: Portal+Tip, Card+Reward, Act) */
       .cc-cheat-table { font-size: 0.71rem !important; width: 100%; }
       .cc-cheat-table th, .cc-cheat-table td { padding: 0.38rem 0.18rem !important; vertical-align: top; }
       .cc-cheat-table th { font-size: 0.6rem !important; white-space: nowrap; }
-      .cc-cheat-table th:nth-child(4),
-      .cc-cheat-table td:nth-child(4) { display: none; }
-      .cc-cheat-table .badge { font-size: 0.61rem !important; padding: 0.14rem 0.28rem !important; white-space: nowrap; }
+      .cc-cheat-table th:nth-child(3), .cc-cheat-table td:nth-child(3),
+      .cc-cheat-table th:nth-child(4), .cc-cheat-table td:nth-child(4) { display: none; }
+      .cc-cheat-table th:nth-child(5), .cc-cheat-table td:nth-child(5) { text-align: right; width: 1%; }
+      .cc-cheat-table .badge { font-size: 0.6rem !important; padding: 0.14rem 0.28rem !important; white-space: normal; }
       .cc-cheat-table .action-cell { flex-direction: column; gap: 0.22rem; align-items: stretch; }
       .cc-cheat-table .btn-edit, .cc-cheat-table .btn-danger {
         min-height: 1.6rem !important;
@@ -1927,22 +1928,23 @@
       .aero-table th:nth-child(n+2),
       .aero-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 
-      /* 7. Tab 9: Factory Service Schedule (4 crisp cols, Interval & Scope tucked under Milestone) */
+      /* 7. Tab 9: Factory Service Schedule (3 crisp cols: Milestone+Scope, Target, Left+Status Badge) */
       .service-sched-table { font-size: 0.71rem !important; width: 100%; }
-      .service-sched-table th, .service-sched-table td { padding: 0.4rem 0.18rem !important; vertical-align: top; }
+      .service-sched-table th, .service-sched-table td { padding: 0.42rem 0.2rem !important; vertical-align: top; }
       .service-sched-table th { font-size: 0.6rem !important; white-space: nowrap; }
       .service-sched-table th:nth-child(2), .service-sched-table td:nth-child(2),
-      .service-sched-table th:nth-child(3), .service-sched-table td:nth-child(3) { display: none; }
-      .service-sched-table th:nth-child(n+4),
-      .service-sched-table td:nth-child(n+4) { text-align: right; white-space: nowrap; }
-      .service-sched-table .badge { font-size: 0.6rem !important; padding: 0.14rem 0.28rem !important; white-space: nowrap; }
+      .service-sched-table th:nth-child(3), .service-sched-table td:nth-child(3),
+      .service-sched-table th:nth-child(6), .service-sched-table td:nth-child(6) { display: none; }
+      .service-sched-table th:nth-child(4), .service-sched-table td:nth-child(4),
+      .service-sched-table th:nth-child(5), .service-sched-table td:nth-child(5) { text-align: right; white-space: nowrap; }
+      .service-sched-table .badge { font-size: 0.6rem !important; padding: 0.14rem 0.3rem !important; margin: 0 !important; white-space: nowrap; }
 
-      /* 8. Tab 9: Insurance Quote Comparator (5 crisp cols, Add-Ons tucked under Insurer) */
+      /* 8. Tab 9: Insurance Quote Comparator (4 crisp cols: Insurer+AddOns, IDV, Prem+%, Act) */
       .ins-quote-table { font-size: 0.71rem !important; width: 100%; }
       .ins-quote-table th, .ins-quote-table td { padding: 0.38rem 0.18rem !important; vertical-align: middle; }
       .ins-quote-table th { font-size: 0.6rem !important; white-space: nowrap; }
-      .ins-quote-table th:nth-child(5),
-      .ins-quote-table td:nth-child(5) { display: none; }
+      .ins-quote-table th:nth-child(4), .ins-quote-table td:nth-child(4),
+      .ins-quote-table th:nth-child(5), .ins-quote-table td:nth-child(5) { display: none; }
       .ins-quote-table th:nth-child(n+2),
       .ins-quote-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 
@@ -2066,21 +2068,22 @@
       .bench-tier-table th:nth-child(6), .bench-tier-table td:nth-child(6) { display: none; }
       .bench-tier-table th:nth-child(n+3), .bench-tier-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
 
-      /* 12. Tab 4: Charger Scorecard (4 cols: Station+CPO/Stars/Food, kW, Rate, Act) */
+      /* 12. Tab 4: Charger Scorecard (3 crisp cols: Station+Details, kW+Rate+Guns, 2x2 Act) */
       .scorecard-table { font-size: 0.71rem !important; width: 100%; }
-      .scorecard-table th, .scorecard-table td { padding: 0.4rem 0.16rem !important; vertical-align: top; }
+      .scorecard-table th, .scorecard-table td { padding: 0.4rem 0.18rem !important; vertical-align: top; }
       .scorecard-table th { font-size: 0.6rem !important; white-space: nowrap; }
       .scorecard-table th:nth-child(2), .scorecard-table td:nth-child(2),
+      .scorecard-table th:nth-child(4), .scorecard-table td:nth-child(4),
       .scorecard-table th:nth-child(5), .scorecard-table td:nth-child(5),
       .scorecard-table th:nth-child(6), .scorecard-table td:nth-child(6) { display: none; }
-      .scorecard-table th:nth-child(3), .scorecard-table td:nth-child(3),
-      .scorecard-table th:nth-child(4), .scorecard-table td:nth-child(4) { text-align: right; white-space: nowrap; }
-      .scorecard-table th:nth-child(7), .scorecard-table td:nth-child(7) { text-align: right; }
-      .scorecard-table .action-cell { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0.22rem; }
+      .scorecard-table th:nth-child(3), .scorecard-table td:nth-child(3) { text-align: right; white-space: nowrap; }
+      .scorecard-table th:nth-child(7), .scorecard-table td:nth-child(7) { text-align: right; width: 1%; }
+      .scorecard-table .action-cell { display: grid !important; grid-template-columns: repeat(2, auto); gap: 0.2rem; justify-content: end; }
       .scorecard-table .btn-edit, .scorecard-table .btn-danger {
         min-height: 1.55rem !important;
-        padding: 0.14rem 0.28rem !important;
+        padding: 0.14rem 0.3rem !important;
         font-size: 0.62rem !important;
+        white-space: nowrap;
       }
 
       /* 13. Tab 5: Maintenance History (4 cols: Date/Odo, Service+Center/Notes, Cost, Act) */
@@ -2140,14 +2143,26 @@
       .amort-table th:nth-child(5), .amort-table td:nth-child(5) { display: none; }
       .amort-table th:nth-child(n+3), .amort-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
 
-      /* 17. Highway Road HUD Modal Table (5 cols: Stage, Dist, Stop, Bill, ₹/km+Cum) */
-      .hud-table { font-size: 0.69rem !important; width: 100%; }
-      .hud-table th, .hud-table td { padding: 0.36rem 0.14rem !important; vertical-align: top; }
-      .hud-table th { font-size: 0.59rem !important; white-space: nowrap; }
-      .hud-table th:nth-child(6), .hud-table td:nth-child(6) { display: none; }
+      /* 17. Highway Road HUD Modal Table (4 crisp cols: Stage+Dist, Stop, Bill, ₹/km+Cum) + Compact Modal Padding */
+      #hud-modal, #edit-modal, #dossier-modal, #quick-log-modal, #cmd-jump-modal {
+        padding-left: max(0.45rem, env(safe-area-inset-left, 0px)) !important;
+        padding-right: max(0.45rem, env(safe-area-inset-right, 0px)) !important;
+      }
+      .hud-box { padding: 0.85rem !important; }
+      .hud-table { font-size: 0.7rem !important; width: 100%; }
+      .hud-table th, .hud-table td { padding: 0.38rem 0.16rem !important; vertical-align: top; }
+      .hud-table th { font-size: 0.6rem !important; white-space: nowrap; }
       .hud-table th:nth-child(2), .hud-table td:nth-child(2),
+      .hud-table th:nth-child(6), .hud-table td:nth-child(6) { display: none; }
       .hud-table th:nth-child(4), .hud-table td:nth-child(4),
       .hud-table th:nth-child(5), .hud-table td:nth-child(5) { text-align: right; white-space: nowrap; }
+
+      /* 18. Tab 5: Offline Workshop & Tyre-Shop Quick-Spec Sheet (2 crisp cols: Parameter, Spec+Care Note) */
+      .spec-sheet-table { font-size: 0.72rem !important; width: 100%; }
+      .spec-sheet-table th, .spec-sheet-table td { padding: 0.42rem 0.22rem !important; vertical-align: top; }
+      .spec-sheet-table th { font-size: 0.61rem !important; white-space: nowrap; }
+      .spec-sheet-table th:nth-child(3), .spec-sheet-table td:nth-child(3) { display: none; }
+      .spec-sheet-table td:nth-child(1) { width: 32%; }
     }
   </style>
 </head>
@@ -2160,7 +2175,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v103</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.11</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -4596,7 +4611,7 @@
             <thead>
               <tr>
                 <th><span class="lbl-full">CPO / Portal</span><span class="lbl-short">Portal &amp; Tip</span></th>
-                <th><span class="lbl-full">Best Card</span><span class="lbl-short">Card</span></th>
+                <th><span class="lbl-full">Best Card</span><span class="lbl-short">Card &amp; CB</span></th>
                 <th>Reward</th>
                 <th>MCC &amp; Gateway Notes</th>
                 <th><span class="lbl-full">Actions</span><span class="lbl-short">Act</span></th>
@@ -4791,7 +4806,7 @@
               <tr>
                 <th><span class="lbl-full">Station &amp; Corridor</span><span class="lbl-short">Station &amp; Details</span></th>
                 <th>CPO / Perks</th>
-                <th><span class="lbl-full">Peak kW / Guns</span><span class="lbl-short">kW</span></th>
+                <th><span class="lbl-full">Peak kW / Guns</span><span class="lbl-short">kW/₹</span></th>
                 <th><span class="lbl-full">Tariff</span><span class="lbl-short">Rate</span></th>
                 <th>Veg Food &amp; Amenities</th>
                 <th>Rating</th>
@@ -5482,43 +5497,43 @@
           <span class="badge badge-safe">100% Offline Ref</span>
         </div>
         <div style="overflow-x:auto;">
-          <table>
+          <table class="spec-sheet-table">
             <thead>
               <tr>
-                <th>System / Parameter</th>
-                <th>Factory &amp; Owner Specification</th>
+                <th><span class="lbl-full">System / Parameter</span><span class="lbl-short">System</span></th>
+                <th><span class="lbl-full">Factory &amp; Owner Specification</span><span class="lbl-short">Spec &amp; Workshop Care Note</span></th>
                 <th>Workshop / Field Care Note</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Tyres &amp; Cold PSI</strong></td>
-                <td>Michelin Primacy 5 <strong>215/60 R17 100V XL</strong> &bull; <strong>34 PSI</strong> cold (all 4)</td>
+                <td>Michelin Primacy 5 <strong>215/60 R17 100V XL</strong> &bull; <strong>34 PSI</strong> cold (all 4)<span class="mob-sub">Align every <strong>2,500 km</strong> &bull; Balance every <strong>5,000 km</strong> &bull; Rotate every <strong>8,000 km</strong></span></td>
                 <td>Align every <strong>2,500 km</strong> &bull; Balance every <strong>5,000 km</strong> &bull; Rotate every <strong>8,000 km</strong></td>
               </tr>
               <tr>
                 <td><strong>Dimensions &amp; Wading</strong></td>
-                <td>4,295 &times; 1,850 &times; 1,677 mm &bull; WB 2,700 mm &bull; GC <strong>186 mm</strong> &bull; Boot 604 L</td>
+                <td>4,295 &times; 1,850 &times; 1,677 mm &bull; WB 2,700 mm &bull; GC <strong>186 mm</strong> &bull; Boot 604 L<span class="mob-sub">Max water wading <strong>300 mm @ &le;10 km/h</strong> (Creep Mode); dry brakes gently after</span></td>
                 <td>Max water wading <strong>300 mm @ &le;10 km/h</strong> (Creep Mode); dry brakes gently after</td>
               </tr>
               <tr>
                 <td><strong>HV Pack &amp; Motor</strong></td>
-                <td><strong>38.0 kWh</strong> Prismatic LFP (IP67, Liquid-Cooled) &bull; 100 kW (136 PS) / 200 Nm FWD</td>
+                <td><strong>38.0 kWh</strong> Prismatic LFP (IP67, Liquid-Cooled) &bull; 100 kW (136 PS) / 200 Nm FWD<span class="mob-sub">No high-pressure wash (&gt;0.5 bar) on underbody pack/motor; 100% AC soak every 4 DC / 15d</span></td>
                 <td>No high-pressure wash (&gt;0.5 bar) on underbody pack/motor; 100% AC soak every 4 DC / 15d</td>
               </tr>
               <tr>
                 <td><strong>AC / DC Charging Limits</strong></td>
-                <td>Home AC: <strong>3.3 kW</strong> (max 7.4 kW) &bull; Public DC CCS2 Peak: <strong>45 kW</strong></td>
+                <td>Home AC: <strong>3.3 kW</strong> (max 7.4 kW) &bull; Public DC CCS2 Peak: <strong>45 kW</strong><span class="mob-sub">Best highway DC unplug window: <strong>80–85% SoC</strong> (steep LFP taper above 85%)</span></td>
                 <td>Best highway DC unplug window: <strong>80–85% SoC</strong> (steep LFP taper above 85%)</td>
               </tr>
               <tr>
                 <td><strong>Service Consumables</strong></td>
-                <td>5,000 km: <strong>Reducer Oil (1st)</strong> &bull; 15k/1Yr: <strong>Cabin AC Filter (PM2.5 upgradeable)</strong></td>
+                <td>5,000 km: <strong>Reducer Oil (1st)</strong> &bull; 15k/1Yr: <strong>Cabin AC Filter (PM2.5 upgradeable)</strong><span class="mob-sub">Every 30,000 km / 2 Yrs: <strong>Brake Fluid, HV/Motor Coolant &amp; Reducer Oil</strong></span></td>
                 <td>Every 30,000 km / 2 Yrs: <strong>Brake Fluid, HV/Motor Coolant &amp; Reducer Oil</strong></td>
               </tr>
               <tr>
                 <td><strong>12V &amp; Towing Mandate</strong></td>
-                <td>12V Rest Target <strong>&ge;12.5 V</strong> (&lt;12.1 V blocks HV READY) &bull; <strong>Flatbed ONLY</strong></td>
+                <td>12V Rest Target <strong>&ge;12.5 V</strong> (&lt;12.1 V blocks HV READY) &bull; <strong>Flatbed ONLY</strong><span class="mob-sub">Never wheel-lift or rope-tow with front FWD wheels rolling (PMSM back-EMF inverter damage)</span></td>
                 <td>Never wheel-lift or rope-tow with front FWD wheels rolling (PMSM back-EMF inverter damage)</td>
               </tr>
             </tbody>
@@ -6577,7 +6592,7 @@
                 <th>Time / Km Interval</th>
                 <th>Scope (I / U / R)</th>
                 <th><span class="lbl-full">Odometer Target</span><span class="lbl-short">Target</span></th>
-                <th><span class="lbl-full">Remaining Distance</span><span class="lbl-short">Left</span></th>
+                <th><span class="lbl-full">Remaining Distance</span><span class="lbl-short">Status</span></th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -11820,14 +11835,14 @@
             ? '<span class="badge badge-danger">Overdue</span>'
             : ((kmDiff <= 500 || daysToNextSrv <= 30)
               ? '<span class="badge badge-warn">Due Soon</span>'
-              : '<span class="badge badge-wallet">Custom Next Target</span>');
+              : '<span class="badge badge-wallet">Custom Next<span class="lbl-full"> Target</span></span>');
           customRowHtml = `
             <tr style="background:rgba(56, 189, 248, 0.09); border-left:3px solid var(--primary);">
               <td><strong style="color:var(--primary);">⭐ Custom / Dealer Target</strong><span class="mob-sub">${escHtml(cDateTxt)} &bull; ${daysToNextSrv < 0 ? 'Overdue ' + Math.abs(daysToNextSrv) + 'd' : daysToNextSrv + 'd left'}</span></td>
               <td><strong>${escHtml(cDateTxt)}</strong></td>
               <td>User / Dealer sticker target (${daysToNextSrv < 0 ? 'Overdue ' + Math.abs(daysToNextSrv) + 'd' : daysToNextSrv + 'd left'})</td>
               <td><strong>${nextTargetKm.toLocaleString('en-IN')} km</strong></td>
-              <td>${cRemHtml}</td>
+              <td>${cRemHtml}<div class="mob-only" style="margin-top:0.18rem;">${cStatusHtml}</div></td>
               <td>${cStatusHtml}</td>
             </tr>
           `;
@@ -11882,12 +11897,12 @@
             statusHtml = '<span class="badge badge-safe">Completed</span>';
             rowStyle = 'background:rgba(34, 197, 94, 0.04);';
           } else if (diff <= 500) {
-            remHtml = `<strong style="color:var(--warning);">${diff >= 0 ? diff.toLocaleString('en-IN') + ' km left' : 'In ±500 km Grace'}</strong>`;
-            statusHtml = '<span class="badge badge-warn">Active / Due Window</span>';
+            remHtml = `<strong style="color:var(--warning);">${diff >= 0 ? diff.toLocaleString('en-IN') + ' km left' : '±500 km Grace'}</strong>`;
+            statusHtml = '<span class="badge badge-warn">Due<span class="lbl-full"> / Active</span> Window</span>';
             rowStyle = 'background:rgba(245, 158, 11, 0.06);';
           } else if (!hasCustomKm && m.target === autoTargetKm) {
             remHtml = `<strong style="color:var(--primary);">${diff.toLocaleString('en-IN')} km</strong>`;
-            statusHtml = '<span class="badge badge-safe">Next Upcoming</span>';
+            statusHtml = '<span class="badge badge-safe">Next<span class="lbl-full"> Upcoming</span></span>';
           } else {
             remHtml = `<strong>${diff.toLocaleString('en-IN')} km</strong>`;
             statusHtml = '<span class="badge badge-pill">Scheduled</span>';
@@ -11898,7 +11913,7 @@
               <td>${m.interval}</td>
               <td>${m.scope}</td>
               <td>${m.target.toLocaleString('en-IN')} km</td>
-              <td>${remHtml}</td>
+              <td>${remHtml}<div class="mob-only" style="margin-top:0.18rem;">${statusHtml}</div></td>
               <td>${statusHtml}</td>
             </tr>
           `;
@@ -12995,7 +13010,7 @@
 
         html += `
           <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.45rem 0.2rem; font-weight:700;">#${i+1} ${escHtml(leg.name.replace(/Leg \d+: /, ''))}${(leg.tollFee || 0) > 0 ? `<br><span style="font-size:0.68rem; color:var(--solar); font-weight:600;">Toll ₹${leg.tollFee}</span>` : ''}</td>
+            <td style="padding:0.45rem 0.2rem; font-weight:700;">#${i+1} ${escHtml(leg.name.replace(/Leg \d+: /, ''))}<span class="mob-sub">${leg.dist} km${(leg.tollFee || 0) > 0 ? ` &bull; <span style="color:var(--solar); font-weight:600;">Toll ₹${leg.tollFee}</span>` : ''}</span>${(leg.tollFee || 0) > 0 ? `<span class="lbl-full"><br><span style="font-size:0.68rem; color:var(--solar); font-weight:600;">Toll ₹${leg.tollFee}</span></span>` : ''}</td>
             <td style="padding:0.45rem 0.2rem;">${leg.dist} km</td>
             <td style="padding:0.45rem 0.2rem; font-size:0.73rem;">${stopCell}</td>
             <td style="padding:0.45rem 0.2rem; font-size:0.73rem;">${billCell}</td>
@@ -17710,14 +17725,14 @@
           <tr>
             <td><strong style="color:var(--text);">${escHtml(s.name)}</strong><br><span style="font-size:0.66rem; color:var(--primary);">${escHtml(s.corridor)}</span><span class="mob-sub">${escHtml(s.cpo)}${s.ehubFree ? ' &bull; 🎁eHUB' : ''}${s.rfid ? ' &bull; 📡RFID' : ''} &bull; <span style="color:var(--solar);">${stars}</span></span>${s.vegFood ? `<span class="mob-sub">${escHtml(s.vegFood)}</span>` : ''}</td>
             <td><strong>${escHtml(s.cpo)}</strong><br>${s.ehubFree ? '<span class="badge badge-wallet" style="margin:0; font-size:0.64rem;">🎁 eHUB ₹0</span> ' : ''}${s.rfid ? '<span class="badge badge-safe" style="margin:0; font-size:0.64rem;">📡 RFID</span>' : ''}</td>
-            <td><strong style="color:var(--primary);">${s.peakKw} kW</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${s.guns} CCS2 ${s.guns === 1 ? 'gun' : 'guns'}</span></td>
+            <td><strong style="color:var(--primary);">${s.peakKw} kW</strong><span class="mob-sub" style="font-weight:700; color:${s.ehubFree || Number(s.tariff) === 0 ? 'var(--wallet)' : 'var(--text)'};">${s.ehubFree || Number(s.tariff) === 0 ? '₹0 Free' : '₹' + Number(s.tariff).toFixed(2) + '/u'}</span><br class="lbl-full"><span style="font-size:0.66rem; color:var(--text-muted);">${s.guns}<span class="lbl-full"> CCS2</span> ${s.guns === 1 ? 'gun' : 'guns'}</span></td>
             <td style="font-weight:700; color:${s.ehubFree || Number(s.tariff) === 0 ? 'var(--wallet)' : 'var(--text)'};">${s.ehubFree || Number(s.tariff) === 0 ? '₹0 Free' : '₹' + Number(s.tariff).toFixed(2) + '/u'}</td>
             <td style="font-size:0.73rem; color:var(--text-muted); max-width:170px;">${escHtml(s.vegFood || '')}</td>
             <td style="color:var(--solar); font-weight:700; white-space:nowrap;">${stars}</td>
             <td>
               <div class="action-cell" style="flex-wrap:wrap;">
-                <button class="btn-edit" style="border-color:var(--wallet); color:var(--wallet);" onclick="assignScorecardToRoute('${sid}', 'stop1')" title="Assign to Leg 1 DC Stop">⚡ Leg 1</button>
-                <button class="btn-edit" style="border-color:var(--warning); color:var(--warning);" onclick="assignScorecardToRoute('${sid}', 'planb')" title="Set as Plan-B Radar">🛡️ Plan-B</button>
+                <button class="btn-edit" style="border-color:var(--wallet); color:var(--wallet);" onclick="assignScorecardToRoute('${sid}', 'stop1')" title="Assign to Leg 1 DC Stop"><span class="lbl-full">⚡ Leg 1</span><span class="lbl-short">⚡L1</span></button>
+                <button class="btn-edit" style="border-color:var(--warning); color:var(--warning);" onclick="assignScorecardToRoute('${sid}', 'planb')" title="Set as Plan-B Radar"><span class="lbl-full">🛡️ Plan-B</span><span class="lbl-short">🛡️B</span></button>
                 <button class="btn-edit" onclick="openEditModal('scorecard', '${sid}')">Edit</button>
                 <button class="btn-danger" style="padding:0.2rem 0.45rem;" onclick="deleteChargerScorecardEntry('${sid}')">Del</button>
               </div>
@@ -19100,7 +19115,7 @@
         return `
           <tr>
             <td><strong>${escHtml(r.merchant)}</strong>${r.tip ? `<span class="mob-sub">${escHtml(r.tip)}</span>` : ''}</td>
-            <td style="color:var(--primary); font-weight:700;">${escHtml(r.bestCard)}</td>
+            <td style="color:var(--primary); font-weight:700;">${escHtml(r.bestCard)}<div class="mob-only" style="margin-top:0.18rem;"><span class="badge badge-safe" style="margin:0;">${escHtml(r.reward)}</span></div></td>
             <td><span class="badge badge-safe" style="margin:0;">${escHtml(r.reward)}</span></td>
             <td style="font-size:0.74rem; color:var(--text-muted);">${escHtml(r.tip || '')}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('cardrule', '${rid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteCardCheatRow('${rid}')">Del</button></div></td>
@@ -19679,7 +19694,7 @@
           <tr style="${isBest ? 'background:rgba(16,185,129,0.08);' : ''}">
             <td><strong>${escHtml(q.insurer)}</strong>${isBest ? ' <span class="badge badge-safe" style="margin:0;">Best</span>' : ''}${q.addons ? `<span class="mob-sub">${escHtml(q.addons)}</span>` : ''}</td>
             <td>₹${Math.round(Number(q.idv) || 0).toLocaleString('en-IN')}</td>
-            <td style="font-weight:800; color:${isBest ? 'var(--success)' : 'var(--primary)'};">₹${Math.round(Number(q.prem) || 0).toLocaleString('en-IN')}</td>
+            <td style="font-weight:800; color:${isBest ? 'var(--success)' : 'var(--primary)'};">₹${Math.round(Number(q.prem) || 0).toLocaleString('en-IN')}<span class="mob-sub">${pct}% IDV</span></td>
             <td>${pct}%</td>
             <td style="font-size:0.74rem; color:var(--text-muted);">${escHtml(q.addons || '')}</td>
             <td><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteInsuranceQuote('${escapeJsArg(q.id)}')">Del</button></td>
@@ -21876,4 +21891,4 @@ This will replace current device data.`)) {
 </html>
 <!-- v102-final-gold-master -->
 <!-- v102-final-gold-master-release -->
-<!-- v103-9-ios-keypad-and-pacing-sync -->
+<!-- v103-11-hud-spec-mobile-polish -->
