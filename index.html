@@ -70,9 +70,7 @@
       margin-bottom: 0.75rem;
     }
     @media (max-width: 600px) {
-      header { flex-direction: column; align-items: flex-start; }
       header > div:last-child { width: 100%; justify-content: flex-start !important; }
-      header h1 { font-size: 1.08rem; }
       select { font-size: 0.86rem; }
       input[type="date"], input[type="time"] { font-size: 0.86rem; padding: 0.5rem 0.45rem; }
     }
@@ -1062,6 +1060,9 @@
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
+    @media (max-width: 600px) {
+      .hdr-brand h1 { font-size: 1.05rem; }
+    }
     .hdr-sub {
       font-size: 0.71rem;
       color: var(--text-muted);
@@ -1090,14 +1091,12 @@
       border-radius: 0.42rem;
     }
 
-    /* Sticky Frosted Tab Bar with Hidden Scrollbar */
+    /* Sticky Tab Bar on Desktop (Solid Opaque — Zero WebKit Blur Artifacts) */
     .tabs-bar {
       position: sticky;
       top: env(safe-area-inset-top, 0px);
       z-index: 900;
-      background: rgba(7, 11, 20, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg);
       margin-left: -0.25rem;
       margin-right: -0.25rem;
       padding: 0.45rem 0.25rem 0.5rem;
@@ -1106,7 +1105,7 @@
     }
     .tabs-bar::-webkit-scrollbar { display: none; }
     body.light-theme .tabs-bar {
-      background: rgba(241, 245, 249, 0.92);
+      background: var(--bg);
       border-bottom-color: #cbd5e1;
     }
 
@@ -1528,6 +1527,19 @@
     @media (max-width: 720px) {
       body {
         padding-bottom: calc(4.85rem + env(safe-area-inset-bottom)) !important;
+      }
+      .tabs-bar {
+        position: static !important;
+        top: auto !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0.2rem 0.1rem 0.55rem;
+      }
+      .card {
+        scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 0.85rem);
       }
       #scroll-top-btn {
         bottom: calc(4.55rem + env(safe-area-inset-bottom)) !important;
@@ -2216,10 +2228,10 @@
             Enter your preferred charger and 2 downstream backups. The radar continuously audits your arrival SoC at all three locations across multiple speed profiles to guarantee you never get stranded if a charger is offline, iced, or queued.
           </p>
 
-          <div class="grid-inputs">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.65rem; align-items:stretch;">
             <!-- Primary Charger Inputs -->
-            <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.65rem; border-radius: 0.4rem;">
-              <div style="font-size:0.75rem; font-weight:700; color:var(--primary); margin-bottom:0.35rem;">
+            <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.7rem; border-radius: 0.45rem; display:flex; flex-direction:column;">
+              <div style="font-size:0.76rem; font-weight:700; color:var(--primary); margin-bottom:0.4rem;">
                 1️⃣ Primary Preferred Charger
               </div>
               <div class="form-group">
@@ -2230,16 +2242,16 @@
                 <label>Distance from Start (km)</label>
                 <input type="number" id="radar-p-dist" value="155" step="5" oninput="runContingencyRadar()" />
               </div>
-              <div style="margin-top:0.4rem; padding-top:0.35rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.72rem; color:var(--text-muted);">Arrival SoC:</span>
+              <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span style="font-size:0.74rem; color:var(--text-muted);">Arrival SoC:</span>
                 <strong id="radar-p-soc" style="color:var(--success); font-size:1.05rem;">44.0%</strong>
               </div>
-              <div id="radar-p-badge" style="margin-top:0.25rem;"></div>
+              <div id="radar-p-badge" style="margin-top:0.3rem;"></div>
             </div>
 
             <!-- Secondary Fallback Inputs -->
-            <div style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.25); padding: 0.65rem; border-radius: 0.4rem;">
-              <div style="font-size:0.75rem; font-weight:700; color:var(--warning); margin-bottom:0.35rem;">
+            <div style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.25); padding: 0.7rem; border-radius: 0.45rem; display:flex; flex-direction:column;">
+              <div style="font-size:0.76rem; font-weight:700; color:var(--warning); margin-bottom:0.4rem;">
                 2️⃣ Secondary Backup (Plan-B)
               </div>
               <div class="form-group">
@@ -2250,16 +2262,16 @@
                 <label>Distance from Start (km)</label>
                 <input type="number" id="radar-s-dist" value="185" step="5" oninput="runContingencyRadar()" />
               </div>
-              <div style="margin-top:0.4rem; padding-top:0.35rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.72rem; color:var(--text-muted);">Arrival SoC (+30km):</span>
+              <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span style="font-size:0.74rem; color:var(--text-muted);">Arrival SoC:</span>
                 <strong id="radar-s-soc" style="color:var(--primary); font-size:1.05rem;">34.1%</strong>
               </div>
-              <div id="radar-s-badge" style="margin-top:0.25rem;"></div>
+              <div id="radar-s-badge" style="margin-top:0.3rem;"></div>
             </div>
 
             <!-- Tertiary Contingency Inputs -->
-            <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.25); padding: 0.65rem; border-radius: 0.4rem;">
-              <div style="font-size:0.75rem; font-weight:700; color:var(--danger); margin-bottom:0.35rem;">
+            <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.25); padding: 0.7rem; border-radius: 0.45rem; display:flex; flex-direction:column;">
+              <div style="font-size:0.76rem; font-weight:700; color:var(--danger); margin-bottom:0.4rem;">
                 3️⃣ Tertiary Fallback (Plan-C)
               </div>
               <div class="form-group">
@@ -2270,11 +2282,11 @@
                 <label>Distance from Start (km)</label>
                 <input type="number" id="radar-t-dist" value="215" step="5" oninput="runContingencyRadar()" />
               </div>
-              <div style="margin-top:0.4rem; padding-top:0.35rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.72rem; color:var(--text-muted);">Arrival SoC (+60km):</span>
+              <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span style="font-size:0.74rem; color:var(--text-muted);">Arrival SoC:</span>
                 <strong id="radar-t-soc" style="color:var(--warning); font-size:1.05rem;">24.3%</strong>
               </div>
-              <div id="radar-t-badge" style="margin-top:0.25rem;"></div>
+              <div id="radar-t-badge" style="margin-top:0.3rem;"></div>
             </div>
           </div>
 
@@ -2834,8 +2846,8 @@
           <span>📈 Visual Telemetry Charts: Efficiency Trend &amp; Charging Split (100% Offline SVG)</span>
           <span class="badge badge-safe">Live Data-Driven</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:0.85rem;">
-          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.75rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:0.85rem;">
+          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.75rem; min-width:0;">
             <div style="font-size:0.76rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.2rem 0.5rem;">
               <span>Trip Efficiency Trend (km/kWh)</span>
               <span style="color:var(--text-muted); font-weight:normal;">Higher = Better</span>
@@ -2843,7 +2855,7 @@
             <div id="svg-efficiency-chart-wrap" style="width:100%; overflow-x:auto;"></div>
           </div>
 
-          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.75rem; min-width:0;">
             <div style="font-size:0.76rem; font-weight:700; color:var(--success); text-transform:uppercase; margin-bottom:0.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.2rem 0.5rem;">
               <span>Home AC vs. Public DC Split</span>
               <span style="color:var(--text-muted); font-weight:normal;">Distance &amp; Cost Share</span>
@@ -2863,12 +2875,12 @@
           Rolls up your logged journeys by Tamil Nadu weather season (<strong>Summer Mar–Jun</strong>, <strong>Monsoon Jul–Nov</strong>, <strong>Winter Dec–Feb</strong>) and by calendar month to spot AC load spikes, wet-road drag, and monthly savings.
         </p>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:0.8rem; margin-bottom:0.75rem;">
-          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.7rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:0.8rem; margin-bottom:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.7rem; min-width:0;">
             <div style="font-size:0.74rem; font-weight:700; color:var(--solar); text-transform:uppercase; margin-bottom:0.4rem;">Monthly Distance &amp; Economy Trend (SVG)</div>
             <div id="svg-monthly-chart-wrap" style="width:100%; overflow-x:auto;"></div>
           </div>
-          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.7rem; overflow-x:auto;">
+          <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.7rem; overflow-x:auto; min-width:0;">
             <div style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.4rem;">Seasonal Efficiency Breakdown</div>
             <table>
               <thead>
@@ -3280,8 +3292,8 @@
 
       <!-- DRIVE MODE & REGEN EMPIRICAL COMPARISON MATRIX -->
       <div class="card" data-default-collapsed="1" style="border-color: rgba(16, 185, 129, 0.4); margin-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--wallet);">🎛️ Drive Mode &amp; Regen Braking Empirical Efficiency Matrix</span>
+        <div class="card-title" style="color:var(--wallet); font-weight:700;">
+          <span>🎛️ Drive Mode &amp; Regen Braking Empirical Efficiency Matrix</span>
           <span class="badge badge-wallet" id="mode-best-badge">Best Mode: Calculating...</span>
         </div>
         <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem;">
@@ -3306,8 +3318,8 @@
 
       <!-- EMPIRICAL STATISTICAL VARIANCE & OUTLIER MATRIX CARD (LIVE COMPUTED) -->
       <div class="card" data-default-collapsed="1" style="border-color: rgba(168, 85, 247, 0.4); margin-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--driver);">📊 Live Empirical Statistical Variance &amp; Outlier Matrix</span>
+        <div class="card-title" style="color:var(--driver); font-weight:700;">
+          <span>📊 Live Empirical Statistical Variance &amp; Outlier Matrix</span>
           <span class="badge" id="stats-variance-badge" style="background:rgba(168, 85, 247, 0.2); color:#c084fc;">Calculating...</span>
         </div>
 
@@ -3337,8 +3349,8 @@
 
       <!-- REAL-WORLD 5-TIER OPERATING BENCHMARKS & RANGE MATRIX CARD -->
       <div class="card" data-default-collapsed="1" style="border-color: rgba(56, 189, 248, 0.4); margin-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--primary);">🎯 Real-World Operating Benchmarks & Range Matrix (38 kWh LFP)</span>
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>🎯 Real-World Operating Benchmarks &amp; Range Matrix (38 kWh LFP)</span>
           <span class="badge badge-safe">5 Calibrated Operating Tiers</span>
         </div>
         <div style="overflow-x: auto;">
@@ -3401,8 +3413,8 @@
 
       <!-- COMPLETE LIFETIME TRIPS TABLE -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--primary);">📋 Complete Chronological Trip History &amp; Odometer Progression</span>
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>📋 Complete Chronological Trip History &amp; Odometer Progression</span>
           <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
             <span class="badge badge-safe" id="trips-filter-count-badge" style="margin:0;">Showing all</span>
             <button class="btn btn-secondary" onclick="exportLifetimeTripsCSV()">Export Trips CSV</button>
@@ -3461,8 +3473,8 @@
 
       <!-- INTERACTIVE PUBLIC DC FAST-CHARGING SESSIONS LOGGER (CCS2) -->
       <div class="card" style="border-color: rgba(56, 189, 248, 0.45); margin-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--primary);">⚡ Interactive Public DC Fast-Charging Sessions Ledger (CCS2)</span>
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>⚡ Interactive Public DC Fast-Charging Sessions Ledger (CCS2)</span>
           <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
             <span class="badge badge-wallet" id="dc-sessions-summary-badge">-- Sessions</span>
             <button class="btn btn-secondary" style="padding:0.25rem 0.55rem;" onclick="exportDcSessionsCSV()">Export DC CSV</button>
@@ -3568,8 +3580,8 @@
 
       <!-- INTERACTIVE HOME 3.3 kW AC EQUALIZATION & BALANCING LEDGER -->
       <div class="card" style="border-color: rgba(34, 197, 94, 0.45); margin-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--success);">🔌 Interactive Home <span class="dyn-home-kw-lbl">3.3</span> kW AC Equalization &amp; Charging Ledger</span>
+        <div class="card-title" style="color:var(--success); font-weight:700;">
+          <span>🔌 Interactive Home <span class="dyn-home-kw-lbl">3.3</span> kW AC Equalization &amp; Charging Ledger</span>
           <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
             <span class="badge badge-safe" id="ac-sessions-summary-badge">-- Sessions</span>
             <button class="btn btn-secondary" style="padding:0.25rem 0.55rem;" onclick="exportAcSessionsCSV()">Export AC CSV</button>
@@ -4100,7 +4112,7 @@
           <div>
             <div class="stat-sub">Active Trip Toll Fee</div>
             <div id="pass-active-trip-fee" class="stat-val" style="color:var(--success); font-size:1.25rem;">₹0.00</div>
-            <div class="stat-sub">100% Pass Covered</div>
+            <div class="stat-sub" id="pass-active-trip-sub">100% Pass Covered</div>
           </div>
         </div>
 
@@ -4551,83 +4563,83 @@
           Tracks your three core maintenance schedules — <strong>MG Official Service</strong> (5k/3mo, then every 15k/1yr), <strong>Wheel Alignment every 2,500 km</strong>, and <strong>Wheel Balancing every 5,000 km</strong>. Tap <strong>+ Log</strong> on any schedule to record an event, odometer km, and cost; next due km &amp; total spend per schedule update automatically.
         </p>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(255px, 1fr)); gap:0.75rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap:0.75rem; align-items:stretch;">
           <!-- SCHEDULE 1: MG OFFICIAL SERVICE -->
-          <div style="background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.35); border-radius:0.45rem; padding:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.35); border-radius:0.45rem; padding:0.75rem; display:flex; flex-direction:column; min-width:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.45rem;">
               <strong style="color:var(--primary); font-size:0.8rem; text-transform:uppercase;">🛡️ 1. MG Official Service</strong>
               <span class="badge badge-safe" id="mg-srv-card-badge" style="margin:0;">Checking...</span>
             </div>
-            <div style="font-size:0.73rem; color:var(--text-muted); margin-bottom:0.45rem;">
+            <div style="font-size:0.73rem; color:var(--text-muted); margin-bottom:0.5rem;">
               Factory cadence: <strong>5,000 km / 3 mo</strong>, then every <strong>15,000 km / 1 yr</strong> (30k major fluids).
             </div>
-            <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:0.35rem; padding:0.5rem 0.6rem; font-size:0.75rem; margin-bottom:0.5rem;">
+            <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:0.35rem; padding:0.55rem 0.65rem; font-size:0.75rem; margin-bottom:0.55rem;">
               <div>Next Due: <strong id="mg-srv-next-line" style="color:var(--primary);">15,000 km</strong></div>
               <div style="margin-top:0.2rem; color:var(--text-muted);" id="mg-srv-last-line">Last logged: Checking ledger...</div>
               <div style="margin-top:0.2rem; color:var(--success); font-weight:700;" id="mg-srv-cost-line">Logged: 0 events &bull; ₹0 total</div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
-              <button class="btn" style="flex:1; padding:0.32rem 0.5rem; font-size:0.74rem;" onclick="prefillServiceLogForm('MG Official Service')">➕ Log MG Service</button>
-              <button class="btn btn-secondary" style="padding:0.28rem 0.48rem; font-size:0.7rem;" onclick="jumpToTabAndElement('tab-tco', 'service-schedule-tbody')" title="View full factory service matrix in Tab 9">📋 Schedule</button>
+            <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
+              <button class="btn" style="flex:1; padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="prefillServiceLogForm('MG Official Service')">➕ Log MG Service</button>
+              <button class="btn btn-secondary" style="padding:0.32rem 0.5rem; font-size:0.7rem;" onclick="jumpToTabAndElement('tab-tco', 'service-schedule-tbody')" title="View full factory service matrix in Tab 9">📋 Schedule</button>
             </div>
           </div>
 
           <!-- SCHEDULE 2: WHEEL ALIGNMENT (EVERY 2,500 KM) -->
-          <div style="background:var(--surface-inset); border:1px solid rgba(16, 185, 129, 0.35); border-radius:0.45rem; padding:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid rgba(16, 185, 129, 0.35); border-radius:0.45rem; padding:0.75rem; display:flex; flex-direction:column; min-width:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.5rem;">
               <strong style="color:var(--wallet); font-size:0.8rem; text-transform:uppercase;">📐 2. Wheel Alignment (2,500 km)</strong>
               <span class="badge badge-safe" id="wa-status-badge" style="margin:0;">Checking...</span>
             </div>
-            <div class="grid-inputs">
-              <div class="form-group">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; align-items:end;">
+              <div class="form-group" style="grid-column:1 / -1; margin-bottom:0;">
                 <label>Last Alignment Date</label>
                 <input type="date" id="wa-last-date" value="" onchange="auditWheelCare()" />
               </div>
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom:0;">
                 <label>Last Alignment Odo (km)</label>
                 <input type="number" id="wa-last-odo" value="" min="0" step="10" placeholder="Auto from ledger" oninput="auditWheelCare()" />
               </div>
-              <div class="form-group">
-                <label>Next Recommended Odo (km)</label>
-                <input type="number" id="wa-next-odo" value="" min="0" step="100" placeholder="Auto (+2,500 km)" oninput="auditWheelCare()" />
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Next Due Odo (km)</label>
+                <input type="number" id="wa-next-odo" value="" min="0" step="100" placeholder="Auto (+2,500)" oninput="auditWheelCare()" />
               </div>
             </div>
-            <div style="margin-top:0.45rem; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
+            <div style="margin-top:auto; padding-top:0.5rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
               <div id="wa-detail-line" style="color:var(--text-muted); margin-bottom:0.2rem;">Next target: -- km</div>
               <div id="wa-cost-line" style="color:var(--success); font-weight:700; margin-bottom:0.45rem;">Logged: 0 events &bull; ₹0 total</div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
-                <button class="btn" style="flex:1; padding:0.32rem 0.5rem; font-size:0.74rem; background:var(--wallet); color:#04130e;" onclick="prefillServiceLogForm('Wheel Alignment (2,500 km)')">➕ Log Alignment</button>
-                <button class="btn btn-secondary" style="padding:0.26rem 0.45rem; font-size:0.68rem;" onclick="resetWheelCareOverride('wa')">↺ Auto +2.5k</button>
+                <button class="btn" style="flex:1; padding:0.36rem 0.55rem; font-size:0.74rem; background:var(--wallet); color:#04130e;" onclick="prefillServiceLogForm('Wheel Alignment (2,500 km)')">➕ Log Alignment</button>
+                <button class="btn btn-secondary" style="padding:0.3rem 0.48rem; font-size:0.68rem;" onclick="resetWheelCareOverride('wa')">↺ Auto +2.5k</button>
               </div>
             </div>
           </div>
 
           <!-- SCHEDULE 3: WHEEL BALANCING (EVERY 5,000 KM) -->
-          <div style="background:var(--surface-inset); border:1px solid rgba(249, 115, 22, 0.35); border-radius:0.45rem; padding:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid rgba(249, 115, 22, 0.35); border-radius:0.45rem; padding:0.75rem; display:flex; flex-direction:column; min-width:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.5rem;">
               <strong style="color:var(--maint); font-size:0.8rem; text-transform:uppercase;">⚖️ 3. Wheel Balancing (5,000 km)</strong>
               <span class="badge badge-safe" id="wb-status-badge" style="margin:0;">Checking...</span>
             </div>
-            <div class="grid-inputs">
-              <div class="form-group">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; align-items:end;">
+              <div class="form-group" style="grid-column:1 / -1; margin-bottom:0;">
                 <label>Last Balancing Date</label>
                 <input type="date" id="wb-last-date" value="" onchange="auditWheelCare()" />
               </div>
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom:0;">
                 <label>Last Balancing Odo (km)</label>
                 <input type="number" id="wb-last-odo" value="" min="0" step="10" placeholder="Auto from ledger" oninput="auditWheelCare()" />
               </div>
-              <div class="form-group">
-                <label>Next Recommended Odo (km)</label>
-                <input type="number" id="wb-next-odo" value="" min="0" step="100" placeholder="Auto (+5,000 km)" oninput="auditWheelCare()" />
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Next Due Odo (km)</label>
+                <input type="number" id="wb-next-odo" value="" min="0" step="100" placeholder="Auto (+5,000)" oninput="auditWheelCare()" />
               </div>
             </div>
-            <div style="margin-top:0.45rem; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
+            <div style="margin-top:auto; padding-top:0.5rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
               <div id="wb-detail-line" style="color:var(--text-muted); margin-bottom:0.2rem;">Next target: -- km</div>
               <div id="wb-cost-line" style="color:var(--success); font-weight:700; margin-bottom:0.45rem;">Logged: 0 events &bull; ₹0 total</div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
-                <button class="btn-maint" style="flex:1; padding:0.32rem 0.5rem; font-size:0.74rem;" onclick="prefillServiceLogForm('Wheel Balancing (5,000 km)')">➕ Log Balancing</button>
-                <button class="btn btn-secondary" style="padding:0.26rem 0.45rem; font-size:0.68rem;" onclick="resetWheelCareOverride('wb')">↺ Auto +5k</button>
+                <button class="btn-maint" style="flex:1; padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="prefillServiceLogForm('Wheel Balancing (5,000 km)')">➕ Log Balancing</button>
+                <button class="btn btn-secondary" style="padding:0.3rem 0.48rem; font-size:0.68rem;" onclick="resetWheelCareOverride('wb')">↺ Auto +5k</button>
               </div>
             </div>
           </div>
@@ -4759,9 +4771,9 @@
 
         <div class="grid-results" style="margin-top:0.6rem;">
           <div><div class="stat-sub">Temp-Compensated Cold Target</div><div id="tire-target-psi" class="stat-val" style="color:var(--primary); font-size:1.15rem;">34.2 PSI</div><div class="stat-sub">34 PSI @ 25&deg;C base</div></div>
-          <div><div class="stat-sub">Front / Rear Tread Delta</div><div id="tire-tread-delta" class="stat-val" style="color:var(--success); font-size:1.15rem;">0.0 mm</div><div class="stat-sub">Even wear</div></div>
+          <div><div class="stat-sub">Front / Rear Tread Delta</div><div id="tire-tread-delta" class="stat-val" style="color:var(--success); font-size:1.15rem;">0.0 mm</div><div class="stat-sub" id="tire-tread-delta-sub">Even wear</div></div>
           <div><div class="stat-sub">Next Rotation Milestone</div><div id="tire-next-rotation" class="stat-val" style="color:var(--maint); font-size:1.15rem;">8,000 km</div><div class="stat-sub" id="tire-rotation-sub">-- km remaining</div></div>
-          <div><div class="stat-sub">Tread Wear Rate</div><div id="tire-wear-rate" class="stat-val" style="color:var(--text); font-size:1.15rem;">0.00 mm/10k</div><div class="stat-sub">Projected: 45,000 km</div></div>
+          <div><div class="stat-sub">Tread Wear Rate</div><div id="tire-wear-rate" class="stat-val" style="color:var(--text); font-size:1.15rem;">0.00 mm/10k</div><div class="stat-sub" id="tire-wear-proj-sub">Projected: 45,000 km</div></div>
         </div>
       </div>
 
@@ -4783,7 +4795,7 @@
         </div>
 
         <div class="grid-results" style="margin-top:0.6rem;">
-          <div><div class="stat-sub">12V State of Charge</div><div id="aux-12v-soc" class="stat-val" style="color:var(--success); font-size:1.15rem;">100%</div><div class="stat-sub">No sulfation detected</div></div>
+          <div><div class="stat-sub">12V State of Charge</div><div id="aux-12v-soc" class="stat-val" style="color:var(--success); font-size:1.15rem;">100%</div><div class="stat-sub" id="aux-12v-soc-sub">No sulfation detected</div></div>
           <div><div class="stat-sub">Max Inactive Parking Days</div><div id="aux-12v-max-days" class="stat-val" style="color:var(--primary); font-size:1.15rem;">65 Days</div><div class="stat-sub">Safe before 12.1V cutoff</div></div>
           <div><div class="stat-sub">12V Replacement Countdown</div><div id="aux-12v-age-countdown" class="stat-val" style="color:var(--warning); font-size:1.15rem;">21 Months left</div><div class="stat-sub">24-Month tropical life guide</div></div>
         </div>
@@ -4793,8 +4805,8 @@
 
             <!-- HISTORICAL SERVICE & WHEEL CARE LEDGER TABLE -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.4rem;">
-          <span style="font-size:0.85rem; font-weight:700; color:var(--primary);">📋 Complete Maintenance &amp; Service History</span>
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>📋 Complete Maintenance &amp; Service History</span>
           <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
             <span class="badge badge-safe" id="maint-filter-count-badge" style="margin:0;">Showing all</span>
             <button class="btn btn-secondary" onclick="exportMaintenanceCSV()">Export Service CSV</button>
@@ -5010,7 +5022,7 @@
             <input type="number" id="life-odo-input" value="8058" step="50" oninput="runLifetimeAudit()" />
           </div>
           <div class="form-group">
-            <label style="display:flex; justify-content:space-between; align-items:center;"><span>Lifetime Blended Pacing (Wh/km)</span><a href="javascript:void(0)" onclick="syncLiveWhkmToInput('life-whkm-input', runLifetimeAudit)" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:0.68rem;">🔄 Use Live</a></label>
+            <label style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.2rem 0.45rem;"><span>Lifetime Blended Pacing (Wh/km)</span><a href="javascript:void(0)" onclick="syncLiveWhkmToInput('life-whkm-input', runLifetimeAudit)" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:0.68rem; white-space:nowrap;">🔄 Use Live</a></label>
             <input type="number" id="life-whkm-input" value="148" step="1" oninput="runLifetimeAudit()" />
           </div>
           <div class="form-group">
@@ -5107,7 +5119,7 @@
             <div>
               <div class="stat-sub">Implied Full Pack (100%)</div>
               <div id="sohest-pack-kwh" class="stat-val" style="font-size:1.05rem; color:var(--success);">37.88 kWh</div>
-              <div class="stat-sub">vs 38.0 kWh nominal</div>
+              <div class="stat-sub" id="sohest-nom-sub">vs 38.0 kWh nominal</div>
             </div>
             <div>
               <div class="stat-sub">Implied Empirical SOH</div>
@@ -5324,7 +5336,7 @@
             <input type="number" id="sol-monthly-km" value="1200" step="50" oninput="runSolarSim()" />
           </div>
           <div class="form-group">
-            <label style="display:flex; justify-content:space-between; align-items:center;"><span>Vehicle Highway/City Wh/km</span><a href="javascript:void(0)" onclick="syncLiveWhkmToInput('sol-whkm', runSolarSim)" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:0.68rem;">🔄 Use Live</a></label>
+            <label style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.2rem 0.45rem;"><span>Vehicle Highway/City Wh/km</span><a href="javascript:void(0)" onclick="syncLiveWhkmToInput('sol-whkm', runSolarSim)" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:0.68rem; white-space:nowrap;">🔄 Use Live</a></label>
             <input type="number" id="sol-whkm" value="148" step="1" oninput="runSolarSim()" />
           </div>
         </div>
@@ -5506,7 +5518,7 @@
         </div>
 
         <div style="margin-top:0.65rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-bottom:0.2rem;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.15rem 0.45rem; font-size:0.7rem; color:var(--text-muted); margin-bottom:0.25rem;">
             <span>0 u (200u Free &le;500u)</span>
             <span>400 u</span>
             <span style="color:var(--warning); font-weight:700;">500 u Slab Cliff</span>
@@ -5782,13 +5794,15 @@
         </div>
 
         <!-- V83: CUSTOM CRUISING SPEED INTERPOLATOR -->
-        <div style="margin-top:0.75rem; background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.35); border-radius:0.45rem; padding:0.65rem 0.75rem;">
-          <div style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.45rem;">🎯 Custom Cruising Speed Calculator (40–130 km/h)</div>
-          <div class="grid-inputs">
-            <div class="form-group" style="margin-bottom:0;">
+        <div style="margin-top:0.75rem; background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.35); border-radius:0.45rem; padding:0.7rem 0.75rem;">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.5rem;">🎯 Custom Cruising Speed Calculator (40–130 km/h)</div>
+          <div class="grid-inputs" style="margin-bottom:0.55rem;">
+            <div class="form-group" style="margin-bottom:0; max-width:240px;">
               <label>Custom Speed (km/h)</label>
               <input type="number" id="aero-custom-speed" value="82" min="40" max="130" step="1" oninput="runCustomAeroSpeed()" />
             </div>
+          </div>
+          <div class="grid-results" style="margin-top:0; grid-template-columns:repeat(auto-fit, minmax(125px, 1fr));">
             <div>
               <div class="stat-sub">Est. Consumption</div>
               <div id="aero-cust-wh" class="stat-val" style="font-size:1.05rem; color:var(--primary);">122 Wh/km</div>
@@ -6497,8 +6511,8 @@
           <span class="badge badge-danger">Offline Field Guide</span>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.7rem; font-size:0.78rem; line-height:1.55;">
-          <div style="background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.35); border-radius:0.45rem; padding:0.75rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:0.7rem; align-items:stretch; font-size:0.78rem; line-height:1.55;">
+          <div style="background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.35); border-radius:0.45rem; padding:0.75rem; min-width:0;">
             <div style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;">🔌 1. Jammed CCS2 Charge-Gun Manual Release</div>
             <ol style="padding-left:1.1rem; color:var(--text-muted);">
               <li>Stop session via CPO App or press the red <strong>Emergency Stop</strong> button on the DC pedestal.</li>
@@ -6508,7 +6522,7 @@
             </ol>
           </div>
 
-          <div style="background:var(--surface-inset); border:1px solid rgba(239, 68, 68, 0.45); border-radius:0.45rem; padding:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid rgba(239, 68, 68, 0.45); border-radius:0.45rem; padding:0.75rem; min-width:0;">
             <div style="font-weight:700; color:var(--danger); margin-bottom:0.35rem;">🚛 2. Strict Flatbed-Only Towing Mandate</div>
             <div style="background:rgba(239, 68, 68, 0.14); color:#fca5a5; padding:0.4rem 0.55rem; border-radius:0.3rem; font-weight:700; margin-bottom:0.4rem; font-size:0.74rem;">
               ⛔ NEVER rope-tow or wheel-lift with front drive wheels rolling on the road!
@@ -6520,7 +6534,7 @@
             </ul>
           </div>
 
-          <div style="background:var(--surface-inset); border:1px solid rgba(245, 158, 11, 0.4); border-radius:0.45rem; padding:0.75rem;">
+          <div style="background:var(--surface-inset); border:1px solid rgba(245, 158, 11, 0.4); border-radius:0.45rem; padding:0.75rem; min-width:0;">
             <div style="font-weight:700; color:var(--warning); margin-bottom:0.35rem;">⚡ 3. Safe 12V Jump-Start &amp; HV Contactor Wake-Up</div>
             <ol style="padding-left:1.1rem; color:var(--text-muted);">
               <li>Verify vehicle is <strong>OFF</strong> and no AC/DC charging cable is connected. Stay completely clear of all <strong>orange high-voltage cables</strong>.</li>
@@ -7072,7 +7086,7 @@
       const paidDcKwh = Math.max(0, readNum('dc-paid-kwh', 44));
       const paidDcCost = Math.max(0, readNum('dc-paid-cost', 999));
       const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const homeGridRate = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(30).effectiveRate : 8.40;
       const effPack = typeof getEffectivePack === 'function' ? getEffectivePack() : 38.0;
 
@@ -7663,8 +7677,8 @@
     }
 
     function getEffectivePack() {
-      const nominal = parseFloat(document.getElementById('cfg-pack').value) || 38.0;
-      const soh = parseFloat(document.getElementById('cfg-soh').value) || 100.0;
+      const nominal = Math.max(10, readNum('cfg-pack', 38.0));
+      const soh = Math.max(50, Math.min(100, readNum('cfg-soh', 100.0)));
       return nominal * (soh / 100);
     }
 
@@ -7747,7 +7761,7 @@
     function getHomeACRateInfo(meterUnits) {
       const mode = document.getElementById('cfg-tariff-mode').value;
       if (mode === 'marginal') {
-        const rate = parseFloat(document.getElementById('cfg-marginal-slab').value) || 8.40;
+        const rate = Math.max(0, readNum('cfg-marginal-slab', 8.40));
         return {
           cost: meterUnits * rate,
           effectiveRate: rate,
@@ -7887,6 +7901,8 @@
 
     function removeStop(index) {
       if (legsData.length <= 1) return showStatusToast("Must have at least one driving leg.");
+      const prevLegs = JSON.parse(JSON.stringify(legsData));
+      const removedName = (legsData[index] && legsData[index].name) ? legsData[index].name : `Leg #${index + 1}`;
       legsData.splice(index, 1);
       legsData[legsData.length - 1].isFinal = true;
       for (let i = 0; i < legsData.length; i++) {
@@ -7901,6 +7917,13 @@
       renderLegsUI();
       calculateTrip();
       triggerUniversalAutoSave();
+      showUndoToast(`Removed ${removedName}.`, () => {
+        legsData = prevLegs;
+        chainOdometers();
+        renderLegsUI();
+        calculateTrip();
+        triggerUniversalAutoSave();
+      });
     }
 
     function setLegChargeMode(idx, mode) {
@@ -8115,7 +8138,7 @@
       if (!leg || !leg.isFinal) return;
       calculateTrip();
       const effPack = getEffectivePack();
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const plugInEl = document.getElementById('home-plugin-input');
       const autoIn = plugInEl ? parseFloat(plugInEl.placeholder) : 30;
       const socIn = Math.max(0, Math.min(99, leg.plugInSoc !== null ? leg.plugInSoc : (leg.actualSoc !== null ? leg.actualSoc : (Number.isFinite(autoIn) ? autoIn : 30))));
@@ -8653,7 +8676,7 @@
       const timeInStr = document.getElementById('home-pre-time-in').value || "21:15";
       const timeOutStr = document.getElementById('home-pre-time-out').value || "07:15";
       const socIn = Math.max(0, Math.min(99, readNum('home-pre-soc-in', 27)));
-      const socOut = parseFloat(document.getElementById('home-pre-soc-out').value) || 100;
+      const socOut = Math.max(0, Math.min(100, readNum('home-pre-soc-out', 100)));
 
       const [inH, inM] = timeInStr.split(':').map(Number);
       const [outH, outM] = timeOutStr.split(':').map(Number);
@@ -8767,11 +8790,11 @@
     let lastTripReconciliation = null;
 
     function calculateTrip() {
-      const nominalPack = parseFloat(document.getElementById('cfg-pack').value) || 38.0;
-      const soh = parseFloat(document.getElementById('cfg-soh').value) || 100.0;
+      const nominalPack = Math.max(10, readNum('cfg-pack', 38.0));
+      const soh = Math.max(50, Math.min(100, readNum('cfg-soh', 100.0)));
       const effectivePack = nominalPack * (soh / 100.0);
-      let currentSoC = parseFloat(document.getElementById('cfg-depart-soc').value) || 100;
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff').value) || 0.88;
+      let currentSoC = Math.max(0, Math.min(100, readNum('cfg-depart-soc', 100)));
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
 
       document.getElementById('header-pack-pill').innerText = `${effectivePack.toFixed(1)} kWh (${soh}% SOH)`;
 
@@ -9544,8 +9567,8 @@
       const infra = document.getElementById('hotel-infra-type').value;
       const mode = document.getElementById('hotel-bill-mode').value;
       const socIn = Math.max(0, Math.min(99, readNum('hotel-soc-in', 22)));
-      const socOut = parseFloat(document.getElementById('hotel-soc-out').value) || 100;
-      const hoursAvail = parseFloat(document.getElementById('hotel-hours-avail').value) || 11;
+      const socOut = Math.max(0, Math.min(100, readNum('hotel-soc-out', 100)));
+      const hoursAvail = Math.max(0.5, readNum('hotel-hours-avail', 11));
 
       document.getElementById('hotel-box-flat-fee').style.display = mode === 'flat' ? 'block' : 'none';
       document.getElementById('hotel-box-metered-rate').style.display = mode === 'metered' ? 'block' : 'none';
@@ -9733,7 +9756,7 @@
     }
 
     function audit12vBattery(fromParasitic = false) {
-      const volt = parseFloat(document.getElementById('aux-12v-volt').value) || 12.7;
+      const volt = Math.max(0, readNum('aux-12v-volt', 12.7));
       const diag12 = document.getElementById('diag-12v-volt');
       if (!fromParasitic && diag12 && document.activeElement !== diag12) {
         diag12.value = volt.toFixed(1);
@@ -10215,7 +10238,7 @@
         const safe = Math.round(((pack * 0.85) * 1000) / s.wh);
         const perPct = ((pack * 10) / s.wh).toFixed(2);
         const kmPerKwh = (1000 / s.wh).toFixed(2);
-        const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+        const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
         const homeRatePerUnit = getHomeACRateInfo(30).effectiveRate;
         const deliveredHomeRate = acEff > 0 ? (homeRatePerUnit / acEff) : 9.55;
         const costKm = ((s.wh / 1000) * deliveredHomeRate).toFixed(2);
@@ -10341,8 +10364,8 @@
       const dailyUnits = Math.max(0, readNum('sol-daily-units', 13.5));
       const monthlyKm = Math.max(0, readNum('sol-monthly-km', 1200));
       const whkm = Math.max(70, readNum('sol-whkm', 148));
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
-      const selectedSlabRate = parseFloat(document.getElementById('cfg-marginal-slab')?.value || 8.40) || 8.40;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
+      const selectedSlabRate = Math.max(0, readNum('cfg-marginal-slab', 8.40));
       const activeHomeRate = getHomeACRateInfo(30).effectiveRate;
       const liveGridRate = activeHomeRate > 0 ? activeHomeRate : selectedSlabRate;
       const bench = getPetrolBenchmark();
@@ -10371,7 +10394,7 @@
       const odo = Math.max(0, readNum('tco-odo', 8058));
       const maint = Math.max(0, readNum('tco-maint', 3200));
       const tireCost = Math.max(0, readNum('tco-tire-cost', 42000));
-      const tireLife = Math.max(1000, parseFloat(document.getElementById('tco-tire-km').value) || 45000);
+      const tireLife = Math.max(1000, readNum('tco-tire-km', 45000));
       const passFeeYr = Math.max(0, readNum('tco-pass-fee', 3075));
       const bench = getPetrolBenchmark();
 
@@ -10410,7 +10433,7 @@
     function auditCellDelta(fromBms = false) {
       const delta = Math.max(0, readNum('diag-cell-delta', 12));
       const daysAc = Math.max(0, Math.round(readNum('diag-days-ac', 0)));
-      const soh = parseFloat(document.getElementById('diag-soh-input').value) || 100;
+      const soh = Math.max(50, Math.min(100, readNum('diag-soh-input', 100.0)));
 
       const bmsDaysEl = document.getElementById('bms-days-since-ac');
       if (!fromBms && bmsDaysEl && document.activeElement !== bmsDaysEl) {
@@ -10447,12 +10470,12 @@
     }
 
     function runLifetimeAudit() {
-      const nominalPack = parseFloat(document.getElementById('cfg-pack').value) || 38.0;
-      const soh = parseFloat(document.getElementById('diag-soh-input').value) || 100.0;
+      const nominalPack = Math.max(10, readNum('cfg-pack', 38.0));
+      const soh = Math.max(50, Math.min(100, readNum('diag-soh-input', 100.0)));
       const effectivePack = nominalPack * (soh / 100.0);
       const odo = Math.max(0, readNum('life-odo-input', 8058));
       const whkm = Math.max(70, readNum('life-whkm-input', 148));
-      const ratedCycles = parseFloat(document.getElementById('life-cycles-rating').value) || 3000;
+      const ratedCycles = Math.max(100, readNum('life-cycles-rating', 3000));
 
       const factoryRange = (nominalPack * 1000.0) / whkm;
       const currentRange = (effectivePack * 1000.0) / whkm;
@@ -10623,15 +10646,15 @@
     }
 
     function runContingencyRadar() {
-      const nominalPack = parseFloat(document.getElementById('cfg-pack').value) || 38.0;
-      const soh = parseFloat(document.getElementById('cfg-soh').value) || 100.0;
+      const nominalPack = Math.max(10, readNum('cfg-pack', 38.0));
+      const soh = Math.max(50, Math.min(100, readNum('cfg-soh', 100.0)));
       const effectivePack = nominalPack * (soh / 100.0);
 
       // Section A: Quick En-Route Arrival Forecaster with Elevation + Load/HVAC/Weather/Idle Modifiers
       const currOdo = Math.max(0, readNum('quick-curr-odo', 8058));
       const targetDist = parseFloat(document.getElementById('quick-target-dist').value) || 0;
-      const startSoc = parseFloat(document.getElementById('quick-start-soc').value) || 85;
-      const basePacingWh = parseFloat(document.getElementById('quick-pacing-whkm').value) || 125;
+      const startSoc = Math.max(0, Math.min(100, readNum('quick-start-soc', 85)));
+      const basePacingWh = Math.max(50, readNum('quick-pacing-whkm', 125));
       const elevM = parseFloat(document.getElementById('quick-elev-m') ? document.getElementById('quick-elev-m').value : 0) || 0;
 
       const loadPct = parseFloat(document.getElementById('quick-mod-load')?.value || 0) || 0;
@@ -10653,7 +10676,7 @@
       let pacingWh = basePacingWh;
 
       if (acTempRaw !== 'off' && typeof calcHvacComboMetrics === 'function') {
-        const acTempNum = Math.max(20, Math.min(24, parseInt(acTempRaw, 10) || 24));
+        const acTempNum = Math.max(20, Math.min(24, Math.round(parseNum(acTempRaw, 24))));
         const ambientC = hvacPct >= 14 ? 39 : (hvacPct >= 6 ? 33 : 27);
         const hvacRes = calcHvacComboMetrics(acTempNum, acFanVal, isCityMode, ambientC, true, effectivePack, basePacingWh, estCruiseSpeed);
         acKw = hvacRes.totalKw;
@@ -10786,13 +10809,13 @@
 
       // Section B: 3-Tier Charger Contingency Radar
       const pName = document.getElementById('radar-p-name').value || "Primary Charger";
-      const pDist = parseFloat(document.getElementById('radar-p-dist').value) || 155;
+      const pDist = Math.max(0, readNum('radar-p-dist', 155));
 
       const sName = document.getElementById('radar-s-name').value || "Secondary (Plan-B)";
-      const sDist = parseFloat(document.getElementById('radar-s-dist').value) || 185;
+      const sDist = Math.max(0, readNum('radar-s-dist', 185));
 
       const tName = document.getElementById('radar-t-name').value || "Tertiary (Plan-C)";
-      const tDist = parseFloat(document.getElementById('radar-t-dist').value) || 215;
+      const tDist = Math.max(0, readNum('radar-t-dist', 215));
 
       const sDiv = Math.max(0, sDist - pDist);
       const tDiv = Math.max(0, tDist - pDist);
@@ -11196,7 +11219,7 @@
     }
 
     function auditThermalSoak() {
-      const stint = parseInt(document.getElementById('thermal-dc-stint-count').value) || 1;
+      const stint = Math.max(1, Math.round(readNum('thermal-dc-stint-count', 1)));
       const box = document.getElementById('thermal-soak-advisory-box');
       if (!box) return;
 
@@ -11240,7 +11263,15 @@
       const fAvg = (fl + fr) / 2.0;
       const rAvg = (rl + rr) / 2.0;
       const delta = Math.abs(fAvg - rAvg);
-      document.getElementById('tire-tread-delta').innerText = `${delta.toFixed(1)} mm`;
+      const deltaEl = document.getElementById('tire-tread-delta');
+      const deltaSubEl = document.getElementById('tire-tread-delta-sub');
+      if (deltaEl) {
+        deltaEl.innerText = `${delta.toFixed(1)} mm`;
+        deltaEl.style.color = delta > 1.0 ? 'var(--danger)' : (delta > 0.5 ? 'var(--warning)' : 'var(--success)');
+      }
+      if (deltaSubEl) {
+        deltaSubEl.innerText = delta > 1.0 ? 'Rotate soon (>1.0 mm F/R delta)' : (delta > 0.5 ? 'Mild front/rear wear delta' : 'Even wear');
+      }
 
       const nextRotMilestone = lastRot + 8000;
       const rotDelta = nextRotMilestone - currentOdo;
@@ -11265,6 +11296,17 @@
       const wornMm = Math.max(0, 7.2 - minTread);
       const wearRate10k = currentOdo > 0 ? (wornMm / currentOdo) * 10000 : 0;
       document.getElementById('tire-wear-rate').innerText = `${wearRate10k.toFixed(2)} mm/10k`;
+      const wearProjEl = document.getElementById('tire-wear-proj-sub');
+      if (wearProjEl) {
+        const usableMm = Math.max(0, minTread - 2.0);
+        if (wearRate10k > 0.05) {
+          const estTotalLife = Math.min(80000, Math.round(currentOdo + (usableMm / wearRate10k) * 10000));
+          wearProjEl.innerText = `Est. life to 2mm: ~${estTotalLife.toLocaleString('en-IN')} km`;
+        } else {
+          const tcoTireKm = Math.max(15000, readNum('tco-tire-km', 45000));
+          wearProjEl.innerText = `Nominal life: ${tcoTireKm.toLocaleString('en-IN')} km`;
+        }
+      }
       const avgTread = (fl + fr + rl + rr) / 4.0;
       const tpmsTreadEl = document.getElementById('tpms-tread');
       if (tpmsTreadEl && document.activeElement !== tpmsTreadEl) tpmsTreadEl.value = avgTread.toFixed(1);
@@ -11274,11 +11316,11 @@
     }
 
     function audit12vParasitic(fromBattery = false) {
-      const volt = parseFloat(document.getElementById('diag-12v-volt').value) || 12.7;
+      const volt = Math.max(0, readNum('diag-12v-volt', 12.7));
       const aux12 = document.getElementById('aux-12v-volt');
       if (!fromBattery && aux12 && document.activeElement !== aux12) { aux12.value = volt.toFixed(1); audit12vBattery(true); }
       const loadType = document.getElementById('aux-12v-load-type').value;
-      const parkingDays = parseFloat(document.getElementById('aux-12v-parking-days').value) || 7;
+      const parkingDays = Math.max(0, readNum('aux-12v-parking-days', 7));
       const installStr = document.getElementById('aux-12v-install-date')?.value || '2026-08-20';
 
       const socElem = document.getElementById('aux-12v-soc');
@@ -11289,7 +11331,14 @@
       else if (volt >= 12.0) socPct = 40;
       else socPct = 20;
 
-      if (socElem) socElem.innerText = `${socPct}% (${volt.toFixed(1)}V)`;
+      if (socElem) {
+        socElem.innerText = `${socPct}% (${volt.toFixed(1)}V)`;
+        socElem.style.color = volt >= 12.5 ? 'var(--success)' : (volt >= 12.2 ? 'var(--warning)' : 'var(--danger)');
+      }
+      const socSubElem = document.getElementById('aux-12v-soc-sub');
+      if (socSubElem) {
+        socSubElem.innerText = volt >= 12.5 ? 'No sulfation detected' : (volt >= 12.2 ? 'Top-up READY soon (mild risk)' : 'Deep discharge • Sulfation risk!');
+      }
 
       const auxBadge = document.getElementById('aux-12v-badge');
       if (auxBadge) {
@@ -11423,12 +11472,30 @@
         badge.className = remaining <= 20 ? "badge badge-warn" : "badge badge-safe";
       }
 
-      const activeTripFeeElem = document.getElementById('pass-active-trip-fee');
-      if (activeTripFeeElem) activeTripFeeElem.innerText = isPassActive ? "₹0.00" : "Billed";
-
       // Render Corridor Plazas
       const corridor = document.getElementById('toll-corridor-select')?.value || 'cbe_blr';
       const plazas = tollPlazasData[corridor] || tollPlazasData.cbe_blr;
+      const corridorCashTotal = plazas.reduce((s, p) => s + (Number(p.fee) || 0), 0);
+      const corridorShCash = plazas.reduce((s, p) => s + (/^NH|^NE/i.test(String(p.highway || '')) ? 0 : (Number(p.fee) || 0)), 0);
+
+      const activeTripFeeElem = document.getElementById('pass-active-trip-fee');
+      const activeTripSubElem = document.getElementById('pass-active-trip-sub');
+      if (activeTripFeeElem) {
+        if (isPassActive) {
+          activeTripFeeElem.innerText = corridorShCash > 0 ? `₹${corridorShCash}` : "₹0.00";
+          activeTripFeeElem.style.color = corridorShCash > 0 ? "var(--warning)" : "var(--success)";
+        } else {
+          activeTripFeeElem.innerText = `₹${corridorCashTotal.toLocaleString('en-IN')}`;
+          activeTripFeeElem.style.color = "var(--warning)";
+        }
+      }
+      if (activeTripSubElem) {
+        if (isPassActive) {
+          activeTripSubElem.innerText = corridorShCash > 0 ? "NH Pass Covered (SH toll extra)" : "100% NH Pass Covered";
+        } else {
+          activeTripSubElem.innerText = `Pay-Per-Plaza (${plazas.length} plazas one-way)`;
+        }
+      }
       const tbody = document.getElementById('toll-corridor-tbody');
       
       if (tbody) {
@@ -12123,8 +12190,8 @@
 
       document.getElementById('hud-meta').innerText = `Pack: ${effectivePack.toFixed(1)} kWh (${soh}% SOH) | Loop: ${totalDist} @ ${totalMileage} (${totalWh}) | 100% Range: ${real100} | All-Inc: ${allIncRate}`;
 
-      let currentSoC = parseFloat(document.getElementById('cfg-depart-soc').value) || 100;
-      const acEffHud = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      let currentSoC = Math.max(0, Math.min(100, readNum('cfg-depart-soc', 100)));
+      const acEffHud = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       let html = `
         <div style="overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
@@ -12595,7 +12662,7 @@
       const startOdo = parseFloat(document.getElementById('trip-input-start-odo').value) || 0;
       const endOdo = parseFloat(document.getElementById('trip-input-end-odo').value) || 0;
       const distVal = Math.max(0, endOdo - startOdo);
-      const whkmVal = parseFloat(document.getElementById('trip-input-whkm').value) || 125;
+      const whkmVal = Math.max(50, readNum('trip-input-whkm', 125));
       const energyCostVal = parseFloat(document.getElementById('trip-input-energy-cost').value) || 0;
       const driverCostVal = parseFloat(document.getElementById('trip-input-driver-cost').value) || 0;
       const tollCostVal = parseFloat(document.getElementById('trip-input-toll-cost').value) || 0;
@@ -12609,7 +12676,7 @@
       let homeCost = energyCostVal;
       let dcCost = 0;
 
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const liveHomeDelivRate = Math.max(0, getHomeACRateInfo(30).effectiveRate) / acEff;
       if (distVal > 220) {
         homeKm = 200;
@@ -12685,12 +12752,12 @@
       const endOdo = legsData[legsData.length - 1].endOdo;
       const dist = Math.max(0, endOdo - startOdo);
       const rec = lastTripReconciliation;
-      const whkmVal = rec ? rec.overallWhkm : (parseFloat(document.getElementById('tot-whkm').innerText) || 136);
+      const whkmVal = rec ? rec.overallWhkm : (Math.max(50, parseNum(document.getElementById('tot-whkm')?.innerText, 136)));
 
       let tollCost = Math.max(0, readNum('active-route-state-tolls', 0));
       legsData.forEach(leg => { tollCost += (leg.tollFee || 0); });
 
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff').value) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const homePackKwh = rec ? rec.homePackKwhForTrip : 0;
       const homeGridUnits = rec ? parseFloat(rec.homeWallUnitsForTrip.toFixed(2)) : parseFloat((homePackKwh / acEff).toFixed(2));
       const homeCost = rec ? Math.round(rec.homeTripEnergyCost) : 0;
@@ -12708,7 +12775,7 @@
       const customRouteNotes = (document.getElementById('active-route-notes')?.value || '').trim();
       const tripName = customRouteName || `Highway Loop: ${legsData.length} ${legsData.length === 1 ? 'Leg' : 'Legs'} (${legsData.map(l => l.dist + 'km').join(' + ')})`;
 
-      const homeChargerKw = parseFloat(document.getElementById('grid-ev-charger-kw') ? document.getElementById('grid-ev-charger-kw').value : 3.3) || 3.3;
+      const homeChargerKw = getActiveHomeChargerKw();
       const homeHours = parseFloat((homeGridUnits / homeChargerKw).toFixed(1));
       let dcHours = 0;
       legsData.forEach(l => {
@@ -13112,7 +13179,7 @@
       calculateTrip();
       const todayIso = getLocalIsoDate();
       const effectivePack = getEffectivePack();
-      const acEffCsv = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEffCsv = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       let curSoc = readNum('cfg-depart-soc', 100);
       let csv = "Leg #,Route Segment,Start Odo (km),End Odo (km),Distance (km),Consumption (Wh/km),Mileage (km/kWh),Arrival SoC (%),Plug-In SoC (%),Plug-Out SoC (%),Energy Used (kWh),Charge Mode,Charger / CPO,Billed Units (kWh),Net Stop Bill (INR),Toll (INR),Leg Energy Cost/km\n";
 
@@ -13303,7 +13370,7 @@
 
     function syncTimerFromLfpCalc() {
       const minsText = document.getElementById('lfp-res-mins')?.innerText || '35';
-      const mins = Math.max(1, parseInt(minsText) || 35);
+      const mins = Math.max(1, Math.round(parseNum(minsText, 35)));
       const input = document.getElementById('watchdog-charge-mins');
       if (input) input.value = mins;
       resetWatchdogTimer();
@@ -13835,7 +13902,7 @@
         barEl.style.background = usedSoFar > 500 ? 'var(--danger)' : (usedSoFar > 430 ? 'var(--warning)' : 'var(--success)');
       }
 
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       if (badgeEl && adviceEl) {
         const directWithEv = usedSoFar + plannedEv;
         if (usedSoFar > 500) {
@@ -14266,7 +14333,7 @@
       const socIn = Math.max(0, Math.min(99, readNum('ac-log-in', 30)));
       const socOut = Math.max(socIn + 1, Math.min(100, readNum('ac-log-out', 100)));
       const effPack = typeof getEffectivePack === 'function' ? getEffectivePack() : 38.0;
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const avgWhkm = Math.max(90, readNum('life-split-whkm', 148));
       const slabRate = Math.max(0, readNum('ac-log-rate', 8.40));
 
@@ -14517,7 +14584,7 @@
       const notes = (document.getElementById('ac-log-notes')?.value || '').trim() || (socOut >= 99 ? 'Full 100% cell equalization & BMS zeroing' : 'Home 3.3 kW AC top-up');
 
       const effPack = getEffectivePack();
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const kwh = parseFloat((((socOut - socIn) / 100.0) * effPack).toFixed(2));
       const rawWall = document.getElementById('ac-log-wall-units')?.value;
       const wallUnits = (rawWall !== undefined && String(rawWall).trim() !== '' && parseFloat(rawWall) > 0)
@@ -14932,7 +14999,7 @@
           buildEditField('tip', 'MCC & Gateway Notes', r.tip || '', 'text');
       } else if (type === 'new_soh') {
         const currentOdo = Math.max(0, readNum('life-odo-input', getCurrentHighestOdo()));
-        const currentSoh = parseFloat(document.getElementById('diag-soh-input')?.value) || 100.0;
+        const currentSoh = Math.max(50, Math.min(100, readNum('diag-soh-input', 100.0)));
         const deltaVal = Math.max(0, readNum('diag-cell-delta', 12));
         const readOptStr = (fid) => { const el = document.getElementById(fid); return el && String(el.value).trim() !== '' ? el.value : ''; };
         titleEl.innerText = `🔋 Record New SOH & Range Milestone`;
@@ -14986,7 +15053,7 @@
           t.startOdo = Math.max(0, parseFloat(getEditVal('startOdo')) || 0);
           t.endOdo = Math.max(t.startOdo, parseFloat(getEditVal('endOdo')) || t.startOdo);
           t.dist = Math.max(0, Math.round(t.endOdo - t.startOdo));
-          t.whkm = Math.max(55, parseFloat(getEditVal('whkm')) || 135);
+          t.whkm = Math.max(55, parseNum(getEditVal('whkm'), 135));
           t.homeCost = parseFloat(getEditVal('homeCost')) || 0;
           t.dcCost = parseFloat(getEditVal('dcCost')) || 0;
           t.driverCost = parseFloat(getEditVal('driverCost')) || 0;
@@ -14998,7 +15065,7 @@
 
           // Recalculate energy & economy cleanly using delivered ₹/kWh weighting (not raw cost ratio)
           const totKwh = (t.dist * t.whkm) / 1000.0;
-          const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+          const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
           const rawHomeGrid = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(30).effectiveRate : 8.40;
           const estHomeDelivRate = Math.max(1.0, (rawHomeGrid > 0 ? rawHomeGrid : 8.40) / acEff);
           const estDcDelivRate = 22.43; // Typical post-GST & 5% SBI cashback CCS2 rate
@@ -15043,7 +15110,7 @@
           s.socIn = Math.max(0, Math.min(99, parseFloat(getEditVal('socIn')) || 0));
           s.socOut = Math.max(s.socIn, Math.min(100, parseFloat(getEditVal('socOut')) || s.socIn));
           s.kwh = Math.max(0, parseFloat(getEditVal('kwh')) || 0);
-          s.mins = Math.max(1, parseFloat(getEditVal('mins')) || 30);
+          s.mins = Math.max(1, parseNum(getEditVal('mins'), 30));
           s.source = getEditVal('source') || 'paid';
           s.netCost = Math.max(0, parseFloat(getEditVal('netCost')) || 0);
           s.notes = getEditVal('notes');
@@ -15064,7 +15131,7 @@
           s.date = getEditVal('date') || s.date;
           s.odo = parseFloat(getEditVal('odo')) || 0;
           s.socIn = parseFloat(getEditVal('socIn')) || 0;
-          s.socOut = parseFloat(getEditVal('socOut')) || 100;
+          s.socOut = Math.max(0, Math.min(100, parseNum(getEditVal('socOut'), 100)));
           s.kwh = parseFloat(getEditVal('kwh')) || 0;
           s.wallUnits = parseFloat(getEditVal('wallUnits')) || 0;
           const slabVal = getEditVal('slab') || 'custom';
@@ -15135,12 +15202,12 @@
           s.name = getEditVal('name') || s.name;
           s.corridor = getEditVal('corridor') || 'NH-544';
           s.cpo = getEditVal('cpo') || 'Zeon';
-          s.peakKw = Math.max(3, parseFloat(getEditVal('peakKw')) || 44);
-          s.guns = Math.max(1, parseInt(getEditVal('guns')) || 2);
+          s.peakKw = Math.max(3, parseNum(getEditVal('peakKw'), 44));
+          s.guns = Math.max(1, Math.round(parseNum(getEditVal('guns'), 2)));
           s.tariff = Math.max(0, parseNum(getEditVal('tariff'), 21));
           s.ehubFree = getEditVal('ehubFree') === 'Yes';
           s.rfid = getEditVal('rfid') === 'Yes';
-          s.rating = Math.max(1, Math.min(5, parseInt(getEditVal('rating')) || 5));
+          s.rating = Math.max(1, Math.min(5, Math.round(parseNum(getEditVal('rating'), 5))));
           s.vegFood = getEditVal('vegFood');
           saveChargerScorecard(list);
           renderChargerScorecardTable();
@@ -15186,7 +15253,7 @@
         const packTemp = optNum('packTemp');
         if (maxMv !== null && minMv !== null && maxMv >= minMv) deltaVal = Math.round(maxMv - minMv);
 
-        const nominalPack = parseFloat(document.getElementById('cfg-pack')?.value || 38.0) || 38.0;
+        const nominalPack = Math.max(10, readNum('cfg-pack', 38.0));
         const effectivePack = nominalPack * (soh / 100.0);
         const whkm = Math.max(70, readNum('life-whkm-input', 148));
         const factoryRange = (nominalPack * 1000.0) / whkm;
@@ -15221,7 +15288,7 @@
         if (l) {
           l.date = getEditVal('date') || l.date;
           l.odo = parseFloat(getEditVal('odo')) || 0;
-          l.soh = parseFloat(getEditVal('soh')) || 100;
+          l.soh = Math.max(50, Math.min(100, parseNum(getEditVal('soh'), 100)));
           l.delta = Math.max(0, parseNum(getEditVal('delta'), 12));
           const optEditNum = (k) => { const v = getEditVal(k); return String(v).trim() !== '' && Number.isFinite(parseFloat(v)) ? parseFloat(v) : null; };
           l.packV = optEditNum('packV');
@@ -15367,7 +15434,7 @@
         return;
       }
       const odo = getCurrentHighestOdo();
-      const soh = parseFloat(document.getElementById('cfg-soh')?.value || 100) || 100;
+      const soh = Math.max(50, Math.min(100, readNum('cfg-soh', 100.0)));
       const regNo = (document.getElementById('glove-reg-no')?.value || '').trim() || 'N/A';
       const vin = (document.getElementById('glove-vin')?.value || '').trim() || 'N/A';
       const splitM = computeLifetimeSplitMetrics();
@@ -15431,7 +15498,7 @@
 
       const todayLabel = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const odo = getCurrentHighestOdo();
-      const soh = parseFloat(document.getElementById('cfg-soh')?.value || 100) || 100;
+      const soh = Math.max(50, Math.min(100, readNum('cfg-soh', 100.0)));
       const effPack = getEffectivePack();
 
       const regNo = (document.getElementById('glove-reg-no')?.value || '').trim() || 'Not entered';
@@ -16445,7 +16512,7 @@
       const p = rawP && typeof getCalibratedTripProfile === 'function' ? getCalibratedTripProfile(rawP) : rawP;
       if (!p) return;
 
-      const startOdo = parseFloat(document.getElementById('cfg-start-odo')?.value || 8058) || 8058;
+      const startOdo = Math.max(0, readNum('cfg-start-odo', 8058));
 
       // 1. Load calibrated legs chained cleanly from active Start Odometer
       legsData = p.legs.map((l, i) => ({
@@ -16965,7 +17032,7 @@
       const energyCost = Math.max(0, readNum('ql-trip-cost', 0));
       const tripType = document.getElementById('ql-trip-type')?.value || 'Personal';
 
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const totKwh = (dist * whkmVal) / 1000.0;
       const homeKm = dist <= 220 ? dist : 200;
       const dcKm = Math.max(0, dist - homeKm);
@@ -17692,7 +17759,7 @@
       const socIn = Math.max(0, Math.min(99, readNum(socInId, 30)));
       const socOut = Math.max(socIn + 1, Math.min(100, readNum(socOutId, 100)));
       const effPack = typeof getEffectivePack === 'function' ? getEffectivePack() : 38.0;
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const kwh = ((socOut - socIn) / 100.0) * effPack;
       const rawWall = document.getElementById(wallInputId)?.value;
       const wallUnits = (rawWall !== undefined && String(rawWall).trim() !== '' && parseFloat(rawWall) > 0)
@@ -18071,7 +18138,7 @@
       const socIn = Math.max(0, Math.min(99, readNum('home-pre-soc-in', 27)));
       const socOut = Math.max(socIn + 1, Math.min(100, readNum('home-pre-soc-out', 100)));
       const effPack = getEffectivePack();
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const [outH, outM] = timeOutStr.split(':').map(Number);
 
       const kwh = ((socOut - socIn) / 100.0) * effPack;
@@ -18094,11 +18161,11 @@
       const depStr = document.getElementById('sched-dep-time')?.value || '07:00';
       const socIn = Math.max(0, Math.min(99, readNum('sched-soc-in', 30)));
       const socOut = Math.max(socIn + 1, Math.min(100, readNum('sched-soc-out', 100)));
-      const acKw = Math.max(1.5, parseFloat(document.getElementById('sched-ac-kw')?.value || 3.3) || 3.3);
+      const acKw = Math.max(1.5, readNum('sched-ac-kw', 3.3));
       const soakMins = Math.max(0, readNum('sched-soak-mins', 30));
 
       const effPack = getEffectivePack();
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const kwh = ((socOut - socIn) / 100.0) * effPack;
       const wallUnits = kwh / acEff;
       const activeHours = wallUnits / acKw;
@@ -18304,7 +18371,7 @@
       const env = document.getElementById('stor-env')?.value || 'basement';
       const nextTrip = document.getElementById('stor-next-trip')?.value || 'highway';
       const pack = getEffectivePack();
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
 
       const drainPerDay = env === 'basement' ? 0.12 : (env === 'shade' ? 0.20 : 0.35);
       const totalDrainPct = idleDays * drainPerDay;
@@ -18418,7 +18485,7 @@
 
       // 1. Periodic Service (respects custom override)
       const srvNextTxt = document.getElementById('srv-next-target')?.innerText || '';
-      const srvTargetKm = parseInt(srvNextTxt.replace(/[^0-9]/g, ''), 10) || 15000;
+      const srvTargetKm = Math.round(parseNum(srvNextTxt.replace(/[^0-9]/g, ''), 15000));
       const srvKmDiff = srvTargetKm - currentOdo;
       if (srvKmDiff < 0) alerts.push({ sev: 'danger', tab: 'tab-tco', el: 'srv-next-target', txt: `🗓️ Service Overdue (${Math.abs(srvKmDiff).toLocaleString('en-IN')} km)` });
       else if (srvKmDiff <= 500) alerts.push({ sev: 'warn', tab: 'tab-tco', el: 'srv-next-target', txt: `🗓️ Service Due in ${srvKmDiff.toLocaleString('en-IN')} km` });
@@ -18606,7 +18673,7 @@
 
     function logPreTripHomeAcToLedger() {
       const effPack = getEffectivePack();
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const homeTariffBaseline = getHomeACRateInfo(30);
       const pre = calculatePreHomeSession(effPack, acEff, homeTariffBaseline.effectiveRate);
 
@@ -18689,7 +18756,7 @@
       const estNet = Math.round(gross * (1 - cbPct / 100.0));
 
       if (leg.chargeType === 'ac') {
-        const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+        const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
         const packKwhAc = parseFloat((((socOut - socIn) / 100.0) * effPack).toFixed(2));
         const wallUnitsAc = hasManualUnits ? Number(leg.billedKwh) : parseFloat((packKwhAc / acEff).toFixed(2));
         const acBase = wallUnitsAc * safeRate;
@@ -19375,7 +19442,7 @@
       if (dist <= 0) return;
       const prev = getLifetimeTrips();
       const whkm = Math.max(90, Math.round(readNum('life-split-whkm', 148)));
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const packKwh = parseFloat(((dist * whkm) / 1000.0).toFixed(2));
       const gridUnits = parseFloat((packKwh / acEff).toFixed(2));
       const homeRate = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(gridUnits).effectiveRate : 8.40;
@@ -19467,7 +19534,7 @@
           break;
         }
       }
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const whkm = Math.max(90, readNum('life-split-whkm', 148));
       const beMonthlyKm = isFinite(beMonthlyUnits) ? Math.round(((beMonthlyUnits * acEff) * 1000.0) / whkm) : Infinity;
 
@@ -19833,7 +19900,7 @@
       const socIn = Math.max(0, Math.min(95, readNum('sohest-in', 20)));
       const socOut = Math.max(socIn + 5, Math.min(100, readNum('sohest-out', 100)));
       const billedKwh = Math.max(0.5, readNum('sohest-kwh', 31.9));
-      const eff = Math.max(0.75, Math.min(1.0, parseFloat(document.getElementById('sohest-type')?.value || 0.95) || 0.95));
+      const eff = Math.max(0.75, Math.min(1.0, readNum('sohest-type', 0.95)));
       const nominalPack = Math.max(10, readNum('cfg-pack', 38.0));
 
       const deltaSoc = socOut - socIn;
@@ -19846,6 +19913,7 @@
       setTxt('sohest-net-kwh', `${netPackKwh.toFixed(2)} kWh`);
       setTxt('sohest-delta-sub', `Over +${deltaSoc}% SoC (${Math.round(eff * 100)}% eff)`);
       setTxt('sohest-pack-kwh', `${impliedFullPack.toFixed(2)} kWh`);
+      setTxt('sohest-nom-sub', `vs ${nominalPack.toFixed(1)} kWh nominal`);
       const sohEl = document.getElementById('sohest-soh-pct');
       if (sohEl) {
         sohEl.innerText = `${impliedSoh.toFixed(1)}%`;
@@ -19865,7 +19933,7 @@
     }
 
     function onSolarSubKwChange() {
-      const kw = parseFloat(document.getElementById('solsub-kw')?.value || 3) || 3;
+      const kw = readNum('solsub-kw', 3);
       const defaultCapexByKw = { 1: 78000, 2: 135000, 3: 205000, 4: 245000, 5: 285000 };
       const capEl = document.getElementById('solsub-capex');
       if (capEl && defaultCapexByKw[kw]) capEl.value = defaultCapexByKw[kw];
@@ -19873,7 +19941,7 @@
     }
 
     function runSolarSubsidyAudit() {
-      const kw = Math.max(1, parseFloat(document.getElementById('solsub-kw')?.value || 3) || 3);
+      const kw = Math.max(1, readNum('solsub-kw', 3));
       const capex = Math.max(10000, readNum('solsub-capex', 205000));
       const includeTn = (document.getElementById('solsub-tn-state')?.value || 'yes') === 'yes';
       const biMonthLoad = Math.max(50, readNum('solsub-bimonth-load', 720));
@@ -19926,7 +19994,7 @@
       const full100 = Math.round((pack * 1000) / wh);
       const safe85 = Math.round(((pack * 0.85) * 1000) / wh);
       const per1 = (pack * 10) / wh;
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const homeRate = getHomeACRateInfo(30).effectiveRate;
       const costKm = (wh / 1000.0) * (homeRate / acEff);
 
@@ -20315,7 +20383,7 @@ This will replace current device data.`)) {
           const pOut = Math.max(pIn, Number(leg.plugOutSoc) || (stopMode === 'ac' ? 90 : 85));
           if (stopMode === 'ac') {
             const acKw = Math.max(1.5, Number(leg.chargerKw) || getActiveHomeChargerKw());
-            const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+            const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
             const estAcMins = ((((pOut - pIn) / 100.0) * effPack / acEff) / acKw) * 60.0;
             chgMins = (Number(leg.chargeMins) > 0) ? Number(leg.chargeMins) : estAcMins;
           } else if (Number(leg.chargeMins) > 0) {
@@ -20442,7 +20510,7 @@ This will replace current device data.`)) {
       const tbody = document.getElementById('cpo-tariff-tbody');
       if (!tbody) return;
       const avgWh = Math.max(90, readNum('life-split-whkm', 148));
-      const acEff = parseFloat(document.getElementById('cfg-ac-eff')?.value || 0.88) || 0.88;
+      const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       const dcEff = 0.95;
       const homeGridRate = typeof getHomeACRateInfo === 'function' ? getHomeACRateInfo(30).effectiveRate : 8.40;
       const bench = getPetrolBenchmark();
@@ -20910,3 +20978,4 @@ This will replace current device data.`)) {
 </html>
 <!-- v102-final-gold-master -->
 <!-- v102-final-gold-master-release -->
+<!-- v102-4-gold-master -->
