@@ -1,7 +1,7 @@
 {
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Excite Final Gold Master v102: Highway ETA & HUD, 30 vs 60 kW DC Matrix, CPO Tariff Comparator, 3-Schedule Service & Accessories Vault, Loan Prepayment SVG Simulator, Solar G.O.102/MNRE Subsidy, Expanded PDF Dossier, Gist Sync & Automotive HMI Suite (v102)",
+  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v103): Native iOS HMI, Highway ETA & Return-Route Mirror, 30 vs 60 kW DC Detour Matrix, 9-CPO Uniform GST & UPI Tariff Comparator, 3-Schedule Service & Accessories Vault, Loan Prepayment SVG Simulator, Solar G.O.102/MNRE Subsidy, 500u Cliff Safe-SoC Advisor, Data Integrity Audit & Gist Sync",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

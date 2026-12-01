@@ -1,6 +1,6 @@
-// EV Master Command Suite v102 Magnum Opus Gold Master — Offline-First PWA Service Worker
+// EV Master Command Suite v103 Magnum Opus — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v102-5';
+const CACHE_NAME = 'ev-master-command-v103-2';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -78,5 +78,4 @@ self.addEventListener('fetch', (event) => {
 // v102-magnum-opus
 // v102-gold-master-verified
 // v102-final-gold-master-release
-// v102-5-gold-master
-// v102-5-bundle
+// v103-2-sealed-magnum-opus
