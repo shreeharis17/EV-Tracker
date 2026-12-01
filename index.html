@@ -2296,7 +2296,7 @@
           </div>
           <div class="form-group">
             <label>+ Local / Detour km (Opt.)</label>
-            <input type="number" id="trip-nature-extra-km" value="0" min="0" max="500" step="5" placeholder="e.g. 145" />
+            <input type="number" inputmode="decimal" id="trip-nature-extra-km" value="0" min="0" max="500" step="5" placeholder="e.g. 145" />
           </div>
           <div class="form-group">
             <button class="btn" style="padding:0.56rem; background:linear-gradient(135deg, #059669, #10b981); color:#04130e;" onclick="applySelectedTripNature()">⚡ Apply Trip Profile</button>
@@ -2366,19 +2366,19 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Nominal Pack (kWh)</label>
-            <input type="number" id="cfg-pack" value="38.0" step="0.5" oninput="calculateTrip()" />
+            <input type="number" inputmode="decimal" id="cfg-pack" value="38.0" step="0.5" oninput="calculateTrip()" />
           </div>
           <div class="form-group">
             <label>Battery Health (SOH %)</label>
-            <input type="number" id="cfg-soh" value="100" min="70" max="100" step="0.5" oninput="syncSohFromConfig()" />
+            <input type="number" inputmode="decimal" id="cfg-soh" value="100" min="70" max="100" step="0.5" oninput="syncSohFromConfig()" />
           </div>
           <div class="form-group">
             <label>Departure Plug-out SoC (%)</label>
-            <input type="number" id="cfg-depart-soc" value="100" min="20" max="100" oninput="calculateTrip()" />
+            <input type="number" inputmode="decimal" id="cfg-depart-soc" value="100" min="20" max="100" oninput="calculateTrip()" />
           </div>
           <div class="form-group">
             <label>Trip Start Odometer (km)</label>
-            <input type="number" id="cfg-start-odo" value="8058" step="10" oninput="updateInitialOdo()" />
+            <input type="number" inputmode="decimal" id="cfg-start-odo" value="8058" step="10" oninput="updateInitialOdo()" />
           </div>
           <div class="form-group">
             <label>Home AC Wall Loss Factor</label>
@@ -2410,16 +2410,16 @@
             </div>
             <div class="form-group">
               <label>Plug-in SoC (%)</label>
-              <input type="number" id="home-pre-soc-in" value="27" min="1" max="99" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="home-pre-soc-in" value="27" min="1" max="99" oninput="calculateTrip()" />
             </div>
             <div class="form-group">
               <label>Plug-out SoC (%)</label>
-              <input type="number" id="home-pre-soc-out" value="100" min="50" max="100" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="home-pre-soc-out" value="100" min="50" max="100" oninput="calculateTrip()" />
             </div>
           </div>
           <div class="form-group" style="margin-top:0.2rem;">
             <label>⚡ Actual EV Wall Units (kWh, Opt. — Smart Plug / Sub-Meter Override)</label>
-            <input type="number" id="home-pre-manual-units" value="" min="0" step="0.01" placeholder="Auto @ 88% eff" oninput="calculateTrip()" />
+            <input type="number" inputmode="decimal" id="home-pre-manual-units" value="" min="0" step="0.01" placeholder="Auto @ 88% eff" oninput="calculateTrip()" />
           </div>
 
           <!-- MAIN EB METER READINGS & AUTO UNIT COST SLAB DEDUCTION -->
@@ -2430,16 +2430,16 @@
             </div>
             <div class="form-group" style="padding-bottom:0.5rem; margin-bottom:0.55rem; border-bottom:1px dashed rgba(34, 197, 94, 0.25);">
               <label>Bi-Monthly Start EB (kWh)</label>
-              <input type="number" id="home-pre-eb-open" value="12400" step="1" min="0" placeholder="Cycle start reading" oninput="onPreHomeEbInput('open')" />
+              <input type="number" inputmode="decimal" id="home-pre-eb-open" value="12400" step="1" min="0" placeholder="Cycle start reading" oninput="onPreHomeEbInput('open')" />
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; align-items:end;">
               <div class="form-group">
                 <label>EB Reading at Plug-In (kWh)</label>
-                <input type="number" id="home-pre-eb-in" value="" step="1" min="0" placeholder="e.g. 12980" oninput="onPreHomeEbInput('in')" />
+                <input type="number" inputmode="decimal" id="home-pre-eb-in" value="" step="1" min="0" placeholder="e.g. 12980" oninput="onPreHomeEbInput('in')" />
               </div>
               <div class="form-group">
                 <label>EB Reading at Plug-Out (kWh)</label>
-                <input type="number" id="home-pre-eb-out" value="" step="1" min="0" placeholder="Opt. after charge" oninput="onPreHomeEbInput('out')" />
+                <input type="number" inputmode="decimal" id="home-pre-eb-out" value="" step="1" min="0" placeholder="Opt. after charge" oninput="onPreHomeEbInput('out')" />
               </div>
             </div>
             <div class="form-group" style="margin-top:0.2rem;">
@@ -2489,29 +2489,29 @@
 
             <div class="form-group" id="drv-box-day-rate">
               <label>Daily Rate (₹/day)</label>
-              <input type="number" id="drv-day-rate" value="1000" step="50" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="drv-day-rate" value="1000" step="50" oninput="calculateTrip()" />
             </div>
             <div class="form-group" id="drv-box-days">
               <label>Number of Days</label>
-              <input type="number" id="drv-days-count" value="1" min="1" max="15" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="drv-days-count" value="1" min="1" max="15" oninput="calculateTrip()" />
             </div>
             <div class="form-group" id="drv-box-batta">
               <label>Food / Night Batta (₹)</label>
-              <input type="number" id="drv-batta" value="250" step="50" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="drv-batta" value="250" step="50" oninput="calculateTrip()" />
             </div>
 
             <div class="form-group" id="drv-box-hour-rate" style="display:none;">
               <label>Hourly Rate (₹/hr)</label>
-              <input type="number" id="drv-hour-rate" value="120" step="10" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="drv-hour-rate" value="120" step="10" oninput="calculateTrip()" />
             </div>
             <div class="form-group" id="drv-box-trip-hours" style="display:none;">
               <label>Total Trip Hours</label>
-              <input type="number" id="drv-total-hours" value="10.5" step="0.5" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="drv-total-hours" value="10.5" step="0.5" oninput="calculateTrip()" />
             </div>
 
             <div class="form-group" id="drv-box-fixed-amt" style="display:none;">
               <label>Fixed Driver Payment (₹)</label>
-              <input type="number" id="drv-fixed-amt" value="1250" step="50" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="drv-fixed-amt" value="1250" step="50" oninput="calculateTrip()" />
             </div>
           </div>
 
@@ -2556,17 +2556,17 @@
 
             <div class="form-group" id="box-solar-rate" style="display:none;">
               <label>Solar Levelized Cost (₹/unit)</label>
-              <input type="number" id="cfg-solar-lcoe" value="0.00" step="0.5" placeholder="0 for free solar, or amortized ~2.0" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="cfg-solar-lcoe" value="0.00" step="0.5" placeholder="0 for free solar, or amortized ~2.0" oninput="calculateTrip()" />
             </div>
 
             <div class="form-group" id="box-telescopic" style="display:none;">
               <label>Non-EV Household Baseline (Units)</label>
-              <input type="number" id="cfg-baseline-units" value="450" step="10" placeholder="e.g. 450" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="cfg-baseline-units" value="450" step="10" placeholder="e.g. 450" oninput="calculateTrip()" />
             </div>
 
             <div class="form-group" id="box-custom-rate" style="display:none;">
               <label>Custom Electricity Rate (₹/unit)</label>
-              <input type="number" id="cfg-custom-rate" value="8.50" step="0.1" oninput="calculateTrip()" />
+              <input type="number" inputmode="decimal" id="cfg-custom-rate" value="8.50" step="0.1" oninput="calculateTrip()" />
             </div>
           </div>
 
@@ -2596,19 +2596,19 @@
           <div class="grid-inputs">
             <div class="form-group">
               <label>1. Current Odometer (km)</label>
-              <input type="number" id="quick-curr-odo" value="8058" step="10" oninput="syncQuickOdo('curr')" />
+              <input type="number" inputmode="decimal" id="quick-curr-odo" value="8058" step="10" oninput="syncQuickOdo('curr')" />
             </div>
             <div class="form-group">
               <label>2. Current Battery SoC (%)</label>
-              <input type="number" id="quick-start-soc" value="85" min="5" max="100" oninput="runContingencyRadar()" />
+              <input type="number" inputmode="decimal" id="quick-start-soc" value="85" min="5" max="100" oninput="runContingencyRadar()" />
             </div>
             <div class="form-group">
               <label>3. Further Distance to Travel (km)</label>
-              <input type="number" id="quick-target-dist" value="120" step="5" oninput="syncQuickOdo('dist')" />
+              <input type="number" inputmode="decimal" id="quick-target-dist" value="120" step="5" oninput="syncQuickOdo('dist')" />
             </div>
             <div class="form-group">
               <label>Destination Target Odo (km)</label>
-              <input type="number" id="quick-dest-odo" value="8178" step="10" oninput="syncQuickOdo('dest')" />
+              <input type="number" inputmode="decimal" id="quick-dest-odo" value="8178" step="10" oninput="syncQuickOdo('dest')" />
             </div>
           </div>
 
@@ -2618,7 +2618,7 @@
                 <label style="margin-bottom:0;">4. Cruising Pacing (Wh/km)</label>
                 <span id="quick-pacing-lbl" style="font-size:0.72rem; color:var(--primary); font-weight:700;">85 km/h Sweet Spot (125 Wh/km)</span>
               </div>
-              <input type="number" id="quick-pacing-whkm" value="125" step="1" oninput="runContingencyRadar()" />
+              <input type="number" inputmode="decimal" id="quick-pacing-whkm" value="125" step="1" oninput="onQuickPacingManualInput()" />
               <div class="preset-group" style="margin-top:0.25rem;">
                 <span class="preset-chip" onclick="setQuickWhkm(115, '75 km/h Eco')">75 km/h (115)</span>
                 <span class="preset-chip active" id="chip-85" onclick="setQuickWhkm(125, '85 km/h Sweet Spot')">85 km/h (125)</span>
@@ -2722,7 +2722,7 @@
               </div>
               <div class="form-group">
                 <label>Parked Cabin AC Idle (mins)</label>
-                <input type="number" id="quick-mod-idle-mins" value="0" min="0" max="600" step="10" placeholder="e.g. 30" oninput="runContingencyRadar()" />
+                <input type="number" inputmode="decimal" id="quick-mod-idle-mins" value="0" min="0" max="600" step="10" placeholder="e.g. 30" oninput="runContingencyRadar()" />
               </div>
             </div>
           </div>
@@ -2793,7 +2793,7 @@
               </div>
               <div class="form-group">
                 <label>Distance from Start (km)</label>
-                <input type="number" id="radar-p-dist" value="155" step="5" oninput="runContingencyRadar()" />
+                <input type="number" inputmode="decimal" id="radar-p-dist" value="155" step="5" oninput="runContingencyRadar()" />
               </div>
               <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <span style="font-size:0.74rem; color:var(--text-muted);">Arrival SoC:</span>
@@ -2813,7 +2813,7 @@
               </div>
               <div class="form-group">
                 <label>Distance from Start (km)</label>
-                <input type="number" id="radar-s-dist" value="185" step="5" oninput="runContingencyRadar()" />
+                <input type="number" inputmode="decimal" id="radar-s-dist" value="185" step="5" oninput="runContingencyRadar()" />
               </div>
               <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <span style="font-size:0.74rem; color:var(--text-muted);">Arrival SoC:</span>
@@ -2833,7 +2833,7 @@
               </div>
               <div class="form-group">
                 <label>Distance from Start (km)</label>
-                <input type="number" id="radar-t-dist" value="215" step="5" oninput="runContingencyRadar()" />
+                <input type="number" inputmode="decimal" id="radar-t-dist" value="215" step="5" oninput="runContingencyRadar()" />
               </div>
               <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <span style="font-size:0.74rem; color:var(--text-muted);">Arrival SoC:</span>
@@ -2937,11 +2937,11 @@
           <div class="grid-inputs">
             <div class="form-group">
               <label>Arrival Plug-In SoC (%)</label>
-              <input type="number" id="lfp-soc-in" value="25" min="5" max="95" oninput="runLfpTaperCalc()" />
+              <input type="number" inputmode="decimal" id="lfp-soc-in" value="25" min="5" max="95" oninput="runLfpTaperCalc()" />
             </div>
             <div class="form-group">
               <label>Target Plug-Out SoC (%)</label>
-              <input type="number" id="lfp-soc-out" value="85" min="20" max="100" oninput="runLfpTaperCalc()" />
+              <input type="number" inputmode="decimal" id="lfp-soc-out" value="85" min="20" max="100" oninput="runLfpTaperCalc()" />
             </div>
             <div class="form-group">
               <label>Station Gun Rating (kW)</label>
@@ -2954,7 +2954,7 @@
             </div>
             <div class="form-group">
               <label>Next Leg Pacing (Wh/km)</label>
-              <input type="number" id="lfp-next-whkm" value="130" min="90" max="250" oninput="runLfpTaperCalc()" />
+              <input type="number" inputmode="decimal" id="lfp-next-whkm" value="130" min="90" max="250" oninput="runLfpTaperCalc()" />
             </div>
           </div>
 
@@ -3015,15 +3015,15 @@
           <div class="grid-inputs">
             <div class="form-group">
               <label>Charge Target Time (mins)</label>
-              <input type="number" id="watchdog-charge-mins" value="35" min="1" max="180" oninput="renderWatchdogUI()" />
+              <input type="number" inputmode="decimal" id="watchdog-charge-mins" value="35" min="1" max="180" oninput="renderWatchdogUI()" />
             </div>
             <div class="form-group">
               <label>CPO Idle Grace Window (mins)</label>
-              <input type="number" id="watchdog-grace-mins" value="10" min="0" max="60" oninput="renderWatchdogUI()" />
+              <input type="number" inputmode="decimal" id="watchdog-grace-mins" value="10" min="0" max="60" oninput="renderWatchdogUI()" />
             </div>
             <div class="form-group">
               <label>Overstay Idle Penalty (₹/min)</label>
-              <input type="number" id="watchdog-idle-rate" value="3" min="0" max="20" step="0.5" oninput="renderWatchdogUI()" />
+              <input type="number" inputmode="decimal" id="watchdog-idle-rate" value="3" min="0" max="20" step="0.5" oninput="renderWatchdogUI()" />
             </div>
           </div>
 
@@ -3129,11 +3129,11 @@
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Avg Moving Speed (km/h)</label>
-              <input type="number" id="eta-avg-speed" value="68" min="25" max="110" step="2" oninput="renderTripEtaTimeline()" />
+              <input type="number" inputmode="decimal" id="eta-avg-speed" value="68" min="25" max="110" step="2" oninput="renderTripEtaTimeline()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Extra Stop Buffer (mins/stop)</label>
-              <input type="number" id="eta-stop-buffer" value="5" min="0" max="60" step="5" oninput="renderTripEtaTimeline()" />
+              <input type="number" inputmode="decimal" id="eta-stop-buffer" value="5" min="0" max="60" step="5" oninput="renderTripEtaTimeline()" />
             </div>
             <div class="form-group" style="margin-bottom:0; grid-column: span 2;">
               <label>Door-to-Door Summary</label>
@@ -3271,7 +3271,7 @@
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>State / Non-NHAI Tolls (₹)</label>
-            <input type="number" id="active-route-state-tolls" value="0" min="0" step="10" placeholder="NICE Rd / Hill fee" oninput="calculateTrip()" />
+            <input type="number" inputmode="decimal" id="active-route-state-tolls" value="0" min="0" step="10" placeholder="NICE Rd / Hill fee" oninput="calculateTrip()" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>Trip Purpose Tag (FY Expense)</label>
@@ -3578,15 +3578,15 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Lifetime Odometer (km)</label>
-            <input type="number" id="life-split-odo" value="8058" step="10" min="0" oninput="auditLifetimeSplitAndEhub()" />
+            <input type="number" inputmode="decimal" id="life-split-odo" value="8058" step="10" min="0" oninput="auditLifetimeSplitAndEhub()" />
           </div>
           <div class="form-group">
             <label>MG eHUB Free Used (kWh)</label>
-            <input type="number" id="ehub-used-kwh" value="686" step="1" min="0" oninput="auditLifetimeSplitAndEhub()" />
+            <input type="number" inputmode="decimal" id="ehub-used-kwh" value="686" step="1" min="0" oninput="auditLifetimeSplitAndEhub()" />
           </div>
           <div class="form-group">
             <label>MG eHUB Offer Cap (kWh)</label>
-            <input type="number" id="ehub-cap-kwh" value="1000" step="50" min="1" oninput="auditLifetimeSplitAndEhub()" />
+            <input type="number" inputmode="decimal" id="ehub-cap-kwh" value="1000" step="50" min="1" oninput="auditLifetimeSplitAndEhub()" />
           </div>
           <div class="form-group">
             <label>eHUB Offer Expiry Date</label>
@@ -3594,15 +3594,15 @@
           </div>
           <div class="form-group">
             <label>Paid Public DC (Zeon, kWh)</label>
-            <input type="number" id="dc-paid-kwh" value="44" step="1" min="0" oninput="auditLifetimeSplitAndEhub()" />
+            <input type="number" inputmode="decimal" id="dc-paid-kwh" value="44" step="1" min="0" oninput="auditLifetimeSplitAndEhub()" />
           </div>
           <div class="form-group">
             <label>Paid DC Net Spend (₹)</label>
-            <input type="number" id="dc-paid-cost" value="999" step="10" min="0" oninput="auditLifetimeSplitAndEhub()" />
+            <input type="number" inputmode="decimal" id="dc-paid-cost" value="999" step="10" min="0" oninput="auditLifetimeSplitAndEhub()" />
           </div>
           <div class="form-group">
             <label>Lifetime Avg Wh/km</label>
-            <input type="number" id="life-split-whkm" value="148" step="1" min="90" max="250" oninput="auditLifetimeSplitAndEhub()" />
+            <input type="number" inputmode="decimal" id="life-split-whkm" value="148" step="1" min="90" max="250" oninput="auditLifetimeSplitAndEhub()" />
           </div>
         </div>
 
@@ -3772,34 +3772,34 @@
           </div>
           <div class="form-group">
             <label>Start Odometer (km)</label>
-            <input type="number" id="trip-input-start-odo" value="8058" step="10" oninput="autoCalcTripFormDist()" />
+            <input type="number" inputmode="decimal" id="trip-input-start-odo" value="8058" step="10" oninput="autoCalcTripFormDist()" />
           </div>
           <div class="form-group">
             <label>Arrival Odometer (km)</label>
-            <input type="number" id="trip-input-end-odo" value="8558" step="10" oninput="autoCalcTripFormDist()" />
+            <input type="number" inputmode="decimal" id="trip-input-end-odo" value="8558" step="10" oninput="autoCalcTripFormDist()" />
           </div>
           <div class="form-group">
             <label>Trip Distance (km)</label>
-            <input type="number" id="trip-input-dist" value="500" step="1" oninput="autoCalcTripFormOdo()" />
+            <input type="number" inputmode="decimal" id="trip-input-dist" value="500" step="1" oninput="autoCalcTripFormOdo()" />
           </div>
         </div>
 
         <div class="grid-inputs" style="margin-top:0.5rem;">
           <div class="form-group">
             <label>Trip Avg Efficiency (Wh/km)</label>
-            <input type="number" id="trip-input-whkm" value="136" step="1" />
+            <input type="number" inputmode="decimal" id="trip-input-whkm" value="136" step="1" />
           </div>
           <div class="form-group">
             <label>Net Energy Cost (₹)</label>
-            <input type="number" id="trip-input-energy-cost" value="1128" step="10" />
+            <input type="number" inputmode="decimal" id="trip-input-energy-cost" value="1128" step="10" />
           </div>
           <div class="form-group">
             <label>Driver Wages & Batta (₹)</label>
-            <input type="number" id="trip-input-driver-cost" value="1250" step="50" />
+            <input type="number" inputmode="decimal" id="trip-input-driver-cost" value="1250" step="50" />
           </div>
           <div class="form-group">
             <label>Fastag Highway Tolls (₹)</label>
-            <input type="number" id="trip-input-toll-cost" value="0" step="10" />
+            <input type="number" inputmode="decimal" id="trip-input-toll-cost" value="0" step="10" />
           </div>
           <div class="form-group">
             <label>Drive Mode Used</label>
@@ -3827,11 +3827,11 @@
           </div>
           <div class="form-group">
             <label>Start SoC (%, Opt.)</label>
-            <input type="number" id="trip-input-start-soc" min="1" max="100" step="1" placeholder="e.g. 100" />
+            <input type="number" inputmode="decimal" id="trip-input-start-soc" min="1" max="100" step="1" placeholder="e.g. 100" />
           </div>
           <div class="form-group">
             <label>Arrival SoC (%, Opt.)</label>
-            <input type="number" id="trip-input-end-soc" min="0" max="100" step="1" placeholder="e.g. 28" />
+            <input type="number" inputmode="decimal" id="trip-input-end-soc" min="0" max="100" step="1" placeholder="e.g. 28" />
           </div>
           <div class="form-group" style="grid-column: span 2;">
             <label>Conditions / Notes (Optional)</label>
@@ -4050,23 +4050,23 @@
             </div>
             <div class="form-group">
               <label>Odometer (km)</label>
-              <input type="number" id="dc-log-odo" placeholder="e.g. 8058" step="1" />
+              <input type="number" inputmode="decimal" id="dc-log-odo" placeholder="e.g. 8058" step="1" />
             </div>
             <div class="form-group">
               <label>Plug-In SoC (%)</label>
-              <input type="number" id="dc-log-in" value="25" min="1" max="99" />
+              <input type="number" inputmode="decimal" id="dc-log-in" value="25" min="1" max="99" />
             </div>
             <div class="form-group">
               <label>Unplug SoC (%)</label>
-              <input type="number" id="dc-log-out" value="85" min="5" max="100" />
+              <input type="number" inputmode="decimal" id="dc-log-out" value="85" min="5" max="100" />
             </div>
             <div class="form-group">
               <label>Duration (mins)</label>
-              <input type="number" id="dc-log-mins" value="38" min="1" max="240" />
+              <input type="number" inputmode="decimal" id="dc-log-mins" value="38" min="1" max="240" />
             </div>
             <div class="form-group">
               <label>Actual Billed kWh (Opt.)</label>
-              <input type="number" id="dc-log-kwh" placeholder="Auto from SoC%" step="0.1" min="0.1" />
+              <input type="number" inputmode="decimal" id="dc-log-kwh" placeholder="Auto from SoC%" step="0.1" min="0.1" />
             </div>
             <div class="form-group">
               <label>DC Billing Source</label>
@@ -4077,7 +4077,7 @@
             </div>
             <div class="form-group">
               <label>Net Bill Paid (₹)</label>
-              <input type="number" id="dc-log-cost" value="0" placeholder="0 for eHUB or actual ₹" step="1" />
+              <input type="number" inputmode="decimal" id="dc-log-cost" value="0" placeholder="0 for eHUB or actual ₹" step="1" />
             </div>
             <div class="form-group">
               <label>Notes / Dynamics</label>
@@ -4164,16 +4164,16 @@
             </div>
             <div class="form-group" style="padding-bottom:0.45rem; margin-bottom:0.5rem; border-bottom:1px dashed rgba(34, 197, 94, 0.25);">
               <label>Bi-Monthly Start EB Reading (kWh)</label>
-              <input type="number" id="ac-log-eb-open" value="12400" step="1" min="0" placeholder="Start of 2-mo cycle" oninput="onEbMeterInput('tab2')" />
+              <input type="number" inputmode="decimal" id="ac-log-eb-open" value="12400" step="1" min="0" placeholder="Start of 2-mo cycle" oninput="onEbMeterInput('tab2')" />
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; align-items:end; margin-bottom:0.45rem;">
               <div class="form-group" style="margin-bottom:0;">
                 <label>EB Reading at Plug-In (kWh)</label>
-                <input type="number" id="ac-log-eb-curr" step="1" min="0" placeholder="e.g. 12980" oninput="onEbMeterInput('tab2')" />
+                <input type="number" inputmode="decimal" id="ac-log-eb-curr" step="1" min="0" placeholder="e.g. 12980" oninput="onEbMeterInput('tab2')" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>EB Reading at Plug-Out (Opt.)</label>
-                <input type="number" id="ac-log-eb-out" step="1" min="0" placeholder="Opt. after charge" oninput="onEbMeterInput('tab2')" />
+                <input type="number" inputmode="decimal" id="ac-log-eb-out" step="1" min="0" placeholder="Opt. after charge" oninput="onEbMeterInput('tab2')" />
               </div>
             </div>
             <div class="form-group" style="margin-bottom:0;">
@@ -4191,15 +4191,15 @@
             </div>
             <div class="form-group">
               <label>Plug-In Odo (km)</label>
-              <input type="number" id="ac-log-odo" placeholder="e.g. 8058" step="1" />
+              <input type="number" inputmode="decimal" id="ac-log-odo" placeholder="e.g. 8058" step="1" />
             </div>
             <div class="form-group">
               <label>Plug-In SoC (%)</label>
-              <input type="number" id="ac-log-in" value="30" min="0" max="99" oninput="onAcSessionUnitsChanged()" />
+              <input type="number" inputmode="decimal" id="ac-log-in" value="30" min="0" max="99" oninput="onAcSessionUnitsChanged()" />
             </div>
             <div class="form-group">
               <label>Target SoC (%)</label>
-              <input type="number" id="ac-log-out" value="100" min="5" max="100" oninput="onAcSessionUnitsChanged()" />
+              <input type="number" inputmode="decimal" id="ac-log-out" value="100" min="5" max="100" oninput="onAcSessionUnitsChanged()" />
             </div>
             <div class="form-group">
               <label>Applicable TNPDCL Slab</label>
@@ -4216,11 +4216,11 @@
             </div>
             <div class="form-group">
               <label>Slab Rate (₹/unit)</label>
-              <input type="number" id="ac-log-rate" value="8.40" min="0" max="30" step="0.05" oninput="onAcRateManualInput()" />
+              <input type="number" inputmode="decimal" id="ac-log-rate" value="8.40" min="0" max="30" step="0.05" oninput="onAcRateManualInput()" />
             </div>
             <div class="form-group">
               <label>Actual Meter Units (Opt.)</label>
-              <input type="number" id="ac-log-wall-units" placeholder="Auto @ 88% eff" min="0.1" step="0.1" oninput="onAcSessionUnitsChanged()" />
+              <input type="number" inputmode="decimal" id="ac-log-wall-units" placeholder="Auto @ 88% eff" min="0.1" step="0.1" oninput="onAcSessionUnitsChanged()" />
             </div>
             <div class="form-group">
               <label>Plug-In Time</label>
@@ -4321,34 +4321,34 @@
             </div>
             <div class="form-group" id="hotel-box-flat-fee" style="display:none;">
               <label>Flat Fee Charged by Hotel (₹)</label>
-              <input type="number" id="hotel-flat-fee" value="400" step="50" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-flat-fee" value="400" step="50" oninput="runHotelAudit()" />
             </div>
             <div class="form-group" id="hotel-box-metered-rate" style="display:none;">
               <label>Hotel Sub-Meter Tariff (₹/unit)</label>
-              <input type="number" id="hotel-metered-rate" value="12.00" step="0.5" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-metered-rate" value="12.00" step="0.5" oninput="runHotelAudit()" />
             </div>
           </div>
 
           <div class="grid-inputs" style="margin-top:0.6rem;">
             <div class="form-group">
               <label>Hotel Arrival Plug-In SoC (%)</label>
-              <input type="number" id="hotel-soc-in" value="22" min="1" max="95" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-soc-in" value="22" min="1" max="95" oninput="runHotelAudit()" />
             </div>
             <div class="form-group">
               <label>Morning Departure Plug-Out (%)</label>
-              <input type="number" id="hotel-soc-out" value="100" min="50" max="100" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-soc-out" value="100" min="50" max="100" oninput="runHotelAudit()" />
             </div>
             <div class="form-group">
               <label>Available Overnight Hours</label>
-              <input type="number" id="hotel-hours-avail" value="11" min="1" max="24" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-hours-avail" value="11" min="1" max="24" oninput="runHotelAudit()" />
             </div>
             <div class="form-group">
               <label>⚡ Actual Units (kWh, Opt.)</label>
-              <input type="number" id="hotel-manual-units" value="" min="0" step="0.1" placeholder="Auto from SoC%" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-manual-units" value="" min="0" step="0.1" placeholder="Auto from SoC%" oninput="runHotelAudit()" />
             </div>
             <div class="form-group">
               <label>💰 Final Paid Amount (₹, Opt.)</label>
-              <input type="number" id="hotel-manual-cost" value="" min="0" step="1" placeholder="Auto from bill mode" oninput="runHotelAudit()" />
+              <input type="number" inputmode="decimal" id="hotel-manual-cost" value="" min="0" step="1" placeholder="Auto from bill mode" oninput="runHotelAudit()" />
             </div>
           </div>
 
@@ -4390,11 +4390,11 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Neutral-to-Earth Voltage (V)</label>
-            <input type="number" id="diag-ne-volt" value="0.8" step="0.2" min="0" max="100" oninput="auditPortableElectrical()" />
+            <input type="number" inputmode="decimal" id="diag-ne-volt" value="0.8" step="0.2" min="0" max="100" oninput="auditPortableElectrical()" />
           </div>
           <div class="form-group">
             <label>Extension Cord Length (m)</label>
-            <input type="number" id="diag-cord-len" value="15" step="1" min="1" max="50" oninput="auditPortableElectrical()" />
+            <input type="number" inputmode="decimal" id="diag-cord-len" value="15" step="1" min="1" max="50" oninput="auditPortableElectrical()" />
           </div>
           <div class="form-group">
             <label>Copper Core Gauge (mm&sup2;)</label>
@@ -4473,43 +4473,43 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Zeon Charging Wallet (₹)</label>
-            <input type="number" id="wal-zeon" value="850" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-zeon" value="850" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>Tata Power EZ Charge (₹)</label>
-            <input type="number" id="wal-tata" value="620" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-tata" value="620" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>Jio-bp Pulse Wallet (₹)</label>
-            <input type="number" id="wal-jio" value="450" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-jio" value="450" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>Statiq Wallet (₹)</label>
-            <input type="number" id="wal-statiq" value="500" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-statiq" value="500" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>ChargeZone Wallet (₹)</label>
-            <input type="number" id="wal-chargezone" value="0" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-chargezone" value="0" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>IndianOil e-Charge (IOCL, ₹)</label>
-            <input type="number" id="wal-iocl" value="0" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-iocl" value="0" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>BPCL eDrive (Bharat Petro, ₹)</label>
-            <input type="number" id="wal-bpcl" value="0" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-bpcl" value="0" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>HP eCharge (Hindustan Petro, ₹)</label>
-            <input type="number" id="wal-hpcl" value="0" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-hpcl" value="0" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>Relux Electric (₹)</label>
-            <input type="number" id="wal-relux" value="300" min="0" step="50" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-relux" value="300" min="0" step="50" oninput="auditWallets()" />
           </div>
           <div class="form-group">
             <label>NHAI Fastag Wallet (₹)</label>
-            <input type="number" id="wal-fastag" value="1200" min="0" step="100" oninput="auditWallets()" />
+            <input type="number" inputmode="decimal" id="wal-fastag" value="1200" min="0" step="100" oninput="auditWallets()" />
           </div>
         </div>
 
@@ -4634,7 +4634,7 @@
           </div>
           <div class="form-group">
             <label>Crossings Used to Date</label>
-            <input type="number" id="pass-crossings-used" value="73" min="0" max="200" oninput="auditAnnualPass()" />
+            <input type="number" inputmode="decimal" id="pass-crossings-used" value="73" min="0" max="200" oninput="auditAnnualPass()" />
           </div>
           <div class="form-group" style="grid-column: span 2;">
             <label>Prepaid Capital Cost</label>
@@ -4747,15 +4747,15 @@
             </div>
             <div class="form-group">
               <label>Observed Peak (kW)</label>
-              <input type="number" id="sc-kw" value="44" min="3" max="180" step="1" />
+              <input type="number" inputmode="decimal" id="sc-kw" value="44" min="3" max="180" step="1" />
             </div>
             <div class="form-group">
               <label>CCS2 Guns</label>
-              <input type="number" id="sc-guns" value="2" min="1" max="12" />
+              <input type="number" inputmode="decimal" id="sc-guns" value="2" min="1" max="12" />
             </div>
             <div class="form-group">
               <label>Tariff (₹/kWh)</label>
-              <input type="number" id="sc-tariff" value="21" min="0" max="40" step="0.5" />
+              <input type="number" inputmode="decimal" id="sc-tariff" value="21" min="0" max="40" step="0.5" />
             </div>
             <div class="form-group">
               <label>Veg Dining &amp; Restrooms</label>
@@ -4825,31 +4825,31 @@
           </div>
           <div class="form-group">
             <label>Your Monthly Public DC (kWh/mo)</label>
-            <input type="number" id="dcsub-monthly-kwh" value="85" min="5" max="1000" step="5" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-monthly-kwh" value="85" min="5" max="1000" step="5" oninput="runDcSubBreakEven()" />
           </div>
           <div class="form-group">
             <label>Plan Quota (kWh)</label>
-            <input type="number" id="dcsub-pack-kwh" value="300" min="10" max="3000" step="10" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-pack-kwh" value="300" min="10" max="3000" step="10" oninput="runDcSubBreakEven()" />
           </div>
           <div class="form-group">
             <label>Validity (Months)</label>
-            <input type="number" id="dcsub-months" value="3" min="1" max="12" step="1" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-months" value="3" min="1" max="12" step="1" oninput="runDcSubBreakEven()" />
           </div>
           <div class="form-group">
             <label>Plan Rate (₹/kWh, excl. GST)</label>
-            <input type="number" id="dcsub-plan-rate" value="20.75" min="5" max="35" step="0.25" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-plan-rate" value="20.75" min="5" max="35" step="0.25" oninput="runDcSubBreakEven()" />
           </div>
           <div class="form-group">
             <label>Retail PAYG Rate (₹/kWh, excl. GST)</label>
-            <input type="number" id="dcsub-retail-rate" value="23.00" min="5" max="40" step="0.25" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-retail-rate" value="23.00" min="5" max="40" step="0.25" oninput="runDcSubBreakEven()" />
           </div>
           <div class="form-group">
             <label>PAYG Card Cashback (%)</label>
-            <input type="number" id="dcsub-payg-cb" value="5" min="0" max="20" step="0.5" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-payg-cb" value="5" min="0" max="20" step="0.5" oninput="runDcSubBreakEven()" />
           </div>
           <div class="form-group">
             <label>Plan Purchase Cashback (%)</label>
-            <input type="number" id="dcsub-plan-cb" value="5" min="0" max="20" step="0.5" oninput="runDcSubBreakEven()" />
+            <input type="number" inputmode="decimal" id="dcsub-plan-cb" value="5" min="0" max="20" step="0.5" oninput="runDcSubBreakEven()" />
           </div>
         </div>
 
@@ -4902,19 +4902,19 @@
         <div class="grid-inputs" style="margin-bottom:0.65rem;">
           <div class="form-group">
             <label>30 kW Net Pack Rate (kW)</label>
-            <input type="number" id="dcmat-p30" value="28.0" min="15" max="30" step="0.5" oninput="renderDc30vs60Matrix()" />
+            <input type="number" inputmode="decimal" id="dcmat-p30" value="28.0" min="15" max="30" step="0.5" oninput="renderDc30vs60Matrix()" />
           </div>
           <div class="form-group">
             <label>60 kW Net Pack Rate (kW)</label>
-            <input type="number" id="dcmat-p60" value="42.5" min="25" max="60" step="0.5" oninput="renderDc30vs60Matrix()" />
+            <input type="number" inputmode="decimal" id="dcmat-p60" value="42.5" min="25" max="60" step="0.5" oninput="renderDc30vs60Matrix()" />
           </div>
           <div class="form-group">
             <label>75–80% Taper Net (kW)</label>
-            <input type="number" id="dcmat-p75" value="28.0" min="15" max="42" step="0.5" oninput="renderDc30vs60Matrix()" />
+            <input type="number" inputmode="decimal" id="dcmat-p75" value="28.0" min="15" max="42" step="0.5" oninput="renderDc30vs60Matrix()" />
           </div>
           <div class="form-group">
             <label>80–90% Taper Net (kW)</label>
-            <input type="number" id="dcmat-p80" value="21.0" min="10" max="30" step="0.5" oninput="renderDc30vs60Matrix()" />
+            <input type="number" inputmode="decimal" id="dcmat-p80" value="21.0" min="10" max="30" step="0.5" oninput="renderDc30vs60Matrix()" />
           </div>
         </div>
 
@@ -4927,7 +4927,7 @@
           <div class="grid-inputs" style="margin-bottom:0.5rem;">
             <div class="form-group" style="margin-bottom:0;">
               <label>Arrival Start SoC (%)</label>
-              <input type="number" id="dcmat-cust-in" value="23" min="1" max="89" step="1" oninput="renderDc30vs60Matrix()" />
+              <input type="number" inputmode="decimal" id="dcmat-cust-in" value="23" min="1" max="89" step="1" oninput="renderDc30vs60Matrix()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Target Stop SoC (%)</label>
@@ -4940,7 +4940,7 @@
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Extra Detour/Queue for 60 kW (min)</label>
-              <input type="number" id="dcmat-detour-mins" value="0" min="0" max="60" step="1" oninput="renderDc30vs60Matrix()" />
+              <input type="number" inputmode="decimal" id="dcmat-detour-mins" value="0" min="0" max="60" step="1" oninput="renderDc30vs60Matrix()" />
             </div>
           </div>
           <div class="grid-results" style="margin-top:0; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));">
@@ -5038,43 +5038,43 @@
           </div>
           <div class="form-group">
             <label>Online Card Cashback (%)</label>
-            <input type="number" id="cpot-cb" value="5.0" min="0" max="20" step="0.5" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-cb" value="5.0" min="0" max="20" step="0.5" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>Zeon Charging <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-zeon" value="21.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-zeon" value="21.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>Tata Power EZ <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-tata" value="21.50" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-tata" value="21.50" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>Jio-bp Pulse PAYG <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-jio" value="23.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-jio" value="23.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>Statiq <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-statiq" value="20.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-statiq" value="20.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>ChargeZone <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-chargezone" value="21.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-chargezone" value="21.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>IndianOil e-Charge <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-iocl" value="18.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-iocl" value="18.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>BPCL eDrive <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-bpcl" value="18.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-bpcl" value="18.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>HP eCharge <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-hpcl" value="18.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-hpcl" value="18.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
           <div class="form-group">
             <label>Relux Electric <span class="cpot-gst-lbl">(₹/u + GST)</span></label>
-            <input type="number" id="cpot-relux" value="22.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
+            <input type="number" inputmode="decimal" id="cpot-relux" value="22.00" min="0" max="60" step="0.25" oninput="renderCpoTariffComparator()" />
           </div>
         </div>
 
@@ -5193,11 +5193,11 @@
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Last Alignment Odo (km)</label>
-                <input type="number" id="wa-last-odo" value="" min="0" step="10" placeholder="Auto from ledger" oninput="auditWheelCare()" />
+                <input type="number" inputmode="decimal" id="wa-last-odo" value="" min="0" step="10" placeholder="Auto from ledger" oninput="auditWheelCare()" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Next Due Odo (km)</label>
-                <input type="number" id="wa-next-odo" value="" min="0" step="100" placeholder="Auto (+2,500)" oninput="auditWheelCare()" />
+                <input type="number" inputmode="decimal" id="wa-next-odo" value="" min="0" step="100" placeholder="Auto (+2,500)" oninput="auditWheelCare()" />
               </div>
             </div>
             <div style="margin-top:auto; padding-top:0.5rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
@@ -5223,11 +5223,11 @@
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Last Balancing Odo (km)</label>
-                <input type="number" id="wb-last-odo" value="" min="0" step="10" placeholder="Auto from ledger" oninput="auditWheelCare()" />
+                <input type="number" inputmode="decimal" id="wb-last-odo" value="" min="0" step="10" placeholder="Auto from ledger" oninput="auditWheelCare()" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Next Due Odo (km)</label>
-                <input type="number" id="wb-next-odo" value="" min="0" step="100" placeholder="Auto (+5,000)" oninput="auditWheelCare()" />
+                <input type="number" inputmode="decimal" id="wb-next-odo" value="" min="0" step="100" placeholder="Auto (+5,000)" oninput="auditWheelCare()" />
               </div>
             </div>
             <div style="margin-top:auto; padding-top:0.5rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
@@ -5250,27 +5250,27 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Front-Left PSI</label>
-            <input type="number" id="tpms-fl" value="34" step="0.5" oninput="auditTpms()" />
+            <input type="number" inputmode="decimal" id="tpms-fl" value="34" step="0.5" oninput="auditTpms()" />
           </div>
           <div class="form-group">
             <label>Front-Right PSI</label>
-            <input type="number" id="tpms-fr" value="34" step="0.5" oninput="auditTpms()" />
+            <input type="number" inputmode="decimal" id="tpms-fr" value="34" step="0.5" oninput="auditTpms()" />
           </div>
           <div class="form-group">
             <label>Rear-Left PSI</label>
-            <input type="number" id="tpms-rl" value="34" step="0.5" oninput="auditTpms()" />
+            <input type="number" inputmode="decimal" id="tpms-rl" value="34" step="0.5" oninput="auditTpms()" />
           </div>
           <div class="form-group">
             <label>Rear-Right PSI</label>
-            <input type="number" id="tpms-rr" value="34" step="0.5" oninput="auditTpms()" />
+            <input type="number" inputmode="decimal" id="tpms-rr" value="34" step="0.5" oninput="auditTpms()" />
           </div>
           <div class="form-group">
             <label>Avg Tread Depth (mm)</label>
-            <input type="number" id="tpms-tread" value="7.2" step="0.1" oninput="auditTpms()" />
+            <input type="number" inputmode="decimal" id="tpms-tread" value="7.2" step="0.1" oninput="auditTpms()" />
           </div>
           <div class="form-group">
             <label>12V Rest Voltage (V)</label>
-            <input type="number" id="aux-12v-volt" value="12.7" step="0.1" oninput="audit12vBattery()" />
+            <input type="number" inputmode="decimal" id="aux-12v-volt" value="12.7" step="0.1" oninput="audit12vBattery()" />
           </div>
         </div>
         <div id="tpms-status-strip" style="margin-top:0.5rem; font-size:0.78rem;"></div>
@@ -5322,11 +5322,11 @@
           </div>
           <div class="form-group">
             <label>Done at Odometer (km)</label>
-            <input type="number" id="maint-input-odo" value="8058" min="0" step="10" placeholder="e.g. 8058" />
+            <input type="number" inputmode="decimal" id="maint-input-odo" value="8058" min="0" step="10" placeholder="e.g. 8058" />
           </div>
           <div class="form-group">
             <label>Service Cost (₹)</label>
-            <input type="number" id="maint-input-cost" value="" min="0" step="50" placeholder="e.g. 0 or 1200" />
+            <input type="number" inputmode="decimal" id="maint-input-cost" value="" min="0" step="50" placeholder="e.g. 0 or 1200" />
           </div>
         </div>
 
@@ -5357,12 +5357,12 @@
         </p>
 
         <div class="grid-inputs">
-          <div class="form-group"><label>FL Tread (mm)</label><input type="number" id="tread-fl" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
-          <div class="form-group"><label>FR Tread (mm)</label><input type="number" id="tread-fr" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
-          <div class="form-group"><label>RL Tread (mm)</label><input type="number" id="tread-rl" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
-          <div class="form-group"><label>RR Tread (mm)</label><input type="number" id="tread-rr" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
-          <div class="form-group"><label>Ambient Morning Temp (&deg;C)</label><input type="number" id="ambient-temp-psi" value="26" step="1" oninput="auditTireMatrix()" /></div>
-          <div class="form-group"><label>Last Rotation Odo (km)</label><input type="number" id="last-rotation-odo" value="0" step="500" oninput="auditTireMatrix()" /></div>
+          <div class="form-group"><label>FL Tread (mm)</label><input type="number" inputmode="decimal" id="tread-fl" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
+          <div class="form-group"><label>FR Tread (mm)</label><input type="number" inputmode="decimal" id="tread-fr" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
+          <div class="form-group"><label>RL Tread (mm)</label><input type="number" inputmode="decimal" id="tread-rl" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
+          <div class="form-group"><label>RR Tread (mm)</label><input type="number" inputmode="decimal" id="tread-rr" value="7.2" step="0.1" oninput="auditTireMatrix()" /></div>
+          <div class="form-group"><label>Ambient Morning Temp (&deg;C)</label><input type="number" inputmode="decimal" id="ambient-temp-psi" value="26" step="1" oninput="auditTireMatrix()" /></div>
+          <div class="form-group"><label>Last Rotation Odo (km)</label><input type="number" inputmode="decimal" id="last-rotation-odo" value="0" step="500" oninput="auditTireMatrix()" /></div>
         </div>
 
         <div class="grid-results" style="margin-top:0.6rem;">
@@ -5384,10 +5384,10 @@
         </p>
 
         <div class="grid-inputs">
-          <div class="form-group"><label>12V Measured Rest Voltage (V)</label><input type="number" id="diag-12v-volt" value="12.7" step="0.1" oninput="audit12vParasitic()" /></div>
+          <div class="form-group"><label>12V Measured Rest Voltage (V)</label><input type="number" inputmode="decimal" id="diag-12v-volt" value="12.7" step="0.1" oninput="audit12vParasitic()" /></div>
           <div class="form-group"><label>12V Battery Installation Date</label><input type="date" id="aux-12v-install-date" value="2026-08-20" onchange="audit12vParasitic()" /></div>
           <div class="form-group"><label>Connected Background Equipment</label><select id="aux-12v-load-type" onchange="audit12vParasitic()"><option value="stock" selected>Stock Vehicle Sleep (~25 mA)</option><option value="dashcam">Parking Dashcam / OBD Tracker (~180 mA)</option><option value="high">Dual Dashcam + GPS Tracker (~300 mA)</option></select></div>
-          <div class="form-group"><label>Planned Airport / Inactive Parking (Days)</label><input type="number" id="aux-12v-parking-days" value="7" min="1" max="90" oninput="audit12vParasitic()" /></div>
+          <div class="form-group"><label>Planned Airport / Inactive Parking (Days)</label><input type="number" inputmode="decimal" id="aux-12v-parking-days" value="7" min="1" max="90" oninput="audit12vParasitic()" /></div>
         </div>
 
         <div class="grid-results" style="margin-top:0.6rem;">
@@ -5546,7 +5546,7 @@
             <div class="form-group" style="margin-bottom:0;"><label>Spec / Brand Details</label><input type="text" id="acc-item-spec" placeholder="e.g. 70mai A510 Dual" /></div>
             <div class="form-group" style="margin-bottom:0;"><label>Purchase Date</label><input type="date" id="acc-item-pdate" /></div>
             <div class="form-group" style="margin-bottom:0;"><label>Warranty Expiry Date</label><input type="date" id="acc-item-wdate" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Cost (₹)</label><input type="number" id="acc-item-cost" value="0" min="0" step="100" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Cost (₹)</label><input type="number" inputmode="decimal" id="acc-item-cost" value="0" min="0" step="100" /></div>
           </div>
           <button class="btn" style="margin-top:0.5rem; padding:0.42rem; background:var(--wallet); color:#04130e;" onclick="addAccessoryRecord()">💾 Add to Accessories Vault</button>
         </div>
@@ -5611,27 +5611,27 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Current Battery SOH (%)</label>
-            <input type="number" id="diag-soh-input" value="100.0" min="60" max="100" step="0.1" oninput="updateSohFromTab()" />
+            <input type="number" inputmode="decimal" id="diag-soh-input" value="100.0" min="60" max="100" step="0.1" oninput="updateSohFromTab()" />
           </div>
           <div class="form-group">
             <label>Total Lifetime Odometer (km)</label>
-            <input type="number" id="life-odo-input" value="8058" step="50" oninput="runLifetimeAudit()" />
+            <input type="number" inputmode="decimal" id="life-odo-input" value="8058" step="50" oninput="runLifetimeAudit()" />
           </div>
           <div class="form-group">
             <label style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.2rem 0.45rem;"><span>Lifetime Blended Pacing (Wh/km)</span><a href="javascript:void(0)" onclick="syncLiveWhkmToInput('life-whkm-input', runLifetimeAudit)" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:0.68rem; white-space:nowrap;">🔄 Use Live</a></label>
-            <input type="number" id="life-whkm-input" value="148" step="1" oninput="runLifetimeAudit()" />
+            <input type="number" inputmode="decimal" id="life-whkm-input" value="148" step="1" oninput="runLifetimeAudit()" />
           </div>
           <div class="form-group">
             <label>LFP Rated Battery Cycles</label>
-            <input type="number" id="life-cycles-rating" value="3000" step="100" oninput="runLifetimeAudit()" />
+            <input type="number" inputmode="decimal" id="life-cycles-rating" value="3000" step="100" oninput="runLifetimeAudit()" />
           </div>
           <div class="form-group">
             <label>Cell Voltage Delta @ 100% (mV)</label>
-            <input type="number" id="diag-cell-delta" value="12" step="1" oninput="auditCellDelta()" />
+            <input type="number" inputmode="decimal" id="diag-cell-delta" value="12" step="1" oninput="auditCellDelta()" />
           </div>
           <div class="form-group">
             <label>Days Since Last Full 100% AC Charge</label>
-            <input type="number" id="diag-days-ac" value="3" step="1" oninput="auditCellDelta()" />
+            <input type="number" inputmode="decimal" id="diag-days-ac" value="3" step="1" oninput="auditCellDelta()" />
           </div>
         </div>
 
@@ -5644,27 +5644,27 @@
           <div class="grid-inputs">
             <div class="form-group" style="margin-bottom:0;">
               <label>Pack Voltage (V)</label>
-              <input type="number" id="obd-pack-v" step="0.1" placeholder="e.g. 346.8" />
+              <input type="number" inputmode="decimal" id="obd-pack-v" step="0.1" placeholder="e.g. 346.8" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Max Cell (mV)</label>
-              <input type="number" id="obd-max-mv" step="1" placeholder="e.g. 3342" oninput="syncObdCellDelta()" />
+              <input type="number" inputmode="decimal" id="obd-max-mv" step="1" placeholder="e.g. 3342" oninput="syncObdCellDelta()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Min Cell (mV)</label>
-              <input type="number" id="obd-min-mv" step="1" placeholder="e.g. 3330" oninput="syncObdCellDelta()" />
+              <input type="number" inputmode="decimal" id="obd-min-mv" step="1" placeholder="e.g. 3330" oninput="syncObdCellDelta()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Pack Temp (&deg;C)</label>
-              <input type="number" id="obd-pack-temp" step="0.5" placeholder="e.g. 31.5" />
+              <input type="number" inputmode="decimal" id="obd-pack-temp" step="0.5" placeholder="e.g. 31.5" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>OBD Cum. Charged (kWh)</label>
-              <input type="number" id="obd-cum-chg" step="1" placeholder="e.g. 1290" />
+              <input type="number" inputmode="decimal" id="obd-cum-chg" step="1" placeholder="e.g. 1290" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>OBD Cum. Discharged (kWh)</label>
-              <input type="number" id="obd-cum-dis" step="1" placeholder="e.g. 1192" />
+              <input type="number" inputmode="decimal" id="obd-cum-dis" step="1" placeholder="e.g. 1192" />
             </div>
           </div>
         </div>
@@ -5686,15 +5686,15 @@
           <div class="grid-inputs">
             <div class="form-group" style="margin-bottom:0;">
               <label>Charge Start SoC (%)</label>
-              <input type="number" id="sohest-in" value="20" min="0" max="90" oninput="runEmpiricalSohEstimator()" />
+              <input type="number" inputmode="decimal" id="sohest-in" value="20" min="0" max="90" oninput="runEmpiricalSohEstimator()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Charge End SoC (%)</label>
-              <input type="number" id="sohest-out" value="100" min="20" max="100" oninput="runEmpiricalSohEstimator()" />
+              <input type="number" inputmode="decimal" id="sohest-out" value="100" min="20" max="100" oninput="runEmpiricalSohEstimator()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Actual Billed / Wall kWh</label>
-              <input type="number" id="sohest-kwh" value="31.9" min="1" max="60" step="0.1" oninput="runEmpiricalSohEstimator()" />
+              <input type="number" inputmode="decimal" id="sohest-kwh" value="31.9" min="1" max="60" step="0.1" oninput="runEmpiricalSohEstimator()" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Charger Loss Profile</label>
@@ -5822,11 +5822,11 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Consecutive DC Fast Charges (since last 100% AC)</label>
-            <input type="number" id="bms-dc-consecutive" value="0" min="0" max="10" oninput="auditBmsEqualization()" />
+            <input type="number" inputmode="decimal" id="bms-dc-consecutive" value="0" min="0" max="10" oninput="auditBmsEqualization()" />
           </div>
           <div class="form-group">
             <label>Days Elapsed Since Last 100% AC Soak</label>
-            <input type="number" id="bms-days-since-ac" value="2" min="0" max="60" oninput="auditBmsEqualization()" />
+            <input type="number" inputmode="decimal" id="bms-days-since-ac" value="2" min="0" max="60" oninput="auditBmsEqualization()" />
           </div>
           <div class="form-group" style="grid-column: span 2;">
             <label>Hardware DC Fast Charging Cap</label>
@@ -5859,11 +5859,11 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Current Parked SoC (%)</label>
-            <input type="number" id="stor-curr-soc" value="60" min="5" max="100" oninput="runStoragePlanner()" />
+            <input type="number" inputmode="decimal" id="stor-curr-soc" value="60" min="5" max="100" oninput="runStoragePlanner()" />
           </div>
           <div class="form-group">
             <label>Planned Idle Duration (Days)</label>
-            <input type="number" id="stor-idle-days" value="14" min="1" max="180" oninput="runStoragePlanner()" />
+            <input type="number" inputmode="decimal" id="stor-idle-days" value="14" min="1" max="180" oninput="runStoragePlanner()" />
           </div>
           <div class="form-group">
             <label>Parking Environment</label>
@@ -5921,19 +5921,19 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Installed Solar Capacity (kW)</label>
-            <input type="number" id="sol-kw" value="3.3" step="0.5" oninput="syncSolarKw()" />
+            <input type="number" inputmode="decimal" id="sol-kw" value="3.3" step="0.5" oninput="syncSolarKw()" />
           </div>
           <div class="form-group">
             <label>Avg Daily Solar Generation (Units)</label>
-            <input type="number" id="sol-daily-units" value="13.5" step="0.5" oninput="runSolarSim()" />
+            <input type="number" inputmode="decimal" id="sol-daily-units" value="13.5" step="0.5" oninput="runSolarSim()" />
           </div>
           <div class="form-group">
             <label>Monthly EV Driving Distance (km)</label>
-            <input type="number" id="sol-monthly-km" value="1200" step="50" oninput="runSolarSim()" />
+            <input type="number" inputmode="decimal" id="sol-monthly-km" value="1200" step="50" oninput="runSolarSim()" />
           </div>
           <div class="form-group">
             <label style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.2rem 0.45rem;"><span>Vehicle Highway/City Wh/km</span><a href="javascript:void(0)" onclick="syncLiveWhkmToInput('sol-whkm', runSolarSim)" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:0.68rem; white-space:nowrap;">🔄 Use Live</a></label>
-            <input type="number" id="sol-whkm" value="148" step="1" oninput="runSolarSim()" />
+            <input type="number" inputmode="decimal" id="sol-whkm" value="148" step="1" oninput="runSolarSim()" />
           </div>
         </div>
 
@@ -5968,15 +5968,15 @@
           <div class="grid-inputs">
             <div class="form-group">
               <label>TNPDCL Sanctioned Load (kW)</label>
-              <input type="number" id="grid-sanctioned-kw" value="6.0" step="0.5" oninput="auditGridLoad()" />
+              <input type="number" inputmode="decimal" id="grid-sanctioned-kw" value="6.0" step="0.5" oninput="auditGridLoad()" />
             </div>
             <div class="form-group">
               <label>EV AC Charger Draw (kW)</label>
-              <input type="number" id="grid-ev-charger-kw" value="3.3" min="1.5" max="11" step="0.1" style="color:var(--primary);" oninput="auditGridLoad()" />
+              <input type="number" inputmode="decimal" id="grid-ev-charger-kw" value="3.3" min="1.5" max="11" step="0.1" style="color:var(--primary);" oninput="auditGridLoad()" />
             </div>
             <div class="form-group">
               <label>Base Household Night Load (kW)</label>
-              <input type="number" id="grid-base-load-kw" value="0.8" step="0.2" oninput="auditGridLoad()" />
+              <input type="number" inputmode="decimal" id="grid-base-load-kw" value="0.8" step="0.2" oninput="auditGridLoad()" />
             </div>
           </div>
           <div id="grid-load-status-box" style="margin-top:0.6rem; font-size:0.78rem;"></div>
@@ -6006,7 +6006,7 @@
           </div>
           <div class="form-group">
             <label>Turnkey Plant Cost (₹)</label>
-            <input type="number" id="solsub-capex" value="205000" step="5000" min="50000" oninput="runSolarSubsidyAudit()" />
+            <input type="number" inputmode="decimal" id="solsub-capex" value="205000" step="5000" min="50000" oninput="runSolarSubsidyAudit()" />
           </div>
           <div class="form-group">
             <label>Include TN G.O. 102 State Top-Up?</label>
@@ -6017,11 +6017,11 @@
           </div>
           <div class="form-group">
             <label>Bi-Monthly House + EV Load (u / 60d)</label>
-            <input type="number" id="solsub-bimonth-load" value="720" step="20" min="100" oninput="runSolarSubsidyAudit()" />
+            <input type="number" inputmode="decimal" id="solsub-bimonth-load" value="720" step="20" min="100" oninput="runSolarSubsidyAudit()" />
           </div>
           <div class="form-group">
             <label>Coimbatore Solar Yield (u/kW/day)</label>
-            <input type="number" id="solsub-yield" value="4.2" step="0.1" min="2.5" max="6.0" oninput="runSolarSubsidyAudit()" />
+            <input type="number" inputmode="decimal" id="solsub-yield" value="4.2" step="0.1" min="2.5" max="6.0" oninput="runSolarSubsidyAudit()" />
           </div>
         </div>
 
@@ -6067,15 +6067,15 @@
           </div>
           <div class="form-group">
             <label>Opening Meter Reading (kWh)</label>
-            <input type="number" id="tneb-open-reading" value="12400" step="1" oninput="auditTnebSlabCliff()" />
+            <input type="number" inputmode="decimal" id="tneb-open-reading" value="12400" step="1" oninput="auditTnebSlabCliff()" />
           </div>
           <div class="form-group">
             <label>Current Meter Reading (kWh)</label>
-            <input type="number" id="tneb-curr-reading" value="12790" step="1" oninput="auditTnebSlabCliff()" />
+            <input type="number" inputmode="decimal" id="tneb-curr-reading" value="12790" step="1" oninput="auditTnebSlabCliff()" />
           </div>
           <div class="form-group">
             <label>Planned Home EV Charge Units</label>
-            <input type="number" id="tneb-planned-ev-units" value="65" step="5" min="0" oninput="auditTnebSlabCliff()" />
+            <input type="number" inputmode="decimal" id="tneb-planned-ev-units" value="65" step="5" min="0" oninput="auditTnebSlabCliff()" />
           </div>
           <div class="form-group">
             <label>Bill Mode (LT-IA: ₹0 Fixed &bull; 0% Tax)</label>
@@ -6086,7 +6086,7 @@
           </div>
           <div class="form-group">
             <label>Optional FSA (₹/u, 0 if none)</label>
-            <input type="number" id="tneb-fsa-rate" value="0.00" step="0.05" min="0" max="2" oninput="auditTnebSlabCliff()" />
+            <input type="number" inputmode="decimal" id="tneb-fsa-rate" value="0.00" step="0.05" min="0" max="2" oninput="auditTnebSlabCliff()" />
           </div>
         </div>
 
@@ -6143,7 +6143,7 @@
           <div class="grid-inputs" style="align-items:end; margin-bottom:0.55rem;">
             <div class="form-group" style="margin-bottom:0;">
               <label>Actual EB Bill Paid (₹, Opt. — Auto-Est.)</label>
-              <input type="number" id="tneb-actual-bill-paid" placeholder="Leave blank for slab est." step="10" min="0" />
+              <input type="number" inputmode="decimal" id="tneb-actual-bill-paid" placeholder="Leave blank for slab est." step="10" min="0" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Cycle Notes (Optional)</label>
@@ -6191,11 +6191,11 @@
           </div>
           <div class="form-group">
             <label>Current Battery SoC (%)</label>
-            <input type="number" id="sched-soc-in" value="30" min="1" max="99" oninput="calcFinishByDeparture()" />
+            <input type="number" inputmode="decimal" id="sched-soc-in" value="30" min="1" max="99" oninput="calcFinishByDeparture()" />
           </div>
           <div class="form-group">
             <label>Target Departure SoC (%)</label>
-            <input type="number" id="sched-soc-out" value="100" min="50" max="100" oninput="calcFinishByDeparture()" />
+            <input type="number" inputmode="decimal" id="sched-soc-out" value="100" min="50" max="100" oninput="calcFinishByDeparture()" />
           </div>
           <div class="form-group">
             <label>Home AC Charger Power</label>
@@ -6207,7 +6207,7 @@
           </div>
           <div class="form-group">
             <label>LFP 100% Soak Buffer (mins)</label>
-            <input type="number" id="sched-soak-mins" value="30" min="0" max="120" step="5" oninput="calcFinishByDeparture()" />
+            <input type="number" inputmode="decimal" id="sched-soak-mins" value="30" min="0" max="120" step="5" oninput="calcFinishByDeparture()" />
           </div>
         </div>
         <div class="grid-results" style="margin-top:0.6rem;">
@@ -6246,11 +6246,11 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Current Sanctioned Load (kW)</label>
-            <input type="number" id="upg-curr-kw" value="6" min="2" max="20" step="1" oninput="runChargerUpgradeRoi()" />
+            <input type="number" inputmode="decimal" id="upg-curr-kw" value="6" min="2" max="20" step="1" oninput="runChargerUpgradeRoi()" />
           </div>
           <div class="form-group">
             <label>Target Sanctioned Load (kW)</label>
-            <input type="number" id="upg-target-kw" value="10" min="4" max="25" step="1" oninput="runChargerUpgradeRoi()" />
+            <input type="number" inputmode="decimal" id="upg-target-kw" value="10" min="4" max="25" step="1" oninput="runChargerUpgradeRoi()" />
           </div>
           <div class="form-group">
             <label>TNPDCL Service Line Type</label>
@@ -6261,15 +6261,15 @@
           </div>
           <div class="form-group">
             <label>7.4 kW Charger + Install (₹)</label>
-            <input type="number" id="upg-charger-cost" value="45000" step="1000" min="0" oninput="runChargerUpgradeRoi()" />
+            <input type="number" inputmode="decimal" id="upg-charger-cost" value="45000" step="1000" min="0" oninput="runChargerUpgradeRoi()" />
           </div>
           <div class="form-group">
             <label>Typical Home Charge Span (%)</label>
-            <input type="number" id="upg-soc-span" value="70" min="10" max="95" step="5" oninput="runChargerUpgradeRoi()" />
+            <input type="number" inputmode="decimal" id="upg-soc-span" value="70" min="10" max="95" step="5" oninput="runChargerUpgradeRoi()" />
           </div>
           <div class="form-group">
             <label>Home AC Charges / Month</label>
-            <input type="number" id="upg-charges-mo" value="5" min="1" max="30" step="1" oninput="runChargerUpgradeRoi()" />
+            <input type="number" inputmode="decimal" id="upg-charges-mo" value="5" min="1" max="30" step="1" oninput="runChargerUpgradeRoi()" />
           </div>
         </div>
 
@@ -6311,11 +6311,11 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Bi-Monthly House Load (Non-EV u)</label>
-            <input type="number" id="lt7-house-units" value="440" min="0" max="3000" step="10" oninput="runEvSubMeterAudit()" />
+            <input type="number" inputmode="decimal" id="lt7-house-units" value="440" min="0" max="3000" step="10" oninput="runEvSubMeterAudit()" />
           </div>
           <div class="form-group">
             <label>Bi-Monthly EV Wall Units (u / 60d)</label>
-            <input type="number" id="lt7-ev-units" value="180" min="10" max="2000" step="10" oninput="runEvSubMeterAudit()" />
+            <input type="number" inputmode="decimal" id="lt7-ev-units" value="180" min="10" max="2000" step="10" oninput="runEvSubMeterAudit()" />
           </div>
           <div class="form-group">
             <label>Preferred EV Charging Window</label>
@@ -6328,11 +6328,11 @@
           </div>
           <div class="form-group">
             <label>EV Sub-Meter Sanctioned Load (kW)</label>
-            <input type="number" id="lt7-load-kw" value="4" min="1" max="50" step="0.5" oninput="runEvSubMeterAudit()" />
+            <input type="number" inputmode="decimal" id="lt7-load-kw" value="4" min="1" max="50" step="0.5" oninput="runEvSubMeterAudit()" />
           </div>
           <div class="form-group">
             <label>One-Time Meter + Wiring Setup (₹)</label>
-            <input type="number" id="lt7-setup-cost" value="12000" min="0" max="100000" step="1000" oninput="runEvSubMeterAudit()" />
+            <input type="number" inputmode="decimal" id="lt7-setup-cost" value="12000" min="0" max="100000" step="1000" oninput="runEvSubMeterAudit()" />
           </div>
         </div>
 
@@ -6395,7 +6395,7 @@
           <div class="grid-inputs" style="margin-bottom:0.55rem;">
             <div class="form-group" style="margin-bottom:0; max-width:240px;">
               <label>Custom Speed (km/h)</label>
-              <input type="number" id="aero-custom-speed" value="82" min="40" max="130" step="1" oninput="runCustomAeroSpeed()" />
+              <input type="number" inputmode="decimal" id="aero-custom-speed" value="82" min="40" max="130" step="1" oninput="runCustomAeroSpeed()" />
             </div>
           </div>
           <div class="grid-results" style="margin-top:0; grid-template-columns:repeat(auto-fit, minmax(125px, 1fr));">
@@ -6458,7 +6458,7 @@
           </div>
           <div class="form-group">
             <label>Outside Ambient Temp (&deg;C)</label>
-            <input type="number" id="hvac-ambient-c" value="33" min="15" max="48" step="1" oninput="runHvacAcMatrix()" />
+            <input type="number" inputmode="decimal" id="hvac-ambient-c" value="33" min="15" max="48" step="1" oninput="runHvacAcMatrix()" />
           </div>
           <div class="form-group">
             <label>Air Recirculation Mode</label>
@@ -6538,7 +6538,7 @@
           </div>
           <div class="form-group">
             <label>Next Recommended Service (km, Opt.)</label>
-            <input type="number" id="srv-rec-km" value="" min="0" step="500" placeholder="Auto (e.g. 15000)" oninput="auditServiceCountdown()" />
+            <input type="number" inputmode="decimal" id="srv-rec-km" value="" min="0" step="500" placeholder="Auto (e.g. 15000)" oninput="auditServiceCountdown()" />
           </div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.65rem; font-size:0.72rem; color:var(--text-muted);">
@@ -6592,31 +6592,31 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Total Vehicle Odometer (km)</label>
-            <input type="number" id="tco-odo" value="8058" step="500" oninput="runTcoAudit()" />
+            <input type="number" inputmode="decimal" id="tco-odo" value="8058" step="500" oninput="runTcoAudit()" />
           </div>
           <div class="form-group">
             <label>Total Maintenance Spend (₹) <span style="color:var(--maint);">(Auto-Sum)</span></label>
-            <input type="number" id="tco-maint" value="3200" step="500" oninput="runTcoAudit()" />
+            <input type="number" inputmode="decimal" id="tco-maint" value="3200" step="500" oninput="runTcoAudit()" />
           </div>
           <div class="form-group">
             <label>FASTag 200-Trip Annual Pass (₹/yr)</label>
-            <input type="number" id="tco-pass-fee" value="3075" step="100" oninput="runTcoAudit(); auditAnnualPass();" />
+            <input type="number" inputmode="decimal" id="tco-pass-fee" value="3075" step="100" oninput="runTcoAudit(); auditAnnualPass();" />
           </div>
           <div class="form-group">
             <label>Tire Set Replacement Cost (₹)</label>
-            <input type="number" id="tco-tire-cost" value="42000" step="1000" oninput="runTcoAudit()" />
+            <input type="number" inputmode="decimal" id="tco-tire-cost" value="42000" step="1000" oninput="runTcoAudit()" />
           </div>
           <div class="form-group">
             <label>Tire Set Life Expectancy (km)</label>
-            <input type="number" id="tco-tire-km" value="45000" step="5000" oninput="runTcoAudit()" />
+            <input type="number" inputmode="decimal" id="tco-tire-km" value="45000" step="5000" oninput="runTcoAudit()" />
           </div>
           <div class="form-group">
             <label>Benchmark Petrol Price (₹/L)</label>
-            <input type="number" id="tco-petrol-price" value="108.63" step="0.1" min="50" max="200" oninput="runTcoAudit(); calculateTrip(); runSolarSim(); renderLifetimeTripsLedger();" />
+            <input type="number" inputmode="decimal" id="tco-petrol-price" value="108.63" step="0.1" min="50" max="200" oninput="runTcoAudit(); calculateTrip(); runSolarSim(); renderLifetimeTripsLedger();" />
           </div>
           <div class="form-group">
             <label>Benchmark Petrol Mileage (km/L)</label>
-            <input type="number" id="tco-ice-kml" value="14.0" step="0.5" min="5" max="30" oninput="runTcoAudit(); calculateTrip(); runSolarSim(); renderLifetimeTripsLedger();" />
+            <input type="number" inputmode="decimal" id="tco-ice-kml" value="14.0" step="0.5" min="5" max="30" oninput="runTcoAudit(); calculateTrip(); runSolarSim(); renderLifetimeTripsLedger();" />
           </div>
         </div>
 
@@ -6657,19 +6657,19 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>EV On-Road Price (₹)</label>
-            <input type="number" id="be-ev-price" value="1480000" step="10000" oninput="runBreakEvenAudit()" />
+            <input type="number" inputmode="decimal" id="be-ev-price" value="1480000" step="10000" oninput="runBreakEvenAudit()" />
           </div>
           <div class="form-group">
             <label>Equivalent Petrol Auto On-Road (₹)</label>
-            <input type="number" id="be-ice-price" value="1200000" step="10000" oninput="runBreakEvenAudit()" />
+            <input type="number" inputmode="decimal" id="be-ice-price" value="1200000" step="10000" oninput="runBreakEvenAudit()" />
           </div>
           <div class="form-group">
             <label>Loan / EMI Interest Delta (₹)</label>
-            <input type="number" id="be-loan-delta" value="84420" step="5000" oninput="runBreakEvenAudit()" />
+            <input type="number" inputmode="decimal" id="be-loan-delta" value="84420" step="5000" oninput="runBreakEvenAudit()" />
           </div>
           <div class="form-group">
             <label>Avg Monthly Driving (km/mo)</label>
-            <input type="number" id="be-monthly-km" value="950" step="100" oninput="runBreakEvenAudit()" />
+            <input type="number" inputmode="decimal" id="be-monthly-km" value="950" step="100" oninput="runBreakEvenAudit()" />
           </div>
           <div class="form-group">
             <label>5-Yr Resale Value Delta (₹)</label>
@@ -6743,46 +6743,46 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>EV Loan Principal (₹)</label>
-            <input type="number" id="lp-ev-prin" value="1250000" step="25000" min="50000" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ev-prin" value="1250000" step="25000" min="50000" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Initial Rate (% p.a.)</label>
-            <input type="number" id="lp-ev-r1" value="7.65" step="0.05" min="1" max="20" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ev-r1" value="7.65" step="0.05" min="1" max="20" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Initial Rate Months</label>
-            <input type="number" id="lp-ev-r1-mo" value="3" step="1" min="0" max="60" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ev-r1-mo" value="3" step="1" min="0" max="60" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Ongoing Floating Rate (%)</label>
-            <input type="number" id="lp-ev-r2" value="7.90" step="0.05" min="1" max="20" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ev-r2" value="7.90" step="0.05" min="1" max="20" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Fixed Monthly EMI (₹)</label>
-            <input type="number" id="lp-ev-emi" value="19266" step="100" min="1000" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ev-emi" value="19266" step="100" min="1000" oninput="runLoanPrepaySim()" />
           </div>
         </div>
 
         <div class="grid-inputs" style="margin-top:0.5rem;">
           <div class="form-group">
             <label>Lump-Sum Part-Prepayment (₹)</label>
-            <input type="number" id="lp-prepay-amt" value="0" step="25000" min="0" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-prepay-amt" value="0" step="25000" min="0" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Prepay After EMI # (Month)</label>
-            <input type="number" id="lp-prepay-mo" value="6" step="1" min="1" max="80" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-prepay-mo" value="6" step="1" min="1" max="80" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Extra Monthly EMI from Mo 1 (₹)</label>
-            <input type="number" id="lp-extra-emi" value="0" step="500" min="0" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-extra-emi" value="0" step="500" min="0" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>Benchmark ICE Loan (₹)</label>
-            <input type="number" id="lp-ice-prin" value="970000" step="25000" min="0" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ice-prin" value="970000" step="25000" min="0" oninput="runLoanPrepaySim()" />
           </div>
           <div class="form-group">
             <label>ICE Rate (% / 84 mo)</label>
-            <input type="number" id="lp-ice-rate" value="8.00" step="0.05" min="1" max="20" oninput="runLoanPrepaySim()" />
+            <input type="number" inputmode="decimal" id="lp-ice-rate" value="8.00" step="0.05" min="1" max="20" oninput="runLoanPrepaySim()" />
           </div>
         </div>
 
@@ -7007,7 +7007,7 @@
         <div class="grid-inputs">
           <div class="form-group">
             <label>Current Policy IDV (₹)</label>
-            <input type="number" id="ins-curr-idv" value="1330000" step="10000" oninput="renderInsuranceQuotes()" />
+            <input type="number" inputmode="decimal" id="ins-curr-idv" value="1330000" step="10000" oninput="renderInsuranceQuotes()" />
           </div>
           <div class="form-group">
             <label>Active NCB Slab (%)</label>
@@ -7022,7 +7022,7 @@
           </div>
           <div class="form-group">
             <label>Last Annual Premium Paid (₹)</label>
-            <input type="number" id="ins-last-prem" value="42000" step="500" oninput="renderInsuranceQuotes()" />
+            <input type="number" inputmode="decimal" id="ins-last-prem" value="42000" step="500" oninput="renderInsuranceQuotes()" />
           </div>
           <div class="form-group">
             <label>Next Renewal Est. IDV (-10%)</label>
@@ -7034,8 +7034,8 @@
           <div style="font-size:0.72rem; font-weight:700; color:var(--wallet); text-transform:uppercase; margin-bottom:0.4rem;">+ Add Renewal Quote To Compare</div>
           <div class="grid-inputs">
             <div class="form-group" style="margin-bottom:0;"><label>Insurer Name</label><input type="text" id="inq-insurer" placeholder="e.g. Acko / HDFC Ergo / ICICI" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Quoted IDV (₹)</label><input type="number" id="inq-idv" step="10000" placeholder="e.g. 1200000" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Total Premium (₹, incl. GST)</label><input type="number" id="inq-prem" step="500" placeholder="e.g. 28500" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Quoted IDV (₹)</label><input type="number" inputmode="decimal" id="inq-idv" step="10000" placeholder="e.g. 1200000" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Total Premium (₹, incl. GST)</label><input type="number" inputmode="decimal" id="inq-prem" step="500" placeholder="e.g. 28500" /></div>
             <div class="form-group" style="margin-bottom:0;"><label>Add-Ons Included</label><input type="text" id="inq-addons" value="Nil Dep + Battery + RTI + RSA" /></div>
           </div>
           <button class="btn" style="margin-top:0.45rem; padding:0.42rem; background:var(--wallet); color:#04130e;" onclick="addInsuranceQuote()">💾 Add Quote to Comparison</button>
@@ -7363,10 +7363,10 @@
           <div class="form-group"><label>Date</label><input type="date" id="ql-trip-date" /></div>
           <div class="form-group"><label>Purpose Tag</label><select id="ql-trip-type"><option value="Personal" selected>🏠 Personal</option><option value="Business">💼 Business</option></select></div>
           <div class="form-group" style="grid-column:span 2;"><label>Route / Trip Name</label><input type="text" id="ql-trip-name" placeholder="e.g. Coimbatore → Salem" /></div>
-          <div class="form-group"><label>Start Odo (km)</label><input type="number" id="ql-trip-start" step="1" /></div>
-          <div class="form-group"><label>End Odo (km)</label><input type="number" id="ql-trip-end" step="1" /></div>
-          <div class="form-group"><label>Avg Wh/km</label><input type="number" id="ql-trip-whkm" value="140" step="1" /></div>
-          <div class="form-group"><label>Net Energy Cost (₹)</label><input type="number" id="ql-trip-cost" value="0" step="10" /></div>
+          <div class="form-group"><label>Start Odo (km)</label><input type="number" inputmode="decimal" id="ql-trip-start" step="1" /></div>
+          <div class="form-group"><label>End Odo (km)</label><input type="number" inputmode="decimal" id="ql-trip-end" step="1" /></div>
+          <div class="form-group"><label>Avg Wh/km</label><input type="number" inputmode="decimal" id="ql-trip-whkm" value="140" step="1" /></div>
+          <div class="form-group"><label>Net Energy Cost (₹)</label><input type="number" inputmode="decimal" id="ql-trip-cost" value="0" step="10" /></div>
         </div>
         <button class="btn" style="margin-top:0.75rem;" onclick="submitQuickLogTrip()">💾 Save Quick Trip to Ledger</button>
       </div>
@@ -7377,12 +7377,12 @@
           <div class="form-group"><label>Date</label><input type="date" id="ql-dc-date" /></div>
           <div class="form-group"><label>Billing Source</label><select id="ql-dc-source" onchange="if(this.value==='ehub') document.getElementById('ql-dc-cost').value='0';"><option value="ehub" selected>🎁 MG eHUB Free (₹0)</option><option value="paid">💳 Paid DC (Zeon/CPO)</option></select></div>
           <div class="form-group" style="grid-column:span 2;"><label>Station / CPO</label><input type="text" id="ql-dc-station" placeholder="e.g. Jio-bp Pulse Salem / Zeon Vaikuntham" /></div>
-          <div class="form-group"><label>Odometer (km)</label><input type="number" id="ql-dc-odo" step="1" /></div>
-          <div class="form-group"><label>Duration (mins)</label><input type="number" id="ql-dc-mins" value="32" min="1" /></div>
-          <div class="form-group"><label>Plug-In SoC (%)</label><input type="number" id="ql-dc-in" value="25" min="0" max="99" /></div>
-          <div class="form-group"><label>Plug-Out SoC (%)</label><input type="number" id="ql-dc-out" value="85" min="5" max="100" /></div>
-          <div class="form-group"><label>Billed kWh (Opt.)</label><input type="number" id="ql-dc-kwh" placeholder="Auto from SoC%" step="0.1" /></div>
-          <div class="form-group"><label>Net Bill Paid (₹)</label><input type="number" id="ql-dc-cost" value="0" step="1" /></div>
+          <div class="form-group"><label>Odometer (km)</label><input type="number" inputmode="decimal" id="ql-dc-odo" step="1" /></div>
+          <div class="form-group"><label>Duration (mins)</label><input type="number" inputmode="decimal" id="ql-dc-mins" value="32" min="1" /></div>
+          <div class="form-group"><label>Plug-In SoC (%)</label><input type="number" inputmode="decimal" id="ql-dc-in" value="25" min="0" max="99" /></div>
+          <div class="form-group"><label>Plug-Out SoC (%)</label><input type="number" inputmode="decimal" id="ql-dc-out" value="85" min="5" max="100" /></div>
+          <div class="form-group"><label>Billed kWh (Opt.)</label><input type="number" inputmode="decimal" id="ql-dc-kwh" placeholder="Auto from SoC%" step="0.1" /></div>
+          <div class="form-group"><label>Net Bill Paid (₹)</label><input type="number" inputmode="decimal" id="ql-dc-cost" value="0" step="1" /></div>
         </div>
         <label style="display:flex; align-items:center; gap:0.35rem; margin-top:0.55rem; color:var(--text); font-size:0.76rem; cursor:pointer;">
           <input type="checkbox" id="ql-dc-sync" checked style="width:auto;" /> Auto-update Lifetime eHUB / Paid DC Split Counter
@@ -7396,19 +7396,19 @@
           <div style="font-size:0.72rem; font-weight:700; color:var(--success); margin-bottom:0.35rem;">🧾 Main House EB Meter Auto-Slab Deducer</div>
           <div class="form-group" style="padding-bottom:0.4rem; margin-bottom:0.45rem; border-bottom:1px dashed rgba(34, 197, 94, 0.25);">
             <label>Bi-Monthly Start EB (kWh)</label>
-            <input type="number" id="ql-ac-eb-open" step="1" min="0" placeholder="Opening" oninput="onQuickLogEbMeterInput()" />
+            <input type="number" inputmode="decimal" id="ql-ac-eb-open" step="1" min="0" placeholder="Opening" oninput="onQuickLogEbMeterInput()" />
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; align-items:end;">
-            <div class="form-group" style="margin-bottom:0;"><label>EB Reading at Plug-In</label><input type="number" id="ql-ac-eb-curr" step="1" min="0" placeholder="At plug-in" oninput="onQuickLogEbMeterInput()" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>EB Reading at Plug-Out</label><input type="number" id="ql-ac-eb-out" step="1" min="0" placeholder="Opt. after charge" oninput="onQuickLogEbMeterInput()" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>EB Reading at Plug-In</label><input type="number" inputmode="decimal" id="ql-ac-eb-curr" step="1" min="0" placeholder="At plug-in" oninput="onQuickLogEbMeterInput()" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>EB Reading at Plug-Out</label><input type="number" inputmode="decimal" id="ql-ac-eb-out" step="1" min="0" placeholder="Opt. after charge" oninput="onQuickLogEbMeterInput()" /></div>
           </div>
           <div id="ql-ac-eb-status" style="margin-top:0.4rem; font-size:0.72rem; color:var(--primary); font-weight:600;">Enter Plug-In (+ optional Plug-Out) EB reading to auto-deduce exact slab &amp; house load.</div>
         </div>
         <div class="grid-inputs">
           <div class="form-group"><label>Date</label><input type="date" id="ql-ac-date" /></div>
-          <div class="form-group"><label>Odometer (km)</label><input type="number" id="ql-ac-odo" step="1" /></div>
-          <div class="form-group"><label>Plug-In SoC (%)</label><input type="number" id="ql-ac-in" value="30" min="0" max="99" oninput="onQuickLogEbMeterInput()" /></div>
-          <div class="form-group"><label>Target SoC (%)</label><input type="number" id="ql-ac-out" value="100" min="5" max="100" oninput="onQuickLogEbMeterInput()" /></div>
+          <div class="form-group"><label>Odometer (km)</label><input type="number" inputmode="decimal" id="ql-ac-odo" step="1" /></div>
+          <div class="form-group"><label>Plug-In SoC (%)</label><input type="number" inputmode="decimal" id="ql-ac-in" value="30" min="0" max="99" oninput="onQuickLogEbMeterInput()" /></div>
+          <div class="form-group"><label>Target SoC (%)</label><input type="number" inputmode="decimal" id="ql-ac-out" value="100" min="5" max="100" oninput="onQuickLogEbMeterInput()" /></div>
           <div class="form-group">
             <label>Applicable TNPDCL Slab</label>
             <select id="ql-ac-slab" onchange="onQuickLogAcSlabChange()">
@@ -7422,8 +7422,8 @@
               <option value="custom">Custom / Split-Slab Rate</option>
             </select>
           </div>
-          <div class="form-group"><label>Deduced Rate (₹/u)</label><input type="number" id="ql-ac-rate" value="8.40" step="0.05" min="0" oninput="onQuickLogAcRateManualInput()" /></div>
-          <div class="form-group" style="grid-column:span 2;"><label>Actual Meter Units (Optional — Auto @ 88% Eff)</label><input type="number" id="ql-ac-wall" placeholder="Leave blank for auto" step="0.1" oninput="onQuickLogEbMeterInput()" /></div>
+          <div class="form-group"><label>Deduced Rate (₹/u)</label><input type="number" inputmode="decimal" id="ql-ac-rate" value="8.40" step="0.05" min="0" oninput="onQuickLogAcRateManualInput()" /></div>
+          <div class="form-group" style="grid-column:span 2;"><label>Actual Meter Units (Optional — Auto @ 88% Eff)</label><input type="number" inputmode="decimal" id="ql-ac-wall" placeholder="Leave blank for auto" step="0.1" oninput="onQuickLogEbMeterInput()" /></div>
         </div>
         <button class="btn" style="margin-top:0.75rem; background:var(--success); color:#04130e;" onclick="submitQuickLogAc()">🔌 Save Home AC Charge &amp; Sync BMS</button>
       </div>
@@ -7443,8 +7443,8 @@
             </select>
           </div>
           <div class="form-group"><label>Date</label><input type="date" id="ql-srv-date" /></div>
-          <div class="form-group"><label>Done at Odo (km)</label><input type="number" id="ql-srv-odo" step="10" min="0" /></div>
-          <div class="form-group"><label>Service Cost (₹)</label><input type="number" id="ql-srv-cost" value="0" step="50" min="0" /></div>
+          <div class="form-group"><label>Done at Odo (km)</label><input type="number" inputmode="decimal" id="ql-srv-odo" step="10" min="0" /></div>
+          <div class="form-group"><label>Service Cost (₹)</label><input type="number" inputmode="decimal" id="ql-srv-cost" value="0" step="50" min="0" /></div>
           <div class="form-group"><label>Workshop / Center</label><input type="text" id="ql-srv-center" value="MG Authorized Service Center" /></div>
           <div class="form-group" style="grid-column:span 2;"><label>Notes (Optional)</label><input type="text" id="ql-srv-notes" placeholder="e.g. 15k service, AC filter, 3D alignment..." /></div>
         </div>
@@ -7455,7 +7455,7 @@
       <div id="ql-odo" class="ql-pane">
         <div class="form-group">
           <label>Current Vehicle Odometer Reading (km)</label>
-          <input type="number" id="ql-odo-val" step="1" placeholder="e.g. 8120" />
+          <input type="number" inputmode="decimal" id="ql-odo-val" step="1" placeholder="e.g. 8120" />
         </div>
         <p style="font-size:0.74rem; color:var(--text-muted); margin-top:0.35rem;">
           Syncs your latest odometer reading across Route Planner, Lifetime Split, Maintenance/Tire Rotation, Service Schedule, SOH &amp; TCO in one tap.
@@ -8951,23 +8951,23 @@
             <div class="grid-inputs">
               <div class="form-group">
                 <label>Start Odometer (km)</label>
-                <input type="number" id="leg-start-odo-${idx}" value="${leg.startOdo}" oninput="updateOdoField(${idx}, 'start', this.value)" />
+                <input type="number" inputmode="decimal" id="leg-start-odo-${idx}" value="${leg.startOdo}" oninput="updateOdoField(${idx}, 'start', this.value)" />
               </div>
               <div class="form-group">
                 <label>Arrival Odometer (km)</label>
-                <input type="number" id="leg-end-odo-${idx}" value="${leg.endOdo}" oninput="updateOdoField(${idx}, 'end', this.value)" onblur="finalizeOdoField(${idx})" />
+                <input type="number" inputmode="decimal" id="leg-end-odo-${idx}" value="${leg.endOdo}" oninput="updateOdoField(${idx}, 'end', this.value)" onblur="finalizeOdoField(${idx})" />
               </div>
               <div class="form-group">
                 <label>Leg Distance (km)</label>
-                <input type="number" id="leg-dist-${idx}" value="${leg.dist}" oninput="updateOdoField(${idx}, 'dist', this.value)" />
+                <input type="number" inputmode="decimal" id="leg-dist-${idx}" value="${leg.dist}" oninput="updateOdoField(${idx}, 'dist', this.value)" />
               </div>
               <div class="form-group">
                 <label>Fastag Highway Tolls (₹)</label>
-                <input type="number" id="leg-toll-${idx}" value="${leg.tollFee || 0}" step="10" placeholder="e.g. 0" oninput="updateVal(${idx}, 'tollFee', this.value)" />
+                <input type="number" inputmode="decimal" id="leg-toll-${idx}" value="${leg.tollFee || 0}" step="10" placeholder="e.g. 0" oninput="updateVal(${idx}, 'tollFee', this.value)" />
               </div>
               <div class="form-group">
                 <label>Actual Arrival SoC (%)</label>
-                <input type="number" id="leg-actual-soc-${idx}" placeholder="e.g. 40" value="${leg.actualSoc !== null ? leg.actualSoc : ''}" oninput="updateActualSoc(${idx}, this.value)" />
+                <input type="number" inputmode="decimal" id="leg-actual-soc-${idx}" placeholder="e.g. 40" value="${leg.actualSoc !== null ? leg.actualSoc : ''}" oninput="updateActualSoc(${idx}, this.value)" />
                 <div id="leg-variance-box-${idx}"></div>
               </div>
             </div>
@@ -8975,7 +8975,7 @@
             <div class="grid-inputs" style="margin-top:0.4rem;">
               <div class="form-group" style="grid-column: 1 / -1;">
                 <label>Cruising Pacing (Wh/km)</label>
-                <input type="number" id="leg-whkm-input-${idx}" value="${leg.whkm}" oninput="updateVal(${idx}, 'whkm', this.value)" />
+                <input type="number" inputmode="decimal" id="leg-whkm-input-${idx}" value="${leg.whkm}" oninput="updateVal(${idx}, 'whkm', this.value)" />
                 <div class="preset-group">
                   <span class="preset-chip ${leg.whkm === 120 ? 'active' : ''}" onclick="setPresetWhkm(${idx}, 120)">80 km/h (120)</span>
                   <span class="preset-chip ${leg.whkm === 125 ? 'active' : ''}" onclick="setPresetWhkm(${idx}, 125)">85 km/h (125)</span>
@@ -9092,23 +9092,23 @@
                 <div class="grid-inputs">
                   <div class="form-group">
                     <label>🔌 Plug-In SoC (%)</label>
-                    <input type="number" id="cs-plugin-input-${idx}" value="${leg.plugInSoc !== null ? leg.plugInSoc : ''}" placeholder="Auto %" min="1" max="99" oninput="updatePlugInSoc(${idx}, this.value)" />
+                    <input type="number" inputmode="decimal" id="cs-plugin-input-${idx}" value="${leg.plugInSoc !== null ? leg.plugInSoc : ''}" placeholder="Auto %" min="1" max="99" oninput="updatePlugInSoc(${idx}, this.value)" />
                   </div>
                   <div class="form-group">
                     <label>🔋 Plug-Out SoC (%)</label>
-                    <input type="number" value="${leg.plugOutSoc}" min="30" max="100" oninput="updateVal(${idx}, 'plugOutSoc', this.value)" />
+                    <input type="number" inputmode="decimal" value="${leg.plugOutSoc}" min="30" max="100" oninput="updateVal(${idx}, 'plugOutSoc', this.value)" />
                   </div>
                   <div class="form-group">
                     <label>⚡ Billed Units (kWh)</label>
-                    <input type="number" id="cs-units-input-${idx}" value="${leg.billedKwh !== null && leg.billedKwh !== undefined && leg.billedKwh > 0 ? leg.billedKwh : ''}" placeholder="Auto from SoC%" min="0" step="0.01" oninput="updateBilledKwh(${idx}, this.value)" />
+                    <input type="number" inputmode="decimal" id="cs-units-input-${idx}" value="${leg.billedKwh !== null && leg.billedKwh !== undefined && leg.billedKwh > 0 ? leg.billedKwh : ''}" placeholder="Auto from SoC%" min="0" step="0.01" oninput="updateBilledKwh(${idx}, this.value)" />
                   </div>
                   <div class="form-group">
                     <label>⏱️ Actual Charge Time (mins)</label>
-                    <input type="number" value="${leg.chargeMins || 35}" min="1" max="180" oninput="updateVal(${idx}, 'chargeMins', this.value)" />
+                    <input type="number" inputmode="decimal" value="${leg.chargeMins || 35}" min="1" max="180" oninput="updateVal(${idx}, 'chargeMins', this.value)" />
                   </div>
                   <div class="form-group">
                     <label>Plan-B Backup Station Dist (km)</label>
-                    <input type="number" value="${(leg.planBDist !== undefined && leg.planBDist !== null) ? leg.planBDist : 30}" min="0" max="100" oninput="updateVal(${idx}, 'planBDist', this.value)" />
+                    <input type="number" inputmode="decimal" value="${(leg.planBDist !== undefined && leg.planBDist !== null) ? leg.planBDist : 30}" min="0" max="100" oninput="updateVal(${idx}, 'planBDist', this.value)" />
                   </div>
                   <div class="form-group">
                     <label>Charger Rating</label>
@@ -9128,7 +9128,7 @@
                   </div>
                   <div class="form-group">
                     <label>Base Tariff Rate (₹/kWh)</label>
-                    <input type="number" value="${leg.dcRate}" step="0.25" oninput="updateVal(${idx}, 'dcRate', this.value)" />
+                    <input type="number" inputmode="decimal" value="${leg.dcRate}" step="0.25" oninput="updateVal(${idx}, 'dcRate', this.value)" />
                   </div>
                   <div class="form-group">
                     <label>GST Mode</label>
@@ -9147,15 +9147,15 @@
                   </div>
                   <div class="form-group" id="cs-custom-cb-box-${idx}" style="display:${leg.cashbackMode === 'custom' ? 'block' : 'none'};">
                     <label>Custom Cashback (%)</label>
-                    <input type="number" id="cs-custom-cb-input-${idx}" value="${Number.isFinite(leg.cashbackPct) ? leg.cashbackPct : 2}" min="0" max="25" step="0.5" oninput="updateCustomCashbackPct(${idx}, this.value)" />
+                    <input type="number" inputmode="decimal" id="cs-custom-cb-input-${idx}" value="${Number.isFinite(leg.cashbackPct) ? leg.cashbackPct : 2}" min="0" max="25" step="0.5" oninput="updateCustomCashbackPct(${idx}, this.value)" />
                   </div>
                   <div class="form-group">
                     <label>Session / Parking Fee (₹)</label>
-                    <input type="number" value="${leg.miscFee || 0}" step="5" placeholder="e.g. 25" oninput="updateVal(${idx}, 'miscFee', this.value)" />
+                    <input type="number" inputmode="decimal" value="${leg.miscFee || 0}" step="5" placeholder="e.g. 25" oninput="updateVal(${idx}, 'miscFee', this.value)" />
                   </div>
                   <div class="form-group" style="grid-column: 1 / -1;">
                     <label>💰 Final Total Charging Amount (₹, incl. GST — Optional Override; enter 0 for eHUB Free)</label>
-                    <input type="number" id="cs-total-input-${idx}" value="${leg.manualTotalCost !== null && leg.manualTotalCost !== undefined && leg.manualTotalCost >= 0 ? leg.manualTotalCost : ''}" placeholder="Auto: Rate + GST + Fee (pre-cashback)" min="0" step="0.01" oninput="updateManualTotalCost(${idx}, this.value)" />
+                    <input type="number" inputmode="decimal" id="cs-total-input-${idx}" value="${leg.manualTotalCost !== null && leg.manualTotalCost !== undefined && leg.manualTotalCost >= 0 ? leg.manualTotalCost : ''}" placeholder="Auto: Rate + GST + Fee (pre-cashback)" min="0" step="0.01" oninput="updateManualTotalCost(${idx}, this.value)" />
                   </div>
                 </div>
 
@@ -9237,15 +9237,15 @@
                 <div class="grid-inputs">
                   <div class="form-group">
                     <label>🔌 Plug-In SoC (%)</label>
-                    <input type="number" id="home-plugin-input" value="${leg.plugInSoc !== null ? leg.plugInSoc : ''}" placeholder="Auto %" min="1" max="99" oninput="updatePlugInSoc(${idx}, this.value)" />
+                    <input type="number" inputmode="decimal" id="home-plugin-input" value="${leg.plugInSoc !== null ? leg.plugInSoc : ''}" placeholder="Auto %" min="1" max="99" oninput="updatePlugInSoc(${idx}, this.value)" />
                   </div>
                   <div class="form-group">
                     <label>🔋 Plug-Out Target (%)</label>
-                    <input type="number" value="${leg.plugOutSoc}" min="50" max="100" oninput="updateVal(${idx}, 'plugOutSoc', this.value)" />
+                    <input type="number" inputmode="decimal" value="${leg.plugOutSoc}" min="50" max="100" oninput="updateVal(${idx}, 'plugOutSoc', this.value)" />
                   </div>
                   <div class="form-group">
                     <label>⚡ Actual Wall Units (kWh)</label>
-                    <input type="number" id="home-reset-units-input" value="${leg.homeWallUnits !== null && leg.homeWallUnits !== undefined && leg.homeWallUnits > 0 ? leg.homeWallUnits : ''}" placeholder="Auto @ 88% eff" min="0" step="0.01" oninput="updateHomeResetUnits(${idx}, this.value)" />
+                    <input type="number" inputmode="decimal" id="home-reset-units-input" value="${leg.homeWallUnits !== null && leg.homeWallUnits !== undefined && leg.homeWallUnits > 0 ? leg.homeWallUnits : ''}" placeholder="Auto @ 88% eff" min="0" step="0.01" oninput="updateHomeResetUnits(${idx}, this.value)" />
                   </div>
                   <div>
                     <div class="stat-sub">Battery Deficit Added</div>
@@ -11316,18 +11316,49 @@
     // =================================================================
     // DYNAMIC ARRIVAL SOC & 3-TIER CHARGER CONTINGENCY RADAR ENGINE
     // =================================================================
+    const QUICK_PACING_PRESETS = {
+      115: '75 km/h Eco',
+      125: '85 km/h Sweet Spot',
+      132: '90 km/h Active',
+      148: 'Lifetime 148 Wh/km',
+      180: 'Urban Crawl AC',
+      203: 'Heavy Rain Drag'
+    };
+
+    function syncQuickPacingUi(forceLabel = false) {
+      const inp = document.getElementById('quick-pacing-whkm');
+      if (!inp) return;
+      const wh = parseFloat(inp.value);
+      const grp = inp.parentElement ? inp.parentElement.querySelector('.preset-group') : null;
+      if (grp) {
+        grp.querySelectorAll('.preset-chip').forEach(c => {
+          const m = c.innerText.match(/\((\d+)\)/) || c.innerText.match(/^(\d+)\s*Wh/i);
+          const chipWh = m ? parseInt(m[1], 10) : NaN;
+          if (Number.isFinite(wh) && chipWh === wh) c.classList.add('active');
+          else c.classList.remove('active');
+        });
+      }
+      const lbl = document.getElementById('quick-pacing-lbl');
+      if (!lbl || !Number.isFinite(wh) || wh <= 0) return;
+      const curTxt = lbl.innerText || '';
+      const isProfileLbl = curTxt.includes('—');
+      if (forceLabel || !isProfileLbl) {
+        const presetName = QUICK_PACING_PRESETS[wh];
+        lbl.innerText = presetName ? `${presetName} (${wh} Wh/km)` : `Custom Pacing (${wh} Wh/km)`;
+      }
+    }
+
+    function onQuickPacingManualInput() {
+      syncQuickPacingUi(true);
+      runContingencyRadar();
+    }
+
     function setQuickWhkm(wh, label) {
       const inp = document.getElementById('quick-pacing-whkm');
       if (inp) inp.value = wh;
       const lbl = document.getElementById('quick-pacing-lbl');
       if (lbl && label) lbl.innerText = `${label} (${wh} Wh/km)`;
-      const grp = inp ? inp.parentElement.querySelector('.preset-group') : null;
-      if (grp) {
-        grp.querySelectorAll('.preset-chip').forEach(c => {
-          if (c.innerText.includes(wh.toString())) c.classList.add('active');
-          else c.classList.remove('active');
-        });
-      }
+      syncQuickPacingUi(false);
       runContingencyRadar();
       triggerUniversalAutoSave();
     }
@@ -11358,6 +11389,7 @@
       const targetDist = parseFloat(document.getElementById('quick-target-dist').value) || 0;
       const startSoc = Math.max(0, Math.min(100, readNum('quick-start-soc', 85)));
       const basePacingWh = Math.max(50, readNum('quick-pacing-whkm', 125));
+      syncQuickPacingUi(false);
       const elevM = parseFloat(document.getElementById('quick-elev-m') ? document.getElementById('quick-elev-m').value : 0) || 0;
 
       const loadPct = parseFloat(document.getElementById('quick-mod-load')?.value || 0) || 0;
@@ -15591,7 +15623,8 @@
 
     function buildEditField(id, label, val, type = 'text', extra = '') {
       const safeVal = String(val === undefined || val === null ? '' : val).replace(/"/g, '&quot;');
-      return `<div class="form-group"><label>${label}</label><input type="${type}" id="edit-fld-${id}" value="${safeVal}" ${extra} /></div>`;
+      const im = type === 'number' && !String(extra).includes('inputmode') ? 'inputmode="decimal"' : '';
+      return `<div class="form-group"><label>${label}</label><input type="${type}" ${im} id="edit-fld-${id}" value="${safeVal}" ${extra} /></div>`;
     }
 
     function buildEditSelect(id, label, val, options) {
@@ -21843,4 +21876,4 @@ This will replace current device data.`)) {
 </html>
 <!-- v102-final-gold-master -->
 <!-- v102-final-gold-master-release -->
-<!-- v103-8-final-verified-gold-master -->
+<!-- v103-9-ios-keypad-and-pacing-sync -->
