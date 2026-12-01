@@ -1823,6 +1823,332 @@
       .toll-table th, .toll-table td { padding: 0.36rem 0.22rem !important; }
       .toll-table .badge { font-size: 0.63rem; padding: 0.14rem 0.3rem; white-space: nowrap; }
     }
+
+    /* =========================================================================
+       V103-5 COMPLETE MOBILE TABLE SUITE — ZERO CLIPPING & ISO DATE PROTECTION
+       ========================================================================= */
+    .mob-sub { display: none; }
+    .mob-only { display: none; }
+    .iso-date { white-space: nowrap; }
+
+    /* Protect ISO dates from mid-date wrapping across all ledgers on every screen width */
+    .acc-vault-table td:nth-child(3),
+    .acc-vault-table td:nth-child(4),
+    .maint-ledger-table td:nth-child(1),
+    .soh-ledger-table td:nth-child(1),
+    .trips-ledger-table td:nth-child(2),
+    .dc-ledger-table td:nth-child(1),
+    .ac-ledger-table td:nth-child(1),
+    .eb-ledger-table td:nth-child(1) {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .mob-sub {
+        display: block;
+        font-size: 0.63rem;
+        line-height: 1.28;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-top: 0.14rem;
+      }
+      .mob-only { display: block; }
+
+      /* 1. Tab 4: Live CPO Effective Tariff Comparator (5 crisp cols fit edge-to-edge) */
+      .cpo-comp-table { font-size: 0.71rem !important; width: 100%; }
+      .cpo-comp-table th, .cpo-comp-table td { padding: 0.38rem 0.18rem !important; vertical-align: middle; }
+      .cpo-comp-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .cpo-comp-table th:nth-child(2),
+      .cpo-comp-table td:nth-child(2) { display: none; }
+      .cpo-comp-table th:nth-child(n+3),
+      .cpo-comp-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+      .cpo-comp-table .badge { font-size: 0.61rem !important; padding: 0.14rem 0.28rem !important; white-space: nowrap; }
+
+      /* 2. Tab 4: NHAI Toll Corridor Table (4 crisp cols, Highway tucked under Plaza) */
+      .toll-table { font-size: 0.72rem !important; width: 100%; }
+      .toll-table th, .toll-table td { padding: 0.38rem 0.2rem !important; vertical-align: middle; }
+      .toll-table th { font-size: 0.61rem !important; white-space: nowrap; }
+      .toll-table th:nth-child(2),
+      .toll-table td:nth-child(2) { display: none; }
+      .toll-table td:nth-child(3),
+      .toll-table td:nth-child(4),
+      .toll-table td:nth-child(5) { white-space: nowrap; }
+      .toll-table th:nth-child(5),
+      .toll-table td:nth-child(5) { text-align: right; }
+
+      /* 3. Tab 5: Accessories Warranty Mini-Vault (3 crisp cols, Specs/Dates/Status tucked cleanly) */
+      .acc-vault-table { font-size: 0.72rem !important; width: 100%; }
+      .acc-vault-table th, .acc-vault-table td { padding: 0.44rem 0.2rem !important; vertical-align: top; }
+      .acc-vault-table th { font-size: 0.61rem !important; white-space: nowrap; }
+      .acc-vault-table th:nth-child(2), .acc-vault-table td:nth-child(2),
+      .acc-vault-table th:nth-child(3), .acc-vault-table td:nth-child(3),
+      .acc-vault-table th:nth-child(4), .acc-vault-table td:nth-child(4),
+      .acc-vault-table th:nth-child(6), .acc-vault-table td:nth-child(6) { display: none; }
+      .acc-vault-table th:nth-child(5),
+      .acc-vault-table td:nth-child(5) { text-align: right; white-space: nowrap; }
+      .acc-vault-table th:nth-child(7),
+      .acc-vault-table td:nth-child(7) { text-align: right; }
+      .acc-vault-table .action-cell { flex-direction: column; gap: 0.25rem; align-items: stretch; }
+      .acc-vault-table .btn-edit, .acc-vault-table .btn-danger {
+        min-height: 1.65rem !important;
+        padding: 0.16rem 0.42rem !important;
+        font-size: 0.66rem !important;
+      }
+      .acc-vault-table .badge { font-size: 0.6rem !important; padding: 0.12rem 0.28rem !important; margin-top: 0.2rem !important; }
+
+      /* 4. Tab 6: Cruising Speed vs. Lifetime Range Degradation Matrix (6 crisp cols, zero clip) */
+      .life-matrix-table { font-size: 0.71rem !important; width: 100%; }
+      .life-matrix-table th, .life-matrix-table td { padding: 0.38rem 0.16rem !important; vertical-align: middle; }
+      .life-matrix-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .life-matrix-table th:nth-child(n+2),
+      .life-matrix-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+      .life-matrix-table td:nth-child(4) strong { font-size: 0.76rem !important; }
+
+      /* 5. Tab 4: Credit Card Cashback Cheat Sheet (4 crisp cols, MCC tips tucked under Portal) */
+      .cc-cheat-table { font-size: 0.71rem !important; width: 100%; }
+      .cc-cheat-table th, .cc-cheat-table td { padding: 0.38rem 0.18rem !important; vertical-align: top; }
+      .cc-cheat-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .cc-cheat-table th:nth-child(4),
+      .cc-cheat-table td:nth-child(4) { display: none; }
+      .cc-cheat-table .badge { font-size: 0.61rem !important; padding: 0.14rem 0.28rem !important; white-space: nowrap; }
+      .cc-cheat-table .action-cell { flex-direction: column; gap: 0.22rem; align-items: stretch; }
+      .cc-cheat-table .btn-edit, .cc-cheat-table .btn-danger {
+        min-height: 1.6rem !important;
+        padding: 0.14rem 0.38rem !important;
+        font-size: 0.65rem !important;
+      }
+
+      /* 6. Tab 8: Aero Speed vs. Range Curve (6 crisp cols on mobile, hides redundant /1% col) */
+      .aero-table { font-size: 0.71rem !important; width: 100%; }
+      .aero-table th, .aero-table td { padding: 0.38rem 0.16rem !important; vertical-align: middle; }
+      .aero-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .aero-table th:nth-child(4),
+      .aero-table td:nth-child(4) { display: none; }
+      .aero-table th:nth-child(n+2),
+      .aero-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+
+      /* 7. Tab 9: Factory Service Schedule (4 crisp cols, Interval & Scope tucked under Milestone) */
+      .service-sched-table { font-size: 0.71rem !important; width: 100%; }
+      .service-sched-table th, .service-sched-table td { padding: 0.4rem 0.18rem !important; vertical-align: top; }
+      .service-sched-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .service-sched-table th:nth-child(2), .service-sched-table td:nth-child(2),
+      .service-sched-table th:nth-child(3), .service-sched-table td:nth-child(3) { display: none; }
+      .service-sched-table th:nth-child(n+4),
+      .service-sched-table td:nth-child(n+4) { text-align: right; white-space: nowrap; }
+      .service-sched-table .badge { font-size: 0.6rem !important; padding: 0.14rem 0.28rem !important; white-space: nowrap; }
+
+      /* 8. Tab 9: Insurance Quote Comparator (5 crisp cols, Add-Ons tucked under Insurer) */
+      .ins-quote-table { font-size: 0.71rem !important; width: 100%; }
+      .ins-quote-table th, .ins-quote-table td { padding: 0.38rem 0.18rem !important; vertical-align: middle; }
+      .ins-quote-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .ins-quote-table th:nth-child(5),
+      .ins-quote-table td:nth-child(5) { display: none; }
+      .ins-quote-table th:nth-child(n+2),
+      .ins-quote-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+
+      /* Subtler Scroll-to-Top FAB on mobile */
+      #scroll-top-btn {
+        opacity: 0.52;
+        right: max(0.35rem, env(safe-area-inset-right));
+        bottom: calc(4.25rem + env(safe-area-inset-bottom)) !important;
+      }
+    }
+
+    /* =========================================================================
+       V103-6 COMPLETE ALL-TAB MOBILE REFLOW, HUD TABLE & WIDE LEDGER SWIPE HINTS
+       ========================================================================= */
+    .mob-swipe-hint { display: none; }
+
+    @media (max-width: 600px) {
+      .mob-swipe-hint {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem;
+        font-size: 0.67rem;
+        font-weight: 700;
+        color: var(--primary);
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px dashed rgba(56, 189, 248, 0.3);
+        border-radius: 0.35rem;
+        padding: 0.25rem 0.5rem;
+        margin-bottom: 0.4rem;
+      }
+
+      /* 1. Tab 1: 3-Tier Contingency Radar (5 cols: Charger+Verdict, 75, 85, 90, 100) */
+      .radar-table { font-size: 0.7rem !important; width: 100%; }
+      .radar-table th, .radar-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .radar-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .radar-table th:nth-child(2), .radar-table td:nth-child(2),
+      .radar-table th:nth-child(3), .radar-table td:nth-child(3),
+      .radar-table th:nth-child(8), .radar-table td:nth-child(8) { display: none; }
+      .radar-table th:nth-child(n+4), .radar-table td:nth-child(n+4) { text-align: right; white-space: nowrap; }
+
+      /* 2. Tab 1: LFP Taper Milestones (5 cols: Stop, Time, +km, km/m, Guide) */
+      .lfp-table { font-size: 0.7rem !important; width: 100%; }
+      .lfp-table th, .lfp-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .lfp-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .lfp-table th:nth-child(3), .lfp-table td:nth-child(3),
+      .lfp-table th:nth-child(6), .lfp-table td:nth-child(6) { display: none; }
+      .lfp-table th:nth-child(n+2), .lfp-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+      .lfp-table .badge { font-size: 0.59rem !important; padding: 0.14rem 0.26rem !important; margin: 0 !important; white-space: nowrap; }
+
+      /* 3. Tab 1: ETA Timeline (5 cols: Leg+Dep, Drive, Arr, Chg, Next) */
+      .eta-table { font-size: 0.69rem !important; width: 100%; }
+      .eta-table th, .eta-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .eta-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .eta-table th:nth-child(2), .eta-table td:nth-child(2) { display: none; }
+      .eta-table th:nth-child(n+3), .eta-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 4. Tab 1: Round-Trip Cost Split (5 cols: Stage+Rate/Share, kWh, Spend, ₹/km, Blend) */
+      .rt-split-table { font-size: 0.7rem !important; width: 100%; }
+      .rt-split-table th, .rt-split-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .rt-split-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .rt-split-table th:nth-child(4), .rt-split-table td:nth-child(4),
+      .rt-split-table th:nth-child(5), .rt-split-table td:nth-child(5) { display: none; }
+      .rt-split-table th:nth-child(n+2), .rt-split-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+
+      /* 5. Tab 2: Seasonal Analytics (5 cols: Season+Trips, Dist, Wh, km/u, 100%) */
+      .season-table { font-size: 0.7rem !important; width: 100%; }
+      .season-table th, .season-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .season-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .season-table th:nth-child(2), .season-table td:nth-child(2) { display: none; }
+      .season-table th:nth-child(n+3), .season-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 6. Tab 2: Monthly Analytics (5 cols: Month+Trips/Wh/Spend, Dist, km/u, ₹/km, Saved) */
+      .monthly-table { font-size: 0.7rem !important; width: 100%; }
+      .monthly-table th, .monthly-table td { padding: 0.36rem 0.16rem !important; vertical-align: middle; }
+      .monthly-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .monthly-table th:nth-child(2), .monthly-table td:nth-child(2),
+      .monthly-table th:nth-child(4), .monthly-table td:nth-child(4),
+      .monthly-table th:nth-child(6), .monthly-table td:nth-child(6) { display: none; }
+      .monthly-table th:nth-child(n+3), .monthly-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 7. Tab 2: Lifetime Reconciled Split (5 cols: Stream+Pack/Km, Units, %, Cost, ₹/km) */
+      .life-split-table { font-size: 0.7rem !important; width: 100%; }
+      .life-split-table th, .life-split-table td { padding: 0.36rem 0.15rem !important; vertical-align: middle; }
+      .life-split-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .life-split-table th:nth-child(3), .life-split-table td:nth-child(3),
+      .life-split-table th:nth-child(4), .life-split-table td:nth-child(4) { display: none; }
+      .life-split-table th:nth-child(n+2), .life-split-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+
+      /* 8. Tab 2: Trip-Ledger AC vs DC Split (5 cols: Stream, Units, Cost, ₹/km, %) */
+      .ledger-split-table { font-size: 0.7rem !important; width: 100%; }
+      .ledger-split-table th, .ledger-split-table td { padding: 0.36rem 0.15rem !important; vertical-align: middle; }
+      .ledger-split-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .ledger-split-table th:nth-child(3), .ledger-split-table td:nth-child(3),
+      .ledger-split-table th:nth-child(5), .ledger-split-table td:nth-child(5),
+      .ledger-split-table th:nth-child(7), .ledger-split-table td:nth-child(7) { display: none; }
+      .ledger-split-table th:nth-child(n+2), .ledger-split-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+      .ledger-split-table .ledger-tot-val { font-size: 0.74rem !important; }
+
+      /* 9. Tab 2: Drive Mode Matrix (5 cols: Mode+Legs, Dist, Wh, km/u, 100%) */
+      .mode-table { font-size: 0.7rem !important; width: 100%; }
+      .mode-table th, .mode-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .mode-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .mode-table th:nth-child(2), .mode-table td:nth-child(2) { display: none; }
+      .mode-table th:nth-child(n+3), .mode-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 10. Tab 2: Statistical Variance Matrix (5 cols: Metric+n/σ/IQR, Mean, Med, Min, Max) */
+      .stats-var-table { font-size: 0.7rem !important; width: 100%; }
+      .stats-var-table th, .stats-var-table td { padding: 0.36rem 0.15rem !important; vertical-align: middle; }
+      .stats-var-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .stats-var-table th:nth-child(2), .stats-var-table td:nth-child(2),
+      .stats-var-table th:nth-child(5), .stats-var-table td:nth-child(5),
+      .stats-var-table th:nth-child(8), .stats-var-table td:nth-child(8) { display: none; }
+      .stats-var-table th:nth-child(n+3), .stats-var-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 11. Tab 2: 5-Tier Benchmarks (4 cols: Condition+Strategy, Wh, 100%, Safe) */
+      .bench-tier-table { font-size: 0.71rem !important; width: 100%; }
+      .bench-tier-table th, .bench-tier-table td { padding: 0.38rem 0.18rem !important; vertical-align: middle; }
+      .bench-tier-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .bench-tier-table th:nth-child(2), .bench-tier-table td:nth-child(2),
+      .bench-tier-table th:nth-child(6), .bench-tier-table td:nth-child(6) { display: none; }
+      .bench-tier-table th:nth-child(n+3), .bench-tier-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 12. Tab 4: Charger Scorecard (4 cols: Station+CPO/Stars/Food, kW, Rate, Act) */
+      .scorecard-table { font-size: 0.71rem !important; width: 100%; }
+      .scorecard-table th, .scorecard-table td { padding: 0.4rem 0.16rem !important; vertical-align: top; }
+      .scorecard-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .scorecard-table th:nth-child(2), .scorecard-table td:nth-child(2),
+      .scorecard-table th:nth-child(5), .scorecard-table td:nth-child(5),
+      .scorecard-table th:nth-child(6), .scorecard-table td:nth-child(6) { display: none; }
+      .scorecard-table th:nth-child(3), .scorecard-table td:nth-child(3),
+      .scorecard-table th:nth-child(4), .scorecard-table td:nth-child(4) { text-align: right; white-space: nowrap; }
+      .scorecard-table th:nth-child(7), .scorecard-table td:nth-child(7) { text-align: right; }
+      .scorecard-table .action-cell { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0.22rem; }
+      .scorecard-table .btn-edit, .scorecard-table .btn-danger {
+        min-height: 1.55rem !important;
+        padding: 0.14rem 0.28rem !important;
+        font-size: 0.62rem !important;
+      }
+
+      /* 13. Tab 5: Maintenance History (4 cols: Date/Odo, Service+Center/Notes, Cost, Act) */
+      .maint-ledger-table { font-size: 0.71rem !important; width: 100%; }
+      .maint-ledger-table th, .maint-ledger-table td { padding: 0.42rem 0.18rem !important; vertical-align: top; }
+      .maint-ledger-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .maint-ledger-table th:nth-child(2), .maint-ledger-table td:nth-child(2),
+      .maint-ledger-table th:nth-child(4), .maint-ledger-table td:nth-child(4),
+      .maint-ledger-table th:nth-child(6), .maint-ledger-table td:nth-child(6) { display: none; }
+      .maint-ledger-table th:nth-child(5), .maint-ledger-table td:nth-child(5),
+      .maint-ledger-table th:nth-child(7), .maint-ledger-table td:nth-child(7) { text-align: right; white-space: nowrap; }
+      .maint-ledger-table .badge { font-size: 0.61rem !important; padding: 0.14rem 0.28rem !important; white-space: normal; }
+      .maint-ledger-table .action-cell { flex-direction: column; gap: 0.22rem; align-items: stretch; }
+      .maint-ledger-table .btn-edit, .maint-ledger-table .btn-danger {
+        min-height: 1.55rem !important; padding: 0.14rem 0.36rem !important; font-size: 0.64rem !important;
+      }
+
+      /* 14. Tab 6: SOH Milestone Logbook (4 cols: Date+Odo/Pack/OBD, SOH, Range+Lost, Act) */
+      .soh-ledger-table { font-size: 0.71rem !important; width: 100%; }
+      .soh-ledger-table th, .soh-ledger-table td { padding: 0.4rem 0.16rem !important; vertical-align: top; }
+      .soh-ledger-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .soh-ledger-table th:nth-child(2), .soh-ledger-table td:nth-child(2),
+      .soh-ledger-table th:nth-child(4), .soh-ledger-table td:nth-child(4),
+      .soh-ledger-table th:nth-child(6), .soh-ledger-table td:nth-child(6),
+      .soh-ledger-table th:nth-child(7), .soh-ledger-table td:nth-child(7),
+      .soh-ledger-table th:nth-child(8), .soh-ledger-table td:nth-child(8) { display: none; }
+      .soh-ledger-table th:nth-child(3), .soh-ledger-table td:nth-child(3),
+      .soh-ledger-table th:nth-child(5), .soh-ledger-table td:nth-child(5),
+      .soh-ledger-table th:nth-child(9), .soh-ledger-table td:nth-child(9) { text-align: right; white-space: nowrap; }
+      .soh-ledger-table td:nth-child(5) strong { font-size: 0.78rem !important; }
+      .soh-ledger-table .action-cell { flex-direction: column; gap: 0.22rem; align-items: stretch; }
+      .soh-ledger-table .btn-edit, .soh-ledger-table .btn-danger {
+        min-height: 1.55rem !important; padding: 0.14rem 0.36rem !important; font-size: 0.64rem !important;
+      }
+
+      /* 15. Tab 7: Archived EB Cycles (4 cols: Cycle+Span/House, Units+EV%, Bill+EV₹, Act) */
+      .eb-ledger-table { font-size: 0.71rem !important; width: 100%; }
+      .eb-ledger-table th, .eb-ledger-table td { padding: 0.4rem 0.16rem !important; vertical-align: top; }
+      .eb-ledger-table th { font-size: 0.6rem !important; white-space: nowrap; }
+      .eb-ledger-table th:nth-child(2), .eb-ledger-table td:nth-child(2),
+      .eb-ledger-table th:nth-child(4), .eb-ledger-table td:nth-child(4),
+      .eb-ledger-table th:nth-child(5), .eb-ledger-table td:nth-child(5),
+      .eb-ledger-table th:nth-child(7), .eb-ledger-table td:nth-child(7) { display: none; }
+      .eb-ledger-table th:nth-child(3), .eb-ledger-table td:nth-child(3),
+      .eb-ledger-table th:nth-child(6), .eb-ledger-table td:nth-child(6),
+      .eb-ledger-table th:nth-child(8), .eb-ledger-table td:nth-child(8) { text-align: right; white-space: nowrap; }
+      .eb-ledger-table .action-cell { flex-direction: column; gap: 0.22rem; align-items: stretch; }
+      .eb-ledger-table .btn-edit, .eb-ledger-table .btn-danger {
+        min-height: 1.55rem !important; padding: 0.14rem 0.36rem !important; font-size: 0.64rem !important;
+      }
+
+      /* 16. Tab 9: Loan Amortization (4 cols inside 312px details: Yr+EMIs, Prin+Prepay, Int, Bal) */
+      .amort-table { font-size: 0.7rem !important; width: 100%; }
+      .amort-table th, .amort-table td { padding: 0.36rem 0.14rem !important; vertical-align: middle; }
+      .amort-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .amort-table th:nth-child(2), .amort-table td:nth-child(2),
+      .amort-table th:nth-child(5), .amort-table td:nth-child(5) { display: none; }
+      .amort-table th:nth-child(n+3), .amort-table td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+
+      /* 17. Highway Road HUD Modal Table (5 cols: Stage, Dist, Stop, Bill, ₹/km+Cum) */
+      .hud-table { font-size: 0.69rem !important; width: 100%; }
+      .hud-table th, .hud-table td { padding: 0.36rem 0.14rem !important; vertical-align: top; }
+      .hud-table th { font-size: 0.59rem !important; white-space: nowrap; }
+      .hud-table th:nth-child(6), .hud-table td:nth-child(6) { display: none; }
+      .hud-table th:nth-child(2), .hud-table td:nth-child(2),
+      .hud-table th:nth-child(4), .hud-table td:nth-child(4),
+      .hud-table th:nth-child(5), .hud-table td:nth-child(5) { text-align: right; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -2455,7 +2781,7 @@
             Enter your preferred charger and 2 downstream backups. The radar continuously audits your arrival SoC at all three locations across multiple speed profiles to guarantee you never get stranded if a charger is offline, iced, or queued.
           </p>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.65rem; align-items:stretch;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.65rem; align-items:stretch;">
             <!-- Primary Charger Inputs -->
             <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.7rem; border-radius: 0.45rem; display:flex; flex-direction:column;">
               <div style="font-size:0.76rem; font-weight:700; color:var(--primary); margin-bottom:0.4rem;">
@@ -2519,16 +2845,16 @@
 
           <!-- Contingency Comparison Matrix by Speed Table -->
           <div style="overflow-x: auto; margin-top: 0.85rem;">
-            <table>
+            <table class="radar-table">
               <thead>
                 <tr>
-                  <th>Charger Waypoint</th>
+                  <th><span class="lbl-full">Charger Waypoint</span><span class="lbl-short">Charger</span></th>
                   <th>Total Dist</th>
                   <th>Diversion</th>
-                  <th>75 km/h (115 Wh)</th>
-                  <th>85 km/h (125 Wh)</th>
-                  <th>90 km/h (132 Wh)</th>
-                  <th>100 km/h (152 Wh)</th>
+                  <th><span class="lbl-full">75 km/h (115 Wh)</span><span class="lbl-short">75</span></th>
+                  <th><span class="lbl-full">85 km/h (125 Wh)</span><span class="lbl-short">85</span></th>
+                  <th><span class="lbl-full">90 km/h (132 Wh)</span><span class="lbl-short">90</span></th>
+                  <th><span class="lbl-full">100 km/h (152 Wh)</span><span class="lbl-short">100</span></th>
                   <th>Contingency Verdict</th>
                 </tr>
               </thead>
@@ -2662,16 +2988,16 @@
           </div>
 
           <div style="overflow-x:auto; margin-top:0.65rem;">
-            <table>
+            <table class="lfp-table">
               <thead>
                 <tr>
-                  <th>Target Stop SoC</th>
-                  <th>Total Time</th>
+                  <th><span class="lbl-full">Target Stop SoC</span><span class="lbl-short">Stop</span></th>
+                  <th><span class="lbl-full">Total Time</span><span class="lbl-short">Time</span></th>
                   <th>Extra Wait</th>
-                  <th>Range Added</th>
-                  <th>Avg Speed (km/min)</th>
+                  <th><span class="lbl-full">Range Added</span><span class="lbl-short">+km</span></th>
+                  <th><span class="lbl-full">Avg Speed (km/min)</span><span class="lbl-short">km/m</span></th>
                   <th>Marginal Speed (Final Band)</th>
-                  <th>Recommendation</th>
+                  <th><span class="lbl-full">Recommendation</span><span class="lbl-short">Guide</span></th>
                 </tr>
               </thead>
               <tbody id="lfp-milestones-tbody"></tbody>
@@ -2815,15 +3141,15 @@
             </div>
           </div>
           <div style="overflow-x:auto;">
-            <table>
+            <table class="eta-table">
               <thead>
                 <tr>
-                  <th>Leg / Stop</th>
+                  <th><span class="lbl-full">Leg / Stop</span><span class="lbl-short">Leg</span></th>
                   <th>Depart</th>
-                  <th>Drive Time</th>
-                  <th>Arrive Charger / Dest</th>
-                  <th>Charge + Buffer</th>
-                  <th>Unplug / Next</th>
+                  <th><span class="lbl-full">Drive Time</span><span class="lbl-short">Drive</span></th>
+                  <th><span class="lbl-full">Arrive Charger / Dest</span><span class="lbl-short">Arr</span></th>
+                  <th><span class="lbl-full">Charge + Buffer</span><span class="lbl-short">Chg</span></th>
+                  <th><span class="lbl-full">Unplug / Next</span><span class="lbl-short">Next</span></th>
                 </tr>
               </thead>
               <tbody id="trip-eta-tbody"></tbody>
@@ -2857,16 +3183,16 @@
           </div>
 
           <div style="overflow-x:auto;">
-            <table>
+            <table class="rt-split-table">
               <thead>
                 <tr>
-                  <th>Charging Stage / Stream</th>
-                  <th>Energy Added</th>
-                  <th>Net Spend (₹)</th>
+                  <th><span class="lbl-full">Charging Stage / Stream</span><span class="lbl-short">Stage</span></th>
+                  <th><span class="lbl-full">Energy Added</span><span class="lbl-short">kWh</span></th>
+                  <th><span class="lbl-full">Net Spend (₹)</span><span class="lbl-short">Spend</span></th>
                   <th>Net ₹/kWh</th>
                   <th>Range / km Share</th>
-                  <th>Stage Cost / km</th>
-                  <th>Blended Trip ₹/km</th>
+                  <th><span class="lbl-full">Stage Cost / km</span><span class="lbl-short">₹/km</span></th>
+                  <th><span class="lbl-full">Blended Trip ₹/km</span><span class="lbl-short">Blend</span></th>
                 </tr>
               </thead>
               <tbody id="roundtrip-cost-split-tbody"></tbody>
@@ -2980,7 +3306,7 @@
             <button class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem;" onclick="resetPreTripChecklist()">↺ Reset</button>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(225px, 1fr)); gap:0.5rem; font-size:0.78rem; color:var(--text);">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap:0.5rem; font-size:0.78rem; color:var(--text);">
           <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><input type="checkbox" id="pt-chk-1" onchange="updatePreTripProgress()" style="width:auto;" /> 100% Home AC charge &amp; BMS soak done</label>
           <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><input type="checkbox" id="pt-chk-2" onchange="updatePreTripProgress()" style="width:auto;" /> Cold tires checked (34 PSI all 4 wheels)</label>
           <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><input type="checkbox" id="pt-chk-3" onchange="updatePreTripProgress()" style="width:auto;" /> RFID cards (Zeon / Tata) in glovebox</label>
@@ -3110,15 +3436,15 @@
           </div>
           <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.5rem; padding:0.7rem; overflow-x:auto; min-width:0;">
             <div style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.4rem;">Seasonal Efficiency Breakdown</div>
-            <table>
+            <table class="season-table">
               <thead>
                 <tr>
                   <th>Season</th>
                   <th>Trips</th>
-                  <th>Distance</th>
-                  <th>Avg Wh/km</th>
-                  <th>km/kWh</th>
-                  <th>100% Range</th>
+                  <th><span class="lbl-full">Distance</span><span class="lbl-short">Dist</span></th>
+                  <th><span class="lbl-full">Avg Wh/km</span><span class="lbl-short">Wh</span></th>
+                  <th><span class="lbl-full">km/kWh</span><span class="lbl-short">km/u</span></th>
+                  <th><span class="lbl-full">100% Range</span><span class="lbl-short">100%</span></th>
                 </tr>
               </thead>
               <tbody id="seasonal-analytics-tbody"></tbody>
@@ -3127,17 +3453,17 @@
         </div>
 
         <div style="overflow-x:auto;">
-          <table>
+          <table class="monthly-table">
             <thead>
               <tr>
                 <th>Month</th>
                 <th>Trips</th>
-                <th>Distance</th>
+                <th><span class="lbl-full">Distance</span><span class="lbl-short">Dist</span></th>
                 <th>Avg Wh/km</th>
-                <th>Mileage</th>
+                <th><span class="lbl-full">Mileage</span><span class="lbl-short">km/u</span></th>
                 <th>EV Spend</th>
-                <th>Cost / km</th>
-                <th>Petrol Saved</th>
+                <th><span class="lbl-full">Cost / km</span><span class="lbl-short">₹/km</span></th>
+                <th><span class="lbl-full">Petrol Saved</span><span class="lbl-short">Saved</span></th>
               </tr>
             </thead>
             <tbody id="monthly-analytics-tbody"></tbody>
@@ -3325,16 +3651,16 @@
 
         <!-- COMPLETE 3-STREAM LIFETIME AC vs. DC RECONCILIATION TABLE -->
         <div style="overflow-x:auto;">
-          <table>
+          <table class="life-split-table">
             <thead>
               <tr>
-                <th>Lifetime Charging Stream</th>
-                <th>Units Billed / Wall</th>
+                <th><span class="lbl-full">Lifetime Charging Stream</span><span class="lbl-short">Stream</span></th>
+                <th><span class="lbl-full">Units Billed / Wall</span><span class="lbl-short">Units</span></th>
                 <th>Net Pack Energy</th>
                 <th>Est. Distance</th>
-                <th>Share %</th>
-                <th>Out-of-Pocket Cost</th>
-                <th>Cost / km</th>
+                <th><span class="lbl-full">Share %</span><span class="lbl-short">%</span></th>
+                <th><span class="lbl-full">Out-of-Pocket Cost</span><span class="lbl-short">Cost</span></th>
+                <th><span class="lbl-full">Cost / km</span><span class="lbl-short">₹/km</span></th>
               </tr>
             </thead>
             <tbody id="lifetime-reconciled-split-tbody"></tbody>
@@ -3380,23 +3706,23 @@
 
         <!-- SIDE-BY-SIDE COMPARATIVE LEDGER TABLE -->
         <div style="overflow-x: auto;">
-          <table>
+          <table class="ledger-split-table">
             <thead>
               <tr>
-                <th>Charging Stream</th>
-                <th>Total Units Consumed</th>
+                <th><span class="lbl-full">Charging Stream</span><span class="lbl-short">Stream</span></th>
+                <th><span class="lbl-full">Total Units Consumed</span><span class="lbl-short">Units</span></th>
                 <th>Battery Pack Energy</th>
-                <th>Total Cost (₹)</th>
+                <th><span class="lbl-full">Total Cost (₹)</span><span class="lbl-short">Cost</span></th>
                 <th>Cost / Unit (₹/kWh)</th>
-                <th>Cost / km</th>
+                <th><span class="lbl-full">Cost / km</span><span class="lbl-short">₹/km</span></th>
                 <th>Distance Covered</th>
-                <th>Share %</th>
+                <th><span class="lbl-full">Share %</span><span class="lbl-short">%</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong style="color:var(--success);">🏠 Home AC Slow Charging</strong></td>
-                <td><strong id="tbl-home-grid-units" style="color:var(--success);">0 u</strong> (at meter)</td>
+                <td><strong style="color:var(--success);">🏠 Home AC<span class="lbl-full"> Slow Charging</span></strong></td>
+                <td><strong id="tbl-home-grid-units" style="color:var(--success);">0 u</strong><span class="lbl-full"> (at meter)</span></td>
                 <td id="tbl-home-pack-kwh">0 kWh</td>
                 <td id="tbl-home-total-cost" style="font-weight:700; color:var(--success);">₹0</td>
                 <td id="tbl-home-cost-kwh" style="font-weight:700;">₹9.55 / kWh</td>
@@ -3405,8 +3731,8 @@
                 <td id="tbl-home-pct">0.0%</td>
               </tr>
               <tr>
-                <td><strong style="color:var(--primary);">⚡ Public DC Fast Charging</strong></td>
-                <td><strong id="tbl-dc-dispenser-units" style="color:var(--primary);">0 kWh</strong> (dispenser)</td>
+                <td><strong style="color:var(--primary);">⚡ Public DC<span class="lbl-full"> Fast Charging</span></strong></td>
+                <td><strong id="tbl-dc-dispenser-units" style="color:var(--primary);">0 kWh</strong><span class="lbl-full"> (dispenser)</span></td>
                 <td id="tbl-dc-pack-kwh">0 kWh</td>
                 <td id="tbl-dc-total-cost" style="font-weight:700; color:var(--primary);">₹0</td>
                 <td id="tbl-dc-cost-kwh" style="font-weight:700;">₹22.43 / kWh</td>
@@ -3415,14 +3741,14 @@
                 <td id="tbl-dc-pct">0.0%</td>
               </tr>
               <tr style="border-top:2px solid var(--card-border); background:rgba(255,255,255,0.02);">
-                <td><strong style="color:var(--text);">🔌 Combined Lifetime Blended</strong></td>
-                <td><strong id="tbl-total-grid-units" style="color:var(--text); font-size:0.95rem;">0 u</strong></td>
+                <td><strong style="color:var(--text);">🔌 Combined<span class="lbl-full"> Lifetime Blended</span></strong></td>
+                <td><strong id="tbl-total-grid-units" class="ledger-tot-val" style="color:var(--text); font-size:0.95rem;">0 u</strong></td>
                 <td id="tbl-total-pack-kwh" style="font-weight:700;">0 kWh</td>
-                <td id="tbl-total-cost" style="font-weight:800; color:var(--success); font-size:0.95rem;">₹0</td>
-                <td id="tbl-blended-cost-kwh" style="font-weight:800; font-size:0.95rem;">₹0.00 / kWh</td>
-                <td id="tbl-blended-cost-km" style="font-weight:800; color:var(--success); font-size:0.95rem;">₹0.00 / km</td>
+                <td id="tbl-total-cost" class="ledger-tot-val" style="font-weight:800; color:var(--success); font-size:0.95rem;">₹0</td>
+                <td id="tbl-blended-cost-kwh" class="ledger-tot-val" style="font-weight:800; font-size:0.95rem;">₹0.00 / kWh</td>
+                <td id="tbl-blended-cost-km" class="ledger-tot-val" style="font-weight:800; color:var(--success); font-size:0.95rem;">₹0.00 / km</td>
                 <td id="tbl-total-km" style="font-weight:700;">0 km</td>
-                <td style="font-weight:700;">100.0%</td>
+                <td style="font-weight:700;">100%</td>
               </tr>
             </tbody>
           </table>
@@ -3528,15 +3854,15 @@
           Compares real-world logged trips by Drive Mode (<strong>Eco+ / Eco / Normal / Sport</strong>) and Regen Level (<strong>Light / Normal / Heavy</strong>) to reveal which setting gives maximum km/kWh on highways vs. city traffic.
         </p>
         <div style="overflow-x:auto;">
-          <table>
+          <table class="mode-table">
             <thead>
               <tr>
-                <th>Drive Mode &amp; Regen Setting</th>
+                <th><span class="lbl-full">Drive Mode &amp; Regen Setting</span><span class="lbl-short">Mode &amp; Regen</span></th>
                 <th>Logged Legs</th>
-                <th>Total Distance</th>
-                <th>Avg Consumption</th>
-                <th>Avg Mileage</th>
-                <th>Real 100% Range</th>
+                <th><span class="lbl-full">Total Distance</span><span class="lbl-short">Dist</span></th>
+                <th><span class="lbl-full">Avg Consumption</span><span class="lbl-short">Wh</span></th>
+                <th><span class="lbl-full">Avg Mileage</span><span class="lbl-short">km/u</span></th>
+                <th><span class="lbl-full">Real 100% Range</span><span class="lbl-short">100%</span></th>
               </tr>
             </thead>
             <tbody id="drive-mode-matrix-tbody"></tbody>
@@ -3552,13 +3878,13 @@
         </div>
 
         <div style="overflow-x: auto;">
-          <table>
+          <table class="stats-var-table">
             <thead>
               <tr>
                 <th>Metric</th>
                 <th>Sample (n)</th>
-                <th>Mean (&mu;)</th>
-                <th>Median</th>
+                <th><span class="lbl-full">Mean (&mu;)</span><span class="lbl-short">Mean</span></th>
+                <th><span class="lbl-full">Median</span><span class="lbl-short">Med</span></th>
                 <th>Std Dev (&sigma;)</th>
                 <th>Min</th>
                 <th>Max</th>
@@ -3572,7 +3898,7 @@
         </div>
 
         <!-- Dynamic Notable Outliers Callout Box -->
-        <div id="stats-outliers-grid" style="margin-top:0.75rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.6rem; font-size:0.78rem;"></div>
+        <div id="stats-outliers-grid" style="margin-top:0.75rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.6rem; font-size:0.78rem;"></div>
       </div>
 
       <!-- REAL-WORLD 5-TIER OPERATING BENCHMARKS & RANGE MATRIX CARD -->
@@ -3582,56 +3908,56 @@
           <span class="badge badge-safe">5 Calibrated Operating Tiers</span>
         </div>
         <div style="overflow-x: auto;">
-          <table>
+          <table class="bench-tier-table">
             <thead>
               <tr>
-                <th>Operating Condition</th>
+                <th><span class="lbl-full">Operating Condition</span><span class="lbl-short">Condition &amp; Strategy</span></th>
                 <th>Efficiency (km/1%)</th>
-                <th>Consumption</th>
-                <th>Theoretical 100% Range</th>
-                <th>Safe Hop (85% &rarr; 15%)</th>
+                <th><span class="lbl-full">Consumption</span><span class="lbl-short">Wh</span></th>
+                <th><span class="lbl-full">Theoretical 100% Range</span><span class="lbl-short">100%</span></th>
+                <th><span class="lbl-full">Safe Hop (85% &rarr; 15%)</span><span class="lbl-short">Safe</span></th>
                 <th>Recommended Driving Strategy</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong style="color:var(--danger);">Heavy Rain / Standing Water</strong></td>
+                <td><strong style="color:var(--danger);">Heavy Rain / Standing Water</strong><span class="mob-sub">70–75 km/h &bull; Light/Normal regen</span></td>
                 <td>1.87 km / %</td>
-                <td>203.3 Wh/km</td>
-                <td style="color:var(--danger); font-weight:700;">187 km</td>
-                <td style="font-weight:700;">131 km</td>
+                <td>203<span class="lbl-full">.3 Wh/km</span></td>
+                <td style="color:var(--danger); font-weight:700;">187<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+                <td style="font-weight:700;">131<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
                 <td style="font-size:0.75rem; color:var(--text-muted);">Lower cruising speed to 70–75 km/h; set regen to Light/Moderate</td>
               </tr>
               <tr>
-                <td><strong style="color:var(--warning);">Urban Heat &amp; Crawling AC</strong></td>
+                <td><strong style="color:var(--warning);">Urban Heat &amp; Crawling AC</strong><span class="mob-sub">AC 24–25°C Eco mode</span></td>
                 <td>2.12 km / %</td>
-                <td>179.6 Wh/km</td>
-                <td style="color:var(--warning); font-weight:700;">212 km</td>
-                <td style="font-weight:700;">148 km</td>
+                <td>180<span class="lbl-full"> Wh/km</span></td>
+                <td style="color:var(--warning); font-weight:700;">212<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+                <td style="font-weight:700;">148<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
                 <td style="font-size:0.75rem; color:var(--text-muted);">Set cabin AC to 24°C–25°C in Eco mode to curb auxiliary draw</td>
               </tr>
               <tr>
-                <td><strong style="color:var(--text);">Standard Daytime Highway (80–85 km/h)</strong></td>
+                <td><strong style="color:var(--text);">Standard Daytime Highway</strong><span class="mob-sub">80–85 km/h &bull; baseline daytime AC</span></td>
                 <td>2.47 km / %</td>
-                <td>154.1 Wh/km</td>
-                <td style="color:var(--primary); font-weight:700;">247 km</td>
-                <td style="font-weight:700;">173 km</td>
+                <td>154<span class="lbl-full">.1 Wh/km</span></td>
+                <td style="color:var(--primary); font-weight:700;">247<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+                <td style="font-weight:700;">173<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
                 <td style="font-size:0.75rem; color:var(--text-muted);">Baseline daytime cruising pace with cabin cooling active</td>
               </tr>
               <tr>
-                <td><strong style="color:var(--primary);">Cooler Evening Highway (75–80 km/h)</strong></td>
+                <td><strong style="color:var(--primary);">Cooler Evening Highway</strong><span class="mob-sub">75–80 km/h &bull; aero + HVAC sweet spot</span></td>
                 <td>2.62 km / %</td>
-                <td>144.8 Wh/km</td>
-                <td style="color:var(--success); font-weight:700;">262 km</td>
-                <td style="font-weight:700;">183 km</td>
+                <td>145<span class="lbl-full"> Wh/km</span></td>
+                <td style="color:var(--success); font-weight:700;">262<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+                <td style="font-weight:700;">183<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
                 <td style="font-size:0.75rem; color:var(--text-muted);">Aerodynamic and HVAC sweet spot for highway transit</td>
               </tr>
               <tr>
-                <td><strong style="color:var(--success);">Optimal Smooth Night Drive</strong></td>
+                <td><strong style="color:var(--success);">Optimal Smooth Night Drive</strong><span class="mob-sub">~26°C ambient &bull; steady momentum</span></td>
                 <td>2.97 km / %</td>
-                <td>128.1 Wh/km</td>
-                <td style="color:var(--success); font-weight:800;">297 km</td>
-                <td style="font-weight:800; color:var(--success);">208 km</td>
+                <td>128<span class="lbl-full">.1 Wh/km</span></td>
+                <td style="color:var(--success); font-weight:800;">297<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+                <td style="font-weight:800; color:var(--success);">208<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
                 <td style="font-size:0.75rem; color:var(--text-muted);">Low ambient load (26°C), steady momentum, minimal throttle variance</td>
               </tr>
             </tbody>
@@ -3673,8 +3999,9 @@
           </div>
         </div>
 
+        <div class="mob-swipe-hint"><span>↔ Swipe horizontally for Odo, SoC, Wh/km, Notes &amp; Edit</span><span>→</span></div>
         <div class="v102-scroll-table">
-          <table>
+          <table class="trips-ledger-table">
             <thead>
               <tr>
                 <th>Event</th>
@@ -3785,8 +4112,9 @@
           </div>
         </div>
 
+        <div class="mob-swipe-hint"><span>↔ Swipe horizontally for kWh, Avg kW, Cost/km &amp; Edit</span><span>→</span></div>
         <div class="v102-scroll-table">
-          <table>
+          <table class="dc-ledger-table">
             <thead>
               <tr>
                 <th>Date / ID</th>
@@ -3934,8 +4262,9 @@
           </div>
         </div>
 
+        <div class="mob-swipe-hint"><span>↔ Swipe horizontally for Units, Slab, Cost/km &amp; Edit</span><span>→</span></div>
         <div class="v102-scroll-table">
-          <table>
+          <table class="ac-ledger-table">
             <thead>
               <tr>
                 <th>Date / ID</th>
@@ -4263,14 +4592,14 @@
         </div>
 
         <div style="overflow-x:auto;">
-          <table>
+          <table class="cc-cheat-table">
             <thead>
               <tr>
-                <th>CPO / Portal</th>
-                <th>Best Card</th>
+                <th><span class="lbl-full">CPO / Portal</span><span class="lbl-short">Portal &amp; Tip</span></th>
+                <th><span class="lbl-full">Best Card</span><span class="lbl-short">Card</span></th>
                 <th>Reward</th>
                 <th>MCC &amp; Gateway Notes</th>
-                <th>Actions</th>
+                <th><span class="lbl-full">Actions</span><span class="lbl-short">Act</span></th>
               </tr>
             </thead>
             <tbody id="card-cheatsheet-tbody"></tbody>
@@ -4348,10 +4677,10 @@
           <table class="toll-table">
             <thead>
               <tr>
-                <th>Plaza Name</th>
+                <th><span class="lbl-full">Plaza Name</span><span class="lbl-short">Plaza</span></th>
                 <th>Highway</th>
-                <th>Standard Cash Fare</th>
-                <th>Annual Pass Billing</th>
+                <th><span class="lbl-full">Standard Cash Fare</span><span class="lbl-short">Cash</span></th>
+                <th><span class="lbl-full">Annual Pass Billing</span><span class="lbl-short">Pass</span></th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -4457,16 +4786,16 @@
         </div>
 
         <div class="v102-scroll-table">
-          <table>
+          <table class="scorecard-table">
             <thead>
               <tr>
-                <th>Station &amp; Corridor</th>
+                <th><span class="lbl-full">Station &amp; Corridor</span><span class="lbl-short">Station &amp; Details</span></th>
                 <th>CPO / Perks</th>
-                <th>Peak kW / Guns</th>
-                <th>Tariff</th>
+                <th><span class="lbl-full">Peak kW / Guns</span><span class="lbl-short">kW</span></th>
+                <th><span class="lbl-full">Tariff</span><span class="lbl-short">Rate</span></th>
                 <th>Veg Food &amp; Amenities</th>
                 <th>Rating</th>
-                <th>Quick Assign &amp; Actions</th>
+                <th><span class="lbl-full">Quick Assign &amp; Actions</span><span class="lbl-short">Act</span></th>
               </tr>
             </thead>
             <tbody id="charger-scorecard-tbody"></tbody>
@@ -4761,12 +5090,12 @@
           <table class="cpo-comp-table">
             <thead>
               <tr>
-                <th>Network / Charging Stream</th>
+                <th><span class="lbl-full">Network / Charging Stream</span><span class="lbl-short">Network</span></th>
                 <th>Billing Basis</th>
-                <th>Net ₹/kWh (Billed)</th>
-                <th>Net ₹/km</th>
-                <th>Cost / 100 km</th>
-                <th>vs. Petrol Saved</th>
+                <th><span class="lbl-full">Net ₹/kWh (Billed)</span><span class="lbl-short">₹/kWh</span></th>
+                <th><span class="lbl-full">Net ₹/km</span><span class="lbl-short">₹/km</span></th>
+                <th><span class="lbl-full">Cost / 100 km</span><span class="lbl-short">/100km</span></th>
+                <th><span class="lbl-full">vs. Petrol Saved</span><span class="lbl-short">Saved</span></th>
               </tr>
             </thead>
             <tbody id="cpo-tariff-tbody"></tbody>
@@ -5127,16 +5456,16 @@
         </div>
 
         <div class="v102-scroll-table">
-          <table>
+          <table class="maint-ledger-table">
             <thead>
               <tr>
-                <th>Date</th>
+                <th><span class="lbl-full">Date</span><span class="lbl-short">Date/Odo</span></th>
                 <th>Odometer</th>
-                <th>Service Type</th>
+                <th><span class="lbl-full">Service Type</span><span class="lbl-short">Service</span></th>
                 <th>Workshop / Center</th>
-                <th>Cost (₹)</th>
+                <th><span class="lbl-full">Cost (₹)</span><span class="lbl-short">Cost</span></th>
                 <th>Notes / Specifications</th>
-                <th>Action</th>
+                <th><span class="lbl-full">Action</span><span class="lbl-short">Act</span></th>
               </tr>
             </thead>
             <tbody id="maint-table-body">
@@ -5223,16 +5552,16 @@
         </div>
 
         <div style="overflow-x:auto;">
-          <table>
+          <table class="acc-vault-table">
             <thead>
               <tr>
-                <th>Item / Upgrade</th>
+                <th><span class="lbl-full">Item / Upgrade</span><span class="lbl-short">Item &amp; Warranty</span></th>
                 <th>Specs / Notes</th>
                 <th>Purchased</th>
                 <th>Warranty Expiry</th>
-                <th>Cost (₹)</th>
+                <th><span class="lbl-full">Cost (₹)</span><span class="lbl-short">Cost</span></th>
                 <th>Status</th>
-                <th>Actions</th>
+                <th><span class="lbl-full">Actions</span><span class="lbl-short">Act</span></th>
               </tr>
             </thead>
             <tbody id="acc-vault-tbody"></tbody>
@@ -5402,15 +5731,15 @@
             📈 Cruising Speed vs. Lifetime Range Degradation Matrix
           </div>
           <div style="overflow-x: auto;">
-            <table>
+            <table class="life-matrix-table">
               <thead>
                 <tr>
-                  <th>Cruising Speed</th>
-                  <th>Consumption</th>
-                  <th>Factory Range (100% SOH)</th>
-                  <th>Current Range (Active SOH)</th>
-                  <th>Range Lost</th>
-                  <th>80% SOH Floor Range</th>
+                  <th><span class="lbl-full">Cruising Speed</span><span class="lbl-short">Speed</span></th>
+                  <th><span class="lbl-full">Consumption</span><span class="lbl-short">Wh</span></th>
+                  <th><span class="lbl-full">Factory Range (100% SOH)</span><span class="lbl-short">100%</span></th>
+                  <th><span class="lbl-full">Current Range (Active SOH)</span><span class="lbl-short">Now</span></th>
+                  <th><span class="lbl-full">Range Lost</span><span class="lbl-short">Lost</span></th>
+                  <th><span class="lbl-full">80% SOH Floor Range</span><span class="lbl-short">80%</span></th>
                 </tr>
               </thead>
               <tbody id="life-matrix-tbody"></tbody>
@@ -5437,18 +5766,18 @@
             </div>
           </div>
           <div style="overflow-x: auto;">
-            <table>
+            <table class="soh-ledger-table">
               <thead>
                 <tr>
-                  <th>Date</th>
+                  <th><span class="lbl-full">Date</span><span class="lbl-short">Date &amp; Odo</span></th>
                   <th>Odometer</th>
-                  <th>SOH %</th>
+                  <th><span class="lbl-full">SOH %</span><span class="lbl-short">SOH</span></th>
                   <th>Usable Pack</th>
-                  <th>100% Range (85 km/h)</th>
+                  <th><span class="lbl-full">100% Range (Active Wh/km)</span><span class="lbl-short">Range</span></th>
                   <th>Range Lost</th>
                   <th>Full Cycles (EFC)</th>
                   <th>Cell Delta / OBD</th>
-                  <th>Action</th>
+                  <th><span class="lbl-full">Action</span><span class="lbl-short">Act</span></th>
                 </tr>
               </thead>
               <tbody id="soh-log-body">
@@ -5825,17 +6154,17 @@
             </div>
           </div>
           <div style="overflow-x:auto;">
-            <table>
+            <table class="eb-ledger-table">
               <thead>
                 <tr>
-                  <th>Cycle Period</th>
+                  <th><span class="lbl-full">Cycle Period</span><span class="lbl-short">Cycle</span></th>
                   <th>EB Meter Span</th>
-                  <th>Total Units</th>
+                  <th><span class="lbl-full">Total Units</span><span class="lbl-short">Units</span></th>
                   <th>EV Units (Share %)</th>
                   <th>House Units</th>
-                  <th>EB Bill Paid</th>
+                  <th><span class="lbl-full">EB Bill Paid</span><span class="lbl-short">Bill</span></th>
                   <th>EV Cost Share</th>
-                  <th>Actions</th>
+                  <th><span class="lbl-full">Actions</span><span class="lbl-short">Act</span></th>
                 </tr>
               </thead>
               <tbody id="eb-cycles-tbody">
@@ -6044,16 +6373,16 @@
           Aerodynamic drag scales quadratically (v&sup2;) and power consumption cubically (v&sup3;). Here is your vehicle's calibrated highway consumption matrix for the 38 kWh LFP battery:
         </p>
         <div style="overflow-x: auto;">
-          <table>
+          <table class="aero-table">
             <thead>
               <tr>
-                <th>Cruising Speed</th>
-                <th>Consumption</th>
-                <th>Mileage (km/kWh)</th>
+                <th><span class="lbl-full">Cruising Speed</span><span class="lbl-short">Speed</span></th>
+                <th><span class="lbl-full">Consumption</span><span class="lbl-short">Wh</span></th>
+                <th><span class="lbl-full">Mileage (km/kWh)</span><span class="lbl-short">km/u</span></th>
                 <th>Range / 1%</th>
-                <th>Real 100% Range</th>
-                <th>Safe Highway Range</th>
-                <th>Grid ₹ / km</th>
+                <th><span class="lbl-full">Real 100% Range</span><span class="lbl-short">100%</span></th>
+                <th><span class="lbl-full">Safe Highway Range</span><span class="lbl-short">85%</span></th>
+                <th><span class="lbl-full">Grid ₹ / km</span><span class="lbl-short">₹/km</span></th>
               </tr>
             </thead>
             <tbody id="aero-table-body"></tbody>
@@ -6241,14 +6570,14 @@
         </div>
 
         <div style="overflow-x: auto;">
-          <table>
+          <table class="service-sched-table">
             <thead>
               <tr>
-                <th>Service Milestone</th>
+                <th><span class="lbl-full">Service Milestone</span><span class="lbl-short">Milestone &amp; Scope</span></th>
                 <th>Time / Km Interval</th>
                 <th>Scope (I / U / R)</th>
-                <th>Odometer Target</th>
-                <th>Remaining Distance</th>
+                <th><span class="lbl-full">Odometer Target</span><span class="lbl-short">Target</span></th>
+                <th><span class="lbl-full">Remaining Distance</span><span class="lbl-short">Left</span></th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -6355,7 +6684,7 @@
             <div class="stat-sub" id="be-premium-sub">Net premium: ₹1,80,000</div>
           </div>
           <div>
-            <div class="hero-label">Payback Timeframe</div>
+            <div class="hero-label">Payback Timeframe (from 0 km)</div>
             <div id="be-payback-time" class="hero-val" style="color:var(--success); font-size:1.55rem;">-- Yrs</div>
             <div class="stat-sub" id="be-monthly-save-sub">Saving ₹-- / month</div>
           </div>
@@ -6498,15 +6827,15 @@
         <details style="margin-top:0.6rem; background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:0.45rem; padding:0.55rem 0.7rem;">
           <summary style="cursor:pointer; font-size:0.75rem; font-weight:700; color:var(--primary); user-select:none;">📅 View Year-by-Year Amortization Breakdown (Principal, Interest &amp; Balance)</summary>
           <div style="overflow-x:auto; margin-top:0.5rem;">
-            <table>
+            <table class="amort-table">
               <thead>
                 <tr>
-                  <th>Year</th>
+                  <th><span class="lbl-full">Year</span><span class="lbl-short">Yr</span></th>
                   <th>EMIs</th>
-                  <th>Principal Paid</th>
-                  <th>Interest Paid</th>
+                  <th><span class="lbl-full">Principal Paid</span><span class="lbl-short">Prin</span></th>
+                  <th><span class="lbl-full">Interest Paid</span><span class="lbl-short">Int</span></th>
                   <th>Prepayment</th>
-                  <th>Closing Balance</th>
+                  <th><span class="lbl-full">Closing Balance</span><span class="lbl-short">Bal</span></th>
                 </tr>
               </thead>
               <tbody id="lp-amort-tbody"></tbody>
@@ -6713,15 +7042,15 @@
         </div>
 
         <div style="overflow-x:auto; margin-top:0.6rem;">
-          <table>
+          <table class="ins-quote-table">
             <thead>
               <tr>
                 <th>Insurer</th>
-                <th>IDV (₹)</th>
-                <th>Total Premium</th>
-                <th>Rate (% of IDV)</th>
+                <th><span class="lbl-full">IDV (₹)</span><span class="lbl-short">IDV</span></th>
+                <th><span class="lbl-full">Total Premium</span><span class="lbl-short">Prem</span></th>
+                <th><span class="lbl-full">Rate (% of IDV)</span><span class="lbl-short">%</span></th>
                 <th>Add-Ons</th>
-                <th>Action</th>
+                <th><span class="lbl-full">Action</span><span class="lbl-short">Act</span></th>
               </tr>
             </thead>
             <tbody id="ins-quotes-tbody"></tbody>
@@ -6743,7 +7072,7 @@
           <div style="font-size:0.78rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:0.5rem;">
             🚨 Post-Wading Safety Verification Checklist:
           </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.5rem; font-size:0.8rem;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:0.5rem; font-size:0.8rem;">
             <label style="display:flex; align-items:center; gap:0.4rem;"><input type="checkbox" id="wade-chk-1" checked style="width:auto;" /> 1. Brake drying performed (gentle repeated pedal taps)</label>
             <label style="display:flex; align-items:center; gap:0.4rem;"><input type="checkbox" id="wade-chk-2" checked style="width:auto;" /> 2. High-Voltage insulation warning lamp verified OFF</label>
             <label style="display:flex; align-items:center; gap:0.4rem;"><input type="checkbox" id="wade-chk-3" checked style="width:auto;" /> 3. No high-pressure water (&gt;0.5 bar) sprayed at battery/motor</label>
@@ -6759,7 +7088,7 @@
         </div>
         <div style="font-size:0.8rem; color:var(--text); line-height:1.6;">
           <div style="margin-bottom:0.6rem;"><strong>🧰 Trunk & Glovebox Offline Hardware Checklist:</strong></div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.5rem; margin-bottom:0.75rem;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.5rem; margin-bottom:0.75rem;">
             <label style="display:flex; align-items:center; gap:0.35rem;"><input type="checkbox" id="emg-chk-1" checked style="width:auto;" /> 12V Lithium Jump-Starter Pack</label>
             <label style="display:flex; align-items:center; gap:0.35rem;"><input type="checkbox" id="emg-chk-2" checked style="width:auto;" /> Earthing Bypass / Socket Tester</label>
             <label style="display:flex; align-items:center; gap:0.35rem;"><input type="checkbox" id="emg-chk-3" checked style="width:auto;" /> 15A 15-meter Heavy Duty Cord</label>
@@ -7566,49 +7895,49 @@
 
         tbody.innerHTML = `
           <tr>
-            <td><strong style="color:var(--success);">🏠 Home ${getActiveHomeChargerKw()} kW AC (Derived)</strong></td>
-            <td><strong style="color:var(--success);">${m.acWallUnits.toFixed(1)} u</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(@ ${Math.round(m.acEff * 100)}% eff)</span></td>
+            <td><strong style="color:var(--success);">🏠 Home ${getActiveHomeChargerKw()} kW AC</strong><span class="mob-sub">${m.acPackKwh.toFixed(0)}kWh pack &bull; ~${m.acKm.toLocaleString('en-IN')}km</span></td>
+            <td><strong style="color:var(--success);">${m.acWallUnits.toFixed(0)}u</strong><span class="lbl-full" style="font-size:0.7rem; color:var(--text-muted);"> (@ ${Math.round(m.acEff * 100)}%)</span></td>
             <td>${m.acPackKwh.toFixed(1)} kWh</td>
             <td>~${m.acKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--success);">${m.acSharePct.toFixed(1)}%</strong></td>
             <td style="font-weight:700; color:var(--success);">₹${Math.round(m.acCost).toLocaleString('en-IN')}</td>
-            <td>₹${acRateKm.toFixed(2)} / km</td>
+            <td>₹${acRateKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
           <tr>
-            <td><strong style="color:var(--wallet);">🎁 Public DC — MG eHUB Free</strong></td>
-            <td><strong style="color:var(--wallet);">${m.ehubUsed.toFixed(1)} kWh</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(Jio-bp)</span></td>
+            <td><strong style="color:var(--wallet);">🎁 MG eHUB Free DC</strong><span class="mob-sub">Jio-bp &bull; ~${m.ehubKm.toLocaleString('en-IN')}km</span></td>
+            <td><strong style="color:var(--wallet);">${m.ehubUsed.toFixed(0)}u</strong><span class="lbl-full" style="font-size:0.7rem; color:var(--text-muted);"> (Jio-bp)</span></td>
             <td>${m.ehubPackKwh.toFixed(1)} kWh</td>
             <td>~${m.ehubKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--wallet);">${m.ehubSharePct.toFixed(1)}%</strong></td>
             <td style="font-weight:800; color:var(--wallet);">₹0</td>
-            <td style="color:var(--wallet); font-weight:700;">₹0.00 / km</td>
+            <td style="color:var(--wallet); font-weight:700;">₹0.00<span class="lbl-full"> / km</span></td>
           </tr>
           <tr>
-            <td><strong style="color:var(--primary);">⚡ Public DC — Paid (Zeon/CPO)</strong></td>
-            <td><strong style="color:var(--primary);">${m.paidDcKwh.toFixed(1)} kWh</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(billed)</span></td>
+            <td><strong style="color:var(--primary);">⚡ Paid Public DC</strong><span class="mob-sub">Zeon/CPO &bull; ~${m.paidDcKm.toLocaleString('en-IN')}km</span></td>
+            <td><strong style="color:var(--primary);">${m.paidDcKwh.toFixed(0)}u</strong><span class="lbl-full" style="font-size:0.7rem; color:var(--text-muted);"> (billed)</span></td>
             <td>${m.paidDcPackKwh.toFixed(1)} kWh</td>
             <td>~${m.paidDcKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--primary);">${m.paidDcSharePct.toFixed(1)}%</strong></td>
             <td style="font-weight:700; color:var(--primary);">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
-            <td>₹${paidDcRateKm.toFixed(2)} / km</td>
+            <td>₹${paidDcRateKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
           <tr style="background:rgba(56, 189, 248, 0.05);">
-            <td><strong style="color:var(--primary);">⚡ Subtotal: All Public DC Fast Charging</strong></td>
-            <td><strong>${m.totalDcBilled.toFixed(1)} kWh</strong></td>
+            <td><strong style="color:var(--primary);">⚡ All Public DC</strong><span class="mob-sub">${m.totalDcPackKwh.toFixed(0)}kWh &bull; ~${m.totalDcKm.toLocaleString('en-IN')}km</span></td>
+            <td><strong>${m.totalDcBilled.toFixed(0)}u</strong></td>
             <td>${m.totalDcPackKwh.toFixed(1)} kWh</td>
             <td>~${m.totalDcKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--primary);">${m.totalDcSharePct.toFixed(1)}%</strong></td>
             <td style="font-weight:700;">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
-            <td style="color:var(--success); font-weight:700;">₹${totDcRateKm.toFixed(2)} / km</td>
+            <td style="color:var(--success); font-weight:700;">₹${totDcRateKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
           <tr style="border-top:2px solid var(--card-border); background:rgba(255,255,255,0.03);">
-            <td><strong style="color:var(--text);">🔌 Combined Lifetime Total (0 &rarr; ${m.odo.toLocaleString('en-IN')} km)</strong></td>
-            <td><strong style="color:var(--text);">${m.totalUnits.toFixed(1)} u</strong></td>
+            <td><strong style="color:var(--text);">🔌 Combined Total</strong><span class="mob-sub">0 &rarr; ${m.odo.toLocaleString('en-IN')} km</span></td>
+            <td><strong style="color:var(--text);">${m.totalUnits.toFixed(0)}u</strong></td>
             <td><strong>${m.totalPackKwh.toFixed(1)} kWh</strong></td>
             <td><strong>${m.odo.toLocaleString('en-IN')} km</strong></td>
-            <td><strong>100.0%</strong></td>
-            <td style="font-weight:800; color:var(--success); font-size:0.95rem;">₹${Math.round(m.totalCost).toLocaleString('en-IN')}</td>
-            <td style="font-weight:800; color:var(--success); font-size:0.95rem;">₹${m.blendedCostPerKm.toFixed(2)} / km</td>
+            <td><strong>100%</strong></td>
+            <td style="font-weight:800; color:var(--success);">₹${Math.round(m.totalCost).toLocaleString('en-IN')}</td>
+            <td style="font-weight:800; color:var(--success);">₹${m.blendedCostPerKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
         `;
       }
@@ -7749,7 +8078,7 @@
         const maxColor = r.goodHigh === true ? 'var(--success)' : (r.goodHigh === false ? 'var(--danger)' : 'var(--text)');
         return `
           <tr>
-            <td><strong>${r.lbl}</strong></td>
+            <td><strong>${r.lbl}</strong><span class="mob-sub">n=${r.s.n} &bull; &sigma;=${r.s.std.toFixed(r.d)} &bull; IQR ${r.s.q25.toFixed(r.d)}–${r.s.q75.toFixed(r.d)}</span></td>
             <td>${r.s.n}</td>
             <td style="color:var(--primary); font-weight:700;">${r.s.mean.toFixed(r.d)}</td>
             <td>${r.s.median.toFixed(r.d)}</td>
@@ -9589,7 +9918,7 @@
           breakdownHtml += `
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; padding:0.25rem 0; border-bottom:1px solid var(--border-subtle); gap:0.2rem 0.5rem;">
               <span>${isAcStop ? '🔌 Mid-Trip AC' : '⚡ DC'} #${idx + 1} (${escHtml(leg.cpoName || (isAcStop ? 'Outstation AC' : 'Public DC'))} | ${activePlugIn}% → ${activePlugOut}% in ${stopTimeStr} | ${unitsAdded.toFixed(1)} ${isAcStop ? 'u' : 'kWh'} ${rateOrManualTag} &bull; <strong style="color:${isAcStop ? 'var(--success)' : 'var(--primary)'};">₹${thisStopCostPerKm.toFixed(2)}/km</strong>):</span>
-              <span style="font-weight:600; color:var(--success); white-space:nowrap;">₹${netInvoice.toFixed(2)} <span style="font-size:0.7rem; color:var(--text-muted); font-weight:normal;">(Gross ₹${grossInvoice.toFixed(0)})</span></span>
+              <span style="font-weight:600; color:var(--success);">₹${netInvoice.toFixed(2)} <span style="font-size:0.7rem; color:var(--text-muted); font-weight:normal;">(Gross ₹${grossInvoice.toFixed(0)})</span></span>
             </div>
           `;
 
@@ -9645,7 +9974,7 @@
           breakdownHtml += `
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; padding:0.25rem 0; border-bottom:1px solid var(--border-subtle); gap:0.2rem 0.5rem;">
               <span>Home AC Post-Trip Reset (Plug: ${activeHomePlugIn}% → ${activeHomePlugOut}% | @ ₹${homeResult.effectiveRate.toFixed(2)}/u):</span>
-              <span style="font-weight:600; white-space:nowrap;">₹${homeResult.cost.toFixed(2)} (${homeMeterUnits.toFixed(1)} units drawn, ~${homeHours}h)</span>
+              <span style="font-weight:600;">₹${homeResult.cost.toFixed(2)} (${homeMeterUnits.toFixed(1)} u, ~${homeHours}h)</span>
             </div>
           `;
           currentSoC = activeHomePlugIn;
@@ -9798,13 +10127,13 @@
       if (rtTbody) {
         let rtRows = `
           <tr>
-            <td><strong style="color:var(--success);">🏠 Home ${getActiveHomeChargerKw()} kW AC Charge</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">Slab @ ₹${homeTripRateInfo.effectiveRate.toFixed(2)}/u (${Math.round(acEff * 100)}% eff)</span></td>
-            <td><strong style="color:var(--success);">${baseHomePackKwhForTrip.toFixed(2)} kWh</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">Wall: ${baseHomeWallUnitsForTrip.toFixed(1)} u</span></td>
-            <td style="font-weight:700; color:var(--success);">₹${baseHomeTripEnergyCost.toFixed(2)}</td>
+            <td><strong style="color:var(--success);">🏠 Home ${getActiveHomeChargerKw()} kW AC</strong><br><span style="font-size:0.66rem; color:var(--text-muted);">₹${homeTripRateInfo.effectiveRate.toFixed(2)}/u (${Math.round(acEff * 100)}%)<span class="lbl-short"> &bull; ~${Math.round(baseHomeKmShare)}km</span></span></td>
+            <td><strong style="color:var(--success);">${baseHomePackKwhForTrip.toFixed(1)}<span class="lbl-full"> kWh</span></strong><br><span style="font-size:0.65rem; color:var(--text-muted);">${baseHomeWallUnitsForTrip.toFixed(1)}u</span></td>
+            <td style="font-weight:700; color:var(--success);">₹${Math.round(baseHomeTripEnergyCost).toLocaleString('en-IN')}</td>
             <td>₹${baseHomeDelivPerKwh.toFixed(2)}/kWh</td>
             <td>~${Math.round(baseHomeKmShare)} km (${baseHomeSharePct.toFixed(1)}%)</td>
-            <td><strong style="color:var(--success);">₹${baseHomeCostPerKm.toFixed(2)} / km</strong></td>
-            <td style="color:var(--text-muted);">₹${baseHomeCostPerKm.toFixed(2)} / km</td>
+            <td><strong style="color:var(--success);">₹${baseHomeCostPerKm.toFixed(2)}<span class="lbl-full"> / km</span></strong></td>
+            <td style="color:var(--text-muted);">₹${baseHomeCostPerKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
         `;
 
@@ -9814,13 +10143,13 @@
           const clr = isAc ? 'var(--success)' : 'var(--primary)';
           rtRows += `
             <tr>
-              <td><strong style="color:${clr};">${isAc ? '🔌 Mid-Trip AC' : '⚡ DC Fast Charge'} #${s.stopNum}</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${escHtml(s.cpoName)} (${s.plugIn}% &rarr; ${s.plugOut}%)</span></td>
-              <td><strong>${s.unitsAdded.toFixed(2)} ${isAc ? 'u' : 'kWh'}</strong></td>
-              <td style="font-weight:700; color:${clr};">₹${s.netInvoice.toFixed(2)}</td>
+              <td><strong style="color:${clr};">${isAc ? '🔌 AC' : '⚡ DC'} #${s.stopNum}</strong><br><span style="font-size:0.66rem; color:var(--text-muted);">${escHtml(s.cpoName)} (${s.plugIn}&rarr;${s.plugOut}%)<span class="lbl-short"> &bull; +${Math.round(s.rangeAddedExact)}km</span></span></td>
+              <td><strong>${s.unitsAdded.toFixed(1)}<span class="lbl-full"> ${isAc ? 'u' : 'kWh'}</span></strong></td>
+              <td style="font-weight:700; color:${clr};">₹${Math.round(s.netInvoice).toLocaleString('en-IN')}</td>
               <td>₹${s.effectiveStopRate.toFixed(2)}/${isAc ? 'u' : 'kWh'}</td>
               <td>+${Math.round(s.rangeAddedExact)} km (@ ${s.nextLegPacing} Wh)</td>
-              <td><strong style="color:${clr};">₹${s.thisStopCostPerKm.toFixed(2)} / km</strong></td>
-              <td><strong style="color:var(--solar);">₹${s.runningBlendedCostPerKmAfterStop.toFixed(2)} / km</strong><br><span style="font-size:0.66rem; color:var(--text-muted);">after Stop #${s.stopNum}</span></td>
+              <td><strong style="color:${clr};">₹${s.thisStopCostPerKm.toFixed(2)}<span class="lbl-full"> / km</span></strong></td>
+              <td><strong style="color:var(--solar);">₹${s.runningBlendedCostPerKmAfterStop.toFixed(2)}<span class="lbl-full"> / km</span></strong><br><span class="lbl-full" style="font-size:0.66rem; color:var(--text-muted);">after Stop #${s.stopNum}</span></td>
             </tr>
           `;
         });
@@ -9828,25 +10157,25 @@
         if (dcStopRecords.length > 0) {
           rtRows += `
             <tr style="background:rgba(56, 189, 248, 0.06);">
-              <td><strong style="color:var(--primary);">⚡ Subtotal: All DC Fast Charges (${dcStopRecords.length})</strong></td>
-              <td><strong>${dcPackKwhForTrip.toFixed(2)} kWh</strong></td>
-              <td style="font-weight:800; color:var(--primary);">₹${dcTripEnergyCost.toFixed(2)}</td>
+              <td><strong style="color:var(--primary);">⚡ All DC (${dcStopRecords.length})</strong><span class="mob-sub">₹${dcWeightedUnitRate.toFixed(2)}/u &bull; ~${Math.round(dcKmShare)}km</span></td>
+              <td><strong>${dcPackKwhForTrip.toFixed(1)}<span class="lbl-full"> kWh</span></strong></td>
+              <td style="font-weight:800; color:var(--primary);">₹${Math.round(dcTripEnergyCost).toLocaleString('en-IN')}</td>
               <td><strong>₹${dcWeightedUnitRate.toFixed(2)}/kWh</strong></td>
               <td>~${Math.round(dcKmShare)} km (${dcSharePct.toFixed(1)}%)</td>
-              <td><strong style="color:var(--primary); font-size:0.9rem;">₹${dcCostPerKm.toFixed(2)} / km</strong></td>
-              <td style="color:var(--text-muted); font-size:0.72rem;">DC-Only Avg</td>
+              <td><strong style="color:var(--primary);">₹${dcCostPerKm.toFixed(2)}<span class="lbl-full"> / km</span></strong></td>
+              <td style="color:var(--text-muted); font-size:0.68rem;">DC Avg</td>
             </tr>
           `;
         }
 
         rtRows += `
           <tr style="border-top:2px solid var(--card-border); background:rgba(255,255,255,0.03);">
-            <td><strong style="color:var(--text);">🏁 Combined Round Trip (All AC + All DC)</strong></td>
-            <td><strong style="color:var(--text);">${totalDischarged.toFixed(2)} kWh</strong></td>
-            <td style="font-weight:800; color:var(--success); font-size:0.95rem;">₹${combinedRoundTripEnergyCost.toFixed(2)}</td>
+            <td><strong style="color:var(--text);">🏁 Combined Loop</strong><span class="mob-sub">${cumulativeDist} km &bull; ₹${combinedBlendedPerKwh.toFixed(2)}/kWh</span></td>
+            <td><strong style="color:var(--text);">${totalDischarged.toFixed(1)}<span class="lbl-full"> kWh</span></strong></td>
+            <td style="font-weight:800; color:var(--success);">₹${Math.round(combinedRoundTripEnergyCost).toLocaleString('en-IN')}</td>
             <td><strong>₹${combinedBlendedPerKwh.toFixed(2)}/kWh</strong></td>
             <td><strong>${cumulativeDist} km (100%)</strong></td>
-            <td colspan="2" style="font-weight:800; color:var(--solar); font-size:0.98rem;">₹${combinedRoundTripCostPerKm.toFixed(2)} / km <span style="font-size:0.7rem; color:var(--text-muted); font-weight:normal;">(Overall Round Trip)</span></td>
+            <td colspan="2" style="font-weight:800; color:var(--solar);">₹${combinedRoundTripCostPerKm.toFixed(2)}/km <span class="lbl-full" style="font-size:0.7rem; color:var(--text-muted); font-weight:normal;">(Overall Round Trip)</span></td>
           </tr>
         `;
         rtTbody.innerHTML = rtRows;
@@ -10462,9 +10791,9 @@
 
         return `
           <tr>
-            <td><strong>${l.date}</strong></td>
+            <td><strong>${escHtml(l.date)}</strong><span class="mob-sub">${(Number(l.odo) || 0).toLocaleString('en-IN')} km</span></td>
             <td><strong>${(Number(l.odo) || 0).toLocaleString()} km</strong></td>
-            <td><span class="badge ${typeBadgeClass}">${escHtml(l.type)}</span></td>
+            <td><span class="badge ${typeBadgeClass}" style="margin:0;">${escHtml(l.type)}</span>${l.center ? `<span class="mob-sub">${escHtml(l.center)}</span>` : ''}${l.notes ? `<span class="mob-sub">${escHtml(l.notes)}</span>` : ''}</td>
             <td>${escHtml(l.center)}</td>
             <td style="font-weight:700; color:var(--success);">₹${(Number(l.cost) || 0).toLocaleString('en-IN')}</td>
             <td style="font-size:0.75rem; color:var(--text-muted);">${escHtml(l.notes)}</td>
@@ -10598,8 +10927,8 @@
         { speed: "80 km/h", wh: 120, desc: "Standard Dual Carriageway" },
         { speed: "85 km/h", wh: 125, desc: "Optimal Sweet Spot" },
         { speed: "90 km/h", wh: 132, desc: "Active Overtaking Flow" },
-        { speed: "100 km/h", wh: 148, desc: "Expressway Limit" },
-        { speed: "110 km/h", wh: 168, desc: "High Drag Penalty" }
+        { speed: "100 km/h", wh: 152, desc: "Expressway Limit" },
+        { speed: "110 km/h", wh: 165, desc: "High Drag Penalty" }
       ];
 
       const tbody = document.getElementById('aero-table-body');
@@ -10614,12 +10943,12 @@
         const costKm = ((s.wh / 1000) * deliveredHomeRate).toFixed(2);
         return `
           <tr>
-            <td><strong>${s.speed}</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">${s.desc}</span></td>
-            <td><strong style="color:var(--primary);">${s.wh}</strong> Wh/km</td>
-            <td><strong style="color:var(--success);">${kmPerKwh}</strong> km/kWh</td>
+            <td><strong>${s.speed}</strong><br><span style="font-size:0.66rem; color:var(--text-muted);">${s.desc}</span></td>
+            <td><strong style="color:var(--primary);">${s.wh}</strong><span class="lbl-full"> Wh/km</span></td>
+            <td><strong style="color:var(--success);">${kmPerKwh}</strong><span class="lbl-full"> km/kWh</span></td>
             <td>${perPct} km</td>
-            <td><strong style="color:var(--success);">${full100} km</strong></td>
-            <td>${safe} km</td>
+            <td><strong style="color:var(--success);">${full100}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
+            <td>${safe}<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
             <td style="color:var(--success); font-weight:700;">₹${costKm}</td>
           </tr>
         `;
@@ -10888,7 +11217,7 @@
         { name: "85 km/h (Sweet Spot)", wh: 125 },
         { name: "90 km/h (Active Flow)", wh: 132 },
         { name: "100 km/h (Expressway)", wh: 152 },
-        { name: "110 km/h (High Drag)", wh: 168 }
+        { name: "110 km/h (High Drag)", wh: 165 }
       ];
 
       const tbody = document.getElementById('life-matrix-tbody');
@@ -10899,14 +11228,17 @@
           const lostR = Math.max(0, facR - curR);
           const floor80R = Math.round((nominalPack * 0.80 * 1000.0) / s.wh);
 
+          const spParts = s.name.match(/^([^(]+?)\s*(\(.+\))$/);
+          const spMain = spParts ? spParts[1].trim() : s.name;
+          const spTag = spParts ? spParts[2].trim() : '';
           return `
             <tr>
-              <td><strong>${s.name}</strong></td>
-              <td><span style="color:var(--primary); font-weight:700;">${s.wh}</span> Wh/km</td>
-              <td style="color:var(--text-muted);">${facR} km</td>
-              <td><strong style="color:var(--success); font-size:0.95rem;">${curR} km</strong></td>
-              <td style="color:${lostR > 0 ? 'var(--warning)' : 'var(--text-muted)'}; font-weight:700;">${lostR > 0 ? '-' + lostR + ' km' : '0 km'}</td>
-              <td style="color:var(--text-muted);">${floor80R} km</td>
+              <td><span class="lbl-full"><strong>${s.name}</strong></span><span class="lbl-short"><strong>${spMain}</strong>${spTag ? `<span class="mob-sub">${spTag}</span>` : ''}</span></td>
+              <td><span style="color:var(--primary); font-weight:700;">${s.wh}</span><span class="lbl-full"> Wh/km</span></td>
+              <td style="color:var(--text-muted);">${facR}<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+              <td><strong style="color:var(--success); font-size:0.95rem;">${curR}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
+              <td style="color:${lostR > 0 ? 'var(--warning)' : 'var(--text-muted)'}; font-weight:700;">${lostR > 0 ? '-' + lostR : '0'}<span class="lbl-full"> km</span></td>
+              <td style="color:var(--text-muted);">${floor80R}<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
             </tr>
           `;
         }).join('');
@@ -10957,11 +11289,11 @@
       }
       tbody.innerHTML = logs.map(l => `
         <tr>
-          <td><strong>${escHtml(l.date)}</strong></td>
+          <td><strong>${escHtml(l.date)}</strong><span class="mob-sub">${(Number(l.odo) || 0).toLocaleString('en-IN')} km &bull; ${(Number(l.pack) || 38).toFixed(1)}kWh</span><span class="mob-sub">${(Number(l.efc) || 0).toFixed(1)} EFC &bull; ${Number.isFinite(Number(l.delta)) ? Number(l.delta) : 0}mV</span></td>
           <td><strong>${(Number(l.odo) || 0).toLocaleString()} km</strong></td>
           <td style="color:var(--primary); font-weight:700;">${(Number(l.soh) || 100).toFixed(1)}%</td>
           <td>${(Number(l.pack) || 38).toFixed(2)} kWh</td>
-          <td><strong style="color:var(--success); font-size:0.95rem;">${(Number(l.range) || 0).toFixed(1)} km</strong></td>
+          <td><strong style="color:var(--success); font-size:0.95rem;">${(Number(l.range) || 0).toFixed(1)} km</strong><span class="mob-sub">${Number(l.lost) > 0 ? '-' + Number(l.lost).toFixed(1) + ' km lost' : '0 lost'}</span></td>
           <td style="color:${l.lost > 0 ? 'var(--warning)' : 'var(--text-muted)'}; font-weight:700;">${Number(l.lost) > 0 ? '-' + Number(l.lost).toFixed(1) + ' km' : '0 km'}</td>
           <td>${(Number(l.efc) || 0).toFixed(1)} EFC</td>
           <td style="color:var(--text);"><strong>${Number.isFinite(Number(l.delta)) ? Number(l.delta) : 0} mV</strong>${(l.packV || l.packTemp || l.maxMv) ? `<br><span style="font-size:0.67rem; color:var(--text-muted);">${[l.packV ? l.packV + 'V' : '', (l.maxMv && l.minMv) ? (l.maxMv + '/' + l.minMv + 'mV') : '', l.packTemp !== null && l.packTemp !== undefined ? l.packTemp + '°C' : ''].filter(Boolean).join(' • ')}</span>` : ''}</td>
@@ -11257,7 +11589,7 @@
 
           return `
             <tr>
-              <td><strong>${w.tier}</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">${escHtml(w.name)}</span></td>
+              <td><strong>${w.tier}</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${escHtml(w.name)}</span><span class="mob-sub">${w.dist} km (${w.div}) &bull; ${verdict}</span></td>
               <td><strong>${w.dist} km</strong></td>
               <td style="color:var(--solar); font-weight:600;">${w.div}</td>
               <td>${formatSocCell(soc75)}</td>
@@ -11459,7 +11791,7 @@
               : '<span class="badge badge-wallet">Custom Next Target</span>');
           customRowHtml = `
             <tr style="background:rgba(56, 189, 248, 0.09); border-left:3px solid var(--primary);">
-              <td><strong style="color:var(--primary);">⭐ Custom / Dealer Recommended</strong></td>
+              <td><strong style="color:var(--primary);">⭐ Custom / Dealer Target</strong><span class="mob-sub">${escHtml(cDateTxt)} &bull; ${daysToNextSrv < 0 ? 'Overdue ' + Math.abs(daysToNextSrv) + 'd' : daysToNextSrv + 'd left'}</span></td>
               <td><strong>${escHtml(cDateTxt)}</strong></td>
               <td>User / Dealer sticker target (${daysToNextSrv < 0 ? 'Overdue ' + Math.abs(daysToNextSrv) + 'd' : daysToNextSrv + 'd left'})</td>
               <td><strong>${nextTargetKm.toLocaleString('en-IN')} km</strong></td>
@@ -11530,7 +11862,7 @@
           }
           return `
             <tr style="${rowStyle}">
-              <td><strong>${m.name}</strong></td>
+              <td><strong>${m.name}</strong><span class="mob-sub">${m.interval} &bull; ${m.scope}</span></td>
               <td>${m.interval}</td>
               <td>${m.scope}</td>
               <td>${m.target.toLocaleString('en-IN')} km</td>
@@ -11569,7 +11901,7 @@
           box.innerHTML = `
             <div style="background:rgba(245, 158, 11, 0.15); border:1px solid var(--warning); padding:0.5rem 0.75rem; border-radius:0.35rem; color:var(--warning);">
               <strong>⚠️ Factory Equalization Recommended (Section 3.2.6):</strong><br>
-              You have logged ${dcConsecutive} consecutive DC charges and ${daysSinceAc} days since your last full AC soak. Connect to your 3.3 kW home charger overnight to 100% SoC and leave plugged in for 30–60 mins post-100% to allow passive bleed resistors to balance cell groups and reset Coulomb counting drift.
+              You have logged ${dcConsecutive} consecutive DC charges and ${daysSinceAc} days since your last full AC soak. Connect to your ${getActiveHomeChargerKw().toFixed(1)} kW home charger overnight to 100% SoC and leave plugged in for 30–60 mins post-100% to allow passive bleed resistors to balance cell groups and reset Coulomb counting drift.
             </div>
           `;
         }
@@ -11831,9 +12163,9 @@
       const savingsSub = document.getElementById('pass-savings-sub');
       if (savingsSub) {
         if (netCashProfit >= 0) {
-          savingsSub.innerText = `Net Cash Saved: ₹${Math.round(netCashProfit).toLocaleString('en-IN')} (Paid Off!)`;
+          savingsSub.innerText = `Net Saved: ₹${Math.round(netCashProfit).toLocaleString('en-IN')} (@ ₹95/plaza avg • Paid Off!)`;
         } else {
-          savingsSub.innerText = `₹${Math.abs(Math.round(netCashProfit)).toLocaleString('en-IN')} to break-even (~${Math.max(0, breakEvenCrossings - used)} crossings)`;
+          savingsSub.innerText = `₹${Math.abs(Math.round(netCashProfit)).toLocaleString('en-IN')} to break-even (~${Math.max(0, breakEvenCrossings - used)} crossings @ ₹95 avg)`;
         }
       }
 
@@ -11873,13 +12205,17 @@
         tbody.innerHTML = plazas.map(p => {
           const isNhEligible = /^NH|^NE/i.test(String(p.highway || ''));
           const covered = isPassActive && isNhEligible;
+          const passFull = covered ? '₹0.00 (1 Crossing)' : ('₹' + p.fee + (!isNhEligible ? ' (SH Cash)' : ''));
+          const passShort = covered ? '₹0 (1x)' : ('₹' + p.fee);
+          const statFull = covered ? 'NH Pass Covered' : (!isNhEligible ? 'SH — Cash Only' : 'Cash Billed');
+          const statShort = covered ? '✅ Pass' : (!isNhEligible ? 'SH Cash' : 'Cash');
           return `
             <tr>
-              <td><strong>${escHtml(p.name)}</strong></td>
-              <td style="color:var(--text-muted); font-size:0.75rem;">${p.highway}</td>
+              <td><strong>${escHtml(p.name)}</strong><span class="mob-sub">${escHtml(p.highway)}</span></td>
+              <td style="color:var(--text-muted); font-size:0.75rem;">${escHtml(p.highway)}</td>
               <td style="color:var(--text-muted);">₹${p.fee}</td>
-              <td style="color:${covered ? 'var(--success)' : 'var(--warning)'}; font-weight:700;">${covered ? '₹0.00 (1 Crossing)' : '₹' + p.fee + (!isNhEligible ? ' (SH Cash)' : '')}</td>
-              <td><span class="badge ${covered ? 'badge-safe' : 'badge-warn'}">${covered ? 'NH Pass Covered' : (!isNhEligible ? 'SH — Cash Only' : 'Cash Billed')}</span></td>
+              <td style="color:${covered ? 'var(--success)' : 'var(--warning)'}; font-weight:700;"><span class="lbl-full">${passFull}</span><span class="lbl-short">${passShort}</span></td>
+              <td><span class="badge ${covered ? 'badge-safe' : 'badge-warn'}" style="margin:0;"><span class="lbl-full">${statFull}</span><span class="lbl-short">${statShort}</span></span></td>
             </tr>
           `;
         }).join('');
@@ -12294,7 +12630,7 @@
       if (data.allFieldInputs && typeof data.allFieldInputs === 'object') {
         Object.keys(data.allFieldInputs).forEach(id => {
           const el = document.getElementById(id);
-          if (el) {
+          if (el && el.type !== 'file') {
             if (el.type === 'checkbox') el.checked = Boolean(data.allFieldInputs[id]);
             else el.value = data.allFieldInputs[id];
           }
@@ -12510,7 +12846,7 @@
           const state = JSON.parse(savedState);
           Object.keys(state).forEach(id => {
             const el = document.getElementById(id);
-            if (el) {
+            if (el && el.type !== 'file') {
               if (el.type === 'checkbox') {
                 el.checked = Boolean(state[id]);
               } else {
@@ -12571,14 +12907,14 @@
       const acEffHud = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
       let html = `
         <div style="overflow-x:auto;">
-        <table style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
+        <table class="hud-table" style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
           <thead>
             <tr style="border-bottom:1px solid var(--primary); color:var(--primary);">
-              <th style="padding:0.4rem 0.2rem;">Stage / Leg</th>
+              <th style="padding:0.4rem 0.2rem;"><span class="lbl-full">Stage / Leg</span><span class="lbl-short">Stage</span></th>
               <th style="padding:0.4rem 0.2rem;">Dist</th>
-              <th style="padding:0.4rem 0.2rem;">Charge Stop (In → Out)</th>
-              <th style="padding:0.4rem 0.2rem;">Units / Bill</th>
-              <th style="padding:0.4rem 0.2rem;">Energy ₹/km</th>
+              <th style="padding:0.4rem 0.2rem;"><span class="lbl-full">Charge Stop (In → Out)</span><span class="lbl-short">Stop</span></th>
+              <th style="padding:0.4rem 0.2rem;"><span class="lbl-full">Units / Bill</span><span class="lbl-short">Bill</span></th>
+              <th style="padding:0.4rem 0.2rem;"><span class="lbl-full">Energy ₹/km</span><span class="lbl-short">₹/km</span></th>
               <th style="padding:0.4rem 0.2rem;">Cumul ₹/km</th>
             </tr>
           </thead>
@@ -12631,7 +12967,7 @@
             <td style="padding:0.45rem 0.2rem;">${leg.dist} km</td>
             <td style="padding:0.45rem 0.2rem; font-size:0.73rem;">${stopCell}</td>
             <td style="padding:0.45rem 0.2rem; font-size:0.73rem;">${billCell}</td>
-            <td style="padding:0.45rem 0.2rem; font-weight:700; color:var(--success);">${legCostKm}</td>
+            <td style="padding:0.45rem 0.2rem; font-weight:700; color:var(--success);">${legCostKm.replace(' / km', '')}<span class="lbl-full">/km</span><span class="mob-sub">Cum ${cumCostKm.replace(' / km', '')}</span></td>
             <td style="padding:0.45rem 0.2rem; font-weight:700; color:var(--text);">${cumCostKm}</td>
           </tr>
         `;
@@ -13725,18 +14061,18 @@
           prevMins = seg.mins;
           prevTarget = t;
 
-          let recBadge = '<span class="badge badge-safe">⚡ Fastest Transit</span>';
-          if (t === 85) recBadge = '<span class="badge badge-safe">🎯 Best Range/Time</span>';
-          else if (t === 90) recBadge = '<span class="badge badge-warn">⚠️ Meal Stop Only</span>';
-          else if (t === 100) recBadge = '<span class="badge badge-danger">🐢 Slow (AC Better)</span>';
+          let recBadge = '<span class="badge badge-safe"><span class="lbl-full">⚡ Fastest Transit</span><span class="lbl-short">⚡ Fast</span></span>';
+          if (t === 85) recBadge = '<span class="badge badge-safe"><span class="lbl-full">🎯 Best Range/Time</span><span class="lbl-short">🎯 Best</span></span>';
+          else if (t === 90) recBadge = '<span class="badge badge-warn"><span class="lbl-full">⚠️ Meal Stop Only</span><span class="lbl-short">⚠️ Meal</span></span>';
+          else if (t === 100) recBadge = '<span class="badge badge-danger"><span class="lbl-full">🐢 Slow (AC Better)</span><span class="lbl-short">🐢 Slow</span></span>';
 
           return `
             <tr>
-              <td><strong style="color:var(--primary);">${t}% SoC</strong></td>
-              <td><strong>${Math.round(seg.mins)} min</strong></td>
+              <td><strong style="color:var(--primary);">${t}%<span class="lbl-full"> SoC</span></strong></td>
+              <td><strong>${Math.round(seg.mins)}m</strong><span class="mob-sub">+${Math.round(extraMins)}m wait</span></td>
               <td style="color:var(--text-muted);">+${Math.round(extraMins)} min</td>
-              <td style="color:var(--success); font-weight:700;">+${Math.round(totalKm)} km</td>
-              <td><strong>${avgKmMin.toFixed(2)}</strong> km/min</td>
+              <td style="color:var(--success); font-weight:700;">+${Math.round(totalKm)}<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+              <td><strong>${avgKmMin.toFixed(1)}</strong><span class="lbl-full"> km/min</span><span class="mob-sub">band ${margKmMin.toFixed(1)}</span></td>
               <td style="color:${margKmMin < 2.2 ? 'var(--danger)' : (margKmMin < 3.5 ? 'var(--warning)' : 'var(--success)')}; font-weight:700;">${margKmMin.toFixed(2)} km/min</td>
               <td>${recBadge}</td>
             </tr>
@@ -13967,8 +14303,8 @@
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="${col}" stroke="#060a12" stroke-width="1.5">
             <title>${escHtml(p.name)}: ${p.v.toFixed(2)} km/kWh (${p.wh} Wh/km)</title>
           </circle>
-          <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="${col}" font-size="8.5" font-weight="700" text-anchor="middle">${p.v.toFixed(1)}</text>
-          <text x="${p.x.toFixed(1)}" y="${h - 12}" fill="#94a3b8" font-size="8.5" text-anchor="middle">${p.lbl}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="${col}" font-size="9.5" font-weight="700" text-anchor="middle">${p.v.toFixed(1)}</text>
+          <text x="${p.x.toFixed(1)}" y="${h - 11}" fill="#94a3b8" font-size="9.5" text-anchor="middle">${p.lbl}</text>
         `;
       }).join('');
 
@@ -13995,13 +14331,14 @@
       const sorted = [...logs].sort((a, b) => (a.odo || 0) - (b.odo || 0));
       if (!sorted.length) { wrap.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); padding:1rem; text-align:center;">No SOH milestones recorded yet.</div>'; return; }
 
-      const w = 520, h = 165, padL = 40, padR = 20, padT = 18, padB = 30;
-      const chartW = w - padL - padR;
+      const w = 520, h = 186, padL = 44, padR = 24, padT = 24, padB = 38;
+      const plotPadX = 24;
+      const chartW = w - padL - padR - (plotPadX * 2);
       const chartH = h - padT - padB;
       const minSoh = 75, maxSoh = 102;
       const maxOdo = Math.max(10000, ...sorted.map(l => l.odo || 0));
 
-      const xPos = (odo) => padL + (odo / maxOdo) * chartW;
+      const xPos = (odo) => padL + plotPadX + (odo / maxOdo) * chartW;
       const yPos = (soh) => padT + chartH - ((Math.max(minSoh, Math.min(maxSoh, soh)) - minSoh) / (maxSoh - minSoh)) * chartH;
 
       const floor80Y = yPos(80);
@@ -14011,29 +14348,30 @@
       let grid = '';
       [100, 95, 90, 85, 80].forEach(v => {
         const gy = yPos(v);
-        grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="${v === 80 ? '#ef4444' : '#1e2c47'}" stroke-dasharray="${v === 80 ? '5,3' : '2,3'}" stroke-width="${v === 80 ? '1.3' : '1'}"/>`;
-        grid += `<text x="${padL - 5}" y="${(gy + 3).toFixed(1)}" fill="${v === 80 ? '#ef4444' : '#94a3b8'}" font-size="9" text-anchor="end">${v}%</text>`;
+        grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="${v === 80 ? '#ef4444' : '#1e2c47'}" stroke-dasharray="${v === 80 ? '5,3' : '2,3'}" stroke-width="${v === 80 ? '1.4' : '1'}"/>`;
+        grid += `<text x="${padL - 6}" y="${(gy + 3.5).toFixed(1)}" fill="${v === 80 ? '#ef4444' : '#94a3b8'}" font-size="10.5" text-anchor="end">${v}%</text>`;
       });
 
       const dots = pts.map(p => {
         const odoNum = Number(p.odo) || 0;
         const sohNum = Number(p.soh) || 100;
+        const lblX = Math.max(padL + 22, Math.min(w - padR - 22, p.x));
         return `
-        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#22c55e" stroke="#060a12" stroke-width="1.5">
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.8" fill="#22c55e" stroke="#060a12" stroke-width="1.6">
           <title>${odoNum.toLocaleString('en-IN')} km: ${sohNum.toFixed(1)}% SOH (${p.range} km)</title>
         </circle>
-        <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="#f1f5f9" font-size="8.5" font-weight="700" text-anchor="middle">${sohNum.toFixed(1)}%</text>
-        <text x="${p.x.toFixed(1)}" y="${h - 10}" fill="#94a3b8" font-size="8.5" text-anchor="middle">${odoNum >= 1000 ? (odoNum/1000).toFixed(1) + 'k' : odoNum}</text>
+        <text x="${lblX.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="middle">${sohNum.toFixed(1)}%</text>
+        <text x="${lblX.toFixed(1)}" y="${h - 16}" fill="#94a3b8" font-size="10" text-anchor="middle">${odoNum >= 1000 ? (odoNum/1000).toFixed(1) + 'k' : odoNum}</text>
       `;
       }).join('');
 
       wrap.innerHTML = `
         <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
           ${grid}
-          <text x="${w - padR}" y="${(floor80Y - 4).toFixed(1)}" fill="#ef4444" font-size="8" font-weight="700" text-anchor="end">80% Warranty Floor</text>
-          <polyline points="${lineStr}" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="${w - padR - 2}" y="${(floor80Y - 5).toFixed(1)}" fill="#ef4444" font-size="9.5" font-weight="700" text-anchor="end">80% Warranty Floor</text>
+          <polyline points="${lineStr}" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           ${dots}
-          <text x="${w / 2}" y="${h - 1}" fill="#64748b" font-size="8" text-anchor="middle">Odometer Progression (km)</text>
+          <text x="${w / 2}" y="${h - 2}" fill="#64748b" font-size="9.5" text-anchor="middle">Odometer Progression (km)</text>
         </svg>
       `;
     }
@@ -14081,12 +14419,12 @@
 
       tbody.innerHTML = rows.map((r, i) => `
         <tr style="${i === 0 ? 'background:rgba(34, 197, 94, 0.06);' : ''}">
-          <td><strong style="color:${i === 0 ? 'var(--success)' : 'var(--text)'};">${r.key}</strong></td>
+          <td><strong style="color:${i === 0 ? 'var(--success)' : 'var(--text)'};">${r.key}</strong><span class="mob-sub">${r.count} legs</span></td>
           <td>${r.count}</td>
-          <td>${r.km.toLocaleString()} km</td>
-          <td><strong style="color:var(--primary);">${r.avgWh.toFixed(1)}</strong> Wh/km</td>
-          <td><strong style="color:var(--success);">${r.avgKmKwh.toFixed(2)}</strong> km/kWh</td>
-          <td><strong>${r.r100} km</strong></td>
+          <td>${r.km.toLocaleString()}<span class="lbl-full"> km</span><span class="lbl-short">km</span></td>
+          <td><strong style="color:var(--primary);">${r.avgWh.toFixed(0)}</strong><span class="lbl-full"> Wh/km</span></td>
+          <td><strong style="color:var(--success);">${r.avgKmKwh.toFixed(2)}</strong><span class="lbl-full"> km/kWh</span></td>
+          <td><strong>${r.r100}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
         </tr>
       `).join('');
     }
@@ -14313,9 +14651,9 @@
     // 7. CAPITAL BREAK-EVEN & EV PAYBACK CALCULATOR
     function runBreakEvenAudit() {
       const evPrice = readNum('be-ev-price', 1480000);
-      const icePrice = readNum('be-ice-price', 1300000);
-      const loanDelta = readNum('be-loan-delta', 0);
-      const monthlyKm = Math.max(100, readNum('be-monthly-km', 1200));
+      const icePrice = readNum('be-ice-price', 1200000);
+      const loanDelta = readNum('be-loan-delta', 84420);
+      const monthlyKm = Math.max(100, readNum('be-monthly-km', 950));
       const resaleDelta = readNum('be-resale-delta', 0);
       const currentOdo = Math.max(0, readNum('tco-odo', 8058));
 
@@ -14965,7 +15303,7 @@
       const socOut = Math.max(socIn + 1, Math.min(100, parseNum(document.getElementById('ac-log-out')?.value, 100)));
       const timeIn = (document.getElementById('ac-log-tin')?.value || '10:00 PM').trim();
       const timeOut = (document.getElementById('ac-log-tout')?.value || '07:30 AM').trim();
-      const notes = (document.getElementById('ac-log-notes')?.value || '').trim() || (socOut >= 99 ? 'Full 100% cell equalization & BMS zeroing' : 'Home 3.3 kW AC top-up');
+      const notes = (document.getElementById('ac-log-notes')?.value || '').trim() || (socOut >= 99 ? 'Full 100% cell equalization & BMS zeroing' : `Home ${getActiveHomeChargerKw().toFixed(1)} kW AC top-up`);
 
       const effPack = getEffectivePack();
       const acEff = Math.max(0.5, Math.min(1.0, readNum('cfg-ac-eff', 0.88)));
@@ -15476,6 +15814,7 @@
           t.dcHours = parseFloat((t.dcDispenserUnits / 35.0).toFixed(2));
           t.dcKm = Math.round(t.dist * dcShare);
           t.homeKm = t.dist - t.dcKm;
+          t.energyCost = parseFloat((t.homeCost + t.dcCost).toFixed(2));
           t.economy = t.whkm > 0 ? parseFloat((1000.0 / t.whkm).toFixed(2)) : 0;
           t.kmPerPct = t.whkm > 0 ? parseFloat(((getEffectivePack() * 10.0) / t.whkm).toFixed(2)) : 0;
 
@@ -17336,7 +17675,7 @@
         const sid = escapeJsArg(s.id);
         return `
           <tr>
-            <td><strong style="color:var(--text);">${escHtml(s.name)}</strong><br><span style="font-size:0.68rem; color:var(--primary);">${escHtml(s.corridor)}</span></td>
+            <td><strong style="color:var(--text);">${escHtml(s.name)}</strong><br><span style="font-size:0.66rem; color:var(--primary);">${escHtml(s.corridor)}</span><span class="mob-sub">${escHtml(s.cpo)}${s.ehubFree ? ' &bull; 🎁eHUB' : ''}${s.rfid ? ' &bull; 📡RFID' : ''} &bull; <span style="color:var(--solar);">${stars}</span></span>${s.vegFood ? `<span class="mob-sub">${escHtml(s.vegFood)}</span>` : ''}</td>
             <td><strong>${escHtml(s.cpo)}</strong><br>${s.ehubFree ? '<span class="badge badge-wallet" style="margin:0; font-size:0.64rem;">🎁 eHUB ₹0</span> ' : ''}${s.rfid ? '<span class="badge badge-safe" style="margin:0; font-size:0.64rem;">📡 RFID</span>' : ''}</td>
             <td><strong style="color:var(--primary);">${s.peakKw} kW</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">${s.guns} CCS2 ${s.guns === 1 ? 'gun' : 'guns'}</span></td>
             <td style="font-weight:700; color:${s.ehubFree || Number(s.tariff) === 0 ? 'var(--wallet)' : 'var(--text)'};">${s.ehubFree || Number(s.tariff) === 0 ? '₹0 Free' : '₹' + Number(s.tariff).toFixed(2) + '/u'}</td>
@@ -17723,8 +18062,9 @@
 
       let bestSeason = null;
       const sRows = Object.values(seasons).map(s => {
+        const sShort = s.label.replace(/\s*\([^)]*\)/, '');
         if (s.km <= 0) {
-          return `<tr><td><strong>${s.label}</strong></td><td>0</td><td>0 km</td><td style="color:var(--text-muted);">--</td><td style="color:var(--text-muted);">--</td><td style="color:var(--text-muted);">--</td></tr>`;
+          return `<tr><td><span class="lbl-full"><strong>${s.label}</strong></span><span class="lbl-short"><strong>${sShort}</strong><span class="mob-sub">0 trips</span></span></td><td>0</td><td>0<span class="lbl-full"> km</span><span class="lbl-short">km</span></td><td style="color:var(--text-muted);">--</td><td style="color:var(--text-muted);">--</td><td style="color:var(--text-muted);">--</td></tr>`;
         }
         const avgWh = (s.kwh * 1000.0) / s.km;
         const kmKwh = s.kwh > 0 ? (s.km / s.kwh) : 0;
@@ -17732,12 +18072,12 @@
         if (!bestSeason || kmKwh > bestSeason.kmKwh) bestSeason = { label: s.label, kmKwh };
         return `
           <tr>
-            <td><strong>${s.label}</strong></td>
+            <td><span class="lbl-full"><strong>${s.label}</strong></span><span class="lbl-short"><strong>${sShort}</strong><span class="mob-sub">${s.trips} trips</span></span></td>
             <td>${s.trips}</td>
-            <td><strong>${Math.round(s.km).toLocaleString('en-IN')} km</strong></td>
-            <td style="color:var(--primary); font-weight:700;">${avgWh.toFixed(1)}</td>
+            <td><strong>${Math.round(s.km).toLocaleString('en-IN')}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
+            <td style="color:var(--primary); font-weight:700;">${avgWh.toFixed(0)}</td>
             <td style="color:var(--success); font-weight:700;">${kmKwh.toFixed(2)}</td>
-            <td><strong>${r100} km</strong></td>
+            <td><strong>${r100}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
           </tr>
         `;
       }).join('');
@@ -17753,13 +18093,13 @@
         const saved = petrolCost - m.energySpend;
         return `
           <tr>
-            <td><strong style="color:var(--primary);">${m.ym}</strong></td>
+            <td><strong style="color:var(--primary);">${m.ym}</strong><span class="mob-sub">${m.trips}t &bull; ${Math.round(avgWh)}Wh &bull; ₹${Math.round(m.energySpend).toLocaleString('en-IN')}</span></td>
             <td>${m.trips}</td>
-            <td><strong>${Math.round(m.km).toLocaleString('en-IN')} km</strong></td>
+            <td><strong>${Math.round(m.km).toLocaleString('en-IN')}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
             <td>${avgWh.toFixed(1)} Wh/km</td>
-            <td style="color:var(--success); font-weight:700;">${kmKwh.toFixed(2)} km/kWh</td>
+            <td style="color:var(--success); font-weight:700;">${kmKwh.toFixed(2)}<span class="lbl-full"> km/kWh</span></td>
             <td>₹${Math.round(m.energySpend).toLocaleString('en-IN')}</td>
-            <td>₹${costKm.toFixed(2)} / km</td>
+            <td>₹${costKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
             <td style="color:var(--solar); font-weight:700;">₹${Math.round(saved).toLocaleString('en-IN')}</td>
           </tr>
         `;
@@ -17768,18 +18108,18 @@
       if (chartWrap && monthsList.length > 0) {
         const maxKm = Math.max(100, ...monthsList.map(m => m.km));
         const W = Math.max(280, monthsList.length * 76 + 30);
-        const H = 148;
+        const H = 160;
         const barW = 34;
         const bars = monthsList.map((m, idx) => {
           const x = 22 + idx * 72;
-          const bh = Math.max(10, Math.round((m.km / maxKm) * 84));
-          const y = 108 - bh;
+          const bh = Math.max(12, Math.round((m.km / maxKm) * 84));
+          const y = 112 - bh;
           const kmKwh = m.kwh > 0 ? (m.km / m.kwh).toFixed(1) : '0.0';
           return `
             <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="#38bdf8" opacity="0.85"/>
-            <text x="${x + barW/2}" y="${y - 4}" fill="#22c55e" font-size="9" font-weight="700" text-anchor="middle">${kmKwh}</text>
-            <text x="${x + barW/2}" y="122" fill="#94a3b8" font-size="8.5" text-anchor="middle">${m.ym.slice(2)}</text>
-            <text x="${x + barW/2}" y="135" fill="#64748b" font-size="8" text-anchor="middle">${Math.round(m.km)}km</text>
+            <text x="${x + barW/2}" y="${y - 5}" fill="#22c55e" font-size="10.5" font-weight="700" text-anchor="middle">${kmKwh}</text>
+            <text x="${x + barW/2}" y="129" fill="#94a3b8" font-size="10" text-anchor="middle">${m.ym.slice(2)}</text>
+            <text x="${x + barW/2}" y="145" fill="#64748b" font-size="9.5" text-anchor="middle">${Math.round(m.km)}km</text>
           `;
         }).join('');
         chartWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; max-width:${W}px; height:auto;">${bars}</svg>`;
@@ -18502,12 +18842,12 @@
         const cid = escapeJsArg(c.id);
         return `
           <tr>
-            <td><strong>${escHtml(c.startDate)}</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">&rarr; ${escHtml(c.endDate)}</span></td>
+            <td><strong>${escHtml(c.startDate)}</strong><br><span style="font-size:0.66rem; color:var(--text-muted);">&rarr; ${escHtml(c.endDate)}</span><span class="mob-sub">${Number(c.openReading).toLocaleString('en-IN')}&rarr;${Number(c.closeReading).toLocaleString('en-IN')}</span></td>
             <td>${Number(c.openReading).toLocaleString('en-IN')} &rarr; <strong>${Number(c.closeReading).toLocaleString('en-IN')}</strong></td>
-            <td><strong style="color:var(--primary);">${c.totalUnits} u</strong></td>
+            <td><strong style="color:var(--primary);">${c.totalUnits} u</strong><span class="mob-sub" style="color:var(--success);">EV ${Number(c.evUnits).toFixed(0)}u (${evShare}%)</span></td>
             <td><strong style="color:var(--success);">${Number(c.evUnits).toFixed(1)} u</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(${evShare}%)</span></td>
             <td>${Number(c.houseUnits).toFixed(1)} u</td>
-            <td style="font-weight:700; color:var(--solar);">₹${Math.round(c.actualBill).toLocaleString('en-IN')}</td>
+            <td style="font-weight:700; color:var(--solar);">₹${Math.round(c.actualBill).toLocaleString('en-IN')}<span class="mob-sub" style="color:var(--success);">EV ₹${Math.round(c.evCost).toLocaleString('en-IN')}</span></td>
             <td style="font-weight:700; color:var(--success);">₹${Math.round(c.evCost).toLocaleString('en-IN')}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('ebcycle', '${cid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteEbCycle('${cid}')">Del</button></div></td>
           </tr>
@@ -18726,7 +19066,7 @@
         const rid = escapeJsArg(r.id);
         return `
           <tr>
-            <td><strong>${escHtml(r.merchant)}</strong></td>
+            <td><strong>${escHtml(r.merchant)}</strong>${r.tip ? `<span class="mob-sub">${escHtml(r.tip)}</span>` : ''}</td>
             <td style="color:var(--primary); font-weight:700;">${escHtml(r.bestCard)}</td>
             <td><span class="badge badge-safe" style="margin:0;">${escHtml(r.reward)}</span></td>
             <td style="font-size:0.74rem; color:var(--text-muted);">${escHtml(r.tip || '')}</td>
@@ -18840,7 +19180,7 @@
 
       if (advEl) {
         const envTip = env === 'sun' ? '⚠️ Hot sun speeds LFP calendar aging — use a reflective windshield sunshade or covered spot.' : '✅ Cool covered basement keeps LFP & 12V self-discharge minimal.';
-        const eqTip = idleDays >= 15 ? ' Plan a 100% 3.3 kW AC balance charge on return (15-day BMS equalization rule).' : '';
+        const eqTip = idleDays >= 15 ? ` Plan a 100% ${getActiveHomeChargerKw().toFixed(1)} kW AC balance charge on return (15-day BMS equalization rule).` : '';
         advEl.innerHTML = `${envTip}${eqTip}`;
       }
     }
@@ -19304,7 +19644,7 @@
         const pct = (Number(q.idv) || 0) > 0 ? ((Number(q.prem) / Number(q.idv)) * 100.0).toFixed(2) : '0.00';
         return `
           <tr style="${isBest ? 'background:rgba(16,185,129,0.08);' : ''}">
-            <td><strong>${escHtml(q.insurer)}</strong>${isBest ? ' <span class="badge badge-safe" style="margin:0;">Best Value</span>' : ''}</td>
+            <td><strong>${escHtml(q.insurer)}</strong>${isBest ? ' <span class="badge badge-safe" style="margin:0;">Best</span>' : ''}${q.addons ? `<span class="mob-sub">${escHtml(q.addons)}</span>` : ''}</td>
             <td>₹${Math.round(Number(q.idv) || 0).toLocaleString('en-IN')}</td>
             <td style="font-weight:800; color:${isBest ? 'var(--success)' : 'var(--primary)'};">₹${Math.round(Number(q.prem) || 0).toLocaleString('en-IN')}</td>
             <td>${pct}%</td>
@@ -20011,8 +20351,8 @@
         if (badge) { badge.className = 'badge badge-safe'; badge.innerText = 'Keep Domestic LT-IA'; }
         if (adv) adv.innerHTML = `<div style="background:rgba(56,189,248,0.1); border:1px solid var(--primary); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--primary);">🏠 <strong>Keep Your Existing Domestic LT-IA Meter:</strong> At ${evUnits} EV units per 60 days, domestic charging is <strong>₹${Math.abs(Math.round(annualDiff)).toLocaleString('en-IN')}/yr cheaper</strong> because LT-IA has ₹0 fixed charges (vs. ₹${Math.round(fixed2Mo * 6).toLocaleString('en-IN')}/yr LT-VII fixed fee).</div>`;
       }
-      if (advEl) {
-        advEl.innerHTML += `<div style="margin-top:0.35rem; font-size:0.71rem; color:var(--text-muted);">📌 <em>Tariff Note:</em> TNERC allows an annual July CPI-linked revision on LT-IA / LT-VII schedules; re-verify your latest TNPDCL bill each July.</div>`;
+      if (adv) {
+        adv.innerHTML += `<div style="margin-top:0.35rem; font-size:0.71rem; color:var(--text-muted);">📌 <em>Tariff Note:</em> TNERC allows an annual July CPI-linked revision on LT-IA / LT-VII schedules; re-verify your latest TNPDCL bill each July.</div>`;
       }
       setT('lt7-be-units', isFinite(beMonthlyUnits) ? `${beMonthlyUnits} u/mo` : 'Never (Slab ≤ ToD)');
       setT('lt7-be-km', isFinite(beMonthlyKm) ? `~${beMonthlyKm.toLocaleString('en-IN')} km/mo Home AC` : 'Domestic rate is lower');
@@ -20212,7 +20552,7 @@
         if (badge) { badge.className = 'badge badge-safe'; badge.innerText = `Subscribe (Saves ₹${Math.round(netSavings).toLocaleString('en-IN')})`; }
         if (adv) adv.innerHTML = `<div style="background:rgba(34,197,94,0.12); border:1px solid var(--success); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--success);">✅ <strong>Saver Pack Pays Off:</strong> At ${monthlyKwh} kWh/mo of public DC, this ${months}-month pack saves <strong>₹${Math.round(netSavings).toLocaleString('en-IN')}</strong> (effective ₹${effPlanUnit.toFixed(2)}/kWh vs. ₹${paygNetUnit.toFixed(2)}/kWh PAYG).</div>`;
       } else {
-        if (badge) { badge.className = 'badge badge-warn'; badge.innerText = 'Stick to PAYG + 5% Card'; }
+        if (badge) { badge.className = 'badge badge-warn'; badge.innerText = paygCb > 0 ? `Stick to PAYG + ${paygCb}% Card` : 'Stick to PAYG'; }
         if (adv) adv.innerHTML = `<div style="background:rgba(245,158,11,0.12); border:1px solid var(--warning); padding:0.55rem 0.75rem; border-radius:0.35rem; color:var(--warning);">⚠️ <strong>Skip Subscription — Stick to PAYG:</strong> ${wastedUnits > 0 ? `${Math.round(wastedUnits)} prepaid kWh would expire unused, pushing your true rate to <strong>₹${effPlanUnit.toFixed(2)}/kWh</strong>!` : 'Net discount does not beat your PAYG + card cashback rate.'} ${isFinite(minMonthlyKwh) ? `You need at least <strong>${Math.ceil(minMonthlyKwh)} kWh/mo</strong> of DC charging to break even.` : 'At these rates and cashback %, PAYG always wins regardless of volume.'}</div>`;
       }
       if (typeof renderCpoTariffComparator === 'function') renderCpoTariffComparator();
@@ -20235,7 +20575,7 @@
       const sumEl = document.getElementById('svg-trip-soc-summary');
       if (!wrap || !Array.isArray(points) || points.length < 2) return;
       const maxKm = Math.max(10, totalKm || points[points.length - 1].km || 100);
-      const W = 540, H = 175, pL = 36, pR = 22, pT = 18, pB = 28;
+      const W = 540, H = 186, pL = 42, pR = 26, pT = 22, pB = 32;
       const cW = W - pL - pR, cH = H - pT - pB;
       const xOf = (km) => pL + (km / maxKm) * cW;
       const yOf = (soc) => pT + ((100 - Math.max(0, Math.min(100, soc))) / 100) * cH;
@@ -20270,8 +20610,8 @@
         const showKm = i === 0 || i === points.length - 1 || pt.type === 'arrive';
         return `
           <circle cx="${cx}" cy="${cy}" r="4" fill="${color}" stroke="#060a12" stroke-width="1.5"/>
-          <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" fill="${color}" font-size="9" font-weight="700" text-anchor="${anchor}">${pt.soc}%</text>
-          ${showKm ? `<text x="${cx}" y="${H - 8}" fill="#94a3b8" font-size="8.5" text-anchor="middle">${Math.round(pt.km)} km</text>` : ''}
+          <text x="${Math.max(pL + 16, Math.min(W - pR - 14, lblX)).toFixed(1)}" y="${lblY.toFixed(1)}" fill="${color}" font-size="10" font-weight="700" text-anchor="${anchor}">${pt.soc}%</text>
+          ${showKm ? `<text x="${Math.max(pL + 14, Math.min(W - pR - 14, cxNum)).toFixed(1)}" y="${H - 10}" fill="#94a3b8" font-size="9.5" text-anchor="middle">${Math.round(pt.km)} km</text>` : ''}
         `;
       }).join('');
 
@@ -20454,7 +20794,7 @@
       const pack = getEffectivePack();
       const aeroCurve = [
         [40, 98], [50, 101], [60, 106], [70, 112], [80, 120],
-        [85, 125], [90, 132], [100, 148], [110, 168], [120, 192], [130, 220]
+        [85, 125], [90, 132], [100, 152], [110, 165], [120, 192], [130, 220]
       ];
       let whInterp = 125;
       for (let i = 0; i < aeroCurve.length - 1; i++) {
@@ -20549,19 +20889,19 @@
             const y = yOf(val).toFixed(1);
             return `
               <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e2c47" stroke-width="0.8"/>
-              <text x="${pL - 5}" y="${(Number(y) + 3).toFixed(1)}" fill="#94a3b8" font-size="8.2" text-anchor="end">₹${(val / 100000).toFixed(1)}L</text>
+              <text x="${pL - 5}" y="${(Number(y) + 3.5).toFixed(1)}" fill="#94a3b8" font-size="9.5" text-anchor="end">₹${(val / 100000).toFixed(1)}L</text>
             `;
           }).join('')}
           ${[0, 2, 4, 6, 8, 10].map(yr => `
-            <text x="${xOf(yr).toFixed(1)}" y="${H - 8}" fill="#94a3b8" font-size="8.5" text-anchor="middle">Yr ${yr}</text>
+            <text x="${xOf(yr).toFixed(1)}" y="${H - 8}" fill="#94a3b8" font-size="9.5" text-anchor="middle">Yr ${yr}</text>
           `).join('')}
           <polyline points="${iceLine}" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5 3"/>
           <polyline points="${evLine}" fill="none" stroke="#22c55e" stroke-width="2.5"/>
           ${beMarker}
           <circle cx="${cxNow}" cy="${cyNow}" r="4.2" fill="#38bdf8" stroke="#060a12" stroke-width="1.5"/>
-          <text x="${Math.min(W - 42, Math.max(pL + 26, Number(cxNow)))}" y="${Math.min(H - pB - 4, Number(cyNow) + 14)}" fill="#38bdf8" font-size="8" font-weight="700" text-anchor="middle">Now (${(d.currentOdo/1000).toFixed(1)}k)</text>
-          <text x="${W - pR - 2}" y="${iceLblY.toFixed(1)}" fill="#ef4444" font-size="8.5" font-weight="700" text-anchor="end">Petrol ₹${(icePts[10]/100000).toFixed(1)}L</text>
-          <text x="${W - pR - 2}" y="${evLblY.toFixed(1)}" fill="#22c55e" font-size="8.5" font-weight="700" text-anchor="end">EV ₹${(evPts[10]/100000).toFixed(1)}L</text>
+          <text x="${Math.min(W - 46, Math.max(pL + 28, Number(cxNow)))}" y="${Math.min(H - pB - 4, Number(cyNow) + 15)}" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="middle">Now (${(d.currentOdo/1000).toFixed(1)}k)</text>
+          <text x="${W - pR - 2}" y="${iceLblY.toFixed(1)}" fill="#ef4444" font-size="9.5" font-weight="700" text-anchor="end">Petrol ₹${(icePts[10]/100000).toFixed(1)}L</text>
+          <text x="${W - pR - 2}" y="${evLblY.toFixed(1)}" fill="#22c55e" font-size="9.5" font-weight="700" text-anchor="end">EV ₹${(evPts[10]/100000).toFixed(1)}L</text>
         </svg>
       `;
     }
@@ -20934,7 +21274,7 @@ This will replace current device data.`)) {
           : `<strong>${formatMinsToClock(r.unplugClock)}</strong>`;
         return `
           <tr>
-            <td><strong>L${i + 1}:</strong> ${escHtml(r.stopLabel)}<br><span style="font-size:0.68rem; color:var(--text-muted);">${r.dist} km</span></td>
+            <td><strong>L${i + 1}:</strong> ${escHtml(r.stopLabel)}<br><span style="font-size:0.66rem; color:var(--text-muted);">${r.dist} km<span class="lbl-short"> &bull; Dep ${formatMinsToClock(r.depClock)}</span></span></td>
             <td>${formatMinsToClock(r.depClock)}</td>
             <td>${formatHoursMins(r.driveMins / 60)}</td>
             <td><strong style="color:var(--solar);">${formatMinsToClock(r.arrClock)}</strong></td>
@@ -21066,15 +21406,19 @@ This will replace current device data.`)) {
         const rowBg = st.netBilled === 0
           ? 'background:rgba(16,185,129,0.08);'
           : (isBestPaid ? 'background:rgba(56,189,248,0.08);' : '');
-        const tag = isBestPaid ? ' <span class="badge badge-safe" style="margin:0;">Best Paid DC</span>' : '';
+        const tag = isBestPaid
+          ? ' <span class="badge badge-safe" style="margin:0;"><span class="lbl-full">Best Paid DC</span><span class="lbl-short">Best</span></span>'
+          : '';
+        const saveFull = st.savePct >= 0 ? `${st.savePct.toFixed(0)}% cheaper` : `${Math.abs(st.savePct).toFixed(0)}% pricier`;
+        const saveShort = st.savePct >= 0 ? `-${st.savePct.toFixed(0)}%` : `+${Math.abs(st.savePct).toFixed(0)}%`;
         return `
           <tr style="${rowBg}">
-            <td><strong>${escHtml(st.name)}</strong>${tag}</td>
+            <td><strong>${escHtml(st.name)}</strong>${tag}<span class="mob-sub">${escHtml(st.basis)}</span></td>
             <td style="font-size:0.72rem; color:var(--text-muted);">${escHtml(st.basis)}</td>
             <td><strong style="color:${st.netBilled === 0 ? 'var(--wallet)' : 'var(--primary)'};">₹${st.netBilled.toFixed(2)}</strong></td>
-            <td><strong style="color:var(--success);">₹${st.perKm.toFixed(2)} / km</strong></td>
+            <td><strong style="color:var(--success);">₹${st.perKm.toFixed(2)}<span class="lbl-full"> / km</span></strong></td>
             <td><strong>₹${Math.round(st.per100).toLocaleString('en-IN')}</strong></td>
-            <td><span class="badge ${st.savePct >= 0 ? 'badge-safe' : 'badge-warn'}" style="margin:0;">${st.savePct >= 0 ? `${st.savePct.toFixed(0)}% cheaper` : `${Math.abs(st.savePct).toFixed(0)}% pricier`}</span></td>
+            <td><span class="badge ${st.savePct >= 0 ? 'badge-safe' : 'badge-warn'}" style="margin:0;"><span class="lbl-full">${saveFull}</span><span class="lbl-short">${saveShort}</span></span></td>
           </tr>
         `;
       }).join('');
@@ -21134,13 +21478,20 @@ This will replace current device data.`)) {
           }
         }
         const aid = escapeJsArg(item.id);
+        const dateSpanTxt = (item.pdate || item.wdate)
+          ? `${escHtml(item.pdate || '—')} &rarr; ${escHtml(item.wdate || '—')}`
+          : '';
         return `
           <tr>
-            <td><strong>${escHtml(item.name)}</strong></td>
+            <td>
+              <strong>${escHtml(item.name)}</strong>
+              ${item.spec ? `<span class="mob-sub">${escHtml(item.spec)}</span>` : ''}
+              ${dateSpanTxt ? `<span class="mob-sub iso-date" style="color:var(--primary);">${dateSpanTxt}</span>` : ''}
+            </td>
             <td style="font-size:0.74rem; color:var(--text-muted);">${escHtml(item.spec || '—')}</td>
-            <td>${escHtml(item.pdate || '—')}</td>
-            <td><strong>${escHtml(item.wdate || '—')}</strong></td>
-            <td style="font-weight:700; color:var(--success);">₹${cost.toLocaleString('en-IN')}</td>
+            <td class="iso-date">${escHtml(item.pdate || '—')}</td>
+            <td class="iso-date"><strong>${escHtml(item.wdate || '—')}</strong></td>
+            <td style="font-weight:700; color:var(--success);">₹${cost.toLocaleString('en-IN')}<div class="mob-only">${statusHtml}</div></td>
             <td>${statusHtml}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('accessory', '${aid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.45rem;" onclick="deleteAccessoryRecord('${aid}')">Del</button></div></td>
           </tr>
@@ -21268,9 +21619,9 @@ This will replace current device data.`)) {
         } else {
           tbody.innerHTML = newRes.yearly.map(y => `
             <tr>
-              <td><strong>Year ${y.yr}</strong></td>
+              <td><strong><span class="lbl-full">Year </span>Y${y.yr}</strong><span class="mob-sub">${y.emis} EMIs</span></td>
               <td>${y.emis}</td>
-              <td style="color:var(--primary); font-weight:700;">₹${Math.round(y.prin).toLocaleString('en-IN')}</td>
+              <td style="color:var(--primary); font-weight:700;">₹${Math.round(y.prin).toLocaleString('en-IN')}${y.pre > 0 ? `<span class="mob-sub" style="color:var(--wallet);">+₹${Math.round(y.pre).toLocaleString('en-IN')}</span>` : ''}</td>
               <td style="color:var(--warning);">₹${Math.round(y.int).toLocaleString('en-IN')}</td>
               <td style="color:var(--wallet); font-weight:700;">${y.pre > 0 ? '₹' + Math.round(y.pre).toLocaleString('en-IN') : '—'}</td>
               <td><strong>₹${Math.round(y.closeBal).toLocaleString('en-IN')}</strong></td>
@@ -21283,7 +21634,7 @@ This will replace current device data.`)) {
         wrap.innerHTML = '<div style="font-size:0.75rem; color:var(--danger); padding:0.4rem;">Increase monthly EMI above initial interest charge to plot balance curve.</div>';
         return;
       }
-      const W = 560, H = 175, padL = 52, padR = 16, padT = 16, padB = 28;
+      const W = 560, H = 184, padL = 54, padR = 26, padT = 18, padB = 32;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const maxMo = Math.max(12, baseRes.balances.length - 1);
       const maxBal = Math.max(10000, principal);
@@ -21300,14 +21651,14 @@ This will replace current device data.`)) {
         const val = maxBal * f;
         const y = yOf(val);
         return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1e2c47" stroke-dasharray="3,3" stroke-width="0.8"/>
-                <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" fill="#94a3b8" font-size="9" text-anchor="end">₹${(val / 100000).toFixed(1)}L</text>`;
+                <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" fill="#94a3b8" font-size="10" text-anchor="end">₹${(val / 100000).toFixed(1)}L</text>`;
       }).join('');
 
       const xTicks = [];
       for (let yr = 0; yr <= Math.ceil(maxMo / 12); yr++) {
         const mo = Math.min(maxMo, yr * 12);
         const x = xOf(mo);
-        xTicks.push(`<text x="${x.toFixed(1)}" y="${H - 8}" fill="#94a3b8" font-size="9" text-anchor="middle">Yr ${yr}</text>`);
+        xTicks.push(`<text x="${x.toFixed(1)}" y="${H - 9}" fill="#94a3b8" font-size="10" text-anchor="middle">Yr ${yr}</text>`);
       }
 
       const endNewX = xOf(newRes.balances.length - 1);
@@ -21492,5 +21843,4 @@ This will replace current device data.`)) {
 </html>
 <!-- v102-final-gold-master -->
 <!-- v102-final-gold-master-release -->
-<!-- v103-4-final-audited-release -->
-
+<!-- v103-8-final-verified-gold-master -->
