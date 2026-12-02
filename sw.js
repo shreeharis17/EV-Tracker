@@ -1,10 +1,9 @@
 // EV Master Command Suite v103 Magnum Opus — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v103-29';
+const CACHE_NAME = 'ev-master-command-v103-39';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(APP_SHELL).catch(() => {});
@@ -40,16 +39,18 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req, { cache: 'reload' })
         .then((res) => {
-          if (res && res.ok) {
-            const copyIndex = res.clone();
-            const copyRoot = res.clone();
-            event.waitUntil(
-              caches.open(CACHE_NAME).then((c) => Promise.all([
-                c.put('./index.html', copyIndex),
-                c.put('./', copyRoot)
-              ]))
-            );
+          if (!res || !res.ok) {
+            return caches.match('./index.html')
+              .then((cached) => cached || caches.match(req) || caches.match('./') || res);
           }
+          const copyIndex = res.clone();
+          const copyRoot = res.clone();
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((c) => Promise.all([
+              c.put('./index.html', copyIndex),
+              c.put('./', copyRoot)
+            ]))
+          );
           return res;
         })
         .catch(() =>
@@ -75,4 +76,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v103-29-magnum-opus-final-gold
+// v103-39-magnum-opus-perfected-gold

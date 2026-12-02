@@ -1,7 +1,7 @@
 {
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v103-29): Native iOS HMI, Highway ETA & Return-Route Mirror, At-Charger DC Pit-Stop Wallet & Plug-Out Clock, 30 vs 60 kW DC Detour Matrix, 11-CPO Uniform GST, PSU MCC & Payment Gateway Playbook, 3-Schedule Service & Accessories Vault, Loan Prepayment SVG Simulator, Solar G.O.102/MNRE Subsidy, 500u Cliff Safe-SoC Advisor, Data Integrity Audit & Gist Sync",
+  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v103-39): Native iOS HMI, Highway ETA & Return-Route Mirror, At-Charger DC Pit-Stop Wallet & Plug-Out Clock, 30 vs 60 kW DC Detour Matrix, 11-CPO Uniform GST, PSU MCC & Payment Gateway Playbook, 3-Schedule Service & Accessories Vault, Loan Prepayment SVG Simulator, Solar G.O.102/MNRE Subsidy, 500u Cliff Safe-SoC Advisor, Data Integrity Audit & Gist Sync",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
