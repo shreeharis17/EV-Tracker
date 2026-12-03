@@ -2380,7 +2380,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.41</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.43</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -3160,7 +3160,7 @@
             <span class="preset-chip" data-preset="hp" onclick="setPitOperatorPreset('hp')">₹14 HP Pay</span>
             <span class="preset-chip" data-preset="oneplug" onclick="setPitOperatorPreset('oneplug')">₹18 OnePlug</span>
             <span class="preset-chip" data-preset="chargemod" onclick="setPitOperatorPreset('chargemod')">₹18 chargeMOD</span>
-            <span class="preset-chip" data-preset="statiq" onclick="setPitOperatorPreset('statiq')">₹20 Statiq</span>
+            <span class="preset-chip" data-preset="statiq" onclick="setPitOperatorPreset('statiq')">₹20+1 Statiq</span>
             <span class="preset-chip active" data-preset="zeon" onclick="setPitOperatorPreset('zeon')">₹21 Zeon</span>
             <span class="preset-chip" data-preset="chargezone" onclick="setPitOperatorPreset('chargezone')">₹21 ChargeZone</span>
             <span class="preset-chip" data-preset="tata" onclick="setPitOperatorPreset('tata')">₹21.5 Tata</span>
@@ -3270,6 +3270,17 @@
           <div class="form-group">
             <label>Extra Fixed Fee (₹)</label>
             <input type="number" inputmode="decimal" id="pit-session-fee" value="0" min="0" step="5" oninput="runDcPitStopCalc()" />
+          </div>
+          <div class="form-group">
+            <label>Platform Fee (₹/kWh)</label>
+            <input type="number" inputmode="decimal" id="pit-plat-fee" value="0" min="0" max="20" step="0.05" oninput="runDcPitStopCalc()" />
+          </div>
+          <div class="form-group">
+            <label>Platform Fee GST</label>
+            <select id="pit-plat-fee-gst" onchange="runDcPitStopCalc()">
+              <option value="+18% GST (Base)" selected>+18% GST (Base)</option>
+              <option value="Flat All-In (GST Incl.)">Flat All-In (GST Incl.)</option>
+            </select>
           </div>
           <div class="form-group">
             <label>Gateway Fee (%)</label>
@@ -5588,11 +5599,11 @@
           <span>🏷️ Live CPO Effective Tariff &amp; Ideal Payment Rail Comparator (All 11 Operators)</span>
           <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
             <span class="badge badge-wallet" id="cpo-best-paid-badge">Comparing Networks...</span>
-            <button type="button" class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem;" onclick="resetCpoPayProfilesDefaults()" title="Restore default ideal gateway, fee % & cashback % for all 11 CPOs">↺ Reset Rails</button>
+            <button type="button" class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem;" onclick="resetCpoPayProfilesDefaults()" title="Restore default ideal gateway, platform fee, fee % & cashback % for all 11 CPOs">↺ Reset Rails</button>
           </div>
         </div>
         <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem;">
-          Ranks true net cost per kWh, per km, and per 100 km across Home AC, MG eHUB Free, and all <strong>11 wallet operators</strong> using each operator's <strong>ideal gateway, payment mode, convenience fee %, and card/Amazon Pay cashback %</strong>. Tap <strong>✏️</strong> on any row to update after a live ₹100 test — Tab 1 Pit-Stop presets sync automatically.
+          Ranks true net cost per kWh, per km, and per 100 km across Home AC, MG eHUB Free, and all <strong>11 wallet operators</strong> using each operator's <strong>ideal gateway, payment mode, platform fee (₹/kWh), convenience fee %, and card/Amazon Pay cashback %</strong>. Tap <strong>✏️</strong> on any row to update — Tab 1 Pit-Stop presets sync automatically.
         </p>
 
         <div class="grid-inputs" style="margin-bottom:0.65rem;">
@@ -8246,8 +8257,9 @@
       const zeonFeePct = (zeonProf && Number.isFinite(Number(zeonProf.feePct))) ? Math.max(0, Math.min(10, Number(zeonProf.feePct))) : 0;
       const zeonCbPct = (zeonProf && Number.isFinite(Number(zeonProf.cbPct))) ? Math.max(0, Math.min(20, Number(zeonProf.cbPct))) : fallbackCb;
       const zeonBase = Math.max(0, readNum('cpot-zeon', 21.0));
+      const zeonPlatGross = typeof getCpoPlatformFeeGross === 'function' ? getCpoPlatformFeeGross(zeonProf?.platFee, zeonProf?.platFeeGst) : 0;
       const jioBase = Math.max(0, readNum('cpot-jio', 23.0));
-      const paidNet = zeonBase * gstMult * (1 + zeonFeePct / 100.0) * (1 - zeonCbPct / 100.0);
+      const paidNet = ((zeonBase * gstMult) + zeonPlatGross) * (1 + zeonFeePct / 100.0) * (1 - zeonCbPct / 100.0);
       const ehubRetailGross = jioBase * gstMult;
       return {
         paidNetBilled: paidNet > 0 ? paidNet : 23.54,
@@ -13339,7 +13351,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v103.41",
+        version: "v103.43",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: getCurrentHighestOdo(),
@@ -13414,6 +13426,9 @@
       if (typeof data.pitActiveOp === 'string') {
         activePitOperatorKey = data.pitActiveOp;
         safeStorageSet(PIT_ACTIVE_OP_KEY, data.pitActiveOp);
+      } else {
+        activePitOperatorKey = '';
+        safeStorageSet(PIT_ACTIVE_OP_KEY, '');
       }
       if (Array.isArray(data.insuranceQuotes) && typeof saveInsuranceQuotes === 'function') saveInsuranceQuotes(data.insuranceQuotes);
       if (Array.isArray(data.accessoriesVault) && typeof saveAccessoriesVault === 'function') saveAccessoriesVault(data.accessoriesVault);
@@ -13424,7 +13439,9 @@
       if (data.tripHistory) safeStorageSet('ev_dynamic_trips', JSON.stringify(data.tripHistory));
 
       // Restore 100% of DOM form fields (Glovebox, Wallets, TPMS, TNPDCL, Break-Even, etc.)
+      let restoredHasPlatFee = false;
       if (data.allFieldInputs && typeof data.allFieldInputs === 'object') {
+        restoredHasPlatFee = Object.prototype.hasOwnProperty.call(data.allFieldInputs, 'pit-plat-fee');
         Object.keys(data.allFieldInputs).forEach(id => {
           const el = document.getElementById(id);
           if (el && !el.disabled && !el.readOnly && el.type !== 'file') {
@@ -13432,6 +13449,12 @@
             else el.value = data.allFieldInputs[id];
           }
         });
+        if (!restoredHasPlatFee) {
+          const pEl = document.getElementById('pit-plat-fee');
+          const pGstEl = document.getElementById('pit-plat-fee-gst');
+          if (pEl) pEl.value = '0';
+          if (pGstEl) pGstEl.value = '+18% GST (Base)';
+        }
         safeStorageSet(AUTOSAVE_STORAGE_KEY, JSON.stringify(data.allFieldInputs));
       }
 
@@ -13536,7 +13559,10 @@
       if (typeof renderAccessoriesVault === 'function') renderAccessoriesVault();
       if (typeof runLoanPrepaySim === 'function') runLoanPrepaySim();
       if (typeof renderTripEtaTimeline === 'function') renderTripEtaTimeline();
-      if (typeof runDcPitStopCalc === 'function') runDcPitStopCalc();
+      if (!restoredHasPlatFee && activePitOperatorKey && typeof syncActivePitStopFromCpoProfile === 'function') {
+        syncActivePitStopFromCpoProfile(false, null, true);
+      }
+      if (typeof runDcPitStopCalc === 'function') runDcPitStopCalc(!restoredHasPlatFee && !activePitOperatorKey);
       if (typeof updateCockpitStrip === 'function') updateCockpitStrip();
       auditBackupStats();
       renderActionRadar();
@@ -13613,6 +13639,8 @@
       autosaveDebounceTimer = setTimeout(performUniversalAutoSaveNow, 260);
     }
 
+    let pitPlatFeeHydratedFromStorage = false;
+
     function hydrateAutoSavedState() {
       // 1. Recover active route legs from current or older version keys
       let savedLegs = safeStorageGet(LEGS_STORAGE_KEY);
@@ -13644,6 +13672,7 @@
       if (savedState) {
         try {
           const state = JSON.parse(savedState);
+          pitPlatFeeHydratedFromStorage = Boolean(state && typeof state === 'object' && Object.prototype.hasOwnProperty.call(state, 'pit-plat-fee'));
           Object.keys(state).forEach(id => {
             const el = document.getElementById(id);
             if (el && !el.disabled && !el.readOnly && el.type !== 'file') {
@@ -16563,6 +16592,8 @@
         fieldsEl.innerHTML =
           buildEditField('gateway', 'Ideal Payment Gateway', prof.gateway, 'text') +
           buildEditField('method', 'Ideal Card / Wallet Method', prof.method, 'text') +
+          buildEditField('platFee', 'Platform Fee (₹/kWh)', Number(prof.platFee || 0), 'number', 'step="0.05" min="0" max="20"') +
+          buildEditSelect('platFeeGst', 'Platform Fee GST', prof.platFeeGst || '+18% GST (Base)', ['+18% GST (Base)', 'Flat All-In (GST Incl.)']) +
           buildEditField('feePct', 'Gateway Convenience Fee (%)', prof.feePct, 'number', 'step="0.05" min="0" max="10"') +
           buildEditField('cbPct', 'Expected Cashback / Discount (%)', prof.cbPct, 'number', 'step="0.25" min="0" max="20"') +
           buildEditSelect('status', 'Verification Status', prof.status || 'Verified', ['Verified', 'Test ₹100', 'UPI Fallback']) +
@@ -16888,6 +16919,8 @@
           if (cur) {
             cur.gateway = getEditVal('gateway') || cur.gateway;
             cur.method = getEditVal('method') || cur.method;
+            cur.platFee = Math.max(0, Math.min(20, parseNum(getEditVal('platFee'), cur.platFee || 0)));
+            cur.platFeeGst = getEditVal('platFeeGst') || '+18% GST (Base)';
             cur.feePct = Math.max(0, Math.min(10, parseNum(getEditVal('feePct'), cur.feePct)));
             cur.cbPct = Math.max(0, Math.min(20, parseNum(getEditVal('cbPct'), cur.cbPct)));
             cur.status = getEditVal('status') || cur.status;
@@ -16896,7 +16929,8 @@
             map[id] = cur;
             saveCpoPayProfiles(map);
             if (typeof renderCpoTariffComparator === 'function') renderCpoTariffComparator();
-            // If Pit-Stop currently has this operator active (and not on UPI/Free/Skip-CC override), live-sync fee & cashback!
+            if (typeof syncPitOperatorChipLabels === 'function') syncPitOperatorChipLabels();
+            // Live-sync platform fee, gateway fee & cashback into Pit-Stop if this operator is active!
             if (typeof syncActivePitStopFromCpoProfile === 'function') {
               syncActivePitStopFromCpoProfile(false, id);
             }
@@ -17185,7 +17219,7 @@
       const lpSave = document.getElementById('lp-saved-int')?.innerText || '₹0';
 
       const summary = [
-        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v103.41)`,
+        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v103.43)`,
         `Date: ${new Date().toLocaleDateString('en-IN')} | Reg: ${regNo} | VIN: ${vin}`,
         `Odometer: ${odo.toLocaleString('en-IN')} km | SOH: ${soh.toFixed(1)}% (${getEffectivePack().toFixed(1)} kWh)`,
         `Verified 100% Real Range: ${life100} | Lifetime Avg: ${lifeMileage} (${lifeKm} tracked)`,
@@ -17372,7 +17406,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v103.41</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v103.43</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -17557,7 +17591,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v103.41</span>
+          <span>Generated offline via EV Master Command Suite v103.43</span>
         </div>
       `;
 
@@ -17676,7 +17710,7 @@
           } else if (reg.installing) {
             showStatusToast('⬇️ Installing new update in background...');
           } else {
-            showStatusToast('✅ You are already running the latest EV Master v103.41 build!');
+            showStatusToast('✅ You are already running the latest EV Master v103.43 build!');
           }
         }).catch(() => showStatusToast('⚠️ Could not reach update server right now.'));
       };
@@ -19314,7 +19348,7 @@
           </table></div>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v103.41 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v103.43 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -21262,7 +21296,8 @@
       railKeys.forEach(k => {
         const rp = railMap[k];
         if (!rp) return;
-        const fp = Number(rp.feePct), cp = Number(rp.cbPct);
+        const fp = Number(rp.feePct), cp = Number(rp.cbPct), plf = Number(rp.platFee || 0);
+        if (!Number.isFinite(plf) || plf < 0 || plf > 20) issues.push(`⚠️ CPO Rail "${rp.name || k}": Unusual platform fee (₹${rp.platFee}/kWh).`);
         if (!Number.isFinite(fp) || fp < 0 || fp > 10) issues.push(`⚠️ CPO Rail "${rp.name || k}": Unusual gateway fee (${rp.feePct}%).`);
         if (!Number.isFinite(cp) || cp < 0 || cp > 20) issues.push(`⚠️ CPO Rail "${rp.name || k}": Unusual cashback rate (${rp.cbPct}%).`);
       });
@@ -22154,7 +22189,7 @@
       try {
         const payload = generateBackupPayload();
         const body = {
-          description: `EV Master Command Suite v103.41 Private Sync (Odo ${payload.currentOdo} km)`,
+          description: `EV Master Command Suite v103.43 Private Sync (Odo ${payload.currentOdo} km)`,
           public: false,
           files: {
             'ev_master_cloud_sync.json': {
@@ -22188,7 +22223,7 @@
         saveGistSyncCredentials(label);
         if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
         if (meta) meta.innerText = label;
-        showStatusToast(`☁️ Pushed full v103.41 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
+        showStatusToast(`☁️ Pushed full v103.43 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
       } catch (err) {
         if (badge) { badge.className = 'badge badge-danger'; badge.innerText = '❌ Push Failed'; }
         showStatusToast('❌ Gist Push failed: ' + err.message);
@@ -22464,19 +22499,25 @@ This will replace current device data.`)) {
     }
 
     // --- 3. TAB 4 LIVE CPO EFFECTIVE TARIFF COMPARATOR ---
+    function getCpoPlatformFeeGross(platFee, platFeeGst) {
+      const pf = Math.max(0, Math.min(20, Number(platFee) || 0));
+      if (pf <= 0) return 0;
+      return platFeeGst === 'Flat All-In (GST Incl.)' ? pf : (pf * 1.18);
+    }
+
     const CPO_PAY_PROFILES_KEY = 'ev_cpo_pay_profiles_v103_25';
     const DEFAULT_CPO_PAY_PROFILES = {
-      bpcl:       { name: 'eDrive BPCL',        gateway: 'Amazon Pay Wallet',         method: 'APay Bal (SBI CB 5% e-GC)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'bpcl_500', note: 'Fixed ₹500 packs • 0% fee on all modes incl. Amazon Pay Wallet. Card OTP = "statiq" (never BPCL SBI Card).' },
-      hpcl:       { name: 'HP Pay / HP eCharge', gateway: 'APay → Maximize.money GV', method: 'APay Bal (SBI CB 5% e-GC)', feePct: 1.50, cbPct: 5.0, status: 'Test ₹100', pitRule: 'hp_v_max', note: 'Min ₹50 • APay→Maximize (~1.5% fee = 3.58% net) or Magicpin ₹100 test; UPI fallback 0% fee. Skip direct CC (+1%, 0% CB) & GyFTR CC (5947).' },
-      iocl:       { name: 'IndianOil e-Charge',  gateway: 'RazorPay',                 method: 'SBI Cashback CC (≥₹100)',   feePct: 1.75, cbPct: 5.0, status: 'Test ₹100', pitRule: 'iocl_cc',  note: 'No min load • RazorPay CC +1.75% fee (+3.34% net if 5% posts on ≥₹100); else switch to RazorPay UPI (0% fee). Never Paytm (0.4%/2.5%).' },
-      oneplug:    { name: 'OnePlug EV',          gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI CB CC',      feePct: 0.00, cbPct: 5.0, status: 'Test ₹100', pitRule: 'std',      note: 'Prefer Amazon Pay Wallet (if 0% fee); else ₹100 SBI CB test on Razorpay/PayU to verify fee % & 5552/online MCC.' },
-      chargemod:  { name: 'chargeMOD',           gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI CB CC',      feePct: 0.00, cbPct: 5.0, status: 'Test ₹100', pitRule: 'std',      note: 'Prefer Amazon Pay Wallet (if 0% fee); else ₹100 SBI CB test on Razorpay/PayU to verify fee % & 5552/online MCC.' },
-      statiq:     { name: 'Statiq',              gateway: 'Amz Pay / Direct CC / GPay', method: 'APay Bal / CC / GPay RuPay', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: '0% conv. fee on direct CC wallet loads & GPay RuPay UPI; charges ₹1/u platform fee (factor into Tab 4 rate). Test ₹100 CC for MCC 5552 vs 6540 or use APay Bal (5%).' },
-      zeon:       { name: 'Zeon Charging',       gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI or Axis CB', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Amazon Pay Wallet (if 0% fee) or Razorpay direct CC — cleanest 5552/online MCC (5% SBI / 5–7% Axis CB).' },
-      chargezone: { name: 'ChargeZone',          gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI or Axis CB', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Amazon Pay Wallet (0% fee) or Razorpay/PayU direct CC (5% SBI / 5–7% Axis CB).' },
-      tata:       { name: 'Tata Power EZ',       gateway: 'Amazon Pay Wallet',        method: 'APay Bal (SBI CB 5% e-GC)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Amazon Pay Wallet safest (EZ Charge direct CC flips 5552/4900/6540); fallback Amz Pay ICICI (<₹5k).' },
-      relux:      { name: 'Relux Electric',      gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI CB CC',      feePct: 0.00, cbPct: 5.0, status: 'Test ₹100', pitRule: 'std',      note: 'Prefer Amazon Pay Wallet (0% fee); else ₹100–200 SBI CB direct CC test.' },
-      jio:        { name: 'Jio-bp Pulse PAYG',   gateway: 'Amazon Pay / Direct CC',   method: 'APay Bal / SBI CB CC',      feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Use MG eHUB 1,000u Free first; post-eHUB use Amazon Pay Wallet (0% fee) or verify direct CC 5552 vs 5541.' }
+      bpcl:       { name: 'eDrive BPCL',        gateway: 'Amazon Pay Wallet',         method: 'APay Bal (SBI CB 5% e-GC)', platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'bpcl_500', note: 'Fixed ₹500 packs • 0% fee on all modes incl. Amazon Pay Wallet. Card OTP = "statiq" (never BPCL SBI Card).' },
+      hpcl:       { name: 'HP Pay / HP eCharge', gateway: 'APay → Maximize.money GV', method: 'APay Bal (SBI CB 5% e-GC)', platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 1.50, cbPct: 5.0, status: 'Test ₹100', pitRule: 'hp_v_max', note: 'Min ₹50 • APay→Maximize (~1.5% fee = 3.58% net) or Magicpin ₹100 test; UPI fallback 0% fee. Skip direct CC (+1%, 0% CB) & GyFTR CC (5947).' },
+      iocl:       { name: 'IndianOil e-Charge',  gateway: 'RazorPay',                 method: 'SBI Cashback CC (≥₹100)',   platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 1.75, cbPct: 5.0, status: 'Test ₹100', pitRule: 'iocl_cc',  note: 'No min load • RazorPay CC +1.75% fee (+3.34% net if 5% posts on ≥₹100); else switch to RazorPay UPI (0% fee). Never Paytm (0.4%/2.5%).' },
+      oneplug:    { name: 'OnePlug EV',          gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI CB CC',      platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Test ₹100', pitRule: 'std',      note: 'Prefer Amazon Pay Wallet (if 0% fee); else ₹100 SBI CB test on Razorpay/PayU to verify fee % & 5552/online MCC.' },
+      chargemod:  { name: 'chargeMOD',           gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI CB CC',      platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Test ₹100', pitRule: 'std',      note: 'Prefer Amazon Pay Wallet (if 0% fee); else ₹100 SBI CB test on Razorpay/PayU to verify fee % & 5552/online MCC.' },
+      statiq:     { name: 'Statiq',              gateway: 'Amz Pay / Direct CC / GPay', method: 'APay Bal / CC / GPay RuPay', platFee: 1.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: '0% conv. fee on direct CC wallet loads & GPay RuPay UPI; ₹1/kWh platform fee tracked separately. Test ₹100 CC for MCC 5552 vs 6540 or use APay Bal (5%).' },
+      zeon:       { name: 'Zeon Charging',       gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI or Axis CB', platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Amazon Pay Wallet (if 0% fee) or Razorpay direct CC — cleanest 5552/online MCC (5% SBI / 5–7% Axis CB).' },
+      chargezone: { name: 'ChargeZone',          gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI or Axis CB', platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Amazon Pay Wallet (0% fee) or Razorpay/PayU direct CC (5% SBI / 5–7% Axis CB).' },
+      tata:       { name: 'Tata Power EZ',       gateway: 'Amazon Pay Wallet',        method: 'APay Bal (SBI CB 5% e-GC)', platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Amazon Pay Wallet safest (EZ Charge direct CC flips 5552/4900/6540); fallback Amz Pay ICICI (<₹5k).' },
+      relux:      { name: 'Relux Electric',      gateway: 'Amazon Pay / RazorPay',    method: 'APay Bal / SBI CB CC',      platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Test ₹100', pitRule: 'std',      note: 'Prefer Amazon Pay Wallet (0% fee); else ₹100–200 SBI CB direct CC test.' },
+      jio:        { name: 'Jio-bp Pulse PAYG',   gateway: 'Amazon Pay / Direct CC',   method: 'APay Bal / SBI CB CC',      platFee: 0.00, platFeeGst: '+18% GST (Base)', feePct: 0.00, cbPct: 5.0, status: 'Verified',  pitRule: 'std',      note: 'Use MG eHUB 1,000u Free first; post-eHUB use Amazon Pay Wallet (0% fee) or verify direct CC 5552 vs 5541.' }
     };
 
     function getCpoPayProfiles() {
@@ -22497,16 +22538,24 @@ This will replace current device data.`)) {
       return all[key] || null;
     }
 
-    function syncActivePitStopFromCpoProfile(onlyIfNotCustom = false, matchProfileKey = null) {
+    function syncActivePitStopFromCpoProfile(onlyIfNotCustom = false, matchProfileKey = null, platOnly = false) {
       if (typeof PIT_OPERATOR_PRESETS === 'undefined' || !activePitOperatorKey) return;
       const activePres = PIT_OPERATOR_PRESETS[activePitOperatorKey];
       if (!activePres || !activePres.profileKey) return;
       if (matchProfileKey && activePres.profileKey !== matchProfileKey) return;
       const curRule = document.getElementById('pit-wallet-rule')?.value || 'std';
-      // Never clobber explicit UPI / Free / Skip-CC overrides in Pit-Stop
-      if (curRule === 'iocl_upi' || curRule === 'hp_upi' || curRule === 'ehub_free' || curRule === 'hp_cc') return;
+      if (curRule === 'ehub_free') return;
       const prof = getCpoPayProfile(activePres.profileKey);
       if (!prof) return;
+      if (!onlyIfNotCustom || platOnly) {
+        const platEl = document.getElementById('pit-plat-fee');
+        const platGstEl = document.getElementById('pit-plat-fee-gst');
+        if (platEl) platEl.value = Number(prof.platFee || 0).toFixed(2).replace(/\.00$/, '');
+        if (platGstEl) platGstEl.value = prof.platFeeGst || '+18% GST (Base)';
+      }
+      if (platOnly) return;
+      // Never clobber explicit UPI / Skip-CC gateway-fee & cashback overrides in Pit-Stop
+      if (curRule === 'iocl_upi' || curRule === 'hp_upi' || curRule === 'hp_cc') return;
       if (onlyIfNotCustom && (prof.customCb || prof.status === 'UPI Fallback')) return;
       const feeEl = document.getElementById('pit-gateway-fee-pct');
       const cbEl = document.getElementById('pit-cb-pct');
@@ -22515,10 +22564,11 @@ This will replace current device data.`)) {
     }
 
     function resetCpoPayProfilesDefaults() {
-      if (!confirm('Reset all 11 CPO ideal payment gateways, fee % & cashback % to default Credit Card / Amazon Pay rules?')) return;
+      if (!confirm('Reset all 11 CPO ideal payment gateways, platform fees, fee % & cashback % to default Credit Card / Amazon Pay rules?')) return;
       const prev = getCpoPayProfiles();
       saveCpoPayProfiles(JSON.parse(JSON.stringify(DEFAULT_CPO_PAY_PROFILES)));
       syncActivePitStopFromCpoProfile(false);
+      if (typeof syncPitOperatorChipLabels === 'function') syncPitOperatorChipLabels();
       renderCpoTariffComparator();
       if (typeof auditLifetimeSplitAndEhub === 'function') auditLifetimeSplitAndEhub();
       if (typeof runHotelAudit === 'function') runHotelAudit();
@@ -22528,6 +22578,7 @@ This will replace current device data.`)) {
       showUndoToast('Restored default ideal payment rails for all 11 CPOs.', () => {
         saveCpoPayProfiles(prev);
         syncActivePitStopFromCpoProfile(false);
+        if (typeof syncPitOperatorChipLabels === 'function') syncPitOperatorChipLabels();
         renderCpoTariffComparator();
         if (typeof auditLifetimeSplitAndEhub === 'function') auditLifetimeSplitAndEhub();
         if (typeof runHotelAudit === 'function') runHotelAudit();
@@ -22608,14 +22659,21 @@ This will replace current device data.`)) {
         ...walletCpos.map(c => {
           const prof = profiles[c.key] || DEFAULT_CPO_PAY_PROFILES[c.key];
           const forceUpi = c.isUpiPsu && psuUpiMode;
+          const platFee = Math.max(0, Math.min(20, Number(prof.platFee) || 0));
+          const platFeeGst = prof.platFeeGst || '+18% GST (Base)';
+          const platGross = getCpoPlatformFeeGross(platFee, platFeeGst);
           const feePct = forceUpi ? 0 : Math.max(0, Number(prof.feePct) || 0);
           const cbPct = forceUpi ? 0 : Math.max(0, Number(prof.cbPct) || 0);
           const mult = (1 + feePct / 100.0) * (1 - cbPct / 100.0);
           const netSavedPct = (1 - mult) * 100.0;
-          const netBilled = c.rate * gstMult * mult;
+          const netBilled = ((c.rate * gstMult) + platGross) * mult;
           const railText = forceUpi
             ? 'UPI (0% Fee • 0% CB)'
             : `${prof.gateway} → ${prof.method}`;
+          const platNumTxt = Number.isInteger(platFee) ? String(platFee) : platFee.toFixed(2).replace(/0$/, '');
+          const platTxt = platFee > 0
+            ? (platFeeGst === 'Flat All-In (GST Incl.)' ? ` + ₹${platNumTxt}/u plat. (incl.)` : ` + ₹${platNumTxt}/u plat. (+GST)`)
+            : '';
           const feeCbTxt = forceUpi
             ? '0% net'
             : `${feePct > 0 ? `+${feePct}% fee, ` : '0% fee, '}${cbPct}% CB (${netSavedPct >= 0 ? `-${netSavedPct.toFixed(1)}%` : `+${Math.abs(netSavedPct).toFixed(1)}%`} net)`;
@@ -22623,7 +22681,7 @@ This will replace current device data.`)) {
             key: c.key,
             name: c.name,
             railText,
-            basis: `₹${c.rate.toFixed(2)} ${gTxt} • ${feeCbTxt}`,
+            basis: `₹${c.rate.toFixed(2)} ${gTxt}${platTxt} • ${feeCbTxt}`,
             statusTag: forceUpi ? 'UPI Fallback' : (prof.status || 'Verified'),
             netBilled,
             eff: dcEff,
@@ -22663,7 +22721,7 @@ This will replace current device data.`)) {
           ? ` <span class="badge ${st.statusTag === 'Verified' ? 'badge-safe' : (st.statusTag === 'UPI Fallback' ? 'badge-wallet' : 'badge-warn')}" style="margin:0; font-size:0.58rem; padding:0.1rem 0.28rem;">${escHtml(st.statusTag)}</span>`
           : '';
         const editBtn = st.key
-          ? ` <button type="button" class="btn-edit cpo-rail-edit-btn" onclick="openEditModal('cporail', '${escapeJsArg(st.key)}')" title="Edit ideal gateway, fee % & cashback %">✏️</button>`
+          ? ` <button type="button" class="btn-edit cpo-rail-edit-btn" onclick="openEditModal('cporail', '${escapeJsArg(st.key)}')" title="Edit ideal gateway, platform fee, fee % & cashback %">✏️</button>`
           : '';
         const saveFull = st.savePct >= 0 ? `${st.savePct.toFixed(0)}% cheaper` : `${Math.abs(st.savePct).toFixed(0)}% pricier`;
         const saveShort = st.savePct >= 0 ? `-${st.savePct.toFixed(0)}%` : `+${Math.abs(st.savePct).toFixed(0)}%`;
@@ -22681,7 +22739,7 @@ This will replace current device data.`)) {
 
       const foot = document.getElementById('cpo-tariff-foot');
       if (foot) {
-        foot.innerHTML = `Formula: <strong>Tariff &times; (1 + Gateway Fee%) &times; (1 &minus; Cashback%)</strong> @ <strong>${Math.round(avgWh)} Wh/km</strong> (${(1000 / avgWh).toFixed(2)} km/kWh) vs. Petrol <strong>₹${bench.perKm.toFixed(2)}/km</strong>. DC uses ~95% charger-to-pack delivery factor.`;
+        foot.innerHTML = `Formula: <strong>(Tariff + Platform Fee) &times; (1 + Gateway Fee%) &times; (1 &minus; Cashback%)</strong> @ <strong>${Math.round(avgWh)} Wh/km</strong> (${(1000 / avgWh).toFixed(2)} km/kWh) vs. Petrol <strong>₹${bench.perKm.toFixed(2)}/km</strong>. DC uses ~95% charger-to-pack delivery factor.`;
       }
     }
 
@@ -23061,7 +23119,10 @@ This will replace current device data.`)) {
         if (!p) return;
         const r = getPitPresetLiveRate(key);
         const rTxt = Number.isInteger(r) ? String(r) : r.toFixed(1).replace(/\.0$/, '');
-        ch.innerText = `₹${rTxt} ${p.shortName}`;
+        const prof = (p.profileKey && typeof getCpoPayProfile === 'function') ? getCpoPayProfile(p.profileKey) : null;
+        const pf = prof ? Math.max(0, Number(prof.platFee) || 0) : 0;
+        const pfTxt = pf > 0 ? `+${Number.isInteger(pf) ? pf : pf.toFixed(2).replace(/0$/, '').replace(/\.0$/, '')}` : '';
+        ch.innerText = `₹${rTxt}${pfTxt} ${p.shortName}`;
       });
     }
 
@@ -23113,11 +23174,17 @@ This will replace current device data.`)) {
 
       const rateEl = document.getElementById('pit-base-rate');
       const ruleEl = document.getElementById('pit-wallet-rule');
+      const platEl = document.getElementById('pit-plat-fee');
+      const platGstEl = document.getElementById('pit-plat-fee-gst');
       const feeEl = document.getElementById('pit-gateway-fee-pct');
       const cbEl = document.getElementById('pit-cb-pct');
       const stEl = document.getElementById('pit-station-name');
+      const chosenPlat = (activePitOperatorKey === 'ehub' || !prof) ? 0 : Math.max(0, Number(prof.platFee) || 0);
+      const chosenPlatGst = (prof && prof.platFeeGst) ? prof.platFeeGst : '+18% GST (Base)';
       if (rateEl) rateEl.value = Number(liveRate).toFixed(2);
       if (ruleEl) ruleEl.value = chosenRule;
+      if (platEl) platEl.value = chosenPlat.toFixed(2).replace(/\.00$/, '');
+      if (platGstEl) platGstEl.value = chosenPlatGst;
       if (feeEl) feeEl.value = Number(chosenFee).toFixed(2).replace(/\.00$/, '');
       if (cbEl) cbEl.value = chosenCb;
       if (stEl) {
@@ -23133,7 +23200,7 @@ This will replace current device data.`)) {
     function onPitBaseRateManualInput() {
       activePitOperatorKey = '';
       safeStorageSet(PIT_ACTIVE_OP_KEY, '');
-      runDcPitStopCalc();
+      runDcPitStopCalc(true);
     }
 
     function onPitWalletRuleChange() {
@@ -23152,13 +23219,20 @@ This will replace current device data.`)) {
       }
       const isOverrideRule = (ruleKey === 'ehub_free' || ruleKey === 'iocl_upi' || ruleKey === 'hp_upi' || ruleKey === 'hp_cc' || ruleKey === 'hp_v_upi');
       const activePres = PIT_OPERATOR_PRESETS[activePitOperatorKey];
-      const savedProf = (!isOverrideRule && activePres && activePres.profileKey && typeof getCpoPayProfile === 'function')
+      const opProf = (activePres && activePres.profileKey && typeof getCpoPayProfile === 'function')
         ? getCpoPayProfile(activePres.profileKey)
         : null;
+      const savedProf = (!isOverrideRule) ? opProf : null;
+      const chosenPlat = (ruleKey === 'ehub_free' || !opProf) ? 0 : Math.max(0, Number(opProf.platFee) || 0);
+      const chosenPlatGst = (opProf && opProf.platFeeGst) ? opProf.platFeeGst : '+18% GST (Base)';
       const chosenFee = savedProf ? Number(savedProf.feePct || 0) : Number(rule.feePct || 0);
       const chosenCb = savedProf ? Number(savedProf.cbPct || 0) : Number(rule.defaultCb || 0);
+      const platEl = document.getElementById('pit-plat-fee');
+      const platGstEl = document.getElementById('pit-plat-fee-gst');
       const feeEl = document.getElementById('pit-gateway-fee-pct');
       const cbEl = document.getElementById('pit-cb-pct');
+      if (platEl) platEl.value = chosenPlat.toFixed(2).replace(/\.00$/, '');
+      if (platGstEl) platGstEl.value = chosenPlatGst;
       if (feeEl) feeEl.value = chosenFee.toFixed(2).replace(/\.00$/, '');
       if (cbEl) cbEl.value = chosenCb;
       safeStorageSet(PIT_ACTIVE_OP_KEY, activePitOperatorKey);
@@ -23274,7 +23348,7 @@ This will replace current device data.`)) {
       };
     }
 
-    function runDcPitStopCalc() {
+    function runDcPitStopCalc(syncPlatFromOp = false) {
       const card = document.getElementById('dc-pitstop-card');
       if (!card) return;
 
@@ -23286,15 +23360,18 @@ This will replace current device data.`)) {
       const baseRate = Math.max(0, readNum('pit-base-rate', 21.0));
       const gstMode = document.getElementById('pit-gst-mode')?.value || 'add18';
       const gstMult = gstMode === 'incl' ? 1.0 : 1.18;
-      const effRatePerBilledKwh = baseRate * gstMult;
+      const walletRuleKey = document.getElementById('pit-wallet-rule')?.value || 'std';
+      const baseWalletRule = PIT_WALLET_RULES[walletRuleKey] || PIT_WALLET_RULES.std;
+      let platFee = walletRuleKey === 'ehub_free' ? 0 : Math.max(0, Math.min(20, readNum('pit-plat-fee', 0)));
+      let platFeeGst = document.getElementById('pit-plat-fee-gst')?.value || '+18% GST (Base)';
+      let platFeeGross = getCpoPlatformFeeGross(platFee, platFeeGst);
+      let effRatePerBilledKwh = walletRuleKey === 'ehub_free' ? 0 : ((baseRate * gstMult) + platFeeGross);
 
       const currSoc = Math.max(1, Math.min(99, Math.round(readNum('pit-curr-soc', 25))));
       const currOdo = Math.max(0, Math.round(readNum('pit-curr-odo', getCurrentHighestOdo())));
       const distKm = Math.max(1, readNum('pit-dist-km', 160));
       const whkm = Math.max(85, Math.min(260, readNum('pit-whkm', 135)));
       const bufferPct = Math.max(5, Math.min(40, Math.round(readNum('pit-buffer-pct', 15))));
-      const walletRuleKey = document.getElementById('pit-wallet-rule')?.value || 'std';
-      const baseWalletRule = PIT_WALLET_RULES[walletRuleKey] || PIT_WALLET_RULES.std;
       const liveFeePct = Math.max(0, Math.min(10, readNum('pit-gateway-fee-pct', baseWalletRule.feePct || 0)));
       const walletRule = Object.assign({}, baseWalletRule, { feePct: liveFeePct });
       const existingWal = Math.max(0, readNum('pit-existing-wal', 0));
@@ -23323,12 +23400,16 @@ This will replace current device data.`)) {
       if (rateChipWrap) {
         let activePreset = '';
         if (activePitOperatorKey && PIT_OPERATOR_PRESETS[activePitOperatorKey]) {
-          const ap = PIT_OPERATOR_PRESETS[activePitOperatorKey];
           const apRate = getPitPresetLiveRate(activePitOperatorKey);
-          if (Math.abs(baseRate - apRate) < 0.01) activePreset = activePitOperatorKey;
+          if (Math.abs(baseRate - apRate) < 0.01 && (activePitOperatorKey !== 'ehub' || syncPlatFromOp || effRatePerBilledKwh <= 0.01)) {
+            activePreset = activePitOperatorKey;
+          }
         }
         if (!activePreset) {
-          if (baseRate <= 0.01 || walletRuleKey === 'ehub_free') activePreset = 'ehub';
+          const isZeroFree = syncPlatFromOp
+            ? (baseRate <= 0.01 || walletRuleKey === 'ehub_free')
+            : (effRatePerBilledKwh <= 0.01 || walletRuleKey === 'ehub_free');
+          if (isZeroFree) activePreset = 'ehub';
           else if (walletRuleKey === 'bpcl_500') activePreset = 'bpcl';
           else if (walletRuleKey === 'iocl_upi' || walletRuleKey === 'iocl_cc') activePreset = 'iocl';
           else if (walletRuleKey === 'hp_upi' || walletRuleKey === 'hp_cc' || walletRuleKey === 'hp_v_max' || walletRuleKey === 'hp_v_upi') activePreset = 'hp';
@@ -23356,6 +23437,24 @@ This will replace current device data.`)) {
           activePitOperatorKey = activePreset;
           safeStorageSet(PIT_ACTIVE_OP_KEY, activePreset);
         }
+        if (syncPlatFromOp) {
+          const matchedPres = activePreset ? PIT_OPERATOR_PRESETS[activePreset] : null;
+          const matchedProf = (matchedPres && matchedPres.profileKey && typeof getCpoPayProfile === 'function')
+            ? getCpoPayProfile(matchedPres.profileKey)
+            : null;
+          const nextPlat = (walletRuleKey === 'ehub_free' || activePreset === 'ehub' || !matchedProf)
+            ? 0
+            : Math.max(0, Math.min(20, Number(matchedProf.platFee) || 0));
+          const nextPlatGst = (matchedProf && matchedProf.platFeeGst) ? matchedProf.platFeeGst : '+18% GST (Base)';
+          const platEl = document.getElementById('pit-plat-fee');
+          const platGstEl = document.getElementById('pit-plat-fee-gst');
+          if (platEl) platEl.value = nextPlat.toFixed(2).replace(/\.00$/, '');
+          if (platGstEl) platGstEl.value = nextPlatGst;
+          platFee = nextPlat;
+          platFeeGst = nextPlatGst;
+          platFeeGross = getCpoPlatformFeeGross(platFee, platFeeGst);
+          effRatePerBilledKwh = walletRuleKey === 'ehub_free' ? 0 : ((baseRate * gstMult) + platFeeGross);
+        }
       }
 
       // Live 1-line Checkout Directive Banner (Always Synced With Selected Wallet Rule)
@@ -23370,7 +23469,8 @@ This will replace current device data.`)) {
         const saveColor = netSavePct > 0.05 ? 'var(--success)' : (netSavePct < -0.05 ? 'var(--danger)' : 'var(--primary)');
         const saveLbl = netSavePct > 0.05 ? `${netSavePct.toFixed(1)}% Net Saved` : (netSavePct < -0.05 ? `${Math.abs(netSavePct).toFixed(1)}% Net Fee` : '0% Net');
         const feeTxt = walletRule.feePct > 0 ? `+${walletRule.feePct}%` : '0%';
-        if (baseRate <= 0.01 || walletRuleKey === 'ehub_free') {
+        const platTag = platFee > 0 ? `+₹${Number.isInteger(platFee) ? platFee : platFee.toFixed(2).replace(/0$/, '')}/u Plat. | ` : '';
+        if (effRatePerBilledKwh <= 0.01 || walletRuleKey === 'ehub_free') {
           chkTxtEl.innerHTML = `🎁 <strong>Checkout With:</strong> MG eHUB App (Free 1,000u Quota) &bull; <strong style="color:var(--wallet);">₹0.00/kWh (100% Free)</strong>`;
           if (chkEditBtn) chkEditBtn.style.display = 'none';
         } else {
@@ -23384,14 +23484,14 @@ This will replace current device data.`)) {
           };
           const ov = ruleOverrides[walletRuleKey];
           if (ov) {
-            chkTxtEl.innerHTML = `💳 <strong>Checkout With (${ov.op}):</strong> ${ov.gw} &rarr; <strong>${ov.method}</strong> &bull; ${feeTxt} Fee | ${cbPct}% CB = <strong style="color:${saveColor};">${saveLbl} (₹${netRatePerKwh.toFixed(2)}/u)</strong> <span class="badge ${ov.cls}" style="margin:0; font-size:0.62rem;">${escHtml(ov.status)}</span>`;
+            chkTxtEl.innerHTML = `💳 <strong>Checkout With (${ov.op}):</strong> ${ov.gw} &rarr; <strong>${ov.method}</strong> &bull; ${platTag}${feeTxt} Fee | ${cbPct}% CB = <strong style="color:${saveColor};">${saveLbl} (₹${netRatePerKwh.toFixed(2)}/u)</strong> <span class="badge ${ov.cls}" style="margin:0; font-size:0.62rem;">${escHtml(ov.status)}</span>`;
             if (chkEditBtn) chkEditBtn.style.display = opProf ? 'inline-block' : 'none';
           } else if (opProf) {
             const stCls = opProf.status === 'Verified' ? 'badge-safe' : (opProf.status === 'UPI Fallback' ? 'badge-wallet' : 'badge-warn');
-            chkTxtEl.innerHTML = `💳 <strong>Checkout With (${escHtml(opProf.name)}):</strong> ${escHtml(opProf.gateway)} &rarr; <strong>${escHtml(opProf.method)}</strong> &bull; ${feeTxt} Fee | ${cbPct}% CB = <strong style="color:${saveColor};">${saveLbl} (₹${netRatePerKwh.toFixed(2)}/u)</strong> <span class="badge ${stCls}" style="margin:0; font-size:0.62rem;">${escHtml(opProf.status)}</span>`;
+            chkTxtEl.innerHTML = `💳 <strong>Checkout With (${escHtml(opProf.name)}):</strong> ${escHtml(opProf.gateway)} &rarr; <strong>${escHtml(opProf.method)}</strong> &bull; ${platTag}${feeTxt} Fee | ${cbPct}% CB = <strong style="color:${saveColor};">${saveLbl} (₹${netRatePerKwh.toFixed(2)}/u)</strong> <span class="badge ${stCls}" style="margin:0; font-size:0.62rem;">${escHtml(opProf.status)}</span>`;
             if (chkEditBtn) chkEditBtn.style.display = 'inline-block';
           } else {
-            chkTxtEl.innerHTML = `💳 <strong>Custom Checkout:</strong> ${escHtml(walletRule.label)} &bull; ${feeTxt} Fee | ${cbPct}% CB = <strong style="color:${saveColor};">${saveLbl} (₹${netRatePerKwh.toFixed(2)}/u)</strong>`;
+            chkTxtEl.innerHTML = `💳 <strong>Custom Checkout:</strong> ${escHtml(walletRule.label)} &bull; ${platTag}${feeTxt} Fee | ${cbPct}% CB = <strong style="color:${saveColor};">${saveLbl} (₹${netRatePerKwh.toFixed(2)}/u)</strong>`;
             if (chkEditBtn) chkEditBtn.style.display = 'none';
           }
         }
@@ -23414,7 +23514,7 @@ This will replace current device data.`)) {
       const maxSafeRangeAt90 = Math.round((((90 - bufferPct) / 100.0) * effPack * 1000.0) / whkm);
 
       lastPitStopCalc = {
-        rawGunKw, effGunKw, isShared, baseRate, gstMode, effRatePerBilledKwh,
+        rawGunKw, effGunKw, isShared, baseRate, gstMode, platFee, platFeeGst, platFeeGross, effRatePerBilledKwh,
         walletRuleKey, walletRule,
         currSoc, currOdo, arrivalOdo, distKm, whkm, bufferPct, existingWal, sessionFee, cbPct,
         plugInMins, kwhForDist, socNeededNoBuf, socNeededWithBuf, optWithBuf, optNoBuf, opt80, opt90
@@ -23451,7 +23551,7 @@ This will replace current device data.`)) {
       if (optWithBuf.alreadyEnough) {
         setT('pit-res-wallet-add', '₹0', 'var(--success)');
         setT('pit-res-wallet-sub', 'Skip charge — you already clear buffer');
-      } else if (baseRate <= 0 && sessionFee <= 0) {
+      } else if (effRatePerBilledKwh <= 0 && sessionFee <= 0) {
         setT('pit-res-wallet-add', '₹0 (Free)', 'var(--wallet)');
         setT('pit-res-wallet-sub', `${optWithBuf.billedKwh.toFixed(1)} kWh billed (${optWithBuf.packKwh.toFixed(1)} kWh pack)`);
       } else if (optWithBuf.walletAdd <= 0 && existingWal > 0) {
@@ -23505,7 +23605,7 @@ This will replace current device data.`)) {
         }
         setT(unitsId, `+${opt.deltaSoc}% • ${opt.billedKwh.toFixed(1)} u billed (${opt.packKwh.toFixed(1)} pack)`, accentCol);
         const timePart = `${formatPitDur(opt.mins)} → ${opt.plugOutClock}`;
-        if (baseRate <= 0 && sessionFee <= 0) {
+        if (effRatePerBilledKwh <= 0 && sessionFee <= 0) {
           setT(amtId, '₹0 (Free)', 'var(--wallet)');
           setT(metaId, `MG eHUB Free • ${timePart} • ~${safeKm} km safe`);
         } else if (opt.walletAdd <= 0 && existingWal > 0) {
@@ -23560,7 +23660,7 @@ This will replace current device data.`)) {
             : `<strong style="color:${accentColor};">${opt.targetSoc}%</strong><span class="pit-sub">+${opt.deltaSoc}% (${opt.packKwh.toFixed(1)}u)</span>`;
           const walTxt = opt.alreadyEnough
             ? `<strong style="color:var(--success);">₹0</strong><span class="pit-sub">0 kWh</span>`
-            : (baseRate <= 0 && sessionFee <= 0
+            : (effRatePerBilledKwh <= 0 && sessionFee <= 0
               ? `<strong style="color:var(--wallet);">₹0</strong><span class="pit-sub">${opt.billedKwh.toFixed(1)} kWh</span>`
               : (opt.walletAdd <= 0 && existingWal > 0
                 ? `<strong style="color:var(--success);">₹0</strong><span class="pit-sub">Bal covers ₹${Math.ceil(opt.grossBill).toLocaleString('en-IN')}</span>`
@@ -23637,7 +23737,10 @@ This will replace current device data.`)) {
       // Dynamic Field Advisory
       const adv = document.getElementById('pit-advisory-box');
       if (adv) {
-        const rateBasis = gstMode === 'incl' ? `₹${baseRate.toFixed(2)}/kWh all-in` : `₹${baseRate.toFixed(2)} + 18% GST = ₹${effRatePerBilledKwh.toFixed(2)}/kWh`;
+        const platNote = platFee > 0 ? (platFeeGst === 'Flat All-In (GST Incl.)' ? ` + ₹${platFee.toFixed(2)}/u platform (incl.)` : ` + ₹${platFee.toFixed(2)}/u platform (+18% GST)`) : '';
+        const rateBasis = gstMode === 'incl'
+          ? (platFee > 0 ? `₹${baseRate.toFixed(2)}/kWh all-in${platNote} = ₹${effRatePerBilledKwh.toFixed(2)}/kWh` : `₹${baseRate.toFixed(2)}/kWh all-in`)
+          : `₹${baseRate.toFixed(2)} + 18% GST${platNote} = ₹${effRatePerBilledKwh.toFixed(2)}/kWh`;
         const gunNote = rawGunKw > 45 && !isShared ? `${rawGunKw} kW gun (car caps at 45 kW / ~42.5 kW net)` : `${effGunKw.toFixed(0)} kW effective gun`;
         let alertMsg = '';
         if (optWithBuf.exceeds100) {
@@ -23706,7 +23809,7 @@ This will replace current device data.`)) {
           : 'Nothing to log — current SoC already covers this distance.');
       }
       const station = (document.getElementById('pit-station-name')?.value || '').trim() || `${c.rawGunKw} kW DC Charger`;
-      const isFree = c.baseRate <= 0 && c.sessionFee <= 0;
+      const isFree = c.effRatePerBilledKwh <= 0 && c.sessionFee <= 0;
       const source = isFree ? 'ehub' : 'paid';
       const feeMult = 1 + ((c.walletRule?.feePct || 0) / 100.0);
       const netCost = isFree ? 0 : Math.round(opt.grossBill * feeMult * (1 - c.cbPct / 100.0));
@@ -23823,7 +23926,18 @@ This will replace current device data.`)) {
       safeRun(runEvSubMeterAudit);
       safeRun(runDcSubBreakEven);
       safeRun(renderDc30vs60Matrix);
-      safeRun(runDcPitStopCalc);
+      safeRun(() => {
+        if (!pitPlatFeeHydratedFromStorage) {
+          if (activePitOperatorKey && typeof syncActivePitStopFromCpoProfile === 'function') {
+            syncActivePitStopFromCpoProfile(false, null, true);
+            runDcPitStopCalc(false);
+          } else {
+            runDcPitStopCalc(true);
+          }
+        } else {
+          runDcPitStopCalc(false);
+        }
+      });
       safeRun(renderCpoTariffComparator);
       safeRun(renderAccessoriesVault);
       safeRun(runLoanPrepaySim);
@@ -23868,4 +23982,4 @@ This will replace current device data.`)) {
   </script>
 </body>
 </html>
-<!-- v103-41-magnum-opus-perfected-gold -->
+<!-- v103-43-magnum-opus-perfected-gold -->
