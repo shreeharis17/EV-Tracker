@@ -2380,7 +2380,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.39</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.41</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -13339,7 +13339,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v103.39",
+        version: "v103.41",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: getCurrentHighestOdo(),
@@ -13522,6 +13522,8 @@
       auditBmsEqualization();
       auditThermalSoak();
       previewAcSessionCost();
+      if (typeof onEbMeterInput === 'function') onEbMeterInput('restore');
+      if (typeof previewQuickLogAcSummary === 'function') previewQuickLogAcSummary();
       runStoragePlanner();
       if (typeof runSolarSubsidyAudit === 'function') runSolarSubsidyAudit();
       if (typeof runEmpiricalSohEstimator === 'function') runEmpiricalSohEstimator();
@@ -17183,7 +17185,7 @@
       const lpSave = document.getElementById('lp-saved-int')?.innerText || '₹0';
 
       const summary = [
-        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v103.39)`,
+        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v103.41)`,
         `Date: ${new Date().toLocaleDateString('en-IN')} | Reg: ${regNo} | VIN: ${vin}`,
         `Odometer: ${odo.toLocaleString('en-IN')} km | SOH: ${soh.toFixed(1)}% (${getEffectivePack().toFixed(1)} kWh)`,
         `Verified 100% Real Range: ${life100} | Lifetime Avg: ${lifeMileage} (${lifeKm} tracked)`,
@@ -17370,7 +17372,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v103.39</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v103.41</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -17555,7 +17557,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v103.39</span>
+          <span>Generated offline via EV Master Command Suite v103.41</span>
         </div>
       `;
 
@@ -17674,7 +17676,7 @@
           } else if (reg.installing) {
             showStatusToast('⬇️ Installing new update in background...');
           } else {
-            showStatusToast('✅ You are already running the latest EV Master v103.39 build!');
+            showStatusToast('✅ You are already running the latest EV Master v103.41 build!');
           }
         }).catch(() => showStatusToast('⚠️ Could not reach update server right now.'));
       };
@@ -18926,6 +18928,7 @@
       if (document.getElementById('ql-ac-wall')) document.getElementById('ql-ac-wall').value = '';
       if (document.getElementById('ql-ac-eb-curr')) document.getElementById('ql-ac-eb-curr').value = '';
       if (document.getElementById('ql-ac-eb-out')) document.getElementById('ql-ac-eb-out').value = '';
+      if (typeof previewQuickLogAcSummary === 'function') previewQuickLogAcSummary();
 
       closeQuickLogModal();
       addAcSessionRecord();
@@ -19311,7 +19314,7 @@
           </table></div>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v103.39 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v103.41 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -19836,11 +19839,16 @@
       });
       saveEbCycles(list);
 
-      // Roll over opening reading & start date across Tab 7, Tab 2 & Quick Log
+      // Roll over opening reading & start date across Tab 7, Tab 2, Tab 1 & Quick Log
       const tnebStartEl = document.getElementById('tneb-cycle-start');
       const tnebOpenEl = document.getElementById('tneb-open-reading');
       const tnebCurrEl = document.getElementById('tneb-curr-reading');
       const acOpenEl = document.getElementById('ac-log-eb-open');
+      const acCurrEl = document.getElementById('ac-log-eb-curr');
+      const acOutEl = document.getElementById('ac-log-eb-out');
+      const qlOpenEl = document.getElementById('ql-ac-eb-open');
+      const qlCurrEl = document.getElementById('ql-ac-eb-curr');
+      const qlOutEl = document.getElementById('ql-ac-eb-out');
       const preOpenEl = document.getElementById('home-pre-eb-open');
       const preInEl = document.getElementById('home-pre-eb-in');
       const preOutEl = document.getElementById('home-pre-eb-out');
@@ -19848,13 +19856,27 @@
       if (tnebOpenEl) tnebOpenEl.value = closeReading;
       if (tnebCurrEl) tnebCurrEl.value = closeReading;
       if (acOpenEl) acOpenEl.value = closeReading;
+      if (acCurrEl) acCurrEl.value = '';
+      if (acOutEl) acOutEl.value = '';
+      if (qlOpenEl) qlOpenEl.value = closeReading;
+      if (qlCurrEl) qlCurrEl.value = '';
+      if (qlOutEl) qlOutEl.value = '';
       if (preOpenEl) preOpenEl.value = closeReading;
       if (preInEl) preInEl.value = '';
       if (preOutEl) preOutEl.value = '';
       if (document.getElementById('tneb-actual-bill-paid')) document.getElementById('tneb-actual-bill-paid').value = '';
       if (document.getElementById('tneb-cycle-notes')) document.getElementById('tneb-cycle-notes').value = '';
 
+      const acEbBadge = document.getElementById('ac-log-eb-deduced');
+      if (acEbBadge) {
+        acEbBadge.innerText = 'Enter Plug-In EB Reading to auto-deduce slab';
+        acEbBadge.style.color = 'var(--primary)';
+      }
+
       auditTnebSlabCliff();
+      if (typeof calculateTrip === 'function') calculateTrip();
+      if (typeof previewAcSessionCost === 'function') previewAcSessionCost();
+      if (typeof previewQuickLogAcSummary === 'function') previewQuickLogAcSummary();
       renderEbCyclesTable();
       auditBackupStats();
       if (typeof renderActionRadar === 'function') renderActionRadar();
@@ -22132,7 +22154,7 @@
       try {
         const payload = generateBackupPayload();
         const body = {
-          description: `EV Master Command Suite v103.39 Private Sync (Odo ${payload.currentOdo} km)`,
+          description: `EV Master Command Suite v103.41 Private Sync (Odo ${payload.currentOdo} km)`,
           public: false,
           files: {
             'ev_master_cloud_sync.json': {
@@ -22166,7 +22188,7 @@
         saveGistSyncCredentials(label);
         if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
         if (meta) meta.innerText = label;
-        showStatusToast(`☁️ Pushed full v103.39 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
+        showStatusToast(`☁️ Pushed full v103.41 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
       } catch (err) {
         if (badge) { badge.className = 'badge badge-danger'; badge.innerText = '❌ Push Failed'; }
         showStatusToast('❌ Gist Push failed: ' + err.message);
@@ -23194,6 +23216,7 @@ This will replace current device data.`)) {
           convFeeRs: 0,
           payTotalRs: 0,
           netAfterCb: 0,
+          billNetAfterCb: 0,
           mins: 0,
           avgKw: 0,
           plugOutClock: formatMinsToClock(plugInMins),
@@ -23226,6 +23249,7 @@ This will replace current device data.`)) {
       const payTotalRs = chargeAmt + convFeeRs;
       const safePayTotalRs = safeRoundAdd * (1 + r.feePct / 100.0);
       const netAfterCb = payTotalRs * (1 - cbPct / 100.0);
+      const billNetAfterCb = grossBill * (1 + r.feePct / 100.0) * (1 - cbPct / 100.0);
       const plugOutClock = formatMinsToClock(plugInMins + seg.mins);
       return {
         rawTarget: targetSocRaw,
@@ -23241,6 +23265,7 @@ This will replace current device data.`)) {
         convFeeRs,
         payTotalRs,
         netAfterCb,
+        billNetAfterCb,
         mins: seg.mins,
         avgKw: seg.avgKw,
         plugOutClock,
@@ -23435,9 +23460,10 @@ This will replace current device data.`)) {
       } else if (walletRule.fixedPack) {
         setT('pit-res-wallet-add', `₹${optWithBuf.safeRoundAdd.toLocaleString('en-IN')} Pack`, 'var(--solar)');
         const paidTag = walletRule.feePct > 0 ? ` • Paid ₹${Math.ceil(optWithBuf.payTotalRs).toLocaleString('en-IN')} (+${walletRule.feePct}%)` : '';
-        const cbNote = cbPct > 0 ? ` • Net ₹${Math.round(optWithBuf.netAfterCb)}` : '';
+        const billNetTag = cbPct > 0 ? ` (Net ₹${Math.round(optWithBuf.billNetAfterCb).toLocaleString('en-IN')})` : '';
+        const packNetTag = cbPct > 0 ? ` • Pack Net ₹${Math.round(optWithBuf.netAfterCb).toLocaleString('en-IN')}` : '';
         const remLeft = Math.max(0, Math.round(optWithBuf.safeRoundAdd + existingWal - optWithBuf.grossBill));
-        setT('pit-res-wallet-sub', `Bill ₹${Math.ceil(optWithBuf.grossBill).toLocaleString('en-IN')} (₹${remLeft} left)${paidTag}${cbNote}`);
+        setT('pit-res-wallet-sub', `Bill ₹${Math.ceil(optWithBuf.grossBill).toLocaleString('en-IN')}${billNetTag} • ₹${remLeft} left${paidTag}${packNetTag}`);
       } else if (walletRule.feePct > 0) {
         setT('pit-res-wallet-add', `₹${Math.ceil(optWithBuf.walletAdd).toLocaleString('en-IN')} Load`, 'var(--solar)');
         const cbNote = cbPct > 0 ? ` • Net ₹${Math.round(optWithBuf.netAfterCb)}` : '';
@@ -23488,8 +23514,9 @@ This will replace current device data.`)) {
         } else if (walletRule.fixedPack) {
           setT(amtId, `₹${opt.safeRoundAdd.toLocaleString('en-IN')} Pack`, 'var(--solar)');
           const paidTag = walletRule.feePct > 0 ? ` • Paid ₹${Math.ceil(opt.payTotalRs).toLocaleString('en-IN')}` : '';
-          const cbTag = cbPct > 0 ? ` • Net ₹${Math.round(opt.netAfterCb)}` : '';
-          setT(metaId, `Bill ₹${Math.ceil(opt.grossBill).toLocaleString('en-IN')}${paidTag}${cbTag} • ${timePart}`);
+          const billNetTag = cbPct > 0 ? ` (Net ₹${Math.round(opt.billNetAfterCb).toLocaleString('en-IN')})` : '';
+          const packNetTag = cbPct > 0 ? ` • Pack Net ₹${Math.round(opt.netAfterCb).toLocaleString('en-IN')}` : '';
+          setT(metaId, `Bill ₹${Math.ceil(opt.grossBill).toLocaleString('en-IN')}${billNetTag}${paidTag}${packNetTag} • ${timePart}`);
         } else if (walletRule.feePct > 0) {
           setT(amtId, `₹${Math.ceil(opt.walletAdd).toLocaleString('en-IN')} Load`, 'var(--solar)');
           const cbTag = cbPct > 0 ? ` • Net ₹${Math.round(opt.netAfterCb)}` : '';
@@ -23841,4 +23868,4 @@ This will replace current device data.`)) {
   </script>
 </body>
 </html>
-<!-- v103-39-magnum-opus-perfected-gold -->
+<!-- v103-41-magnum-opus-perfected-gold -->
