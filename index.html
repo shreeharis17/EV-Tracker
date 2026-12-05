@@ -2438,6 +2438,163 @@
       .v47-fw-table th:nth-child(5), .v47-fw-table td:nth-child(5) { text-align: right; white-space: nowrap; width: 1%; }
       .v47-fw-table .action-cell { flex-direction: column; gap: 0.22rem; align-items: stretch; }
     }
+
+    /* =========================================================================
+       V103.48 MAGNUM OPUS — ABRP AUTO-ROUTER, OFFLINE SVG MAP & GPS PACE COACH
+       ========================================================================= */
+    :root {
+      --map-sea: #071122;
+      --map-land: #132238;
+      --map-land-stroke: #335075;
+      --map-state-stroke: rgba(148, 163, 184, 0.32);
+      --map-road: rgba(56, 189, 248, 0.34);
+      --map-city-txt: #cbd5e1;
+    }
+    body.light-theme {
+      --map-sea: #e0f2fe;
+      --map-land: #f8fafc;
+      --map-land-stroke: #64748b;
+      --map-state-stroke: rgba(71, 85, 105, 0.35);
+      --map-road: rgba(2, 132, 199, 0.36);
+      --map-city-txt: #334155;
+    }
+    .v48-abrp-step {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.45rem;
+      padding: 0.58rem 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+    }
+    .v48-abrp-step.is-stop { border-left: 3px solid var(--wallet); }
+    .v48-abrp-step.is-dest { border-left: 3px solid var(--primary); }
+    .v48-map-viewport {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      background: var(--map-sea);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .v48-map-viewport:active { cursor: grabbing; }
+    @media (max-width: 600px) {
+      .v48-map-viewport { height: 350px; }
+    }
+    .v48-map-controls {
+      position: absolute;
+      right: 0.45rem;
+      top: 0.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      z-index: 5;
+    }
+    .v48-map-ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.38rem;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    body.light-theme .v48-map-ctrl-btn {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0369a1 !important;
+      border-color: #94a3b8 !important;
+    }
+    .v48-map-legend {
+      position: absolute;
+      left: 0.45rem;
+      bottom: 0.45rem;
+      background: rgba(7, 11, 20, 0.86);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.38rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.66rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--text);
+      pointer-events: none;
+      max-width: calc(100% - 0.9rem);
+    }
+    body.light-theme .v48-map-legend {
+      background: rgba(255, 255, 255, 0.93) !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    .v48-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 0.2rem;
+      vertical-align: middle;
+    }
+    .v48-inspector {
+      margin-top: 0.55rem;
+      background: var(--surface-inset);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 0.45rem;
+      padding: 0.62rem 0.75rem;
+      font-size: 0.76rem;
+    }
+    .v48-coach-banner {
+      margin-top: 0.5rem;
+      border-radius: 0.4rem;
+      padding: 0.52rem 0.68rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--success);
+      line-height: 1.4;
+    }
+    .v48-coach-banner.coach-warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--warning);
+    }
+    .v48-coach-banner.coach-danger {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+    }
+    .v48-soc-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+    }
+    .v48-soc-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 0.3rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--card-border);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
   </style>
 </head>
 <body>
@@ -2449,7 +2606,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.47</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v103.48</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -2642,6 +2799,127 @@
               <button class="btn btn-secondary" style="padding:0.22rem 0.5rem;" onclick="resetCorridorCalibration()">↺ Reset</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- V103.48: OFFLINE ABRP-STYLE MULTI-STOP AUTO-ROUTER (OVER YOUR 162 STOPS & 217 TOWNS) -->
+      <div class="card card-tint-primary" id="abrp-autorouter-card">
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>🧭 Offline ABRP Multi-Stop Auto-Router (162 Personal Stops &bull; 217 Towns)</span>
+          <span class="badge badge-safe" id="abrp-status-badge">100% Offline Solver</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem;">
+          Pick any origin and destination across South India to automatically compute the fastest <strong>0-, 1-, 2-, or 3-stop</strong> charging chain across your 162 personal stations—respecting your LFP taper curve, arrival safety floor, and CPO priority (<strong>eHUB ₹0 / BESCOM / PSU / Fast DC</strong>).
+        </p>
+
+        <!-- 1-Tap Destination Quick Chips -->
+        <div class="preset-group" style="margin-bottom:0.55rem;" id="abrp-dest-chips">
+          <span class="preset-chip" onclick="setAbrpQuickDest('Bengaluru Central (KA)')">Bengaluru</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Bommasandra / Electronic City, BLR (KA)')">Bommasandra</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Salem (TN)')">Salem</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Erode (TN)')">Erode</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Tirupati (AP)')">Tirupati</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Madurai (TN)')">Madurai</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Tambaram, Chennai (TN)')">Chennai</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Kochi / Ernakulam (KL)')">Kochi</span>
+          <span class="preset-chip" onclick="setAbrpQuickDest('Ooty (TN)')">Ooty</span>
+        </div>
+
+        <div class="grid-inputs" style="align-items:end;">
+          <div class="form-group" style="grid-column: span 2;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.25rem; margin-bottom:0.2rem;">
+              <label for="abrp-origin" style="margin:0;">Origin Town / Current Position</label>
+              <div style="display:flex; gap:0.25rem;">
+                <button type="button" class="btn btn-secondary" style="padding:0.08rem 0.42rem; font-size:0.66rem; border-color:var(--wallet); color:var(--wallet);" onclick="useMyGpsForAbrpOrigin()">📍 GPS</button>
+                <button type="button" class="btn btn-secondary" style="padding:0.08rem 0.42rem; font-size:0.66rem;" onclick="resetAbrpOriginHome()">🏠 Vadavalli</button>
+              </div>
+            </div>
+            <input type="text" id="abrp-origin" list="sc-gazetteer-list" value="Vadavalli, Coimbatore (TN)" placeholder="e.g. Vadavalli, Coimbatore" onchange="runAbrpAutoRouter()" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label for="abrp-dest">Destination Town / City (217 Towns)</label>
+            <input type="text" id="abrp-dest" list="sc-gazetteer-list" value="Bengaluru Central (KA)" placeholder="e.g. Tirupati, Madurai, Kochi, Chennai..." onchange="runAbrpAutoRouter()" />
+          </div>
+          <div class="form-group">
+            <label>Trip Mode</label>
+            <select id="abrp-trip-mode" onchange="runAbrpAutoRouter()">
+              <option value="oneway" selected>➡️ One-Way</option>
+              <option value="roundtrip">🔁 Round-Trip Loop</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Depart SoC (%)</label>
+            <input type="number" inputmode="decimal" id="abrp-depart-soc" value="100" min="20" max="100" step="1" oninput="runAbrpAutoRouter()" />
+          </div>
+          <div class="form-group">
+            <label>Arrival Floor (%)</label>
+            <input type="number" inputmode="decimal" id="abrp-floor-soc" value="15" min="5" max="35" step="1" oninput="runAbrpAutoRouter()" />
+          </div>
+          <div class="form-group">
+            <label>Max Stop Target (%)</label>
+            <select id="abrp-max-soc" onchange="runAbrpAutoRouter()">
+              <option value="80">80% (Fastest Taper)</option>
+              <option value="85" selected>85% (Balanced Optimal)</option>
+              <option value="90">90% (Max Highway Hop)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cruising Pace (Wh/km)</label>
+            <select id="abrp-pace-whkm" onchange="runAbrpAutoRouter()">
+              <option value="115">75 km/h Eco (115 Wh/km)</option>
+              <option value="125" selected>85 km/h Sweet Spot (125 Wh/km)</option>
+              <option value="132">90 km/h Active (132 Wh/km)</option>
+              <option value="148">Lifetime Avg (148 Wh/km)</option>
+              <option value="152">100 km/h Fast (152 Wh/km)</option>
+              <option value="180">Heat / Heavy Load (180 Wh/km)</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>CPO Stop Priority Strategy</label>
+            <select id="abrp-cpo-pref" onchange="runAbrpAutoRouter()">
+              <option value="balanced" selected>⚖️ Balanced (eHUB ₹0 + Fastest 45–60 kW DC)</option>
+              <option value="ehub">🎁 MG eHUB ₹0 First (Jio-bp Priority)</option>
+              <option value="cheapest">💰 Lowest Cost (eHUB ₹0 + BESCOM ₹7.67 + PSU ₹14)</option>
+              <option value="fast_only">⚡ Fast 45–60 kW Only (Skip 25 kW BESCOM)</option>
+              <option value="nearest">📍 Shortest Detour (Any Working Charger)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="button" class="btn" style="padding:0.55rem;" onclick="runAbrpAutoRouter(true)">🧭 Auto-Route</button>
+          </div>
+        </div>
+
+        <!-- ABRP Summary KPIs -->
+        <div class="grid-results" style="margin-top:0.65rem; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));">
+          <div>
+            <div class="stat-sub">Est. Road Distance</div>
+            <div id="abrp-res-dist" class="stat-val" style="font-size:1.12rem; color:var(--primary);">-- km</div>
+            <div class="stat-sub" id="abrp-res-detour">0 km detour</div>
+          </div>
+          <div>
+            <div class="stat-sub">Charging Stops</div>
+            <div id="abrp-res-stops" class="stat-val" style="font-size:1.12rem; color:var(--wallet);">--</div>
+            <div class="stat-sub" id="abrp-res-chg-mins">-- min total DC</div>
+          </div>
+          <div>
+            <div class="stat-sub">Total Trip Time</div>
+            <div id="abrp-res-time" class="stat-val" style="font-size:1.12rem; color:var(--text);">--h --m</div>
+            <div class="stat-sub" id="abrp-res-drive-mins">Drive + Charge</div>
+          </div>
+          <div>
+            <div class="stat-sub">Est. Public DC Spend</div>
+            <div id="abrp-res-cost" class="stat-val" style="font-size:1.12rem; color:var(--solar);">₹--</div>
+            <div class="stat-sub" id="abrp-res-arr-soc">Dest Arrival: --%</div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Auto-Routed Itinerary -->
+        <div id="abrp-itinerary-list" style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.42rem;"></div>
+
+        <!-- 1-Tap Handoff Actions -->
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.65rem;">
+          <button type="button" class="btn btn-wallet-solid" style="flex:2; min-width:min(100%, 190px); padding:0.5rem;" onclick="applyAbrpRouteToTab1()">⚡ Load Auto-Route Into Tab 1 Planner &amp; Radar</button>
+          <button type="button" class="btn btn-secondary" style="flex:1; min-width:140px; padding:0.5rem; border-color:var(--primary); color:var(--primary); font-weight:700;" onclick="jumpToAbrpOnOfflineMap()">🗺️ View on Offline Map</button>
         </div>
       </div>
 
@@ -5540,6 +5818,67 @@
         <div style="margin-top:0.6rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button class="btn btn-secondary" style="flex:1;" onclick="applyAnnualPassToTrip()">📥 Apply Pass to Highway Planner (Sets Tolls to ₹0)</button>
           <button class="btn btn-secondary" style="flex:1;" onclick="logTripCrossings()">+ Record Corridor Crossings to Counter</button>
+        </div>
+      </div>
+
+      <!-- V103.48: ZOOMABLE OFFLINE SVG SOUTH INDIA CHARGER MAP (ALL 162 PINS + LIVE REACHABILITY) -->
+      <div class="card card-tint-primary" id="offline-charger-map-card" style="margin-top: 0.85rem;">
+        <div class="card-title" style="color:var(--primary); font-weight:700;">
+          <span>🗺️ Zoomable Offline SVG South India Charger Map (162 Pins &bull; Live Arrival SoC)</span>
+          <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+            <span class="badge badge-safe" id="svg-map-count-badge">162 Pins Plotted</span>
+            <button type="button" class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem; border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="jumpToTabAndElement('tab-highway', 'abrp-autorouter-card')">🧭 Auto-Router &rarr;</button>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.55rem;">
+          100% offline vector map of your 162 personal highway stops across <strong>TN, KA, KL &amp; AP</strong>. Drag to pan, zoom in/out, switch between <strong>Arrival SoC %</strong> and <strong>CPO Network</strong> colors, and tap any pin to inspect or push straight to Tab 1.
+        </p>
+
+        <!-- Regional Zoom Presets & Map Display Controls -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;">
+          <div class="preset-group" style="margin-top:0;" id="svg-map-region-chips">
+            <span class="preset-chip active" onclick="setOfflineMapRegion('all', this)">All South</span>
+            <span class="preset-chip" onclick="setOfflineMapRegion('cbe_blr', this)">CBE–Salem–BLR</span>
+            <span class="preset-chip" onclick="setOfflineMapRegion('cbe_kl', this)">CBE–Kerala</span>
+            <span class="preset-chip" onclick="setOfflineMapRegion('south_tn', this)">South TN</span>
+            <span class="preset-chip" onclick="setOfflineMapRegion('chn_ap', this)">Chennai / Tirupati</span>
+          </div>
+          <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+            <select id="svg-map-color-mode" onchange="renderOfflineChargerMap()" style="width:auto; min-height:1.85rem; padding:0.15rem 0.45rem; font-size:0.74rem;">
+              <option value="reach" selected>🔋 Color: Arrival SoC %</option>
+              <option value="cpo">⚡ Color: CPO Network</option>
+            </select>
+            <select id="svg-map-cpo-filter" onchange="renderOfflineChargerMap()" style="width:auto; min-height:1.85rem; padding:0.15rem 0.45rem; font-size:0.74rem;">
+              <option value="All" selected>All 162 Pins</option>
+              <option value="ehub">🎁 MG eHUB ₹0 (22)</option>
+              <option value="BESCOM">🟡 BESCOM 25 kW (16)</option>
+              <option value="eDrive BPCL">🔵 eDrive BPCL (77)</option>
+              <option value="IndianOil (IOCL)">🟠 IndianOil IOCL (28)</option>
+              <option value="HP Pay (HPCL)">🔴 HP Pay (5)</option>
+              <option value="fast_private">🟣 Zeon / Relux / Tata</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Zoomable Interactive SVG Viewport -->
+        <div class="v48-map-viewport" id="svg-map-viewport">
+          <div class="v48-map-controls">
+            <button type="button" class="v48-map-ctrl-btn" onclick="zoomOfflineMap(1.35)" title="Zoom In">＋</button>
+            <button type="button" class="v48-map-ctrl-btn" onclick="zoomOfflineMap(0.74)" title="Zoom Out">－</button>
+            <button type="button" class="v48-map-ctrl-btn" onclick="resetOfflineMapView()" title="Reset Zoom &amp; Pan">↺</button>
+          </div>
+          <svg id="offline-south-india-svg" viewBox="0 0 600 660" width="100%" height="100%" style="display:block;"></svg>
+          <div class="v48-map-legend" id="svg-map-legend">
+            <span><span class="v48-dot" style="background:#22c55e;"></span>&ge;15% Safe</span>
+            <span><span class="v48-dot" style="background:#f59e0b;"></span>5–14% Tight</span>
+            <span><span class="v48-dot" style="background:#ef4444;"></span>&lt;5% Hop</span>
+            <span><span class="v48-dot" style="background:#38bdf8; border:1.5px solid #fff;"></span>Anchor</span>
+          </div>
+        </div>
+
+        <!-- Tap-to-Inspect Pin Detail Bar -->
+        <div class="v48-inspector" id="svg-map-inspector">
+          <span style="color:var(--text-muted);">👆 <strong>Tap any charger pin</strong> on the map above to inspect speed, tariff, live Arrival SoC %, and push directly to Google Maps or Tab 1.</span>
         </div>
       </div>
 
@@ -8455,36 +8794,79 @@
         </div>
       </div>
 
-      <!-- LIVE OFFLINE PHONE GPS TELEMETRY STRIP (SPEED, ALTITUDE & GRADE) -->
+      <!-- V103.48: FOREGROUND GPS HIGHWAY PACE COACH (LIVE SPEED, TARGET CHARGER & WAKE LOCK) -->
       <div class="gps-telemetry-strip">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.45rem;">
           <div>
-            <strong style="color:var(--wallet);">🛰️ Live Offline Phone GPS Telemetry</strong>
+            <strong style="color:var(--wallet);">🛰️ Foreground GPS Highway Pace Coach</strong>
             <span id="gps-status-pill" class="badge badge-safe" style="margin:0 0 0 0.35rem;">Standby</span>
           </div>
-          <div style="display:flex; gap:0.35rem;">
-            <button id="gps-toggle-btn" class="btn btn-secondary" style="padding:0.22rem 0.6rem; border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="toggleLiveGpsTelemetry()">▶ Start Live GPS</button>
-            <button class="btn btn-secondary" style="padding:0.22rem 0.5rem;" onclick="resetGpsElevationBaseline()">↺ Zero Alt</button>
+          <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+            <button type="button" id="gps-toggle-btn" class="btn btn-secondary" style="padding:0.22rem 0.6rem; border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="toggleLiveGpsTelemetry()">▶ Start Live GPS</button>
+            <button type="button" class="btn btn-secondary" style="padding:0.22rem 0.48rem;" onclick="simulateGpsCoachPreview()" title="Preview pace coaching indoors from Vadavalli">🧪 Preview</button>
+            <button type="button" class="btn btn-secondary" style="padding:0.22rem 0.48rem;" onclick="resetGpsElevationBaseline()">↺ Zero Alt</button>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:0.45rem; background:var(--surface-inset); padding:0.5rem 0.6rem; border-radius:0.35rem; border:1px solid var(--border-subtle);">
+
+        <!-- Target Charger / Destination + Live Car SoC Stepper -->
+        <div class="grid-inputs" style="margin-bottom:0.45rem; align-items:end;">
+          <div class="form-group" style="grid-column: span 2; margin-bottom:0;">
+            <label for="gps-coach-target">Next Charger / Target Waypoint (Offline Coords)</label>
+            <select id="gps-coach-target" onchange="updateGpsPaceCoachDisplay()"></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Live Car SoC (%)</label>
+            <div class="v48-soc-stepper">
+              <button type="button" class="v48-soc-step-btn" onclick="stepGpsCoachSoc(-1)">−</button>
+              <input type="number" inputmode="decimal" id="gps-coach-soc" value="85" min="1" max="100" step="1" style="min-height:1.9rem; padding:0.2rem 0.35rem; text-align:center;" oninput="this.dataset.touched='1'; updateGpsPaceCoachDisplay()" />
+              <button type="button" class="v48-soc-step-btn" onclick="stepGpsCoachSoc(1)">+</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label style="display:flex; align-items:center; gap:0.3rem; margin:0; cursor:pointer; color:var(--text); font-size:0.72rem; min-height:1.9rem;">
+              <input type="checkbox" id="gps-coach-autowake" checked style="width:auto;" /> ☀️ Auto Wake-Lock
+            </label>
+          </div>
+        </div>
+
+        <!-- 6-Tile Live GPS & Pace Telemetry -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(105px, 1fr)); gap:0.42rem; background:var(--surface-inset); padding:0.5rem 0.6rem; border-radius:0.35rem; border:1px solid var(--border-subtle);">
           <div>
             <div class="stat-sub">GPS Speed</div>
-            <div id="gps-speed-val" style="font-size:1.15rem; font-weight:800; color:var(--primary);">-- km/h</div>
+            <div id="gps-speed-val" style="font-size:1.12rem; font-weight:800; color:var(--primary);">-- km/h</div>
+            <div id="gps-dist-tracked" style="font-size:0.65rem; color:var(--text-muted);">0.0 km tracked</div>
           </div>
           <div>
-            <div class="stat-sub">Altitude (ASL)</div>
-            <div id="gps-alt-val" style="font-size:1.15rem; font-weight:800; color:var(--solar);">-- m</div>
-          </div>
-          <div>
-            <div class="stat-sub">Session Climb Δ</div>
-            <div id="gps-delta-val" style="font-size:1.15rem; font-weight:800; color:var(--success);">±0 m</div>
+            <div class="stat-sub">Altitude / Climb Δ</div>
+            <div id="gps-alt-val" style="font-size:1.08rem; font-weight:800; color:var(--solar);">-- m</div>
+            <div id="gps-delta-val" style="font-size:0.72rem; font-weight:700; color:var(--success);">±0 m</div>
           </div>
           <div>
             <div class="stat-sub">Grade Energy / Fix</div>
             <div id="gps-grade-val" style="font-size:0.95rem; font-weight:700; color:var(--text);">0.0 kWh</div>
-            <div id="gps-acc-sub" style="font-size:0.66rem; color:var(--text-muted);">Tap Start for GPS chip</div>
+            <div id="gps-acc-sub" style="font-size:0.65rem; color:var(--text-muted);">Tap Start for GPS chip</div>
           </div>
+          <div>
+            <div class="stat-sub">Left to Target</div>
+            <div id="gps-rem-km-val" style="font-size:1.12rem; font-weight:800; color:var(--wallet);">-- km</div>
+            <div id="gps-eta-min-sub" style="font-size:0.65rem; color:var(--text-muted);">ETA -- min</div>
+          </div>
+          <div>
+            <div class="stat-sub">Proj. Arrival SoC</div>
+            <div id="gps-proj-soc-val" style="font-size:1.12rem; font-weight:800; color:var(--success);">--%</div>
+            <div id="gps-proj-wh-sub" style="font-size:0.65rem; color:var(--text-muted);">@ -- Wh/km</div>
+          </div>
+          <div>
+            <div class="stat-sub">Max Safe Speed</div>
+            <div id="gps-max-spd-val" style="font-size:1.12rem; font-weight:800; color:var(--solar);">-- km/h</div>
+            <div style="font-size:0.65rem; color:var(--text-muted);">To hold &ge;15% floor</div>
+          </div>
+        </div>
+
+        <!-- Live Coaching Advisory & Nearest Charger Diversion Strip -->
+        <div id="gps-coach-banner" class="v48-coach-banner">🧭 Start Live GPS (or tap 🧪 Preview) to activate real-time highway pace coaching toward your next charger.</div>
+        <div id="gps-nearest-strip" style="margin-top:0.42rem; font-size:0.73rem; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
+          <span>⚡ Nearest 162-Stop Charger: Waiting for GPS fix...</span>
         </div>
       </div>
 
@@ -9402,7 +9784,7 @@
       if (tabId === 'tab-tco') { safeRun(runTcoAudit); safeRun(runBreakEvenAudit); safeRun(runLoanPrepaySim); safeRun(auditDocumentVault); safeRun(auditServiceCountdown); safeRun(renderInsuranceQuotes); safeRun(updateTab9ChecklistsProgress); safeRun(renderEvWrappedCard); safeRun(auditBackupStats); }
       if (tabId === 'tab-battery') { safeRun(auditCellDelta); safeRun(runLifetimeAudit); safeRun(runEmpiricalSohEstimator); safeRun(renderSohLogs); safeRun(auditBmsEqualization); safeRun(auditThermalSoak); safeRun(runStoragePlanner); safeRun(auditLfpChargingHabits); }
       if (tabId === 'tab-maint') { safeRun(renderMaintenanceTab); safeRun(auditServiceCountdown); safeRun(auditTireMatrix); safeRun(audit12vParasitic); safeRun(renderFirmwareLogTable); safeRun(renderAccessoriesVault); }
-      if (tabId === 'tab-wallets') { safeRun(auditWallets); safeRun(updateEvAppsCoverageProgress); safeRun(auditAnnualPass); safeRun(auditLocalAnnualPass); safeRun(auditCashbackCaps); safeRun(renderChargerScorecardTable); safeRun(renderCardCheatSheet); safeRun(runDcSubBreakEven); safeRun(renderDc30vs60Matrix); safeRun(renderCpoTariffComparator); }
+      if (tabId === 'tab-wallets') { safeRun(auditWallets); safeRun(updateEvAppsCoverageProgress); safeRun(auditAnnualPass); safeRun(auditLocalAnnualPass); safeRun(auditCashbackCaps); safeRun(renderChargerScorecardTable); safeRun(renderOfflineChargerMap); safeRun(renderCardCheatSheet); safeRun(runDcSubBreakEven); safeRun(renderDc30vs60Matrix); safeRun(renderCpoTariffComparator); }
       if (tabId === 'tab-hotel') { safeRun(runHotelAudit); safeRun(auditPortableElectrical); }
       if (tabId === 'tab-trips') { safeRun(renderLifetimeTripsLedger); safeRun(renderDcSessionsTable); safeRun(renderAcSessionsTable); }
       safeRun(updateCockpitStrip);
@@ -13934,7 +14316,7 @@
     function captureAllDomFieldInputs() {
       const state = {};
       document.querySelectorAll('input, select, textarea').forEach(el => {
-        if (!el.id || el.disabled || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat' || el.id === 'home-pre-slab-display' || el.id === 'ins-next-idv-est' || el.id === 'cmd-jump-input' || el.id.startsWith('inq-') || el.id === 'gist-sync-pat' || el.id === 'gist-sync-id' || el.id === 'dc-search-input' || el.id === 'dc-filter-source' || el.id === 'ac-search-input' || el.id === 'ac-filter-slab' || el.id.startsWith('acc-item-') || el.id === 'eta-total-dur-display' || el.id === 'home-plugout-input' || el.id === 'home-plugin-input' || el.id === 'home-reset-units-input' || el.id.startsWith('fw-input-') || el.id === 'dc-log-ref' || el.id === 'maint-input-ref' || el.id === 'tneb-cycle-ref') {
+        if (!el.id || el.disabled || el.type === 'file' || el.id === 'backup-paste-area' || el.id === 'maint-input-date' || el.id === 'trip-input-date' || el.id === 'dc-log-date' || el.id === 'ac-log-date' || el.id === 'ac-log-eb-curr' || el.id === 'ac-log-eb-out' || el.id.startsWith('leg-') || el.id.startsWith('cs-') || el.id.startsWith('edit-fld-') || el.id.startsWith('ql-') || el.id.startsWith('sc-') || el.id.startsWith('cc-') || el.id === 'tneb-actual-bill-paid' || el.id === 'tneb-cycle-notes' || el.id === 'trip-search-input' || el.id === 'trip-filter-purpose' || el.id === 'maint-search-input' || el.id === 'maint-filter-cat' || el.id === 'home-pre-slab-display' || el.id === 'ins-next-idv-est' || el.id === 'cmd-jump-input' || el.id.startsWith('inq-') || el.id === 'gist-sync-pat' || el.id === 'gist-sync-id' || el.id === 'dc-search-input' || el.id === 'dc-filter-source' || el.id === 'ac-search-input' || el.id === 'ac-filter-slab' || el.id.startsWith('acc-item-') || el.id === 'eta-total-dur-display' || el.id === 'home-plugout-input' || el.id === 'home-plugin-input' || el.id === 'home-reset-units-input' || el.id.startsWith('fw-input-') || el.id === 'dc-log-ref' || el.id === 'maint-input-ref' || el.id === 'tneb-cycle-ref' || el.id === 'svg-map-cpo-filter' || el.id === 'gps-coach-target' || el.id === 'gps-coach-soc') {
           return;
         }
         state[el.id] = el.type === 'checkbox' ? el.checked : el.value;
@@ -13972,7 +14354,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v103.47",
+        version: "v103.48",
         exportTimestamp: new Date().toISOString(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
         currentOdo: getCurrentHighestOdo(),
@@ -14198,6 +14580,8 @@
       if (typeof auditLocalAnnualPass === 'function') safeRun(auditLocalAnnualPass);
       if (typeof updatePreTripWalletPreflight === 'function') safeRun(updatePreTripWalletPreflight);
       if (typeof renderEvWrappedCard === 'function') safeRun(renderEvWrappedCard);
+      if (typeof runAbrpAutoRouter === 'function') safeRun(() => runAbrpAutoRouter(false));
+      if (typeof renderOfflineChargerMap === 'function') safeRun(renderOfflineChargerMap);
       if (typeof runLoanPrepaySim === 'function') runLoanPrepaySim();
       if (typeof renderTripEtaTimeline === 'function') renderTripEtaTimeline();
       if (!restoredHasPlatFee && activePitOperatorKey && typeof syncActivePitStopFromCpoProfile === 'function') {
@@ -14346,6 +14730,7 @@
         modal.style.display = 'flex';
         syncModalBodyScrollLock();
         renderHUDContent();
+        if (typeof initGpsPaceCoach === 'function') safeRun(initGpsPaceCoach);
       } else {
         modal.style.display = 'none';
         syncModalBodyScrollLock();
@@ -17918,7 +18303,7 @@
       const lpSave = document.getElementById('lp-saved-int')?.innerText || '₹0';
 
       const summary = [
-        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v103.47)`,
+        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v103.48)`,
         `Date: ${new Date().toLocaleDateString('en-IN')} | Reg: ${regNo} | VIN: ${vin}`,
         `Odometer: ${odo.toLocaleString('en-IN')} km | SOH: ${soh.toFixed(1)}% (${getEffectivePack().toFixed(1)} kWh)`,
         `Verified 100% Real Range: ${life100} | Lifetime Avg: ${lifeMileage} (${lifeKm} tracked)`,
@@ -18105,7 +18490,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v103.47</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v103.48</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -18303,7 +18688,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v103.47</span>
+          <span>Generated offline via EV Master Command Suite v103.48</span>
         </div>
       `;
 
@@ -18422,7 +18807,7 @@
           } else if (reg.installing) {
             showStatusToast('⬇️ Installing new update in background...');
           } else {
-            showStatusToast('✅ You are already running the latest EV Master v103.47 build!');
+            showStatusToast('✅ You are already running the latest EV Master v103.48 build!');
           }
         }).catch(() => showStatusToast('⚠️ Could not reach update server right now.'));
       };
@@ -19670,6 +20055,7 @@
       }
 
       if (!tbody) return;
+      if (typeof renderOfflineChargerMap === 'function') safeRun(renderOfflineChargerMap);
       if (!shown.length) {
         tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No stations match your active location, corridor, or CPO filter.</td></tr>';
         return;
@@ -20107,6 +20493,7 @@
         if (btn) btn.innerText = '▶ Start Live GPS';
         if (pill) { pill.className = 'badge badge-safe'; pill.innerText = 'Standby'; }
         if (accSub) accSub.innerText = 'GPS paused';
+        if (typeof releaseWakeLockIfOwner === 'function') releaseWakeLockIfOwner('hud');
         return;
       }
 
@@ -20114,6 +20501,10 @@
         if (pill) { pill.className = 'badge badge-danger'; pill.innerText = 'Unsupported'; }
         if (accSub) accSub.innerText = 'Browser has no GPS API';
         return;
+      }
+
+      if (document.getElementById('gps-coach-autowake')?.checked && typeof requestScreenWakeLock === 'function') {
+        requestScreenWakeLock('hud', true);
       }
 
       if (btn) btn.innerText = '⏹ Stop GPS';
@@ -20132,7 +20523,7 @@
             gpsLastAlt = altM;
           }
           const deltaM = (altM !== null && gpsStartAlt !== null) ? (altM - gpsStartAlt) : 0;
-          const gradeKwh = deltaM > 0 ? (deltaM / 1000.0) * 5.5 : (deltaM / 1000.0) * 3.5;
+          const gradeKwh = deltaM > 0 ? (deltaM / 1000.0) * 5.5 : (deltaM / 1000.0) * 2.2;
 
           const spdEl = document.getElementById('gps-speed-val');
           const altEl = document.getElementById('gps-alt-val');
@@ -20141,12 +20532,16 @@
           if (spdEl) spdEl.innerText = `${Math.round(speedKmh)} km/h`;
           if (altEl) altEl.innerText = altM !== null ? `${Math.round(altM)} m` : 'N/A';
           if (delEl) {
-            delEl.innerText = altM !== null ? `${deltaM >= 0 ? '+' : ''}${Math.round(deltaM)} m` : '-- m';
+            delEl.innerText = altM !== null ? `${deltaM >= 0 ? '+' : ''}${Math.round(deltaM)} m` : '±0 m';
             delEl.style.color = deltaM > 50 ? 'var(--danger)' : (deltaM < -50 ? 'var(--success)' : 'var(--primary)');
           }
           if (grdEl) grdEl.innerText = altM !== null ? `${gradeKwh >= 0 ? '+' : ''}${gradeKwh.toFixed(2)} kWh` : 'No altimeter';
           if (pill) { pill.className = 'badge badge-safe'; pill.innerText = 'GPS Locked'; }
-          if (accSub) accSub.innerText = `Fix ±${accM}m (100% Offline Chip)`;
+          if (accSub) accSub.innerText = `Fix ±${accM}m (Offline Chip)`;
+
+          if (typeof onLiveGpsCoachFix === 'function') {
+            onLiveGpsCoachFix(c.latitude, c.longitude, speedKmh, deltaM, accM);
+          }
         },
         (err) => {
           if (gpsWatchId !== null && navigator.geolocation) {
@@ -20429,7 +20824,7 @@
           </table></div>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v103.47 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v103.48 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -23430,7 +23825,7 @@
       try {
         const payload = generateBackupPayload();
         const body = {
-          description: `EV Master Command Suite v103.47 Private Sync (Odo ${payload.currentOdo} km)`,
+          description: `EV Master Command Suite v103.48 Private Sync (Odo ${payload.currentOdo} km)`,
           public: false,
           files: {
             'ev_master_cloud_sync.json': {
@@ -23464,7 +23859,7 @@
         saveGistSyncCredentials(label);
         if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
         if (meta) meta.innerText = label;
-        showStatusToast(`☁️ Pushed full v103.47 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
+        showStatusToast(`☁️ Pushed full v103.48 snapshot to your Private Gist (${gistId.slice(0, 8)}…)!`);
       } catch (err) {
         if (badge) { badge.className = 'badge badge-danger'; badge.innerText = '❌ Push Failed'; }
         showStatusToast('❌ Gist Push failed: ' + err.message);
@@ -25371,7 +25766,7 @@ This will replace current device data.`)) {
           'END:VEVENT'
         ].join('\r\n');
       }).join('\r\n');
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EV Master Command Suite v103.47//EN', 'CALSCALE:GREGORIAN', vEvents, 'END:VCALENDAR'].join('\r\n');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EV Master Command Suite v103.48//EN', 'CALSCALE:GREGORIAN', vEvents, 'END:VCALENDAR'].join('\r\n');
       triggerBlobDownload(ics, 'text/calendar', filename);
       showStatusToast(toastMsg || `📅 Exported ${filename} — tap to add lock-screen alarm in Apple Calendar!`);
     }
@@ -25720,6 +26115,970 @@ This will replace current device data.`)) {
       }
     }
 
+
+    // =========================================================================
+    // V103.48 MAGNUM OPUS SPATIAL & ROUTING ENGINES (100% OFFLINE)
+    //  1. Offline ABRP-Style Multi-Stop Auto-Router (over 162 Stops & 217 Towns)
+    //  2. Zoomable Offline SVG South India Charger Map (Live Arrival SoC + Pan/Zoom)
+    //  3. Foreground GPS Highway Pace Coach (Road HUD + Auto Wake-Lock)
+    // =========================================================================
+
+    let lastAbrpSolution = null;
+    let abrpCustomOriginCoords = null;
+
+    function resolvePlaceCoordsV48(rawText) {
+      const clean = String(rawText || '').trim();
+      if (!clean) return null;
+      if (abrpCustomOriginCoords && clean.toLowerCase().startsWith('my gps')) {
+        return abrpCustomOriginCoords;
+      }
+      const q = clean.replace(/\s*\((TN|KA|KL|AP)\)\s*$/i, '').toLowerCase();
+      // 1. Exact town match in 217-town gazetteer
+      let hit = SOUTH_INDIA_GAZETTEER.find(t => t[0].toLowerCase() === q);
+      if (!hit) hit = SOUTH_INDIA_GAZETTEER.find(t => t[0].toLowerCase().startsWith(q));
+      if (!hit) hit = SOUTH_INDIA_GAZETTEER.find(t => t[0].toLowerCase().includes(q));
+      if (hit) return { name: `${hit[0]}, ${hit[1]}`, lat: hit[3], lng: hit[4], state: hit[1] };
+
+      // 2. Fallback to any station name in 162-charger directory
+      const sc = getChargerScorecard();
+      const sHit = sc.find(s => String(s.name || '').toLowerCase() === q || String(s.name || '').toLowerCase().includes(q));
+      if (sHit && Number.isFinite(Number(sHit.lat)) && Number.isFinite(Number(sHit.lng))) {
+        return { name: sHit.name, lat: Number(sHit.lat), lng: Number(sHit.lng), state: sHit.state || 'TN' };
+      }
+      return null;
+    }
+
+    function setAbrpQuickDest(destLabel) {
+      const el = document.getElementById('abrp-dest');
+      if (el) el.value = destLabel;
+      runAbrpAutoRouter(false);
+    }
+
+    function resetAbrpOriginHome() {
+      abrpCustomOriginCoords = null;
+      const el = document.getElementById('abrp-origin');
+      if (el) el.value = 'Vadavalli, Coimbatore (TN)';
+      runAbrpAutoRouter(false);
+    }
+
+    function useMyGpsForAbrpOrigin() {
+      if (!navigator.geolocation) return showStatusToast('❌ GPS geolocation unavailable.', 'error');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude, lng = pos.coords.longitude;
+          const near = SOUTH_INDIA_GAZETTEER.reduce((b, t) => {
+            const d = haversineKmV47(lat, lng, t[3], t[4]);
+            return (!b || d < b.d) ? { t, d } : b;
+          }, null);
+          const lbl = near ? `My GPS (${near.t[0]})` : `My GPS (${lat.toFixed(3)}, ${lng.toFixed(3)})`;
+          abrpCustomOriginCoords = { name: lbl, lat, lng, state: near ? near.t[1] : 'TN' };
+          const el = document.getElementById('abrp-origin');
+          if (el) el.value = lbl;
+          runAbrpAutoRouter(true);
+        },
+        () => showStatusToast('⚠️ Could not get GPS fix — pick any of the 217 towns offline.', 'warn'),
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    }
+
+    function getAbrpCruiseKmhForWh(whkm) {
+      if (whkm <= 116) return 62;
+      if (whkm <= 128) return 70;
+      if (whkm <= 136) return 75;
+      if (whkm <= 155) return 78;
+      return 55;
+    }
+
+    function getAbrpStopPreferencePenaltyMins(stop, prefMode) {
+      const isFree = Boolean(stop.ehubFree) || Number(stop.tariff) === 0;
+      const tariff = Number(stop.tariff) || 14;
+      const kw = Number(stop.peakKw) || 45;
+      if (prefMode === 'ehub') {
+        if (isFree) return -22;
+        if (tariff <= 15) return 4;
+        return 14;
+      }
+      if (prefMode === 'cheapest') {
+        if (isFree) return -24;
+        if (tariff <= 9) return -14;
+        if (tariff <= 15) return -6;
+        return 12;
+      }
+      if (prefMode === 'fast_only') {
+        if (kw < 35) return 60;
+        return isFree ? -8 : 0;
+      }
+      if (prefMode === 'nearest') {
+        return 0;
+      }
+      // balanced
+      let pen = 0;
+      if (isFree) pen -= 9;
+      else if (tariff <= 15) pen -= 3;
+      if (kw <= 26) pen += 10;
+      return pen;
+    }
+
+    function solveAbrpOneWay(origin, dest, startSoc, floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, stationsPool) {
+      const roadDist = (a, b) => Math.max(1, Math.round(haversineKmV47(a.lat, a.lng, b.lat, b.lng) * 1.22));
+      const directKm = roadDist(origin, dest);
+      const cruiseKmh = getAbrpCruiseKmhForWh(whkm);
+      const socDropForKm = (km) => ((km * whkm) / 1000.0 / Math.max(10, effectivePack)) * 100.0;
+
+      // Fast check: Direct 0-stop route
+      const directDrop = socDropForKm(directKm);
+      const directArr = startSoc - directDrop;
+      if (directArr >= floorSoc) {
+        return {
+          reachable: true,
+          directKm,
+          totalKm: directKm,
+          detourKm: 0,
+          stops: [],
+          legs: [{ from: origin, to: dest, km: directKm, depSoc: startSoc, arrSoc: directArr, driveMins: (directKm / cruiseKmh) * 60, chargeStop: null }],
+          finalArrSoc: directArr,
+          totalDriveMins: (directKm / cruiseKmh) * 60,
+          totalChargeMins: 0,
+          totalCost: 0
+        };
+      }
+
+      // Build corridor candidate pool (skip down chargers; tighten ellipse for speed & realism)
+      const usableAll = stationsPool.filter(s => s && s.uptime !== 'down' && Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)));
+      const maxEllipse = Math.max(directKm * 1.42, directKm + 75);
+      let cands = usableAll.filter(s => {
+        const dA = roadDist(origin, s), dB = roadDist(s, dest);
+        return (dA + dB) <= maxEllipse && dA >= 15 && dB >= 12;
+      });
+      if (cpoPref === 'fast_only') {
+        const fastCands = cands.filter(s => (Number(s.peakKw) || 45) >= 35);
+        if (fastCands.length >= 2) cands = fastCands;
+      }
+      if (cands.length < 3) {
+        cands = usableAll.filter(s => (roadDist(origin, s) + roadDist(s, dest)) <= Math.max(directKm * 1.65, directKm + 130));
+      }
+
+      // Nodes: 0 = Origin, 1..M = Candidates, M+1 = Destination
+      const nodes = [origin, ...cands, dest];
+      const N = nodes.length;
+      const DEST_IDX = N - 1;
+
+      const distCost = new Array(N).fill(Infinity);
+      const prevNode = new Array(N).fill(-1);
+      const bestArrSoc = new Array(N).fill(0);
+      const bestDepSoc = new Array(N).fill(0);
+      const bestChgMins = new Array(N).fill(0);
+      const visited = new Array(N).fill(false);
+
+      distCost[0] = 0;
+      bestArrSoc[0] = startSoc;
+      bestDepSoc[0] = startSoc;
+
+      for (let iter = 0; iter < N; iter++) {
+        let u = -1, bestVal = Infinity;
+        for (let i = 0; i < N; i++) {
+          if (!visited[i] && distCost[i] < bestVal) {
+            bestVal = distCost[i];
+            u = i;
+          }
+        }
+        if (u === -1 || u === DEST_IDX) break;
+        visited[u] = true;
+
+        const uDepSoc = bestDepSoc[u];
+        for (let v = 1; v < N; v++) {
+          if (visited[v] || v === u) continue;
+          const legKm = roadDist(nodes[u], nodes[v]);
+          // Ensure forward progress toward destination (avoid backtracking loops)
+          if (v !== DEST_IDX && u !== 0) {
+            const uToDest = roadDist(nodes[u], dest);
+            const vToDest = roadDist(nodes[v], dest);
+            if (vToDest >= uToDest - 10) continue;
+          }
+          const drop = socDropForKm(legKm);
+          const arrSoc = uDepSoc - drop;
+          if (arrSoc < floorSoc) continue;
+
+          const driveMins = (legKm / cruiseKmh) * 60.0;
+          let chgMins = 0;
+          let depSocAtV = arrSoc;
+          let prefAdj = 0;
+
+          if (v !== DEST_IDX) {
+            const st = nodes[v];
+            const remKmToDest = roadDist(st, dest);
+            const remDrop = socDropForKm(remKmToDest);
+            // Smart target SoC: only charge what's needed to reach dest + floor + 3%, capped at maxStopSoc
+            const neededSoc = Math.ceil(remDrop + floorSoc + 3);
+            depSocAtV = neededSoc <= maxStopSoc ? Math.max(arrSoc + 5, neededSoc) : maxStopSoc;
+            depSocAtV = Math.min(maxStopSoc, Math.max(arrSoc, depSocAtV));
+            const seg = computeLfpChargeSegment(arrSoc, depSocAtV, Number(st.peakKw) || 45, effectivePack);
+            chgMins = seg.mins + 6.0; // 6 min plug-in / exit overhead
+            prefAdj = getAbrpStopPreferencePenaltyMins(st, cpoPref);
+          }
+
+          const candCost = distCost[u] + driveMins + chgMins + prefAdj;
+          if (candCost < distCost[v]) {
+            distCost[v] = candCost;
+            prevNode[v] = u;
+            bestArrSoc[v] = arrSoc;
+            bestDepSoc[v] = depSocAtV;
+            bestChgMins[v] = Math.max(0, chgMins - (v !== DEST_IDX ? 6.0 : 0));
+          }
+        }
+      }
+
+      if (prevNode[DEST_IDX] === -1) {
+        return { reachable: false, directKm, reason: `No continuous charger chain found holding >=${floorSoc}% floor at ${whkm} Wh/km. Try lowering speed or floor to 10%.` };
+      }
+
+      // Reconstruct path
+      const pathIdx = [];
+      let cur = DEST_IDX;
+      while (cur !== -1) {
+        pathIdx.push(cur);
+        cur = prevNode[cur];
+      }
+      pathIdx.reverse();
+
+      const legs = [];
+      const stops = [];
+      let totalKm = 0, totalDriveMins = 0, totalChargeMins = 0, totalCost = 0;
+      const cbPct = Math.max(0, readNum('cpot-cb', 5.0));
+
+      for (let i = 0; i < pathIdx.length - 1; i++) {
+        const u = pathIdx[i], v = pathIdx[i + 1];
+        const km = roadDist(nodes[u], nodes[v]);
+        const driveMins = (km / cruiseKmh) * 60.0;
+        const depSoc = bestDepSoc[u];
+        const arrSoc = bestArrSoc[v];
+        totalKm += km;
+        totalDriveMins += driveMins;
+
+        let chargeStop = null;
+        if (v !== DEST_IDX) {
+          const st = nodes[v];
+          const outSoc = bestDepSoc[v];
+          const chgMins = bestChgMins[v];
+          const packKwh = Math.max(0, ((outSoc - arrSoc) / 100.0) * effectivePack);
+          const billedKwh = packKwh / 0.95;
+          const isFree = Boolean(st.ehubFree) || Number(st.tariff) === 0;
+          const baseRate = isFree ? 0 : (Number(st.tariff) || 14);
+          const gstMult = (isFree || st.cpo === 'BESCOM') ? 1.0 : 1.18;
+          const netCost = isFree ? 0 : Math.round(billedKwh * baseRate * gstMult * (1 - cbPct / 100.0));
+          totalChargeMins += chgMins;
+          totalCost += netCost;
+
+          // Find nearest Plan-B backup near this stop
+          const planB = usableAll
+            .filter(x => x.id !== st.id)
+            .map(x => ({ s: x, d: roadDist(st, x) }))
+            .sort((a, b) => a.d - b.d)[0] || null;
+
+          chargeStop = {
+            station: st,
+            inSoc: arrSoc,
+            outSoc,
+            mins: Math.round(chgMins),
+            billedKwh,
+            netCost,
+            planB: planB ? { name: planB.s.name, kmApart: planB.d } : null
+          };
+          stops.push(chargeStop);
+        }
+
+        legs.push({
+          from: nodes[u],
+          to: nodes[v],
+          km,
+          depSoc,
+          arrSoc,
+          driveMins,
+          chargeStop
+        });
+      }
+
+      return {
+        reachable: true,
+        directKm,
+        totalKm,
+        detourKm: Math.max(0, totalKm - directKm),
+        stops,
+        legs,
+        finalArrSoc: bestArrSoc[DEST_IDX],
+        totalDriveMins,
+        totalChargeMins,
+        totalCost
+      };
+    }
+
+    function runAbrpAutoRouter(showToast = false) {
+      const originRaw = document.getElementById('abrp-origin')?.value || 'Vadavalli, Coimbatore (TN)';
+      const destRaw = document.getElementById('abrp-dest')?.value || 'Bengaluru Central (KA)';
+      const tripMode = document.getElementById('abrp-trip-mode')?.value || 'oneway';
+      const departSoc = Math.max(15, Math.min(100, readNum('abrp-depart-soc', 100)));
+      const floorSoc = Math.max(5, Math.min(40, readNum('abrp-floor-soc', 15)));
+      const maxStopSoc = Math.max(60, Math.min(95, readNum('abrp-max-soc', 85)));
+      const whkm = Math.max(95, Math.min(240, readNum('abrp-pace-whkm', 125)));
+      const cpoPref = document.getElementById('abrp-cpo-pref')?.value || 'balanced';
+      const effectivePack = getEffectivePack();
+
+      const origin = resolvePlaceCoordsV48(originRaw);
+      const dest = resolvePlaceCoordsV48(destRaw);
+      const listEl = document.getElementById('abrp-itinerary-list');
+      const badgeEl = document.getElementById('abrp-status-badge');
+
+      if (!origin || !dest) {
+        if (badgeEl) { badgeEl.className = 'badge badge-warn'; badgeEl.innerText = 'Select Valid Town'; }
+        if (listEl) listEl.innerHTML = `<div class="v48-abrp-step">Pick an origin &amp; destination from the 217-town South India autocomplete list (or tap a quick destination chip above).</div>`;
+        return;
+      }
+
+      const pool = getChargerScorecard();
+      const outSol = solveAbrpOneWay(origin, dest, departSoc, floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool);
+      if (!outSol.reachable) {
+        lastAbrpSolution = null;
+        if (badgeEl) { badgeEl.className = 'badge badge-danger'; badgeEl.innerText = 'Unreachable'; }
+        if (listEl) listEl.innerHTML = `<div class="v48-abrp-step" style="border-left:3px solid var(--danger); color:var(--danger);">⚠️ ${escHtml(outSol.reason)}</div>`;
+        if (showToast) showStatusToast('⚠️ No route found within current floor/speed — try 75 km/h or 10% floor.', 'warn');
+        return;
+      }
+
+      let combined = outSol;
+      if (tripMode === 'roundtrip') {
+        const retSol = solveAbrpOneWay(dest, origin, Math.round(outSol.finalArrSoc), floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool);
+        if (!retSol.reachable) {
+          const retWithAc = solveAbrpOneWay(dest, origin, 100, floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool);
+          if (retWithAc.reachable) {
+            combined = {
+              reachable: true,
+              isRoundTrip: true,
+              needsDestCharge: true,
+              directKm: outSol.directKm * 2,
+              totalKm: outSol.totalKm + retWithAc.totalKm,
+              detourKm: outSol.detourKm + retWithAc.detourKm,
+              stops: [...outSol.stops, ...retWithAc.stops],
+              legs: [...outSol.legs, ...retWithAc.legs],
+              finalArrSoc: retWithAc.finalArrSoc,
+              totalDriveMins: outSol.totalDriveMins + retWithAc.totalDriveMins,
+              totalChargeMins: outSol.totalChargeMins + retWithAc.totalChargeMins,
+              totalCost: outSol.totalCost + retWithAc.totalCost
+            };
+          }
+        } else {
+          combined = {
+            reachable: true,
+            isRoundTrip: true,
+            needsDestCharge: false,
+            directKm: outSol.directKm * 2,
+            totalKm: outSol.totalKm + retSol.totalKm,
+            detourKm: outSol.detourKm + retSol.detourKm,
+            stops: [...outSol.stops, ...retSol.stops],
+            legs: [...outSol.legs, ...retSol.legs],
+            finalArrSoc: retSol.finalArrSoc,
+            totalDriveMins: outSol.totalDriveMins + retSol.totalDriveMins,
+            totalChargeMins: outSol.totalChargeMins + retSol.totalChargeMins,
+            totalCost: outSol.totalCost + retSol.totalCost
+          };
+        }
+      }
+
+      combined.origin = origin;
+      combined.dest = dest;
+      combined.whkm = whkm;
+      combined.departSoc = departSoc;
+      combined.floorSoc = floorSoc;
+      lastAbrpSolution = combined;
+
+      const totMins = Math.round(combined.totalDriveMins + combined.totalChargeMins + combined.stops.length * 6);
+      const totH = Math.floor(totMins / 60), totM = totMins % 60;
+
+      if (badgeEl) {
+        badgeEl.className = 'badge ' + (combined.stops.length === 0 ? 'badge-safe' : 'badge-wallet');
+        badgeEl.innerText = combined.stops.length === 0 ? '✅ Zero-DC Non-Stop!' : `${combined.stops.length} DC Stop${combined.stops.length > 1 ? 's' : ''} Planned`;
+      }
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.innerText = v; };
+      setTxt('abrp-res-dist', `${combined.totalKm.toLocaleString('en-IN')} km`);
+      setTxt('abrp-res-detour', combined.detourKm > 2 ? `+${combined.detourKm} km off-axis` : 'Direct corridor');
+      setTxt('abrp-res-stops', combined.stops.length === 0 ? '0 Stops' : `${combined.stops.length} Stop${combined.stops.length > 1 ? 's' : ''}`);
+      setTxt('abrp-res-chg-mins', `${Math.round(combined.totalChargeMins)} min DC charge`);
+      setTxt('abrp-res-time', `${totH}h ${String(totM).padStart(2, '0')}m`);
+      setTxt('abrp-res-drive-mins', `${Math.round(combined.totalDriveMins)}m drive + ${Math.round(combined.totalChargeMins)}m chg`);
+      setTxt('abrp-res-cost', `₹${Math.round(combined.totalCost).toLocaleString('en-IN')}`);
+      setTxt('abrp-res-arr-soc', `Final Arrival: ${Math.round(combined.finalArrSoc)}%`);
+
+      if (listEl) {
+        listEl.innerHTML = combined.legs.map((lg, idx) => {
+          const isStop = Boolean(lg.chargeStop);
+          const cs = lg.chargeStop;
+          const st = cs ? cs.station : null;
+          const mapsBtn = st && st.url
+            ? `<a href="${escHtml(st.url)}" target="_blank" rel="noopener noreferrer" class="btn-edit" style="text-decoration:none; border-color:var(--primary); color:var(--primary);">🗺️ Maps</a>`
+            : '';
+          return `
+            <div class="v48-abrp-step ${isStop ? 'is-stop' : 'is-dest'}">
+              <div style="flex:1 1 210px; min-width:0;">
+                <div><strong style="color:${isStop ? 'var(--wallet)' : 'var(--primary)'};">Leg ${idx + 1}: ${escHtml(lg.from.name)} &rarr; ${escHtml(lg.to.name)}</strong></div>
+                <div style="color:var(--text-muted); font-size:0.72rem; margin-top:0.12rem;">
+                  ${lg.km} km (~${Math.round(lg.driveMins)}m) &bull; SoC: <strong>${Math.round(lg.depSoc)}% &rarr; ${Math.round(lg.arrSoc)}%</strong>
+                  ${isStop ? `<br>⚡ <strong>Charge ${Math.round(cs.inSoc)}% &rarr; ${Math.round(cs.outSoc)}%</strong> in <strong>${cs.mins}m</strong> @ ${st.peakKw} kW (${escHtml(st.cpo)}) &bull; <strong>${cs.netCost === 0 ? '₹0 eHUB Free' : '₹' + cs.netCost}</strong>${cs.planB ? ` &bull; 🛡️ Plan-B: ${escHtml(cs.planB.name)} (+${cs.planB.kmApart}km)` : ''}` : ''}
+                </div>
+              </div>
+              <div style="display:flex; gap:0.3rem; align-items:center; flex-wrap:wrap;">
+                ${isStop ? `<span class="badge ${cs.netCost === 0 ? 'badge-wallet' : 'badge-pers'}" style="margin:0;">${cs.netCost === 0 ? '🎁 ₹0' : '₹' + cs.netCost}</span>` : `<span class="badge badge-safe" style="margin:0;">🏁 Arr ${Math.round(lg.arrSoc)}%</span>`}
+                ${mapsBtn}
+              </div>
+            </div>
+          `;
+        }).join('') + (combined.needsDestCharge ? `<div class="v48-abrp-step" style="border-left:3px solid var(--warning); color:var(--warning);">🏨 Return leg assumes destination overnight AC top-up to 100% before departing back.</div>` : '');
+      }
+
+      if (typeof renderOfflineChargerMap === 'function') safeRun(renderOfflineChargerMap);
+      if (showToast) showStatusToast(`🧭 Auto-routed ${origin.name} → ${dest.name}: ${combined.totalKm} km, ${combined.stops.length} stop(s), ₹${combined.totalCost}.`);
+    }
+
+    function applyAbrpRouteToTab1() {
+      if (!lastAbrpSolution || !lastAbrpSolution.reachable) runAbrpAutoRouter(false);
+      const sol = lastAbrpSolution;
+      if (!sol || !sol.reachable) return showStatusToast('⚠️ Run a valid Auto-Route first.', 'warn');
+
+      const startOdo = readNum('cfg-start-odo', getCurrentHighestOdo());
+      const depEl = document.getElementById('cfg-depart-soc');
+      if (depEl) depEl.value = sol.departSoc;
+
+      const cbPct = Math.max(0, readNum('cpot-cb', 5.0));
+      legsData = sol.legs.map((lg, i) => {
+        const isFinal = (i === sol.legs.length - 1);
+        const cs = lg.chargeStop;
+        const st = cs ? cs.station : null;
+        const isFree = st ? (Boolean(st.ehubFree) || Number(st.tariff) === 0) : false;
+        const mappedKw = st ? (st.peakKw >= 55 ? 60 : (st.peakKw >= 40 ? 45 : (st.peakKw <= 26 ? 25 : 30))) : 0;
+        return {
+          id: Date.now() + i + 1,
+          name: `Leg ${i + 1}: ${lg.from.name.split(',')[0]} → ${lg.to.name.split(',')[0]}`,
+          startOdo: startOdo,
+          endOdo: startOdo + lg.km,
+          dist: lg.km,
+          whkm: sol.whkm,
+          actualSoc: null,
+          plugInSoc: null,
+          plugOutSoc: isFinal ? 100 : (cs ? Math.round(cs.outSoc) : Math.round(lg.arrSoc)),
+          chargeMins: cs ? cs.mins : 0,
+          cpoName: st ? st.name : '',
+          dcRate: isFree ? 0 : (st ? (Number(st.tariff) || 14) : 0),
+          gstMode: (isFree || (st && st.cpo === 'BESCOM')) ? 'inclusive' : 'exclusive',
+          miscFee: 0,
+          cashbackMode: isFree ? '0' : String(cbPct),
+          cashbackPct: isFree ? 0 : cbPct,
+          tollFee: 0,
+          planBDist: (cs && cs.planB) ? cs.planB.kmApart : 25,
+          chargerKw: mappedKw,
+          noCharge: !isFinal && !cs,
+          chargeType: isFinal ? 'home' : (cs ? 'dc' : 'skip'),
+          isFinal
+        };
+      });
+
+      if (legsData.length > 0) {
+        legsData[0].startOdo = startOdo;
+        legsData[0].endOdo = startOdo + legsData[0].dist;
+        chainOdometers();
+      }
+
+      // Sync Contingency Radar to Stop 1 & its Plan-B
+      if (sol.stops.length > 0) {
+        const s0 = sol.stops[0];
+        const pNm = document.getElementById('radar-p-name');
+        const pDs = document.getElementById('radar-p-dist');
+        if (pNm) pNm.value = s0.station.name;
+        if (pDs) pDs.value = sol.legs[0].km;
+        if (s0.planB) {
+          const sNm = document.getElementById('radar-s-name');
+          const sDs = document.getElementById('radar-s-dist');
+          if (sNm) sNm.value = s0.planB.name;
+          if (sDs) sDs.value = sol.legs[0].km + s0.planB.kmApart;
+        }
+      }
+      const qDist = document.getElementById('quick-target-dist');
+      const qSoc = document.getElementById('quick-start-soc');
+      const qWh = document.getElementById('quick-pacing-whkm');
+      if (qDist && sol.legs[0]) qDist.value = sol.legs[0].km;
+      if (qSoc) qSoc.value = sol.departSoc;
+      if (qWh) qWh.value = sol.whkm;
+
+      renderLegsUI();
+      calculateTrip();
+      runContingencyRadar();
+      triggerUniversalAutoSave();
+      showStatusToast(`⚡ Loaded ${sol.legs.length}-leg ABRP route (${sol.totalKm} km, ${sol.stops.length} stops) into Tab 1!`);
+    }
+
+    function jumpToAbrpOnOfflineMap() {
+      if (!lastAbrpSolution) runAbrpAutoRouter(false);
+      jumpToTabAndElement('tab-wallets', 'offline-charger-map-card');
+      setTimeout(() => {
+        resetOfflineMapView();
+        renderOfflineChargerMap();
+      }, 120);
+    }
+
+    // --- 2. ZOOMABLE OFFLINE SVG SOUTH INDIA CHARGER MAP ---
+    const MAP_BOUNDS = { minLat: 7.75, maxLat: 14.85, minLng: 74.60, maxLng: 80.65, w: 600, h: 660 };
+    let mapViewState = { x: 0, y: 0, w: 600, h: 660 };
+    let mapSelectedStationId = null;
+    let mapPointerDrag = { active: false, moved: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+
+    function projectSouthIndia(lat, lng) {
+      const pad = 22;
+      const x = pad + ((lng - MAP_BOUNDS.minLng) / (MAP_BOUNDS.maxLng - MAP_BOUNDS.minLng)) * (MAP_BOUNDS.w - pad * 2);
+      const y = pad + ((MAP_BOUNDS.maxLat - lat) / (MAP_BOUNDS.maxLat - MAP_BOUNDS.minLat)) * (MAP_BOUNDS.h - pad * 2);
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    }
+
+    function polyPointsStr(latLngPairs) {
+      return latLngPairs.map(([la, ln]) => projectSouthIndia(la, ln).join(',')).join(' ');
+    }
+
+    // Stylized South India Coastline, State Borders & Major Highway Spines (100% Offline)
+    const SOUTH_INDIA_COAST = [
+      [14.8, 74.1], [13.9, 74.55], [12.91, 74.84], [11.87, 75.37], [11.25, 75.77],
+      [10.52, 76.02], [9.93, 76.24], [9.50, 76.32], [8.89, 76.59], [8.52, 76.92],
+      [8.08, 77.54], [8.40, 77.98], [8.76, 78.16], [9.28, 79.32], [10.30, 79.84],
+      [11.40, 79.79], [11.94, 79.83], [12.62, 80.19], [13.08, 80.28], [13.85, 80.18],
+      [14.44, 80.15], [14.85, 80.10], [14.85, 74.10]
+    ];
+    const BORDER_KL_TN = [[11.50, 76.45], [11.20, 76.70], [10.84, 76.84], [10.30, 76.95], [10.09, 77.15], [9.60, 77.18], [9.05, 77.22], [8.31, 77.15]];
+    const BORDER_KA_TN = [[11.50, 76.45], [11.75, 76.80], [11.80, 77.20], [12.10, 77.65], [12.74, 77.76], [12.82, 78.28]];
+    const BORDER_TN_AP = [[12.82, 78.28], [13.05, 78.80], [13.25, 79.45], [13.45, 80.25]];
+    const BORDER_KA_AP = [[12.82, 78.28], [13.20, 78.55], [13.85, 77.95], [14.68, 77.15]];
+
+    const HWY_SPINES = [
+      { name: 'NH-544', pts: [[9.93,76.27],[10.53,76.21],[10.79,76.65],[11.02,76.90],[11.19,77.27],[11.28,77.59],[11.45,77.68],[11.66,78.15]] },
+      { name: 'NH-44',  pts: [[13.34,77.12],[12.97,77.58],[12.74,77.83],[12.52,78.21],[12.12,78.16],[11.66,78.15],[11.22,78.17],[10.96,78.08],[10.37,77.98],[9.93,78.12],[9.17,77.87],[8.71,77.76],[8.09,77.54]] },
+      { name: 'NH-48',  pts: [[12.97,77.58],[12.52,78.21],[12.92,79.13],[12.83,79.70],[13.01,80.22]] },
+      { name: 'NH-79',  pts: [[11.66,78.15],[11.69,79.29],[11.94,79.49],[12.69,79.98],[13.01,80.22]] },
+      { name: 'TIRUPATI', pts: [[12.92,79.13],[13.22,79.10],[13.63,79.42]] },
+      { name: 'GHAT',   pts: [[11.02,76.90],[11.41,76.70],[12.30,76.64],[12.97,77.58]] }
+    ];
+
+    const MAP_CITY_LABELS = [
+      ['Coimbatore', 11.02, 76.90], ['Salem', 11.66, 78.15], ['Bengaluru', 12.97, 77.58],
+      ['Chennai', 13.01, 80.22], ['Madurai', 9.93, 78.12], ['Trichy', 10.79, 78.70],
+      ['Kochi', 9.93, 76.27], ['Tirupati', 13.63, 79.42], ['Mysuru', 12.30, 76.64],
+      ['Ooty', 11.41, 76.70], ['Kanyakumari', 8.09, 77.54]
+    ];
+
+    function applySvgMapViewBox() {
+      const svg = document.getElementById('offline-south-india-svg');
+      if (!svg) return;
+      mapViewState.w = Math.max(95, Math.min(600, mapViewState.w));
+      mapViewState.h = mapViewState.w * (660 / 600);
+      mapViewState.x = Math.max(-40, Math.min(600 - mapViewState.w + 40, mapViewState.x));
+      mapViewState.y = Math.max(-40, Math.min(660 - mapViewState.h + 40, mapViewState.y));
+      svg.setAttribute('viewBox', `${mapViewState.x.toFixed(1)} ${mapViewState.y.toFixed(1)} ${mapViewState.w.toFixed(1)} ${mapViewState.h.toFixed(1)}`);
+    }
+
+    function zoomOfflineMap(factor) {
+      const cx = mapViewState.x + mapViewState.w / 2;
+      const cy = mapViewState.y + mapViewState.h / 2;
+      const newW = Math.max(95, Math.min(600, mapViewState.w / factor));
+      const newH = newW * (660 / 600);
+      mapViewState.w = newW;
+      mapViewState.h = newH;
+      mapViewState.x = cx - newW / 2;
+      mapViewState.y = cy - newH / 2;
+      applySvgMapViewBox();
+    }
+
+    function resetOfflineMapView() {
+      mapViewState = { x: 0, y: 0, w: 600, h: 660 };
+      applySvgMapViewBox();
+      const wrap = document.getElementById('svg-map-region-chips');
+      if (wrap) {
+        wrap.querySelectorAll('.preset-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+      }
+    }
+
+    function setOfflineMapRegion(regionKey, chipEl) {
+      const wrap = document.getElementById('svg-map-region-chips');
+      if (wrap) wrap.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+      if (chipEl) chipEl.classList.add('active');
+      const presets = {
+        all:      { x: 0,   y: 0,   w: 600, h: 660 },
+        cbe_blr:  { x: 165, y: 120, w: 265, h: 292 },
+        cbe_kl:   { x: 75,  y: 280, w: 255, h: 280 },
+        south_tn: { x: 185, y: 345, w: 260, h: 286 },
+        chn_ap:   { x: 260, y: 65,  w: 315, h: 346 }
+      };
+      const p = presets[regionKey] || presets.all;
+      mapViewState = { x: p.x, y: p.y, w: p.w, h: p.h };
+      applySvgMapViewBox();
+    }
+
+    function getMapPinColor(station, arrSoc, mode) {
+      if (mode === 'cpo') {
+        if (station.ehubFree || Number(station.tariff) === 0) return '#10b981';
+        if (station.cpo === 'BESCOM') return '#eab308';
+        if (station.cpo === 'eDrive BPCL') return '#38bdf8';
+        if (station.cpo === 'IndianOil (IOCL)') return '#f97316';
+        if (station.cpo === 'HP Pay (HPCL)') return '#ef4444';
+        return '#c084fc';
+      }
+      if (arrSoc >= 15) return '#22c55e';
+      if (arrSoc >= 5) return '#f59e0b';
+      return '#ef4444';
+    }
+
+    function inspectOfflineMapStation(stationId) {
+      mapSelectedStationId = stationId;
+      renderOfflineChargerMap();
+      const box = document.getElementById('svg-map-inspector');
+      if (!box) return;
+      const s = getChargerScorecard().find(x => String(x.id) === String(stationId));
+      if (!s) return;
+      const distKm = getRoadDistFromAnchor(s);
+      const startSoc = Math.max(5, Math.min(100, readNum('quick-start-soc', 85)));
+      const whkm = Math.max(85, readNum('quick-pacing-whkm', 125));
+      const arrSoc = Math.round(startSoc - ((distKm * whkm) / 1000.0 / getEffectivePack()) * 100.0);
+      const reachCls = arrSoc >= 15 ? 'v47-pill-ok' : (arrSoc >= 5 ? 'v47-pill-warn' : 'v47-pill-bad');
+      const sid = escapeJsArg(s.id);
+      const upIco = s.uptime === 'warn' ? '⚠️' : (s.uptime === 'down' ? '❌' : '✅');
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+          <div style="flex:1 1 210px; min-width:0;">
+            <strong style="color:var(--primary); font-size:0.84rem;">${escHtml(s.name)}</strong>
+            <span class="${reachCls}" style="margin-left:0.35rem;">${arrSoc >= 0 ? `Arr ${arrSoc}%` : `Need +${Math.abs(arrSoc)}%`}</span>
+            <div style="font-size:0.73rem; color:var(--text-muted); margin-top:0.18rem;">
+              ${escHtml(s.town || '')}, ${escHtml(s.state || 'TN')} &bull; <strong>${escHtml(s.cpo)}</strong> &bull; <strong>${s.peakKw} kW</strong> &bull; <strong>${s.ehubFree || Number(s.tariff) === 0 ? '₹0 eHUB Free' : '₹' + Number(s.tariff).toFixed(2) + '/u'}</strong> &bull; <strong>${distKm} km</strong> from ${escHtml(activeScorecardAnchor.name.split(',')[0])} &bull; ${upIco}
+            </div>
+          </div>
+          <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+            ${s.url ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-edit" style="text-decoration:none; border-color:var(--primary); color:var(--primary);">🗺️ Maps</a>` : ''}
+            <button type="button" class="btn-edit" style="border-color:var(--wallet); color:var(--wallet);" onclick="assignScorecardToRoute('${sid}', 'stop1')">⚡ Leg 1</button>
+            <button type="button" class="btn-edit" style="border-color:var(--warning); color:var(--warning);" onclick="assignScorecardToRoute('${sid}', 'planb')">🛡️ Plan-B</button>
+            <button type="button" class="btn-edit" onclick="routeFromMapToStation('${sid}')">🧭 Route Here</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function routeFromMapToStation(stationId) {
+      const s = getChargerScorecard().find(x => String(x.id) === String(stationId));
+      if (!s) return;
+      const destEl = document.getElementById('abrp-dest');
+      if (destEl) destEl.value = s.town ? `${s.town} (${s.state || 'TN'})` : s.name;
+      runAbrpAutoRouter(true);
+      jumpToTabAndElement('tab-highway', 'abrp-autorouter-card');
+    }
+
+    function renderOfflineChargerMap() {
+      const svg = document.getElementById('offline-south-india-svg');
+      if (!svg) return;
+      const all = getChargerScorecard();
+      const colorMode = document.getElementById('svg-map-color-mode')?.value || 'reach';
+      const cpoF = document.getElementById('svg-map-cpo-filter')?.value || 'All';
+
+      const filtered = all.filter(s => {
+        if (!Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) return false;
+        if (cpoF === 'All') return true;
+        if (cpoF === 'ehub') return Boolean(s.ehubFree) || Number(s.tariff) === 0;
+        if (cpoF === 'fast_private') return ['Zeon', 'Relux', 'Tata Power EZ', 'Charge_IN (Mahindra)'].includes(s.cpo);
+        return s.cpo === cpoF;
+      });
+
+      const badge = document.getElementById('svg-map-count-badge');
+      if (badge) badge.innerText = `${filtered.length} Pins Plotted`;
+
+      const legEl = document.getElementById('svg-map-legend');
+      if (legEl) {
+        legEl.innerHTML = colorMode === 'cpo'
+          ? `<span><span class="v48-dot" style="background:#10b981;"></span>eHUB ₹0</span><span><span class="v48-dot" style="background:#eab308;"></span>BESCOM 25kW</span><span><span class="v48-dot" style="background:#38bdf8;"></span>BPCL</span><span><span class="v48-dot" style="background:#f97316;"></span>IOCL</span><span><span class="v48-dot" style="background:#c084fc;"></span>Private</span>`
+          : `<span><span class="v48-dot" style="background:#22c55e;"></span>&ge;15% Safe</span><span><span class="v48-dot" style="background:#f59e0b;"></span>5–14% Tight</span><span><span class="v48-dot" style="background:#ef4444;"></span>&lt;5% Hop</span><span><span class="v48-dot" style="background:#38bdf8; border:1.5px solid #fff;"></span>Anchor</span>`;
+      }
+
+      const startSoc = Math.max(5, Math.min(100, readNum('quick-start-soc', 85)));
+      const whkm = Math.max(85, readNum('quick-pacing-whkm', 125));
+      const effPack = getEffectivePack();
+
+      // Build static geography layers
+      let inner = `
+        <polygon points="${polyPointsStr(SOUTH_INDIA_COAST)}" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="1.6" />
+        <polyline points="${polyPointsStr(BORDER_KL_TN)}" fill="none" stroke="var(--map-state-stroke)" stroke-width="1.1" stroke-dasharray="4 3" />
+        <polyline points="${polyPointsStr(BORDER_KA_TN)}" fill="none" stroke="var(--map-state-stroke)" stroke-width="1.1" stroke-dasharray="4 3" />
+        <polyline points="${polyPointsStr(BORDER_TN_AP)}" fill="none" stroke="var(--map-state-stroke)" stroke-width="1.1" stroke-dasharray="4 3" />
+        <polyline points="${polyPointsStr(BORDER_KA_AP)}" fill="none" stroke="var(--map-state-stroke)" stroke-width="1.1" stroke-dasharray="4 3" />
+      `;
+
+      // Highway spines
+      HWY_SPINES.forEach(hw => {
+        inner += `<polyline points="${polyPointsStr(hw.pts)}" fill="none" stroke="var(--map-road)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />`;
+      });
+
+      // State watermark labels
+      const stateMarks = [['TAMIL NADU', 10.85, 78.60], ['KARNATAKA', 13.75, 76.25], ['KERALA', 9.95, 76.62], ['ANDHRA', 14.15, 79.10]];
+      stateMarks.forEach(([lbl, la, ln]) => {
+        const [x, y] = projectSouthIndia(la, ln);
+        inner += `<text x="${x}" y="${y}" font-size="11" font-weight="800" fill="var(--map-state-stroke)" text-anchor="middle" letter-spacing="1.5" style="pointer-events:none;">${lbl}</text>`;
+      });
+
+      // Active ABRP Auto-Router polyline overlay
+      if (lastAbrpSolution && lastAbrpSolution.reachable && lastAbrpSolution.legs.length) {
+        const routePts = [lastAbrpSolution.legs[0].from, ...lastAbrpSolution.legs.map(l => l.to)]
+          .map(p => projectSouthIndia(Number(p.lat), Number(p.lng)).join(',')).join(' ');
+        inner += `<polyline points="${routePts}" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="7 4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />`;
+      }
+
+      // City labels
+      MAP_CITY_LABELS.forEach(([nm, la, ln]) => {
+        const [x, y] = projectSouthIndia(la, ln);
+        inner += `<text x="${x}" y="${(y - 7).toFixed(1)}" font-size="9.5" font-weight="700" fill="var(--map-city-txt)" text-anchor="middle" style="pointer-events:none;">${nm}</text>`;
+      });
+
+      // Plot all filtered charger pins
+      filtered.forEach(s => {
+        const [x, y] = projectSouthIndia(Number(s.lat), Number(s.lng));
+        const dKm = getRoadDistFromAnchor(s);
+        const arrSoc = startSoc - ((dKm * whkm) / 1000.0 / effPack) * 100.0;
+        const fill = getMapPinColor(s, arrSoc, colorMode);
+        const isSel = String(s.id) === String(mapSelectedStationId);
+        const r = isSel ? 7.5 : (s.ehubFree ? 5.2 : 4.2);
+        const stroke = isSel ? '#ffffff' : 'rgba(7, 11, 20, 0.85)';
+        const sw = isSel ? 2.4 : 1.0;
+        inner += `<circle class="v48-map-pin" data-sid="${escHtml(s.id)}" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" style="cursor:pointer;"><title>${escHtml(s.name)} (${dKm} km • ${s.peakKw} kW)</title></circle>`;
+      });
+
+      // Active Anchor marker (Vadavalli / Selected town / GPS)
+      const [ax, ay] = projectSouthIndia(activeScorecardAnchor.lat, activeScorecardAnchor.lng);
+      inner += `
+        <circle cx="${ax}" cy="${ay}" r="11" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.6" style="pointer-events:none;" />
+        <circle cx="${ax}" cy="${ay}" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.8" style="pointer-events:none;" />
+      `;
+
+      // Numbered ABRP stop halos if active
+      if (lastAbrpSolution && lastAbrpSolution.reachable) {
+        lastAbrpSolution.stops.forEach((st, idx) => {
+          const [sx, sy] = projectSouthIndia(Number(st.station.lat), Number(st.station.lng));
+          inner += `<circle cx="${sx}" cy="${sy}" r="9.5" fill="none" stroke="#10b981" stroke-width="2.2" style="pointer-events:none;" />`;
+          inner += `<text x="${sx}" y="${(sy - 11).toFixed(1)}" font-size="9.5" font-weight="800" fill="#10b981" text-anchor="middle" style="pointer-events:none;">S${idx + 1}</text>`;
+        });
+      }
+
+      svg.innerHTML = inner;
+      applySvgMapViewBox();
+    }
+
+    function initOfflineMapInteractions() {
+      const vp = document.getElementById('svg-map-viewport');
+      const svg = document.getElementById('offline-south-india-svg');
+      if (!vp || !svg || vp.dataset.bound === '1') return;
+      vp.dataset.bound = '1';
+
+      vp.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.v48-map-controls')) return;
+        mapPointerDrag = { active: true, moved: false, startX: e.clientX, startY: e.clientY, origX: mapViewState.x, origY: mapViewState.y };
+      });
+      vp.addEventListener('pointermove', (e) => {
+        if (!mapPointerDrag.active) return;
+        const dxPx = e.clientX - mapPointerDrag.startX;
+        const dyPx = e.clientY - mapPointerDrag.startY;
+        if (Math.hypot(dxPx, dyPx) > 4) mapPointerDrag.moved = true;
+        if (!mapPointerDrag.moved) return;
+        const rect = svg.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          mapViewState.x = mapPointerDrag.origX - dxPx * (mapViewState.w / rect.width);
+          mapViewState.y = mapPointerDrag.origY - dyPx * (mapViewState.h / rect.height);
+          applySvgMapViewBox();
+        }
+      });
+      const endDrag = (e) => {
+        if (mapPointerDrag.active && !mapPointerDrag.moved) {
+          const pin = e.target.closest('.v48-map-pin');
+          if (pin && pin.dataset.sid) inspectOfflineMapStation(pin.dataset.sid);
+        }
+        mapPointerDrag.active = false;
+      };
+      vp.addEventListener('pointerup', endDrag);
+      vp.addEventListener('pointercancel', endDrag);
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomOfflineMap(e.deltaY < 0 ? 1.18 : 0.85);
+      }, { passive: false });
+    }
+
+    // --- 3. FOREGROUND GPS HIGHWAY PACE COACH (ROAD HUD) ---
+    let gpsCoachState = { lastLat: null, lastLng: null, smoothKmh: 0, trackedKm: 0, gradeDeltaM: 0 };
+
+    function aeroWhkmForSpeedV48(kmh) {
+      const s = Math.max(40, Math.min(130, Number(kmh) || 85));
+      // Calibrated MG Windsor aero + rolling resistance curve (75->115, 85->125, 90->132, 100->152, 110->176)
+      return Math.round(78 + 0.0066 * s * s);
+    }
+
+    function maxSafeSpeedForBudgetWhV48(budgetWhPerKm) {
+      for (let spd = 115; spd >= 55; spd -= 2) {
+        if (aeroWhkmForSpeedV48(spd) <= budgetWhPerKm) return spd;
+      }
+      return 55;
+    }
+
+    function stepGpsCoachSoc(delta) {
+      const el = document.getElementById('gps-coach-soc');
+      if (!el) return;
+      el.dataset.touched = '1';
+      el.value = Math.max(1, Math.min(100, Math.round(readNum('gps-coach-soc', 85) + delta)));
+      updateGpsPaceCoachDisplay();
+    }
+
+    function initGpsPaceCoach() {
+      const sel = document.getElementById('gps-coach-target');
+      const socEl = document.getElementById('gps-coach-soc');
+      if (socEl && !socEl.dataset.touched) {
+        socEl.value = Math.round(readNum('quick-start-soc', 85));
+      }
+      if (!sel) return;
+      const prevVal = sel.value;
+      const sc = getChargerScorecard();
+      const opts = [];
+
+      // Priority 1: Active ABRP Stop 1 or Destination
+      if (lastAbrpSolution && lastAbrpSolution.reachable) {
+        if (lastAbrpSolution.stops.length > 0) {
+          const s0 = lastAbrpSolution.stops[0].station;
+          opts.push({ val: `st:${s0.id}`, lbl: `🧭 ABRP Stop 1: ${s0.name}` });
+        }
+        opts.push({ val: `pt:${lastAbrpSolution.dest.lat},${lastAbrpSolution.dest.lng},${lastAbrpSolution.dest.name}`, lbl: `🏁 ABRP Dest: ${lastAbrpSolution.dest.name}` });
+      }
+      // Priority 2: Active Tab 1 Primary Radar station if it matches a known stop
+      const pRadar = (document.getElementById('radar-p-name')?.value || '').trim().toLowerCase();
+      if (pRadar) {
+        const hit = sc.find(s => s.name.toLowerCase() === pRadar || s.name.toLowerCase().includes(pRadar));
+        if (hit && !opts.some(o => o.val === `st:${hit.id}`)) {
+          opts.push({ val: `st:${hit.id}`, lbl: `⚡ Primary Radar: ${hit.name}` });
+        }
+      }
+      // Priority 3: Major cities + all 162 stops
+      ['Salem', 'Bengaluru Central', 'Erode', 'Krishnagiri', 'Madurai', 'Tirupati', 'Kochi / Ernakulam', 'Vadavalli, Coimbatore'].forEach(cn => {
+        const g = SOUTH_INDIA_GAZETTEER.find(t => t[0] === cn);
+        if (g) opts.push({ val: `pt:${g[3]},${g[4]},${g[0]}`, lbl: `🏙️ City: ${g[0]} (${g[1]})` });
+      });
+      sc.forEach(s => {
+        if (!opts.some(o => o.val === `st:${s.id}`)) {
+          opts.push({ val: `st:${s.id}`, lbl: `⚡ ${s.name} (${s.peakKw} kW • ${s.distKm}km)` });
+        }
+      });
+
+      sel.innerHTML = opts.map(o => `<option value="${escHtml(o.val)}">${escHtml(o.lbl)}</option>`).join('');
+      if (prevVal && opts.some(o => o.val === prevVal)) sel.value = prevVal;
+      updateGpsPaceCoachDisplay();
+    }
+
+    function resolveGpsCoachTarget() {
+      const v = document.getElementById('gps-coach-target')?.value || '';
+      if (v.startsWith('st:')) {
+        const sid = v.slice(3);
+        const s = getChargerScorecard().find(x => String(x.id) === sid);
+        if (s) return { name: s.name, lat: Number(s.lat), lng: Number(s.lng), url: s.url || '' };
+      } else if (v.startsWith('pt:')) {
+        const parts = v.slice(3).split(',');
+        const lat = parseFloat(parts[0]), lng = parseFloat(parts[1]);
+        const name = parts.slice(2).join(',') || 'Target';
+        if (Number.isFinite(lat) && Number.isFinite(lng)) return { name, lat, lng, url: '' };
+      }
+      return { name: 'Salem', lat: 11.6643, lng: 78.1460, url: '' };
+    }
+
+    function onLiveGpsCoachFix(lat, lng, speedKmh, deltaM, accM) {
+      if (gpsCoachState.lastLat !== null && accM <= 120) {
+        const stepKm = haversineKmV47(gpsCoachState.lastLat, gpsCoachState.lastLng, lat, lng);
+        if (stepKm > 0.015 && stepKm < 5.0) gpsCoachState.trackedKm += stepKm;
+      }
+      gpsCoachState.lastLat = lat;
+      gpsCoachState.lastLng = lng;
+      gpsCoachState.smoothKmh = gpsCoachState.smoothKmh > 0
+        ? (gpsCoachState.smoothKmh * 0.65 + speedKmh * 0.35)
+        : speedKmh;
+      gpsCoachState.gradeDeltaM = deltaM || 0;
+      const trkEl = document.getElementById('gps-dist-tracked');
+      if (trkEl) trkEl.innerText = `${gpsCoachState.trackedKm.toFixed(1)} km tracked`;
+      updateGpsPaceCoachDisplay();
+    }
+
+    function simulateGpsCoachPreview() {
+      const spdEl = document.getElementById('gps-speed-val');
+      const altEl = document.getElementById('gps-alt-val');
+      const pill = document.getElementById('gps-status-pill');
+      const accSub = document.getElementById('gps-acc-sub');
+      if (spdEl) spdEl.innerText = '85 km/h';
+      if (altEl) altEl.innerText = '428 m';
+      if (pill) { pill.className = 'badge badge-wallet'; pill.innerText = 'Preview @ Vadavalli'; }
+      if (accSub) accSub.innerText = 'Simulated 85 km/h fix';
+      gpsCoachState.lastLat = 11.0247;
+      gpsCoachState.lastLng = 76.8980;
+      gpsCoachState.smoothKmh = 85;
+      gpsCoachState.gradeDeltaM = 0;
+      updateGpsPaceCoachDisplay();
+    }
+
+    function updateGpsPaceCoachDisplay() {
+      const remEl = document.getElementById('gps-rem-km-val');
+      const etaEl = document.getElementById('gps-eta-min-sub');
+      const projEl = document.getElementById('gps-proj-soc-val');
+      const whEl = document.getElementById('gps-proj-wh-sub');
+      const maxSpdEl = document.getElementById('gps-max-spd-val');
+      const bannerEl = document.getElementById('gps-coach-banner');
+      const nearEl = document.getElementById('gps-nearest-strip');
+      if (!remEl || !bannerEl) return;
+
+      const curLat = gpsCoachState.lastLat !== null ? gpsCoachState.lastLat : 11.0247;
+      const curLng = gpsCoachState.lastLng !== null ? gpsCoachState.lastLng : 76.8980;
+      const target = resolveGpsCoachTarget();
+      const remKm = Math.max(1, Math.round(haversineKmV47(curLat, curLng, target.lat, target.lng) * 1.22));
+      const curSoc = Math.max(1, Math.min(100, readNum('gps-coach-soc', 85)));
+      const effPack = getEffectivePack();
+
+      const evalSpd = gpsCoachState.smoothKmh >= 30 ? Math.round(gpsCoachState.smoothKmh) : 85;
+      const evalWh = aeroWhkmForSpeedV48(evalSpd);
+      const dropPct = ((remKm * evalWh) / 1000.0 / effPack) * 100.0;
+      const projArr = curSoc - dropPct;
+      const etaMins = Math.round((remKm / Math.max(35, evalSpd * 0.88)) * 60);
+
+      // Compute max safe speed to hit >=15% floor
+      const usableSoc = Math.max(0, curSoc - 15);
+      const budgetWhPerKm = remKm > 0 ? ((usableSoc / 100.0) * effPack * 1000.0) / remKm : 200;
+      const maxSafeKmh = usableSoc <= 0 ? 55 : maxSafeSpeedForBudgetWhV48(budgetWhPerKm);
+
+      remEl.innerText = `${remKm} km`;
+      if (etaEl) etaEl.innerText = `ETA ~${etaMins >= 60 ? Math.floor(etaMins/60) + 'h ' + (etaMins%60) + 'm' : etaMins + ' min'}`;
+      if (projEl) {
+        projEl.innerText = `${Math.round(projArr)}%`;
+        projEl.style.color = projArr >= 15 ? 'var(--success)' : (projArr >= 8 ? 'var(--warning)' : 'var(--danger)');
+      }
+      if (whEl) whEl.innerText = `@ ${evalSpd} km/h (${evalWh} Wh/km)`;
+      if (maxSpdEl) maxSpdEl.innerText = `${maxSafeKmh} km/h`;
+
+      // Nearest working charger from 162 stops
+      const sc = getChargerScorecard().filter(s => s.uptime !== 'down' && Number.isFinite(Number(s.lat)));
+      const nearest = sc.reduce((best, s) => {
+        const d = Math.max(1, Math.round(haversineKmV47(curLat, curLng, Number(s.lat), Number(s.lng)) * 1.22));
+        return (!best || d < best.d) ? { s, d } : best;
+      }, null);
+
+      if (nearEl && nearest) {
+        nearEl.innerHTML = `<span>⚡ Nearest 162-Stop Charger: <strong style="color:var(--text);">${escHtml(nearest.s.name)}</strong> (${nearest.d} km • ${nearest.s.peakKw} kW • ${nearest.s.ehubFree ? '₹0 eHUB' : '₹' + nearest.s.tariff + '/u'})</span>${nearest.s.url ? `<a href="${escHtml(nearest.s.url)}" target="_blank" rel="noopener noreferrer" class="btn-edit" style="text-decoration:none; border-color:var(--primary); color:var(--primary);">🗺️ Maps</a>` : ''}`;
+      }
+
+      if (projArr >= 15) {
+        bannerEl.className = 'v48-coach-banner';
+        bannerEl.innerHTML = `✅ ON PACE to ${escHtml(target.name)}: Cruise ${evalSpd} km/h reaches destination at <strong>${Math.round(projArr)}%</strong> (+${Math.round(projArr - 15)}% above 15% floor).`;
+      } else if (budgetWhPerKm >= aeroWhkmForSpeedV48(62)) {
+        bannerEl.className = 'v48-coach-banner coach-warn';
+        bannerEl.innerHTML = `⚠️ EASE OFF TO ${maxSafeKmh} km/h: At ${evalSpd} km/h you arrive at ${Math.round(projArr)}%. Dropping cruise to <strong>${maxSafeKmh} km/h</strong> protects your 15% safety floor.`;
+      } else {
+        bannerEl.className = 'v48-coach-banner coach-danger';
+        bannerEl.innerHTML = `🛑 DIVERT TO NEAREST CHARGER: Cannot hold 15% floor to ${escHtml(target.name)} (${remKm} km left on ${curSoc}%).${nearest ? ` Divert to <strong>${escHtml(nearest.s.name)} (${nearest.d} km)</strong>.` : ''}`;
+      }
+    }
+
     // =========================================================================
     // MASTER BOOT SEQUENCE (ALL DECLARATIONS & ENGINES INITIALIZED ABOVE)
     // =========================================================================
@@ -25824,6 +27183,9 @@ This will replace current device data.`)) {
       safeRun(auditLocalAnnualPass);
       safeRun(updatePreTripWalletPreflight);
       safeRun(renderEvWrappedCard);
+      safeRun(initOfflineMapInteractions);
+      safeRun(() => runAbrpAutoRouter(false));
+      safeRun(renderOfflineChargerMap);
       safeRun(renderActionRadar);
       safeRun(updateCockpitStrip);
       safeRun(loadGistSyncCredentials);
@@ -25860,4 +27222,4 @@ This will replace current device data.`)) {
   </script>
 </body>
 </html>
-<!-- v103-47-magnum-opus-perfected-gold -->
+<!-- v103-48-magnum-opus-perfected-gold -->

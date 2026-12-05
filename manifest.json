@@ -1,7 +1,7 @@
 {
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v103-47): 162-Charger South India Command Directory (Vadavalli Anchored & BESCOM 25 kW DC), 217-Town Offline Location Finder & GPS Nearest Sort, Charger Hop Calculator, CPO Wallet Auto-Deduct, Apple Calendar .ics Alarms, Round-Trip Zero-DC & Ghat Regen Guard, Monthly Cashback Cap Meter, 2026 NHAI Local Annual Pass & MLFF Guard, Invoice Ref #, Workshop Firmware Log, Planned vs Actual Variance & Annual EV Wrapped",
+  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v103-48): Offline ABRP Multi-Stop Auto-Router (162 Stops & 217 Towns), Zoomable Offline SVG South India Charger Map (Live Arrival SoC Color-Coded), Foreground GPS Highway Pace Coach (Road HUD + Wake Lock), 162-Charger South India Command Directory (BESCOM 25 kW DC), CPO Wallet Auto-Deduct, Apple Calendar .ics Alarms, Round-Trip Zero-DC & Ghat Regen Guard, Monthly Cashback Cap Meter, 2026 NHAI Local Annual Pass & MLFF Guard, Workshop Firmware Log & Annual EV Wrapped",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
