@@ -3644,7 +3644,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v104.10</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v104.11</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -13186,8 +13186,7 @@
 
     function updateLegName(idx, val) {
       if (!legsData[idx]) return;
-      legsData[idx].name = String(val || '').replace(/[
-]+/g, ' ');
+      legsData[idx].name = String(val || '').replace(/[\r\n]+/g, ' ');
       if (typeof renderTripEtaTimeline === 'function') renderTripEtaTimeline();
       if (typeof triggerUniversalAutoSave === 'function') triggerUniversalAutoSave();
     }
@@ -18300,7 +18299,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v104.10",
+        version: "v104.11",
         exportTimestamp: new Date().toISOString(),
         lastLocalEditTs: Number(safeStorageGet(LAST_LOCAL_EDIT_TS_KEY) || 0) || Date.now(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
@@ -22786,7 +22785,7 @@
       const lpSave = document.getElementById('lp-saved-int')?.innerText || '₹0';
 
       const summary = [
-        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v104.10)`,
+        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v104.11)`,
         `Date: ${new Date().toLocaleDateString('en-IN')} | Reg: ${regNo} | VIN: ${vin}`,
         `Odometer: ${odo.toLocaleString('en-IN')} km | SOH: ${soh.toFixed(1)}% (${getEffectivePack().toFixed(1)} kWh)`,
         `Verified 100% Real Range: ${life100} | Lifetime Avg: ${lifeMileage} (${lifeKm} tracked)`,
@@ -22975,7 +22974,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v104.10</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v104.11</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -23173,7 +23172,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v104.10</span>
+          <span>Generated offline via EV Master Command Suite v104.11</span>
         </div>
       `;
 
@@ -23292,7 +23291,7 @@
           } else if (reg.installing) {
             showStatusToast('⬇️ Installing new update in background...');
           } else {
-            showStatusToast('✅ You are already running the latest EV Master v104.10 build!');
+            showStatusToast('✅ You are already running the latest EV Master v104.11 build!');
           }
         }).catch(() => showStatusToast('⚠️ Could not reach update server right now.'));
       };
@@ -26446,7 +26445,7 @@
           </table></div>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v104.10 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v104.11 — Financial Year Expense Statement</span>
           <span>Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -29757,7 +29756,7 @@
         const payload = generateBackupPayload();
         const uploadObj = encryptOn ? await encryptPayloadToEnvelopeV51(payload, pass) : payload;
         const body = {
-          description: `EV Master Command Suite v104.10 Private Sync${encryptOn ? ' [AES-256 Encrypted]' : ''} (Odo ${payload.currentOdo} km)`,
+          description: `EV Master Command Suite v104.11 Private Sync${encryptOn ? ' [AES-256 Encrypted]' : ''} (Odo ${payload.currentOdo} km)`,
           public: false,
           files: {
             'ev_master_cloud_sync.json': {
@@ -29796,7 +29795,7 @@
         saveGistSyncCredentials(label);
         if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
         if (meta) meta.innerText = label;
-        showStatusToast(`☁️ Pushed ${encryptOn ? 'AES-256 encrypted ' : ''}v104.10 snapshot to Private Gist (${gistId.slice(0, 8)}…)!`);
+        showStatusToast(`☁️ Pushed ${encryptOn ? 'AES-256 encrypted ' : ''}v104.11 snapshot to Private Gist (${gistId.slice(0, 8)}…)!`);
       } catch (err) {
         if (badge) { badge.className = 'badge badge-danger'; badge.innerText = '❌ Push Failed'; }
         showStatusToast('❌ Gist Push failed: ' + err.message);
@@ -31750,7 +31749,7 @@
           'END:VEVENT'
         ].join('\r\n');
       }).join('\r\n');
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EV Master Command Suite v104.10//EN', 'CALSCALE:GREGORIAN', vEvents, 'END:VCALENDAR'].join('\r\n');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EV Master Command Suite v104.11//EN', 'CALSCALE:GREGORIAN', vEvents, 'END:VCALENDAR'].join('\r\n');
       triggerBlobDownload(ics, 'text/calendar', filename);
       showStatusToast(toastMsg || `📅 Exported ${filename} — tap to add lock-screen alarm in Apple Calendar!`);
     }
@@ -36020,7 +36019,7 @@
         ct_b64: bytesToBase64V49(new Uint8Array(cipherBuf)),
         meta: {
           app: 'EV Master Command Suite',
-          version: payload.version || 'v104.10',
+          version: payload.version || 'v104.11',
           exportedAt: payload.exportTimestamp || new Date().toISOString(),
           odo: payload.currentOdo || 0
         }
@@ -36453,7 +36452,7 @@
         const eleTag = p.alt !== null ? `<ele>${p.alt}</ele>` : '';
         return `      <trkpt lat="${p.lat}" lon="${p.lng}">${eleTag}<time>${new Date(p.ts).toISOString()}</time></trkpt>`;
       }).join('\n');
-      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="EV Master Command Suite v104.10" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${escXml('MG Windsor EV Stint ' + isoDate)}</name><time>${new Date().toISOString()}</time></metadata>\n  <trk>\n    <name>${trackTitle}</name>\n    <trkseg>\n${xmlPts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="EV Master Command Suite v104.11" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${escXml('MG Windsor EV Stint ' + isoDate)}</name><time>${new Date().toISOString()}</time></metadata>\n  <trk>\n    <name>${trackTitle}</name>\n    <trkseg>\n${xmlPts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
       triggerBlobDownload(gpx, 'application/gpx+xml', `mg_windsor_stint_${isoDate}.gpx`);
       showStatusToast(`🗺️ Exported GPX 1.1 track (${pts.length} GPS points)!`);
     }
@@ -37306,4 +37305,4 @@
   </script>
 </body>
 </html>
-<!-- v104-10-magnum-opus-perfected-gold -->
+<!-- v104-11-magnum-opus-perfected-gold -->

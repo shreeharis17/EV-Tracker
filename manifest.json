@@ -2,7 +2,7 @@
   "id": "./",
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v104-10): Offline ABRP Multi-Stop Router (357 Stops & 218 Towns • Elevation/Via/Skip), Interactive 14-Corridor SVG Map with Live SOH Range Rings (Isochrones), LFP DC Curve SVG Plotter, Route Strategy Comparator, 3-Point Open-Meteo Corridor Weather Sweep, Ambient Thermal LFP Derating Model, 60-Day TNPDCL Cliff-Date Projector, Instant EV Field Unit Converter, MG eHUB 6/12-Mo & Clause 2.5 Auditor, Smart Merge Diff Preview, AES-256-GCM Vault & Encrypted GitHub Gist Sync",
+  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v104-11): Offline ABRP Multi-Stop Router (357 Stops & 218 Towns • Elevation/Via/Skip), Interactive 14-Corridor SVG Map with Live SOH Range Rings (Isochrones), LFP DC Curve SVG Plotter, Route Strategy Comparator, 3-Point Open-Meteo Corridor Weather Sweep, Ambient Thermal LFP Derating Model, 60-Day TNPDCL Cliff-Date Projector, Instant EV Field Unit Converter, MG eHUB 6/12-Mo & Clause 2.5 Auditor, Smart Merge Diff Preview, AES-256-GCM Vault & Encrypted GitHub Gist Sync",
   "lang": "en-IN",
   "dir": "ltr",
   "start_url": "./",
