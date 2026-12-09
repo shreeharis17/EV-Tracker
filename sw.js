@@ -1,6 +1,6 @@
-// EV Master Command Suite v103 Magnum Opus — Offline-First PWA Service Worker
+// EV Master Command Suite v104.10 Magnum Opus — Offline-First PWA Service Worker
 // Optimized for GitHub Pages subpaths & iOS/Android Standalone Home Screen Apps
-const CACHE_NAME = 'ev-master-command-v103-56';
+const CACHE_NAME = 'ev-master-command-v104-10';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -12,8 +12,19 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+  } else if (event.data.type === 'REWARM_SHELL') {
+    event.waitUntil(
+      caches.open(CACHE_NAME).then((cache) =>
+        Promise.all(
+          APP_SHELL.map((url) =>
+            cache.match(url).then((hit) => hit || cache.add(url).catch(() => {}))
+          )
+        )
+      ).catch(() => {})
+    );
   }
 });
 
@@ -76,4 +87,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v103-56-magnum-opus-perfected-gold
+// v104-10-magnum-opus-perfected-gold
