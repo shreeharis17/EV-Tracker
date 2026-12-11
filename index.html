@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>EV Master Command Suite v109.28 Magnum Opus</title>
+  <title>EV Master Command Suite v109.32 Magnum Opus</title>
   <!-- iOS PWA Standalone App Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -337,10 +337,10 @@
     }
     .badge-safe { background: rgba(34, 197, 94, 0.18); color: var(--success); }
     .badge-warn { background: rgba(245, 158, 11, 0.18); color: var(--warning); }
-    .badge-danger { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
+    .badge-danger { background: rgba(239, 68, 68, 0.18); color: #f87171; }
     .badge-maint { background: rgba(249, 115, 22, 0.18); color: var(--maint); }
     .badge-wallet { background: rgba(16, 185, 129, 0.18); color: var(--wallet); }
-    .badge-hotel { background: rgba(236, 72, 153, 0.18); color: var(--hotel); }
+    .badge-hotel { background: rgba(236, 72, 153, 0.18); color: #f472b6; }
     
     .btn {
       background: var(--primary);
@@ -364,7 +364,7 @@
     .btn-danger {
       background: rgba(239, 68, 68, 0.15);
       border: 1px solid var(--danger);
-      color: var(--danger);
+      color: #f87171;
       font-size: 0.75rem;
       padding: 0.25rem 0.6rem;
       border-radius: 0.35rem;
@@ -383,8 +383,11 @@
       margin-bottom: 1rem;
     }
     .btn-add:hover { background: rgba(56, 189, 248, 0.25); }
+    .btn-add-solar { background: rgba(234, 179, 8, 0.13); border-color: var(--solar); color: var(--solar); }
+    body.light-theme .btn-add-solar { background: rgba(180, 83, 9, 0.10); border-color: #92400e; color: #854d0e; }
     .btn-maint {
-      background: linear-gradient(135deg, #c2410c, #ea580c);
+      background-color: #c2410c;
+      background-image: linear-gradient(135deg, #c2410c, #ea580c);
       color: #fff;
       font-weight: 700;
       padding: 0.65rem 1.2rem;
@@ -395,8 +398,9 @@
       width: 100%;
     }
     .btn-hud {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #090d16;
+      background-color: #38bdf8;
+      background-image: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #070b14;
       font-weight: 800;
       border: none;
       padding: 0.45rem 0.85rem;
@@ -788,18 +792,25 @@
       color: #ffffff !important;
     }
     body.light-theme .btn-hud {
-      background: linear-gradient(135deg, #0369a1, #0284c7) !important;
+      background-color: #0369a1 !important;
+      background-image: linear-gradient(135deg, #0369a1, #0284c7) !important;
     }
     body.light-theme .btn-maint {
-      background: linear-gradient(135deg, #9a3412, #c2410c) !important;
+      background-color: #9a3412 !important;
+      background-image: linear-gradient(135deg, #9a3412, #c2410c) !important;
       color: #ffffff !important;
     }
-    body.light-theme .badge-safe { background: rgba(21, 128, 61, 0.14); color: #15803d; }
-    body.light-theme .badge-warn { background: rgba(180, 83, 9, 0.14); color: #b45309; }
-    body.light-theme .badge-danger { background: rgba(185, 28, 28, 0.14); color: #b91c1c; }
-    body.light-theme .badge-maint { background: rgba(194, 65, 12, 0.14); color: #c2410c; }
-    body.light-theme .badge-wallet { background: rgba(4, 120, 87, 0.14); color: #047857; }
-    body.light-theme .badge-hotel { background: rgba(190, 24, 93, 0.14); color: #be185d; }
+    body.light-theme .btn-danger {
+      background: rgba(185, 28, 28, 0.1);
+      color: #991b1b;
+      border-color: #b91c1c;
+    }
+    body.light-theme .badge-safe { background: rgba(21, 128, 61, 0.11); color: #166534; }
+    body.light-theme .badge-warn { background: rgba(180, 83, 9, 0.11); color: #92400e; }
+    body.light-theme .badge-danger { background: rgba(185, 28, 28, 0.11); color: #991b1b; }
+    body.light-theme .badge-maint { background: rgba(194, 65, 12, 0.11); color: #9a3412; }
+    body.light-theme .badge-wallet { background: rgba(4, 120, 87, 0.11); color: #065f46; }
+    body.light-theme .badge-hotel { background: rgba(190, 24, 93, 0.11); color: #9d174d; }
     body.light-theme .radar-chip-danger { background: rgba(185, 28, 28, 0.12); color: #b91c1c; border-color: rgba(185, 28, 28, 0.45); }
     body.light-theme .radar-chip-warn { background: rgba(180, 83, 9, 0.12); color: #b45309; border-color: rgba(180, 83, 9, 0.45); }
     body.light-theme .radar-chip-info { background: rgba(3, 105, 161, 0.12); color: #0369a1; border-color: rgba(3, 105, 161, 0.4); }
@@ -979,7 +990,8 @@
 
     /* V74: Header Quick Log Toolbar Button, Quick Log Modal & Offline GPS Telemetry Strip */
     .btn-quick-log {
-      background: linear-gradient(135deg, #059669, #10b981);
+      background-color: #10b981;
+      background-image: linear-gradient(135deg, #059669, #10b981);
       color: #04130e;
       font-weight: 800;
       border: none;
@@ -1026,7 +1038,7 @@
       text-align: center;
     }
     .ql-tab-btn.active {
-      background: var(--primary-accent);
+      background: #0369a1;
       color: #fff;
       border-color: var(--primary);
     }
@@ -1044,9 +1056,9 @@
     .badge-biz { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
     .badge-pers { background: rgba(56, 189, 248, 0.16); color: var(--primary); }
     body.light-theme #quick-log-modal { background: rgba(15, 23, 42, 0.72) !important; }
-    body.light-theme .btn-quick-log { color: #ffffff !important; background: linear-gradient(135deg, #047857, #059669) !important; }
+    body.light-theme .btn-quick-log { color: #ffffff !important; background-color: #047857 !important; background-image: linear-gradient(135deg, #047857, #059669) !important; }
     body.light-theme .ql-tab-btn { background: #f8fafc !important; color: #334155 !important; border-color: #cbd5e1 !important; }
-    body.light-theme .ql-tab-btn.active { background: #0284c7 !important; color: #ffffff !important; border-color: #0369a1 !important; }
+    body.light-theme .ql-tab-btn.active { background: #0369a1 !important; color: #ffffff !important; border-color: #075985 !important; }
     body.light-theme .badge-biz { background: rgba(126, 34, 206, 0.14); color: #7e22ce; }
     body.light-theme .badge-pers { background: rgba(3, 105, 161, 0.14); color: #0369a1; }
     @media print { body::before, #quick-log-modal, #sw-update-banner, #undo-toast-bar, #status-toast-bar { display: none !important; } }
@@ -1225,6 +1237,18 @@
     }
     .card-collapse-header { flex-wrap: nowrap; }
     .card-collapse-header.card-title { flex-wrap: wrap; }
+    .card-title-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+    }
+    .card-title-top-row > :first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 1.35;
+    }
 
     /* Tactile Native Tap Feedback */
     .btn, .btn-secondary, .btn-hud, .btn-quick-log, .tab-btn, .preset-chip, .radar-chip-btn, .cockpit-tile {
@@ -1646,35 +1670,41 @@
       background: #e2e8f0 !important;
     }
     .btn-wallet-solid {
-      background: linear-gradient(135deg, #059669, #10b981);
+      background-color: #10b981;
+      background-image: linear-gradient(135deg, #059669, #10b981);
       color: #04130e;
     }
     .btn-success-solid {
-      background: var(--success);
+      background-color: var(--success);
       color: #04130e;
     }
     body.light-theme .btn-wallet-solid {
-      background: linear-gradient(135deg, #047857, #059669) !important;
+      background-color: #047857 !important;
+      background-image: linear-gradient(135deg, #047857, #059669) !important;
       color: #ffffff !important;
     }
     body.light-theme .btn-success-solid {
-      background: #15803d !important;
+      background-color: #15803d !important;
       color: #ffffff !important;
     }
     .btn-green-solid {
-      background: linear-gradient(135deg, #15803d, #16a34a);
+      background-color: #15803d;
+      background-image: linear-gradient(135deg, #15803d, #16a34a);
       color: #ffffff;
     }
     .btn-purple-solid {
-      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      background-color: #7e22ce;
+      background-image: linear-gradient(135deg, #7e22ce, #a855f7);
       color: #ffffff;
     }
     body.light-theme .btn-green-solid {
-      background: linear-gradient(135deg, #166534, #15803d) !important;
+      background-color: #166534 !important;
+      background-image: linear-gradient(135deg, #166534, #15803d) !important;
       color: #ffffff !important;
     }
     body.light-theme .btn-purple-solid {
-      background: linear-gradient(135deg, #6b21a8, #7e22ce) !important;
+      background-color: #6b21a8 !important;
+      background-image: linear-gradient(135deg, #6b21a8, #7e22ce) !important;
       color: #ffffff !important;
     }
     .tbl-total-row {
@@ -3277,7 +3307,7 @@
     }
     .v68-leg-btn:hover { border-color: var(--primary); color: var(--primary); }
     .v68-leg-btn:disabled { opacity: 0.35; cursor: default; }
-    .v68-leg-btn.is-city { background: rgba(16, 185, 129, 0.16); border-color: var(--wallet); color: var(--wallet); }
+    .v68-leg-btn.is-city { background: rgba(16, 185, 129, 0.16); border-color: var(--wallet); color: #34d399; }
     .v68-leg-btn.is-hwy { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.45); color: var(--primary); }
     .v68-leg-meta-row {
       display: flex;
@@ -3644,6 +3674,9 @@
       color: var(--warning);
       font-weight: 700;
     }
+    .v72-deficit-chip .btn-edit {
+      background: var(--surface-inset);
+    }
     body.light-theme .v72-topup-box {
       background: #f8fafc !important;
       border-color: #cbd5e1 !important;
@@ -3870,7 +3903,7 @@
       flex: 0 0 auto;
     }
     .v105-layer-btn.active {
-      background: #0284c7;
+      background: #0369a1;
       color: #ffffff;
     }
     .v105-map-scale-wrap {
@@ -3915,7 +3948,7 @@
     .v105-map-attr {
       position: absolute;
       left: 0.45rem;
-      bottom: 2.45rem;
+      bottom: 2.55rem;
       z-index: 5;
       font-size: 0.66rem;
       color: rgba(226, 232, 240, 0.9);
@@ -3961,12 +3994,12 @@
       bottom: calc(env(safe-area-inset-bottom, 0px) + 0.55rem);
     }
     .v48-map-viewport.is-fullscreen .v105-map-attr {
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 2.55rem);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 2.65rem);
     }
     @media (max-width: 600px) {
-      .v105-map-attr { bottom: 3.15rem; }
+      .v105-map-attr { bottom: 3.55rem; }
       .v48-map-viewport.is-fullscreen .v105-map-attr {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 3.25rem);
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 3.65rem);
       }
     }
     .v48-map-viewport.is-fullscreen .v105-map-scale-wrap {
@@ -4008,7 +4041,7 @@
       border-color: #cbd5e1 !important;
     }
     body.light-theme .v105-layer-btn { color: #334155 !important; }
-    body.light-theme .v105-layer-btn.active { background: #0284c7 !important; color: #ffffff !important; }
+    body.light-theme .v105-layer-btn.active { background: #0369a1 !important; color: #ffffff !important; }
     body.light-theme .v105-fs-sheet { background: rgba(255, 255, 255, 0.97) !important; color: #0f172a !important; }
     @keyframes v105GpsPulse {
       0% { opacity: 0.55; r: 10; }
@@ -4341,7 +4374,7 @@
           <div class="hdr-sub">MG Windsor EV Excite (38 kWh LFP) &bull; Highway, Tariff, SOH &amp; TCO Hub</div>
         </div>
         <div class="hdr-status-strip">
-          <span class="version-pill" id="header-version-pill" title="Active App Build">v109.28</span>
+          <span class="version-pill" id="header-version-pill" title="Active App Build">v109.32</span>
           <span id="offline-sw-pill" style="font-size:0.68rem; color:var(--primary); font-weight:700; background:rgba(56,189,248,0.12); padding:0.22rem 0.48rem; border-radius:0.3rem; border:1px solid rgba(56,189,248,0.3);">
             ✈️ Offline Ready
           </span>
@@ -5902,7 +5935,7 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:0.55rem; margin-bottom:1rem;">
         <button type="button" class="btn-add" style="margin-bottom:0;" onclick="addChargingStop()">➕ Add Highway Leg / Stop</button>
         <button type="button" class="btn-add" style="margin-bottom:0; background:rgba(16, 185, 129, 0.14); border-color:var(--wallet); color:var(--wallet);" onclick="addLocalWorkLeg()">🏙️ + Add Local City Leg</button>
-        <button type="button" class="btn-add" style="margin-bottom:0; background:rgba(234, 179, 8, 0.13); border-color:var(--solar); color:var(--solar);" onclick="reverseActiveRouteForReturn()" title="Flip active legs in reverse order with inverted elevation &amp; return physics (6.5s Undo)">⇄ Reverse Return</button>
+        <button type="button" class="btn-add btn-add-solar" style="margin-bottom:0;" onclick="reverseActiveRouteForReturn()" title="Flip active legs in reverse order with inverted elevation &amp; return physics (6.5s Undo)">⇄ Reverse Return</button>
         <button type="button" class="btn-add" style="margin-bottom:0; background:rgba(168, 85, 247, 0.14); border-color:var(--driver); color:var(--driver);" onclick="mirrorRoundTripV68()" title="Append the mirrored return journey onto your current outbound route to build a complete round-trip (6.5s Undo)">🔁 Mirror Round-Trip</button>
       </div>
 
@@ -6633,12 +6666,12 @@
             <div>
               <div class="stat-sub">Free DC Value Used</div>
               <div id="ehub-val-saved" class="stat-val privacy-sensitive" style="color:var(--success); font-size:1.15rem;">₹--</div>
-              <div class="stat-sub" id="ehub-val-rem-sub">Calculating live value left...</div>
+              <div class="stat-sub privacy-sensitive" id="ehub-val-rem-sub">Calculating live value left...</div>
             </div>
             <div>
               <div class="stat-sub">True Lifetime Power Cost</div>
               <div id="ehub-true-rate-km" class="stat-val" style="color:var(--solar); font-size:1.15rem;">₹-- / km</div>
-              <div class="stat-sub" id="ehub-true-spend-sub">Calculating lifetime spend...</div>
+              <div class="stat-sub privacy-sensitive" id="ehub-true-spend-sub">Calculating lifetime spend...</div>
             </div>
             <div>
               <div class="stat-sub">Offer Expiry &amp; Burn Pace</div>
@@ -7064,7 +7097,7 @@
         <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); padding:0.7rem; border-radius:0.45rem; margin-bottom:0.75rem;">
           <div style="font-size:0.74rem; font-weight:700; color:var(--primary); margin-bottom:0.45rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
             <span>+ LOG NEW PUBLIC DC FAST-CHARGE SESSION</span>
-            <span class="plug-metric-chip" id="dc-log-live-preview">Preview: 24.0 kWh • 37.9 kW • 🎁 ₹0 eHUB</span>
+            <span class="plug-metric-chip privacy-sensitive" id="dc-log-live-preview">Preview: 24.0 kWh • 37.9 kW • 🎁 ₹0 eHUB</span>
           </div>
           <!-- V107.0: SMART-PASTE CPO BILL / SMS PARSER (ZEON / JIO-BP / TATA / BPCL / IOCL / HPCL / STATIQ) -->
           <details class="v107-smart-paste-box" id="v107-dc-smart-paste-details">
@@ -7290,7 +7323,7 @@
         <div style="background:var(--surface-inset); border:1px solid var(--border-subtle); padding:0.75rem; border-radius:0.45rem; margin-bottom:0.75rem;">
           <div style="font-size:0.76rem; font-weight:700; color:var(--success); margin-bottom:0.45rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
             <span>+ Log New Home <span class="dyn-home-kw-lbl">3.3</span> kW AC Charge (Applicable TNPDCL Slab &amp; Cost/km)</span>
-            <span class="plug-metric-chip" id="ac-log-live-preview" style="color:var(--success); border-color:rgba(34,197,94,0.35);">Preview: ~30.2 u | ₹254 | ₹1.41/km</span>
+            <span class="plug-metric-chip privacy-sensitive" id="ac-log-live-preview" style="color:var(--success); border-color:rgba(34,197,94,0.35);">Preview: ~30.2 u | ₹254 | ₹1.41/km</span>
           </div>
           <!-- LIVE BI-MONTHLY MAIN EB METER -> AUTO-DEDUCE TNPDCL SLAB BAR -->
           <div style="background:rgba(34, 197, 94, 0.06); border:1px solid rgba(34, 197, 94, 0.35); border-radius:0.4rem; padding:0.55rem 0.65rem; margin-bottom:0.55rem;">
@@ -7953,29 +7986,29 @@
             <div class="v47-cap-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.35rem;">
                 <strong style="font-size:0.76rem; color:var(--primary);">Cashback SBI Card (5% Online)</strong>
-                <span id="cbcap-sbi-badge" class="badge badge-safe" style="margin:0; font-size:0.66rem;">₹0 / ₹2,000 CB</span>
+                <span id="cbcap-sbi-badge" class="badge badge-safe privacy-sensitive" style="margin:0; font-size:0.66rem;">₹0 / ₹2,000 CB</span>
               </div>
               <div class="form-group" style="margin-bottom:0.35rem;">
                 <label>Current Cycle Online Spend (₹ • Cap ₹40,000)</label>
                 <input type="number" inputmode="decimal" id="cbcap-sbi-online" class="privacy-sensitive" value="0" min="0" max="500000" step="500" oninput="auditCashbackCaps()" />
               </div>
               <div class="prog-track" style="height:7px; margin-bottom:0.3rem;"><div id="cbcap-sbi-bar" style="width:0%; height:100%; background:var(--success); transition:width 0.25s ease;"></div></div>
-              <div id="cbcap-sbi-sub" style="font-size:0.7rem; color:var(--text-muted);">Eff. 1 Apr 2026: ₹2,000 online cap (₹40,000 @ 5%) • ₹40,000 headroom left</div>
+              <div id="cbcap-sbi-sub" class="privacy-sensitive" style="font-size:0.7rem; color:var(--text-muted);">Eff. 1 Apr 2026: ₹2,000 online cap (₹40,000 @ 5%) • ₹40,000 headroom left</div>
             </div>
             <div class="v47-cap-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.35rem;">
                 <strong style="font-size:0.76rem; color:var(--wallet);">Axis Bank Cashback Card (2/5/7%)</strong>
-                <span id="cbcap-axis-badge" class="badge badge-wallet" style="margin:0; font-size:0.66rem;">₹0 / ₹4,000 CB</span>
+                <span id="cbcap-axis-badge" class="badge badge-wallet privacy-sensitive" style="margin:0; font-size:0.66rem;">₹0 / ₹4,000 CB</span>
               </div>
               <div class="form-group" style="margin-bottom:0.35rem;">
                 <label>Current Cycle Eligible Spend (₹ • Cap ~₹70,715)</label>
                 <input type="number" inputmode="decimal" id="cbcap-axis-spend" class="privacy-sensitive" value="0" min="0" max="500000" step="500" oninput="auditCashbackCaps()" />
               </div>
               <div class="prog-track" style="height:7px; margin-bottom:0.3rem;"><div id="cbcap-axis-bar" style="width:0%; height:100%; background:var(--wallet); transition:width 0.25s ease;"></div></div>
-              <div id="cbcap-axis-sub" style="font-size:0.7rem; color:var(--text-muted);">Slabs: 2% (&le;₹5k) &bull; 5% (₹5k–40k) &bull; 7% (&gt;₹40k) &bull; ₹4,000 max/cycle</div>
+              <div id="cbcap-axis-sub" class="privacy-sensitive" style="font-size:0.7rem; color:var(--text-muted);">Slabs: 2% (&le;₹5k) &bull; 5% (₹5k–40k) &bull; 7% (&gt;₹40k) &bull; ₹4,000 max/cycle</div>
             </div>
           </div>
-          <div id="cbcap-advice-line" style="margin-top:0.45rem; font-size:0.73rem; color:var(--text-muted);"></div>
+          <div id="cbcap-advice-line" class="privacy-sensitive" style="margin-top:0.45rem; font-size:0.73rem; color:var(--text-muted);"></div>
         </div>
 
         <!-- EXPANDABLE: UNIVERSAL GATEWAY ORDER, 4-MCC DECODER & PSU/AMAZON FIELD PLAYBOOK -->
@@ -8147,7 +8180,7 @@
           </div>
           <div>
             <div class="stat-sub">Active Trip Toll Fee</div>
-            <div id="pass-active-trip-fee" class="stat-val" style="color:var(--success); font-size:1.25rem;">₹0.00</div>
+            <div id="pass-active-trip-fee" class="privacy-sensitive stat-val" style="color:var(--success); font-size:1.25rem;">₹0.00</div>
             <div class="stat-sub" id="pass-active-trip-sub">100% Pass Covered</div>
           </div>
         </div>
@@ -9080,7 +9113,7 @@
             <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:0.35rem; padding:0.55rem 0.65rem; font-size:0.75rem; margin-bottom:0.55rem;">
               <div>Next Due: <strong id="mg-srv-next-line" style="color:var(--primary);">15,000 km</strong></div>
               <div style="margin-top:0.2rem; color:var(--text-muted);" id="mg-srv-last-line">Last logged: Checking ledger...</div>
-              <div style="margin-top:0.2rem; color:var(--success); font-weight:700;" id="mg-srv-cost-line">Logged: 0 events &bull; ₹0 total</div>
+              <div class="privacy-sensitive" style="margin-top:0.2rem; color:var(--success); font-weight:700;" id="mg-srv-cost-line">Logged: 0 events &bull; ₹0 total</div>
             </div>
             <div style="margin-top:auto; padding-top:0.45rem; border-top:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
               <button class="btn" style="flex:1; padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="prefillServiceLogForm('MG Official Service')">➕ Log MG Service</button>
@@ -9110,7 +9143,7 @@
             </div>
             <div style="margin-top:auto; padding-top:0.5rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
               <div id="wa-detail-line" style="color:var(--text-muted); margin-bottom:0.2rem;">Next target: -- km</div>
-              <div id="wa-cost-line" style="color:var(--success); font-weight:700; margin-bottom:0.45rem;">Logged: 0 events &bull; ₹0 total</div>
+              <div id="wa-cost-line" class="privacy-sensitive" style="color:var(--success); font-weight:700; margin-bottom:0.45rem;">Logged: 0 events &bull; ₹0 total</div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <button class="btn btn-wallet-solid" style="flex:1; padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="prefillServiceLogForm('Wheel Alignment (2,500 km)')">➕ Log Alignment</button>
                 <button class="btn btn-secondary" style="padding:0.3rem 0.48rem; font-size:0.68rem;" onclick="resetWheelCareOverride('wa')">↺ Auto +2.5k</button>
@@ -9140,7 +9173,7 @@
             </div>
             <div style="margin-top:auto; padding-top:0.5rem; border-top:1px dashed var(--border-subtle); font-size:0.73rem;">
               <div id="wb-detail-line" style="color:var(--text-muted); margin-bottom:0.2rem;">Next target: -- km</div>
-              <div id="wb-cost-line" style="color:var(--success); font-weight:700; margin-bottom:0.45rem;">Logged: 0 events &bull; ₹0 total</div>
+              <div id="wb-cost-line" class="privacy-sensitive" style="color:var(--success); font-weight:700; margin-bottom:0.45rem;">Logged: 0 events &bull; ₹0 total</div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <button class="btn-maint" style="flex:1; padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="prefillServiceLogForm('Wheel Balancing (5,000 km)')">➕ Log Balancing</button>
                 <button class="btn btn-secondary" style="padding:0.3rem 0.48rem; font-size:0.68rem;" onclick="resetWheelCareOverride('wb')">↺ Auto +5k</button>
@@ -9491,7 +9524,7 @@
         <div class="card-title" style="color:var(--wallet); font-weight:700;">
           <span>🎒 Upgraded Gear &amp; Accessories Warranty Mini-Vault</span>
           <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
-            <span class="badge badge-wallet" id="acc-total-badge">6 Items &bull; ₹0</span>
+            <span class="badge badge-wallet privacy-sensitive" id="acc-total-badge">6 Items &bull; ₹0</span>
             <button class="btn btn-secondary" style="padding:0.18rem 0.5rem; font-size:0.7rem;" onclick="exportAccessoriesCSV()">Export CSV</button>
           </div>
         </div>
@@ -10544,7 +10577,7 @@
           <div>
             <div class="stat-sub">Est. Cycle Bill Impact</div>
             <div id="tneb-est-bill" class="privacy-sensitive stat-val" style="color:var(--solar); font-size:1.25rem;">₹1,287</div>
-            <div class="stat-sub" id="tneb-bill-cliff-sub">Marginal slab: ₹6.30/u</div>
+            <div class="stat-sub privacy-sensitive" id="tneb-bill-cliff-sub">Marginal slab: ₹6.30/u</div>
           </div>
         </div>
 
@@ -10561,12 +10594,12 @@
         </div>
 
         <div style="margin-top:0.6rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem; background:var(--surface-inset); border:1px solid rgba(56,189,248,0.35); border-radius:0.4rem; padding:0.5rem 0.65rem; font-size:0.75rem;">
-          <span id="tneb-live-slab-readout" style="color:var(--primary); font-weight:700;">Current Plug-In Slab: --</span>
+          <span id="tneb-live-slab-readout" class="privacy-sensitive" style="color:var(--primary); font-weight:700;">Current Plug-In Slab: --</span>
           <button class="btn btn-secondary" style="padding:0.22rem 0.6rem; border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="applyMeterSlabToApp()">⚡ Sync Slab to Tab 1 &amp; AC Logger</button>
         </div>
         <!-- V103.67: 60-DAY BURN-RATE & EXACT 500-UNIT CLIFF-DATE PROJECTOR -->
         <div id="tneb-burn-projector-strip" class="v67-burn-strip"></div>
-        <div id="tneb-cliff-advice" style="margin-top:0.65rem; font-size:0.78rem;"></div>
+        <div id="tneb-cliff-advice" class="privacy-sensitive" style="margin-top:0.65rem; font-size:0.78rem;"></div>
         <div class="v105-rule-strip" style="margin-top:0.55rem;">
           <span class="v105-rule-pill">🏛️ TNERC T.O. No. 7/2026 (07 Dec 2026, w.e.f. 01 Jul 2026): 3.48% CPI hike (pre-subsidy ₹5.10 / ₹6.90)</span>
           <span class="v105-rule-pill">🛡️ ₹1,054 Cr GoTN Subsidy: Domestic payable bills held flat at T.O. 6/2025 + G.O. 50 (200 free u &le;500u)</span>
@@ -11277,7 +11310,7 @@
           <div>
             <div class="stat-sub">Equivalent Petrol Car Total</div>
             <div id="tco-ice-total" class="privacy-sensitive stat-val" style="color:var(--text-muted);">₹--</div>
-            <div class="stat-sub" id="tco-ice-bench-sub">Fuel + Maint + Tires + Tolls</div>
+            <div class="stat-sub privacy-sensitive" id="tco-ice-bench-sub">Fuel + Maint + Tires + Tolls</div>
           </div>
           <div>
             <div class="stat-sub">Net Lifetime Savings</div>
@@ -11395,7 +11428,7 @@
             <span>📈 10-Year Cumulative Spend Crossover: EV vs. Petrol Automatic (SVG)</span>
             <span class="stat-sub" id="svg-be-legend">Green = EV • Red = Petrol</span>
           </div>
-          <div id="svg-breakeven-chart-wrap" style="width:100%; overflow-x:auto;"></div>
+          <div id="svg-breakeven-chart-wrap" class="privacy-sensitive" style="width:100%; overflow-x:auto;"></div>
         </div>
         <!-- V105.0: 3 / 5 / 8 / 10-YEAR RESALE VALUE & TRUE DEPRECIATION COMPARATOR -->
         <div id="t9-resale-depr-box" style="margin-top:0.75rem; background:var(--surface-inset); border:1px solid rgba(56, 189, 248, 0.38); border-radius:0.45rem; padding:0.7rem 0.78rem;">
@@ -11535,7 +11568,7 @@
             <span>📉 Loan Principal Paydown Curve: Baseline vs. Prepayment (SVG)</span>
             <span class="stat-sub" id="svg-lp-legend">Amber Dashed = Baseline • Green = Prepay</span>
           </div>
-          <div id="svg-loan-prepay-wrap" style="width:100%; overflow-x:auto;"></div>
+          <div id="svg-loan-prepay-wrap" class="privacy-sensitive" style="width:100%; overflow-x:auto;"></div>
         </div>
 
         <!-- V101: YEAR-BY-YEAR AMORTIZATION SCHEDULE TABLE -->
@@ -12011,6 +12044,9 @@
           </button>
           <button class="btn btn-secondary" style="flex:1; min-width:min(100%, 175px); border-color:var(--wallet); color:var(--wallet); font-weight:700;" onclick="runDataIntegrityAudit()">
             🩺 Run Data Integrity Audit
+          </button>
+          <button type="button" class="btn btn-secondary" style="flex:1; min-width:min(100%, 175px); border-color:var(--primary); color:var(--primary); font-weight:700;" onclick="runIosSelfAuditV109()" title="Read-only on-device iOS Safari DOM &amp; layout diagnostic across all 9 tabs">
+            🧪 Run iOS Self-Audit
           </button>
         </div>
         <div id="data-integrity-report" style="display:none; margin-bottom:0.75rem; background:var(--surface-inset); border:1px solid rgba(16, 185, 129, 0.4); border-radius:0.45rem; padding:0.65rem 0.75rem; font-size:0.76rem; line-height:1.5;"></div>
@@ -12988,7 +13024,7 @@
               <div class="prog-track" style="height:6px;">
                 <div style="width:${acPct.toFixed(1)}%; height:100%; background:var(--success);"></div>
               </div>
-              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">~${Math.round(m.acWallUnits)} grid u | ₹${Math.round(m.acCost).toLocaleString('en-IN')} (@ ₹${m.homeGridRate.toFixed(2)}/u)</div>
+              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">~${Math.round(m.acWallUnits)} grid u | <span class="privacy-sensitive">₹${Math.round(m.acCost).toLocaleString('en-IN')}</span> (@ ₹${m.homeGridRate.toFixed(2)}/u)</div>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; margin-bottom:0.15rem;">
@@ -12998,7 +13034,7 @@
               <div class="prog-track" style="height:6px;">
                 <div style="width:${ehubPct.toFixed(1)}%; height:100%; background:var(--wallet);"></div>
               </div>
-              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">${m.ehubUsed.toFixed(0)} / ${m.ehubCap.toFixed(0)} kWh | ₹0 paid (~₹${Math.round(m.ehubValSaved).toLocaleString('en-IN')} saved)</div>
+              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">${m.ehubUsed.toFixed(0)} / ${m.ehubCap.toFixed(0)} kWh | <span class="privacy-sensitive">₹0 paid (~₹${Math.round(m.ehubValSaved).toLocaleString('en-IN')} saved)</span></div>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; margin-bottom:0.15rem;">
@@ -13008,7 +13044,7 @@
               <div class="prog-track" style="height:6px;">
                 <div style="width:${paidPct.toFixed(1)}%; height:100%; background:var(--primary);"></div>
               </div>
-              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">${m.paidDcKwh.toFixed(0)} kWh billed | ₹${Math.round(m.paidDcCost).toLocaleString('en-IN')} net</div>
+              <div style="font-size:0.67rem; color:var(--text-muted); margin-top:0.1rem;">${m.paidDcKwh.toFixed(0)} kWh billed | <span class="privacy-sensitive">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')} net</span></div>
             </div>
           </div>
         </div>
@@ -13091,7 +13127,7 @@
             <td>${m.acPackKwh.toFixed(1)} kWh</td>
             <td>~${m.acKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--success);">${m.acSharePct.toFixed(1)}%</strong></td>
-            <td style="font-weight:700; color:var(--success);">₹${Math.round(m.acCost).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="font-weight:700; color:var(--success);">₹${Math.round(m.acCost).toLocaleString('en-IN')}</td>
             <td>₹${acRateKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
           <tr>
@@ -13100,7 +13136,7 @@
             <td>${m.ehubPackKwh.toFixed(1)} kWh</td>
             <td>~${m.ehubKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--wallet);">${m.ehubSharePct.toFixed(1)}%</strong></td>
-            <td style="font-weight:800; color:var(--wallet);">₹0</td>
+            <td class="privacy-sensitive" style="font-weight:800; color:var(--wallet);">₹0</td>
             <td style="color:var(--wallet); font-weight:700;">₹0.00<span class="lbl-full"> / km</span></td>
           </tr>
           <tr>
@@ -13109,7 +13145,7 @@
             <td>${m.paidDcPackKwh.toFixed(1)} kWh</td>
             <td>~${m.paidDcKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--primary);">${m.paidDcSharePct.toFixed(1)}%</strong></td>
-            <td style="font-weight:700; color:var(--primary);">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="font-weight:700; color:var(--primary);">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
             <td>₹${paidDcRateKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
           <tr style="background:rgba(56, 189, 248, 0.05);">
@@ -13118,7 +13154,7 @@
             <td>${m.totalDcPackKwh.toFixed(1)} kWh</td>
             <td>~${m.totalDcKm.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--primary);">${m.totalDcSharePct.toFixed(1)}%</strong></td>
-            <td style="font-weight:700;">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="font-weight:700;">₹${Math.round(m.paidDcCost).toLocaleString('en-IN')}</td>
             <td style="color:var(--success); font-weight:700;">₹${totDcRateKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
           <tr class="tbl-total-row">
@@ -13127,7 +13163,7 @@
             <td><strong>${m.totalPackKwh.toFixed(1)} kWh</strong></td>
             <td><strong>${m.odo.toLocaleString('en-IN')} km</strong></td>
             <td><strong>100%</strong></td>
-            <td style="font-weight:800; color:var(--success);">₹${Math.round(m.totalCost).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="font-weight:800; color:var(--success);">₹${Math.round(m.totalCost).toLocaleString('en-IN')}</td>
             <td style="font-weight:800; color:var(--success);">₹${m.blendedCostPerKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
           </tr>
         `;
@@ -13368,7 +13404,7 @@
       try { if (typeof fn === 'function') fn(); } catch(e) { console.error('EV Suite Error:', e); }
     }
 
-    function switchMainTab(tabId) {
+    function switchMainTab(tabId, opts = {}) {
       if (tabId !== 'tab-wallets' && typeof mapRepinStationIdV108 !== 'undefined' && mapRepinStationIdV108 && typeof cancelStationRepinModeV108 === 'function') {
         cancelStationRepinModeV108();
       }
@@ -13378,7 +13414,7 @@
       if (tabId !== 'tab-wallets' && document.getElementById('svg-map-viewport')?.classList.contains('is-fullscreen') && typeof toggleMapFullscreenV105 === 'function') {
         toggleMapFullscreenV105(true);
       }
-      if (typeof triggerHapticV104 === 'function' && typeof appBootCompletedV56 !== 'undefined' && appBootCompletedV56) triggerHapticV104();
+      if (typeof triggerHapticV104 === 'function' && typeof appBootCompletedV56 !== 'undefined' && appBootCompletedV56 && !opts.instant) triggerHapticV104();
       const applyTabDomV109 = () => {
         let activeBtn = null;
         document.querySelectorAll('.tab-btn').forEach(b => {
@@ -13389,17 +13425,32 @@
             b.classList.remove('active');
           }
         });
-        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        if (activeBtn && !opts.instant && typeof activeBtn.scrollIntoView === 'function') {
           try { activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
         }
         document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
         const pane = document.getElementById(tabId);
         if (pane) pane.classList.add('active');
       };
+      if (typeof activeTabViewTransitionV109 !== 'undefined' && activeTabViewTransitionV109) {
+        try { activeTabViewTransitionV109.skipTransition(); } catch (e) {}
+        activeTabViewTransitionV109 = null;
+      }
       const prefersReduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const canVt = typeof appBootCompletedV56 !== 'undefined' && appBootCompletedV56 && !prefersReduced && typeof document.startViewTransition === 'function';
+      const canVt = !opts.instant && !window.__EV_DISABLE_VIEW_TRANSITIONS__ && !document.hidden && typeof appBootCompletedV56 !== 'undefined' && appBootCompletedV56 && !prefersReduced && typeof document.startViewTransition === 'function';
       if (canVt) {
-        try { document.startViewTransition(applyTabDomV109); } catch (e) { applyTabDomV109(); }
+        try {
+          const vt = document.startViewTransition(applyTabDomV109);
+          activeTabViewTransitionV109 = vt;
+          if (vt && vt.finished && typeof vt.finished.finally === 'function') {
+            vt.finished.catch(() => {}).finally(() => {
+              if (activeTabViewTransitionV109 === vt) activeTabViewTransitionV109 = null;
+            });
+          }
+        } catch (e) {
+          activeTabViewTransitionV109 = null;
+          applyTabDomV109();
+        }
       } else {
         applyTabDomV109();
       }
@@ -15103,9 +15154,9 @@
 
                   <!-- PLATFORM FEE, GATEWAY FEE, SESSION FEE & MANUAL TOTAL OVERRIDE -->
                   <details style="margin-top:0.45rem; background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:0.38rem; padding:0.42rem 0.6rem;" ${hasAdvFees || (leg.manualTotalCost !== null && leg.manualTotalCost !== undefined) ? 'open' : ''}>
-                    <summary style="cursor:pointer; font-size:0.72rem; font-weight:700; color:var(--text-muted); list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                    <summary style="cursor:pointer; font-size:0.72rem; font-weight:700; color:var(--text-muted); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:0.45rem;">
                       <span>⚙️ Platform Fee (₹/u), Gateway Fee (%), Parking &amp; Manual Bill Override</span>
-                      <span style="color:var(--primary);">${hasAdvFees ? 'Active' : 'Optional ▾'}</span>
+                      <span style="color:var(--primary); white-space:nowrap; flex-shrink:0;">${hasAdvFees ? 'Active' : 'Optional ▾'}</span>
                     </summary>
                     <div class="grid-inputs" style="margin-top:0.45rem;">
                       ${leg.chargeType !== 'ac' ? `
@@ -16011,7 +16062,7 @@
           }
           const unitsInput = document.getElementById(`cs-units-input-${idx}`);
           if (unitsInput && !hasManualUnits) {
-            unitsInput.placeholder = `${autoBilledUnits.toFixed(2)} kWh (auto)`;
+            unitsInput.placeholder = `${autoBilledUnits.toFixed(2)} u (auto)`;
           }
           const totalInput = document.getElementById(`cs-total-input-${idx}`);
           if (totalInput && !hasManualTotal) {
@@ -16563,7 +16614,7 @@
       const packKwh = (hasManualHotelUnits && autoPackKwh <= 0) ? (meterUnits * eff) : autoPackKwh;
       const hotelUnitsInput = document.getElementById('hotel-manual-units');
       if (hotelUnitsInput && !hasManualHotelUnits) {
-        hotelUnitsInput.placeholder = `${autoMeterUnits.toFixed(1)} kWh (auto)`;
+        hotelUnitsInput.placeholder = `${autoMeterUnits.toFixed(1)} u (auto)`;
       }
 
       const timeNeeded = meterUnits / drawKw;
@@ -17238,7 +17289,7 @@
             <td><strong>${(Number(l.odo) || 0).toLocaleString('en-IN')} km</strong></td>
             <td><span class="badge ${typeBadgeClass}" style="margin:0;">${escHtml(l.type)}</span>${l.center ? `<span class="mob-sub">${escHtml(l.center)}</span>` : ''}${l.notes ? `<span class="mob-sub">${escHtml(l.notes)}</span>` : ''}</td>
             <td>${escHtml(l.center)}</td>
-            <td style="font-weight:700; color:var(--success);">₹${(Number(l.cost) || 0).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="font-weight:700; color:var(--success);">₹${(Number(l.cost) || 0).toLocaleString('en-IN')}</td>
             <td style="font-size:0.75rem; color:var(--text-muted);">${l.refNo ? `<strong style="color:var(--primary); font-size:0.68rem;">#${escHtml(l.refNo)}</strong> ` : ''}${escHtml(l.notes)}</td>
             <td><div class="action-cell">${renderRowPhotoBtnV106('maint', l.id, `${l.date} ${l.type}`)}<button class="btn-edit" onclick="openEditModal('maint', '${escapeJsArg(l.id)}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteMaintRecord('${escapeJsArg(l.id)}')">Del</button></div></td>
           </tr>
@@ -18591,8 +18642,8 @@
           mgNextLine.style.color = mgColor;
         }
         if (mgLastLine) {
-          mgLastLine.innerText = latestMgLog
-            ? `Last done: ${(Number(latestMgLog.odo) || 0).toLocaleString('en-IN')} km on ${latestMgLog.date} (₹${(Number(latestMgLog.cost) || 0).toLocaleString('en-IN')})`
+          mgLastLine.innerHTML = latestMgLog
+            ? `Last done: ${(Number(latestMgLog.odo) || 0).toLocaleString('en-IN')} km on ${escHtml(latestMgLog.date)} (<span class="privacy-sensitive">₹${(Number(latestMgLog.cost) || 0).toLocaleString('en-IN')}</span>)`
             : 'Last done: No MG Official Service logged yet';
         }
 
@@ -18607,7 +18658,7 @@
           let statusHtml = '';
           let rowStyle = '';
           if (matchedLog) {
-            remHtml = `<strong style="color:var(--success);">Done @ ${(Number(matchedLog.odo) || 0).toLocaleString('en-IN')} km</strong><div style="font-size:0.68rem; color:var(--text-muted);">${escHtml(matchedLog.date)} &bull; ₹${(Number(matchedLog.cost) || 0).toLocaleString('en-IN')}</div>`;
+            remHtml = `<strong style="color:var(--success);">Done @ ${(Number(matchedLog.odo) || 0).toLocaleString('en-IN')} km</strong><div style="font-size:0.68rem; color:var(--text-muted);">${escHtml(matchedLog.date)} &bull; <span class="privacy-sensitive">₹${(Number(matchedLog.cost) || 0).toLocaleString('en-IN')}</span></div>`;
             statusHtml = '<span class="badge badge-safe">Logged ✓</span>';
             rowStyle = 'background:rgba(34, 197, 94, 0.06);';
           } else if (isAutoPassedInit(m)) {
@@ -19579,7 +19630,7 @@
     function generateBackupPayload() {
       return {
         app: "MG Windsor EV Master Command Suite",
-        version: "v109.28",
+        version: "v109.32",
         exportTimestamp: new Date().toISOString(),
         lastLocalEditTs: Number(safeStorageGet(LAST_LOCAL_EDIT_TS_KEY) || 0) || Date.now(),
         vehicle: "MG Windsor EV Excite (38 kWh LFP)",
@@ -20968,7 +21019,7 @@
           <tr>
             <td><strong style="color:var(--primary);">#${escHtml(dispEventId)}</strong></td>
             <td><strong>${escHtml(t.date || '')}</strong></td>
-            <td style="font-weight:700; color:var(--text);">${escHtml(t.name || 'Trip')}<br><span class="badge ${(t.tripType === 'Business') ? 'badge-biz' : 'badge-pers'}" style="margin-top:0.15rem; font-size:0.66rem; padding:0.1rem 0.35rem;">${t.tripType === 'Business' ? '💼 Business' : '🏠 Personal'}</span><span class="mob-sub"><span style="color:var(--primary); font-weight:700;">#${escHtml(dispEventId)}</span> &bull; <span class="iso-date">${escHtml(t.date || '')}</span> &bull; ${safeStartOdo.toLocaleString('en-IN')}&rarr;${safeEndOdo.toLocaleString('en-IN')} km</span><span class="mob-sub">${mobSocPart}<span style="color:var(--success); font-weight:700;">${(Number(energyKwh) || 0).toFixed(1)} kWh</span>${tollVal > 0 ? ` &bull; <span style="color:var(--solar);">Toll ₹${tollVal.toLocaleString('en-IN')}</span>` : ''}</span>${mobCondTxt ? `<span class="mob-sub">${escHtml(mobCondTxt)}</span>` : ''}</td>
+            <td style="font-weight:700; color:var(--text);">${escHtml(t.name || 'Trip')}<br><span class="badge ${(t.tripType === 'Business') ? 'badge-biz' : 'badge-pers'}" style="margin-top:0.15rem; font-size:0.66rem; padding:0.1rem 0.35rem;">${t.tripType === 'Business' ? '💼 Business' : '🏠 Personal'}</span><span class="mob-sub"><span style="color:var(--primary); font-weight:700;">#${escHtml(dispEventId)}</span> &bull; <span class="iso-date">${escHtml(t.date || '')}</span> &bull; ${safeStartOdo.toLocaleString('en-IN')}&rarr;${safeEndOdo.toLocaleString('en-IN')} km</span><span class="mob-sub">${mobSocPart}<span style="color:var(--success); font-weight:700;">${(Number(energyKwh) || 0).toFixed(1)} kWh</span>${tollVal > 0 ? ` &bull; <span class="privacy-sensitive" style="color:var(--solar);">Toll ₹${tollVal.toLocaleString('en-IN')}</span>` : ''}</span>${mobCondTxt ? `<span class="mob-sub">${escHtml(mobCondTxt)}</span>` : ''}</td>
             <td style="color:var(--text-muted); font-size:0.75rem; white-space:nowrap;">${safeStartOdo.toLocaleString('en-IN')} &rarr; ${safeEndOdo.toLocaleString('en-IN')} km</td>
             <td><strong style="color:var(--primary); font-size:0.95rem;">${safeDist.toLocaleString('en-IN')} km</strong><span class="mob-sub" style="color:var(--text); font-weight:700;">${safeWh.toFixed(0)} Wh/km</span><span class="mob-sub">${econStr.replace(' km/kWh', ' km/u')}</span><span class="mob-sub" style="color:var(--primary);">${kmPerPctStr}</span></td>
             <td style="font-size:0.8rem;">${socStr}</td>
@@ -20976,7 +21027,7 @@
             <td><strong style="color:var(--text);">${safeWh.toFixed(1)}</strong> Wh/km</td>
             <td style="color:var(--primary); font-size:0.75rem;">${kmPerPctStr}</td>
             <td style="color:var(--text-muted); font-size:0.75rem;">${econStr}</td>
-            <td style="color:var(--solar); font-size:0.75rem;">₹${tollVal.toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="color:var(--solar); font-size:0.75rem;">₹${tollVal.toLocaleString('en-IN')}</td>
             <td style="font-size:0.72rem; color:var(--text-muted); max-width:180px;">${escHtml(mobCondTxt || 'Standard transit')}</td>
             <td><div class="action-cell">${renderRowPhotoBtnV106('trip', t.id, `${t.date} ${t.name}`)}<button class="btn-edit" onclick="openEditModal('trip', '${escapeJsArg(t.id)}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteLifetimeTrip('${escapeJsArg(t.id)}')">Del</button></div></td>
           </tr>
@@ -21015,7 +21066,7 @@
             const fWh = fKm > 0 ? Math.round((fKwh * 1000.0) / fKm) : 0;
             const fKmKwh = fKwh > 0 ? (fKm / fKwh).toFixed(2) : '0.00';
             subBar.style.display = 'flex';
-            subBar.innerHTML = `<span>🔎 <strong>Filtered Subtotal (${fCnt} trip${fCnt === 1 ? '' : 's'}):</strong> <strong>${Math.round(fKm).toLocaleString('en-IN')} km</strong> &bull; ${fWh} Wh/km (<strong>${fKmKwh} km/kWh</strong>) &bull; Spend <strong style="color:var(--success);">₹${Math.round(fSpend).toLocaleString('en-IN')}</strong></span><span style="color:var(--primary); font-weight:700;">₹${fKm > 0 ? (fSpend / fKm).toFixed(2) : '0.00'}/km</span>`;
+            subBar.innerHTML = `<span>🔎 <strong>Filtered Subtotal (${fCnt} trip${fCnt === 1 ? '' : 's'}):</strong> <strong>${Math.round(fKm).toLocaleString('en-IN')} km</strong> &bull; ${fWh} Wh/km (<strong>${fKmKwh} km/kWh</strong>) &bull; Spend <strong class="privacy-sensitive" style="color:var(--success);">₹${Math.round(fSpend).toLocaleString('en-IN')}</strong></span><span style="color:var(--primary); font-weight:700;">₹${fKm > 0 ? (fSpend / fKm).toFixed(2) : '0.00'}/km</span>`;
           } else {
             subBar.style.display = 'none';
           }
@@ -22951,7 +23002,7 @@
             <td style="color:var(--success); font-weight:700;">${kwh.toFixed(2)} kWh</td>
             <td>${mins} min</td>
             <td style="color:var(--primary); font-weight:700;">${avgKw.toFixed(2)} kW</td>
-            <td style="font-weight:700;">${isEhub ? '<span class="badge badge-wallet" style="margin:0;">🎁 ₹0 eHUB</span>' : '₹' + Math.round(netCost).toLocaleString('en-IN')}<span class="mob-sub" style="color:var(--success); font-weight:700;">${kwh.toFixed(1)} kWh</span><span class="mob-sub" style="color:${isEhub ? 'var(--wallet)' : 'var(--solar)'};">₹${costPerKm.toFixed(2)}/km</span></td>
+            <td style="font-weight:700;"><span class="privacy-sensitive">${isEhub ? '<span class="badge badge-wallet" style="margin:0;">🎁 ₹0 eHUB</span>' : '₹' + Math.round(netCost).toLocaleString('en-IN')}</span><span class="mob-sub" style="color:var(--success); font-weight:700;">${kwh.toFixed(1)} kWh</span><span class="mob-sub" style="color:${isEhub ? 'var(--wallet)' : 'var(--solar)'};">₹${costPerKm.toFixed(2)}/km</span></td>
             <td><strong style="color:${isEhub ? 'var(--wallet)' : 'var(--solar)'};">₹${costPerKm.toFixed(2)}/km</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">~${Math.round(estKm)} km added</span></td>
             <td style="font-size:0.74rem; color:var(--text-muted); max-width:175px;">${s.refNo ? `<strong style="color:var(--primary); font-size:0.68rem;">#${escHtml(s.refNo)}</strong> ` : ''}${Array.isArray(s.expTags) && s.expTags.length ? `<span style="color:var(--wallet); font-size:0.67rem; font-weight:700;">[${s.expTags.map(t => escHtml(t)).join(', ')}]</span><br>` : (s.refNo ? '<br>' : '')}${escHtml(s.notes || '')}</td>
             <td><div class="action-cell">${renderRowPhotoBtnV106('dc', s.id, `${s.date} ${s.station}`)}<button class="btn-edit" onclick="openEditModal('dc', '${sid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteDcSession('${sid}')">Del</button></div></td>
@@ -22971,7 +23022,7 @@
           <td style="color:var(--success); font-weight:800;">${totKwh.toFixed(2)} kWh</td>
           <td><strong>${totMins}m (${(totMins/60).toFixed(1)}h)</strong></td>
           <td style="color:var(--primary); font-weight:800;">${overallAvgKw.toFixed(2)} kW avg</td>
-          <td style="font-weight:800; color:var(--success);">₹${Math.round(totCost).toLocaleString('en-IN')}<span class="mob-sub" style="color:var(--success); font-weight:700;">${totKwh.toFixed(1)} kWh</span><span class="mob-sub" style="color:var(--solar);">₹${blendedDcCostKm.toFixed(2)}/km</span></td>
+          <td style="font-weight:800; color:var(--success);"><span class="privacy-sensitive">₹${Math.round(totCost).toLocaleString('en-IN')}</span><span class="mob-sub" style="color:var(--success); font-weight:700;">${totKwh.toFixed(1)} kWh</span><span class="mob-sub" style="color:var(--solar);">₹${blendedDcCostKm.toFixed(2)}/km</span></td>
           <td><strong style="color:var(--solar); font-size:0.9rem;">₹${blendedDcCostKm.toFixed(2)}/km</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">~${Math.round(totEstKm).toLocaleString('en-IN')} km</span></td>
           <td style="color:var(--text-muted); font-size:0.74rem;">Blended ₹${totKwh > 0 ? (totCost / totKwh).toFixed(2) : '0.00'}/kWh (@ ${Math.round(avgWhkm)} Wh/km)</td>
           <td style="color:var(--text-muted); font-size:0.68rem;"><span class="mob-only" style="text-align:right;">~${Math.round(totEstKm).toLocaleString('en-IN')}<br>km</span></td>
@@ -23218,7 +23269,7 @@
             <td>${s.socIn}% &rarr; <strong>${s.socOut}%</strong> <span style="color:var(--success); font-weight:700;">(+${dSoc}%)</span></td>
             <td><strong style="color:var(--success);">${kwh.toFixed(2)} kWh</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">Wall: ${wall.toFixed(1)} u</span></td>
             <td><span class="badge ${slabBadgeClass}" style="margin:0;">${escHtml(slabLbl)}</span>${(s.ebMeterIn !== undefined && s.ebMeterIn !== null) ? `<br><span style="font-size:0.66rem; color:var(--text-muted);">EB: ${Number(s.ebMeterIn).toLocaleString('en-IN')}${(s.ebMeterOut !== undefined && s.ebMeterOut !== null) ? '&rarr;' + Number(s.ebMeterOut).toLocaleString('en-IN') : ''}${s.cycleUnits !== null && s.cycleUnits !== undefined ? ' (' + s.cycleUnits + ((s.cycleUnitsOut !== null && s.cycleUnitsOut !== undefined) ? '&rarr;' + s.cycleUnitsOut : '') + 'u' + ((s.houseLoadUnits !== null && s.houseLoadUnits !== undefined && s.houseLoadUnits > 0) ? ' &bull; ~' + Number(s.houseLoadUnits).toFixed(1) + 'u house' : '') + ')' : ''}</span>` : ''}</td>
-            <td><strong style="color:var(--solar);">₹${cost.toFixed(0)}</strong><br><span class="lbl-full" style="font-size:0.68rem; color:var(--text-muted);">₹${delivRate.toFixed(2)}/kWh deliv</span><span class="mob-sub" style="color:var(--primary); font-weight:700;">₹${costPerKm.toFixed(2)}/km</span><span class="mob-sub">${wall.toFixed(1)}u</span></td>
+            <td><strong class="privacy-sensitive" style="color:var(--solar);">₹${cost.toFixed(0)}</strong><br><span class="lbl-full" style="font-size:0.68rem; color:var(--text-muted);">₹${delivRate.toFixed(2)}/kWh deliv</span><span class="mob-sub" style="color:var(--primary); font-weight:700;">₹${costPerKm.toFixed(2)}/km</span><span class="mob-sub">${wall.toFixed(1)}u</span></td>
             <td><strong style="color:var(--primary);">₹${costPerKm.toFixed(2)}/km</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">~${Math.round(estKm)} km added</span></td>
             <td style="font-size:0.72rem; color:var(--text-muted); max-width:210px;"><strong>${escHtml(s.timeIn || '')} &rarr; ${escHtml(s.timeOut || '')}</strong>${deskSoakHtml}${escHtml(s.notes || '')}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('ac', '${sid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteAcSession('${sid}')">Del</button></div></td>
@@ -23229,7 +23280,7 @@
       const weightedSlabRate = totWall > 0 ? (totCost / totWall) : 0;
       const blendedAcCostKm = totEstKm > 0 ? (totCost / totEstKm) : 0;
 
-      if (badge) badge.innerText = `${list.length} AC Charges: ${totWall.toFixed(1)} u | ₹${Math.round(totCost).toLocaleString('en-IN')} | ₹${blendedAcCostKm.toFixed(2)}/km`;
+      if (badge) badge.innerHTML = `${list.length} AC Charges: ${totWall.toFixed(1)} u | <span class="privacy-sensitive">₹${Math.round(totCost).toLocaleString('en-IN')}</span> | ₹${blendedAcCostKm.toFixed(2)}/km`;
 
       const totalRow = list.length ? `
         <tr class="tbl-total-row">
@@ -23238,7 +23289,7 @@
           <td>&mdash;</td>
           <td><strong style="color:var(--success);">${totKwh.toFixed(2)} kWh</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">${totWall.toFixed(1)} wall u</span></td>
           <td><strong>Avg ₹${weightedSlabRate.toFixed(2)}/u</strong></td>
-          <td style="color:var(--solar); font-weight:800;">₹${Math.round(totCost).toLocaleString('en-IN')}<span class="mob-sub" style="color:var(--primary); font-weight:700;">₹${blendedAcCostKm.toFixed(2)}/km</span></td>
+          <td style="color:var(--solar); font-weight:800;"><span class="privacy-sensitive">₹${Math.round(totCost).toLocaleString('en-IN')}</span><span class="mob-sub" style="color:var(--primary); font-weight:700;">₹${blendedAcCostKm.toFixed(2)}/km</span></td>
           <td><strong style="color:var(--primary); font-size:0.9rem;">₹${blendedAcCostKm.toFixed(2)}/km</strong><br><span style="font-size:0.68rem; color:var(--text-muted);">~${Math.round(totEstKm).toLocaleString('en-IN')} km</span></td>
           <td style="color:var(--text-muted); font-size:0.72rem;">Slab-Weighted Home AC Cost (@ ${Math.round(avgWhkm)} Wh/km)</td>
           <td style="color:var(--text-muted); font-size:0.68rem;"><span class="mob-only" style="text-align:right;">~${Math.round(totEstKm).toLocaleString('en-IN')}<br>km</span></td>
@@ -24148,7 +24199,16 @@
             chev.className = 'card-collapse-chevron';
             chev.title = 'Tap to collapse or expand section';
             chev.innerText = '▾';
-            headerEl.appendChild(chev);
+            const titleEl = headerEl.firstElementChild;
+            if (headerEl.classList.contains('card-title') && titleEl && headerEl.children.length > 1) {
+              const topRow = document.createElement('div');
+              topRow.className = 'card-title-top-row';
+              headerEl.insertBefore(topRow, titleEl);
+              topRow.appendChild(titleEl);
+              topRow.appendChild(chev);
+            } else {
+              headerEl.appendChild(chev);
+            }
           }
 
           if (savedMap[key] === true || (savedMap[key] === undefined && card.getAttribute('data-default-collapsed') === '1')) {
@@ -24269,7 +24329,7 @@
         : '';
 
       const summary = [
-        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v109.28)`,
+        `MG WINDSOR EV (38 kWh LFP) — OWNERSHIP & BATTERY DOSSIER (v109.32)`,
         `Date: ${new Date().toLocaleDateString('en-IN')} | Reg: ${regNo} | VIN: ${vin}`,
         `Odometer: ${odo.toLocaleString('en-IN')} km | SOH: ${soh.toFixed(1)}% (${getEffectivePack().toFixed(1)} kWh)`,
         ...(healthLineTxt ? [healthLineTxt] : []),
@@ -24467,7 +24527,7 @@
         <div class="dos-header">
           <div>
             <div class="dos-title">EV Ownership, Battery Health &amp; Service Dossier</div>
-            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v109.28</div>
+            <div class="dos-sub">MG Windsor EV (Excite 38 kWh LFP) &bull; Generated on ${todayLabel} &bull; EV Master Command Suite v109.32</div>
           </div>
           <div style="text-align:right; font-size:9.5px; color:#334155;">
             <div><strong>Reg. No.:</strong> ${escapeDossierHtml(regNo)}</div>
@@ -24668,7 +24728,7 @@
 
         <div class="dos-footer">
           <span>Verified Owner Telemetry Record &mdash; MG Windsor EV Excite (38 kWh LFP)</span>
-          <span>Generated offline via EV Master Command Suite v109.28</span>
+          <span>Generated offline via EV Master Command Suite v109.32</span>
         </div>
       `;
 
@@ -24786,7 +24846,7 @@
           } else if (reg.installing) {
             showStatusToast('⬇️ Installing new update in background...');
           } else {
-            showStatusToast('✅ You are already running the latest EV Master v109.28 build!');
+            showStatusToast('✅ You are already running the latest EV Master v109.32 build!');
           }
         }).catch(() => showStatusToast('⚠️ Could not reach update server right now.'));
       };
@@ -28024,14 +28084,14 @@
         const saved = petrolCost - m.energySpend;
         return `
           <tr>
-            <td><strong style="color:var(--primary);">${m.ym}</strong><span class="mob-sub">${m.trips}t &bull; ${Math.round(avgWh)}Wh &bull; ₹${Math.round(m.energySpend).toLocaleString('en-IN')}</span></td>
+            <td><strong style="color:var(--primary);">${m.ym}</strong><span class="mob-sub">${m.trips}t &bull; ${Math.round(avgWh)}Wh &bull; <span class="privacy-sensitive">₹${Math.round(m.energySpend).toLocaleString('en-IN')}</span></span></td>
             <td>${m.trips}</td>
             <td><strong>${Math.round(m.km).toLocaleString('en-IN')}<span class="lbl-full"> km</span><span class="lbl-short">km</span></strong></td>
             <td>${avgWh.toFixed(1)} Wh/km</td>
             <td style="color:var(--success); font-weight:700;">${kmKwh.toFixed(2)}<span class="lbl-full"> km/kWh</span></td>
-            <td>₹${Math.round(m.energySpend).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive">₹${Math.round(m.energySpend).toLocaleString('en-IN')}</td>
             <td>₹${costKm.toFixed(2)}<span class="lbl-full"> / km</span></td>
-            <td style="color:${saved >= 0 ? 'var(--solar)' : 'var(--warning)'}; font-weight:700;">${fmtInrSigned(saved)}</td>
+            <td class="privacy-sensitive" style="color:${saved >= 0 ? 'var(--solar)' : 'var(--warning)'}; font-weight:700;">${fmtInrSigned(saved)}</td>
           </tr>
         `;
       }).join('');
@@ -28224,7 +28284,7 @@
           </table></div>
         </div>
         <div class="dos-footer">
-          <span>EV Master Command Suite v109.28 — Financial Year Expense Statement</span>
+          <span>EV Master Command Suite v109.32 — Financial Year Expense Statement</span>
           <span>${isPrivacyLockedFy ? MASK_FY : `Energy: ₹${Math.round(totEnergy).toLocaleString('en-IN')} | Driver: ₹${Math.round(totDrv).toLocaleString('en-IN')} | Tolls: ₹${Math.round(totToll).toLocaleString('en-IN')}`}</span>
         </div>
       `;
@@ -28858,8 +28918,8 @@
             <td><strong style="color:var(--primary);">${totU} u</strong><span class="mob-sub" style="color:var(--success);">EV ${evU.toFixed(0)}u (${evShare}%)</span></td>
             <td><strong style="color:var(--success);">${evU.toFixed(1)} u</strong> <span style="font-size:0.7rem; color:var(--text-muted);">(${evShare}%)</span></td>
             <td>${houseU.toFixed(1)} u</td>
-            <td style="font-weight:700; color:var(--solar);">₹${Math.round(actBill).toLocaleString('en-IN')}<span class="mob-sub" style="color:var(--success);">EV ₹${Math.round(evCst).toLocaleString('en-IN')}</span></td>
-            <td style="font-weight:700; color:var(--success);">₹${Math.round(evCst).toLocaleString('en-IN')}</td>
+            <td class="privacy-sensitive" style="font-weight:700; color:var(--solar);">₹${Math.round(actBill).toLocaleString('en-IN')}<span class="mob-sub" style="color:var(--success);">EV ₹${Math.round(evCst).toLocaleString('en-IN')}</span></td>
+            <td class="privacy-sensitive" style="font-weight:700; color:var(--success);">₹${Math.round(evCst).toLocaleString('en-IN')}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('ebcycle', '${cid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.5rem;" onclick="deleteEbCycle('${cid}')">Del</button></div></td>
           </tr>
         `;
@@ -29544,7 +29604,7 @@
         { id: 'wal-chargemod', name: 'chargeMOD' }
       ].filter(w => { const v = readNum(w.id, 0); return v > 0 && v < 300; });
       if (lowFundedSec.length > 0) {
-        alerts.push({ sev: 'info', tab: 'tab-wallets', el: lowFundedSec[0].id, txt: `💳 ${lowFundedSec.map(x => x.name).slice(0, 2).join('/')}${lowFundedSec.length > 2 ? '+' : ''} Wallet <₹300` });
+        alerts.push({ sev: 'info', tab: 'tab-wallets', el: lowFundedSec[0].id, txt: `💳 ${lowFundedSec.map(x => x.name).slice(0, 2).join('/')}${lowFundedSec.length > 2 ? '+' : ''} Wallet <₹300`, privacy: true });
       }
       if (typeof computeActiveRouteWalletShortfallsV72 === 'function') {
         const { deficits } = computeActiveRouteWalletShortfallsV72();
@@ -31580,7 +31640,7 @@
         const payload = generateBackupPayload();
         const uploadObj = encryptOn ? await encryptPayloadToEnvelopeV51(payload, pass) : payload;
         const body = {
-          description: `EV Master Command Suite v109.28 Private Sync${encryptOn ? ' [AES-256 Encrypted]' : ''} (Odo ${payload.currentOdo} km)`,
+          description: `EV Master Command Suite v109.32 Private Sync${encryptOn ? ' [AES-256 Encrypted]' : ''} (Odo ${payload.currentOdo} km)`,
           public: false,
           files: {
             'ev_master_cloud_sync.json': {
@@ -31619,7 +31679,7 @@
         saveGistSyncCredentials(label);
         if (typeof recordBackupExportedNow === 'function') recordBackupExportedNow();
         if (meta) meta.innerText = label;
-        showStatusToast(`☁️ Pushed ${encryptOn ? 'AES-256 encrypted ' : ''}v109.28 snapshot to Private Gist (${gistId.slice(0, 8)}…)!`);
+        showStatusToast(`☁️ Pushed ${encryptOn ? 'AES-256 encrypted ' : ''}v109.32 snapshot to Private Gist (${gistId.slice(0, 8)}…)!`);
       } catch (err) {
         if (badge) { badge.className = 'badge badge-danger'; badge.innerText = '❌ Push Failed'; }
         showStatusToast('❌ Gist Push failed: ' + err.message);
@@ -32221,7 +32281,7 @@
             <td style="font-size:0.74rem; color:var(--text-muted);">${escHtml(item.spec || '—')}</td>
             <td class="iso-date">${escHtml(item.pdate || '—')}</td>
             <td class="iso-date"><strong>${escHtml(item.wdate || '—')}</strong></td>
-            <td style="font-weight:700; color:var(--success);">₹${cost.toLocaleString('en-IN')}<div class="mob-only">${statusHtml}</div></td>
+            <td style="font-weight:700; color:var(--success);"><span class="privacy-sensitive">₹${cost.toLocaleString('en-IN')}</span><div class="mob-only">${statusHtml}</div></td>
             <td>${statusHtml}</td>
             <td><div class="action-cell"><button class="btn-edit" onclick="openEditModal('accessory', '${aid}')">Edit</button><button class="btn-danger" style="padding:0.2rem 0.45rem;" onclick="deleteAccessoryRecord('${aid}')">Del</button></div></td>
           </tr>
@@ -33564,7 +33624,7 @@
           'END:VEVENT'
         ].join('\r\n');
       }).join('\r\n');
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EV Master Command Suite v109.28//EN', 'CALSCALE:GREGORIAN', vEvents, 'END:VCALENDAR'].join('\r\n');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EV Master Command Suite v109.32//EN', 'CALSCALE:GREGORIAN', vEvents, 'END:VCALENDAR'].join('\r\n');
       triggerBlobDownload(ics, 'text/calendar', filename);
       showStatusToast(toastMsg || `📅 Exported ${filename} — tap to add lock-screen alarm in Apple Calendar!`);
     }
@@ -33717,7 +33777,7 @@
       const sbiSub = document.getElementById('cbcap-sbi-sub');
       if (sbiBadge) {
         sbiBadge.innerText = `₹${Math.round(sbiCb).toLocaleString('en-IN')} / ₹2,000 CB`;
-        sbiBadge.className = 'badge ' + (sbiSpend >= 40000 ? 'badge-danger' : (sbiSpend >= 34000 ? 'badge-warn' : 'badge-safe'));
+        sbiBadge.className = 'badge privacy-sensitive ' + (sbiSpend >= 40000 ? 'badge-danger' : (sbiSpend >= 34000 ? 'badge-warn' : 'badge-safe'));
       }
       if (sbiBar) {
         sbiBar.style.width = `${sbiPct.toFixed(1)}%`;
@@ -33732,7 +33792,7 @@
       const axisSub = document.getElementById('cbcap-axis-sub');
       if (axisBadge) {
         axisBadge.innerText = `₹${Math.round(axisCb).toLocaleString('en-IN')} / ₹4,000 CB`;
-        axisBadge.className = 'badge ' + (axisCb >= 4000 ? 'badge-danger' : (axisCb >= 3400 ? 'badge-warn' : 'badge-wallet'));
+        axisBadge.className = 'badge privacy-sensitive ' + (axisCb >= 4000 ? 'badge-danger' : (axisCb >= 3400 ? 'badge-warn' : 'badge-wallet'));
       }
       if (axisBar) {
         axisBar.style.width = `${axisPct.toFixed(1)}%`;
@@ -34403,7 +34463,7 @@
           return { reachable: false, directKm, reason: `Strict CPO Only (${lbl}): No active "${lbl}" chargers available. Uncheck "Strict CPO Only" or restore skipped stops.` };
         }
       }
-      const minOriginKm = allowNearOrigin ? 1 : 15;
+      const minOriginKm = allowNearOrigin ? 0 : 15;
       const maxEllipse = Math.max(directCostKm * 1.40, directCostKm + 70);
       let cands = usableAll.filter(s => {
         const mA = roadMetrics(origin, s), mB = roadMetrics(s, dest);
@@ -34471,7 +34531,10 @@
 
             const edgeE = edgeEnergyDrop(nodes[u], nodes[v], legKm, uDepSoc);
             const arrSoc = Math.min(100.0, uDepSoc - edgeE.dropPct);
-            const reqFloor = (v === DEST_IDX) ? targetDestFloor : floorSoc;
+            const baseFloor = (v === DEST_IDX) ? targetDestFloor : floorSoc;
+            const reqFloor = (allowNearOrigin && u === 0 && v !== DEST_IDX && legKm <= 8)
+              ? Math.max(5, floorSoc - 2.5)
+              : baseFloor;
             if (arrSoc < reqFloor) continue;
 
             const driveMins = (legM.driveCostKm / cruiseKmh) * 60.0;
@@ -35019,7 +35082,7 @@
         }
       }
 
-      const outArrSoc = Math.round(outSol.finalArrSoc);
+      let outArrSoc = Number(outSol.finalArrSoc);
       let preRetSol = Object.assign({}, outSol, { outboundLegCount: outSol.legs.length });
       let destAcLegIdx = -1;
       let needsDestCharge = false;
@@ -35055,7 +35118,7 @@
           needsDestCharge = true;
           destAcLegIdx = preRetSol.legs.length - 1;
         }
-        postRoamStartSoc = Math.round(roamSeg.finalArrSoc);
+        postRoamStartSoc = Number(roamSeg.finalArrSoc);
       } else if (destAcAvailable && outArrSoc < 98) {
         needsDestCharge = true;
         destAcLegIdx = outSol.legs.length - 1;
@@ -35069,16 +35132,34 @@
       });
 
       if (tripMode === 'roundtrip') {
-        const retStartSoc = postRoamStartSoc;
+        let retStartSoc = postRoamStartSoc;
         const allowNearDest = !(destAcAvailable && retStartSoc >= 98);
-        const retSol = solveAbrpOneWay(dest, origin, retStartSoc, floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool, strictCpo, floorSoc, elevEnabled, exclSet, chargePolicy, allowNearDest);
+        let retSol = solveAbrpOneWay(dest, origin, retStartSoc, floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool, strictCpo, floorSoc, elevEnabled, exclSet, chargePolicy, allowNearDest);
+        if (!retSol.reachable && !destAcAvailable && !viaPt && destRoamKm === 0) {
+          const boostedDestFloor = Math.min(maxStopSoc - 10, Math.max(destFloorSoc + 10, floorSoc + 12));
+          if (boostedDestFloor > outArrSoc + 1) {
+            const boostedOut = solveAbrpOneWay(origin, dest, departSoc, floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool, strictCpo, boostedDestFloor, elevEnabled, exclSet, chargePolicy, false);
+            if (boostedOut && boostedOut.reachable) {
+              const boostedRet = solveAbrpOneWay(dest, origin, Number(boostedOut.finalArrSoc), floorSoc, maxStopSoc, whkm, effectivePack, cpoPref, pool, strictCpo, floorSoc, elevEnabled, exclSet, chargePolicy, true);
+              if (boostedRet && boostedRet.reachable) {
+                outSol = boostedOut;
+                outArrSoc = Number(boostedOut.finalArrSoc);
+                preRetSol = Object.assign({}, boostedOut, { outboundLegCount: boostedOut.legs.length });
+                postRoamStartSoc = outArrSoc;
+                retStartSoc = outArrSoc;
+                retSol = boostedRet;
+              }
+            }
+          }
+        }
         if (!retSol.reachable) {
           lastAbrpSolution = null;
           if (badgeEl) { badgeEl.className = 'badge badge-danger'; badgeEl.innerText = destAcAvailable ? (strictCpo ? 'Return Strict Gap' : 'Return Unreachable') : 'No Dest DC Reachable'; }
           const roamNote = destRoamKm > 0 ? ` + ${destRoamKm} km local roaming` : '';
+          const retStartDisp = Math.round(retStartSoc);
           const hint = destAcAvailable
-            ? `Outbound${roamNote} finished at ${escHtml(dest.name)} (${retStartSoc}% SoC), but the <strong>return leg</strong> failed: ${escHtml(retSol.reason)}`
-            : `After outbound${roamNote} at ${escHtml(dest.name)} (<strong>${retStartSoc}% SoC</strong>), with <strong>Hotel Overnight AC OFF</strong> no public DC charger is reachable holding &ge;${floorSoc}% floor. Try raising <strong>Stop Charge Target to 90%</strong>, unchecking <strong>Strict CPO Only</strong>, or checking <strong>🏨 Hotel / Destination Overnight AC Available</strong>.`;
+            ? `Outbound${roamNote} finished at ${escHtml(dest.name)} (${retStartDisp}% SoC), but the <strong>return leg</strong> failed: ${escHtml(retSol.reason)}`
+            : `After outbound${roamNote} at ${escHtml(dest.name)} (<strong>${retStartDisp}% SoC</strong>), with <strong>Hotel Overnight AC OFF</strong> no public DC charger is reachable holding &ge;${floorSoc}% floor. Try raising <strong>Stop Charge Target to 90%</strong>, unchecking <strong>Strict CPO Only</strong>, or checking <strong>🏨 Hotel / Destination Overnight AC Available</strong>.`;
           if (listEl) listEl.innerHTML = `<div class="v48-abrp-step" style="border-left:3px solid var(--danger); color:var(--danger);">⚠️ ${hint}</div>`;
           if (showToast) showStatusToast('⚠️ Return leg unreachable without Destination AC — try 90% target or check Hotel AC.', 'warn');
           return;
@@ -38392,7 +38473,7 @@
       const statusTxt = hasDrift
         ? `<span style="color:var(--warning); font-weight:700;">Δ eHUB ${diffEh >= 0 ? '+' : ''}${diffEh} u • Paid ${diffPaid >= 0 ? '+' : ''}${diffPaid} u</span>`
         : `<span style="color:var(--success); font-weight:700;">✅ Counters match logged DC sessions</span>`;
-      bar.innerHTML = `<span>🔍 <strong>Logged DC Ledger (${logs.length}):</strong> eHUB <strong>${logEhubKwh.toFixed(1)} u</strong> | Paid <strong>${logPaidKwh.toFixed(1)} u</strong> (₹${Math.round(logPaidCost).toLocaleString('en-IN')}) &bull; ${statusTxt}</span>${syncBtn}`;
+      bar.innerHTML = `<span>🔍 <strong>Logged DC Ledger (${logs.length}):</strong> eHUB <strong>${logEhubKwh.toFixed(1)} u</strong> | Paid <strong>${logPaidKwh.toFixed(1)} u</strong> (<span class="privacy-sensitive">₹${Math.round(logPaidCost).toLocaleString('en-IN')}</span>) &bull; ${statusTxt}</span>${syncBtn}`;
     }
 
     function syncLifetimeCountersFromDcLedgerV71() {
@@ -38779,7 +38860,7 @@
         ct_b64: bytesToBase64V49(new Uint8Array(cipherBuf)),
         meta: {
           app: 'EV Master Command Suite',
-          version: payload.version || 'v109.28',
+          version: payload.version || 'v109.32',
           exportedAt: payload.exportTimestamp || new Date().toISOString(),
           odo: payload.currentOdo || 0
         }
@@ -39271,7 +39352,7 @@
         const eleTag = p.alt !== null ? `<ele>${p.alt}</ele>` : '';
         return `      <trkpt lat="${p.lat}" lon="${p.lng}">${eleTag}<time>${new Date(p.ts).toISOString()}</time></trkpt>`;
       }).join('\n');
-      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="EV Master Command Suite v109.28" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${escXml('MG Windsor EV Stint ' + isoDate)}</name><time>${new Date().toISOString()}</time></metadata>\n  <trk>\n    <name>${trackTitle}</name>\n    <trkseg>\n${xmlPts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="EV Master Command Suite v109.32" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${escXml('MG Windsor EV Stint ' + isoDate)}</name><time>${new Date().toISOString()}</time></metadata>\n  <trk>\n    <name>${trackTitle}</name>\n    <trkseg>\n${xmlPts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
       triggerBlobDownload(gpx, 'application/gpx+xml', `mg_windsor_stint_${isoDate}.gpx`);
       showStatusToast(`🗺️ Exported GPX 1.1 track (${pts.length} GPS points)!`);
     }
@@ -39955,6 +40036,94 @@
       safeRun(() => syncEvSpanConvV67('dsoc'));
     }
 
+    // V109.29: Hoisted v105-v109 state & constants (Zero Temporal Dead Zone during cold boot)
+    const SPINE_HUBS_V105 = {
+      cbe: [11.0247, 76.8980], avinashi: [11.1926, 77.2686], perundurai: [11.2756, 77.5873],
+      erode: [11.3410, 77.7172], bhavani: [11.4455, 77.6820], mettur: [11.7863, 77.8008],
+      sankari: [11.4748, 77.8712], salem: [11.6643, 78.1460], omalur: [11.7418, 78.0468],
+      thoppur: [11.9390, 78.0650], dharmapuri: [12.1211, 78.1582], krishnagiri: [12.5186, 78.2137],
+      hosur: [12.7409, 77.8253], blr: [12.9716, 77.5946],
+      palladam: [10.9912, 77.2865], kangeyam: [11.0059, 77.5618], dharapuram: [10.7383, 77.5322],
+      karur: [10.9601, 78.0766], trichy: [10.7905, 78.7047], thanjavur: [10.7870, 79.1378],
+      kumbakonam: [10.9617, 79.3881], ulundurpet: [11.6908, 79.2906], villupuram: [11.9401, 79.4861],
+      chennai: [12.9249, 80.1000], vellore: [12.9165, 79.1325], chittoor: [13.2172, 79.1003],
+      tirupati: [13.6288, 79.4192], pollachi: [10.6589, 77.0087], valparai: [10.3270, 76.9554],
+      palani: [10.4500, 77.5200], dindigul: [10.3673, 77.9803], theni: [10.0104, 77.4768],
+      cumbum: [9.7366, 77.2846], madurai: [9.9252, 78.1198], kovilpatti: [9.1717, 77.8696],
+      tirunelveli: [8.7139, 77.7567], tenkasi: [8.9590, 77.3152], kanniyakumari: [8.0883, 77.5385],
+      palakkad: [10.7867, 76.6548], thrissur: [10.5276, 76.2144], kochi: [9.9312, 76.2673],
+      muvattupuzha: [9.9894, 76.5790], alappuzha: [9.4981, 76.3388], kozhikode: [11.2588, 75.7804],
+      mtp: [11.2990, 76.9350], ooty: [11.4102, 76.6950], gudalur: [11.5030, 76.4910],
+      sathy: [11.5052, 77.2384], mysuru: [12.2958, 76.6394], namakkal: [11.2189, 78.1677],
+      kolar: [13.1362, 78.1291]
+    };
+    const SPINE_EDGES_V105 = [
+      ['cbe', 'avinashi', 45, 1.0], ['avinashi', 'perundurai', 38, 1.0], ['perundurai', 'erode', 17, 1.0],
+      ['perundurai', 'sankari', 40, 1.0], ['erode', 'sankari', 26, 1.05], ['sankari', 'salem', 42, 1.0],
+      ['salem', 'omalur', 17, 1.0], ['omalur', 'thoppur', 25, 1.0], ['thoppur', 'dharmapuri', 26, 1.0],
+      ['dharmapuri', 'krishnagiri', 48, 1.0], ['krishnagiri', 'hosur', 51, 1.0], ['hosur', 'blr', 37, 1.0],
+      ['perundurai', 'bhavani', 25, 1.12], ['erode', 'bhavani', 15, 1.12], ['bhavani', 'sankari', 22, 1.12],
+      ['bhavani', 'mettur', 42, 1.45], ['mettur', 'thoppur', 38, 1.50], ['mettur', 'omalur', 42, 1.45],
+      ['sathy', 'bhavani', 52, 1.35],
+      ['cbe', 'palladam', 44, 1.05], ['palladam', 'kangeyam', 32, 1.05], ['kangeyam', 'karur', 62, 1.05],
+      ['karur', 'trichy', 79, 1.0], ['trichy', 'thanjavur', 57, 1.0], ['thanjavur', 'kumbakonam', 39, 1.05],
+      ['salem', 'namakkal', 52, 1.0], ['namakkal', 'karur', 36, 1.0], ['namakkal', 'trichy', 88, 1.05],
+      ['salem', 'ulundurpet', 142, 1.0], ['trichy', 'ulundurpet', 124, 1.0],
+      ['ulundurpet', 'villupuram', 38, 1.0], ['villupuram', 'chennai', 135, 1.0],
+      ['krishnagiri', 'vellore', 110, 1.0], ['vellore', 'chennai', 116, 1.0],
+      ['vellore', 'chittoor', 36, 1.05], ['chittoor', 'tirupati', 64, 1.05],
+      ['hosur', 'kolar', 75, 1.05], ['kolar', 'chittoor', 110, 1.05], ['blr', 'kolar', 68, 1.0],
+      ['cbe', 'pollachi', 45, 1.0], ['pollachi', 'valparai', 63, 1.60],
+      ['pollachi', 'dharapuram', 58, 1.25], ['palladam', 'dharapuram', 44, 1.22],
+      ['dharapuram', 'karur', 74, 1.20], ['dharapuram', 'palani', 36, 1.20],
+      ['pollachi', 'palani', 64, 1.08], ['palani', 'dindigul', 58, 1.08], ['pollachi', 'dindigul', 122, 1.05],
+      ['dindigul', 'madurai', 63, 1.0], ['dindigul', 'theni', 74, 1.08],
+      ['madurai', 'theni', 76, 1.05], ['theni', 'cumbum', 42, 1.12],
+      ['karur', 'dindigul', 75, 1.0], ['trichy', 'madurai', 132, 1.0],
+      ['madurai', 'kovilpatti', 98, 1.0], ['kovilpatti', 'tirunelveli', 58, 1.0],
+      ['tirunelveli', 'kanniyakumari', 85, 1.0], ['tirunelveli', 'tenkasi', 58, 1.12],
+      ['madurai', 'tenkasi', 158, 1.10],
+      ['cbe', 'palakkad', 52, 1.0], ['palakkad', 'thrissur', 66, 1.0], ['thrissur', 'kochi', 74, 1.0],
+      ['kochi', 'muvattupuzha', 41, 1.15], ['muvattupuzha', 'thrissur', 72, 1.15],
+      ['kochi', 'alappuzha', 54, 1.10], ['palakkad', 'kozhikode', 128, 1.15], ['thrissur', 'kozhikode', 118, 1.15],
+      ['cbe', 'mtp', 36, 1.05], ['mtp', 'ooty', 50, 1.65], ['ooty', 'gudalur', 50, 1.55],
+      ['gudalur', 'mysuru', 105, 1.50], ['gudalur', 'kozhikode', 102, 1.50],
+      ['cbe', 'sathy', 68, 1.25], ['sathy', 'mysuru', 134, 1.85], ['mysuru', 'blr', 142, 1.0],
+      ['erode', 'karur', 65, 1.08], ['erode', 'kangeyam', 46, 1.15], ['avinashi', 'sathy', 46, 1.25]
+    ];
+    let spineCacheV105 = null;
+    const PHOTO_IDB_NAME_V105 = 'ev_master_photos_v105';
+    const PHOTO_IDB_STORE_V105 = 'photos';
+    let cachedPhotoVaultV105 = [];
+    let syncChannelV105 = null;
+    const syncSenderIdV105 = 'tab_' + Math.random().toString(36).slice(2, 9);
+    const syncBootTsV107 = Date.now();
+    let lastBroadcastHashV107 = '';
+    let swTileCacheCountV106 = 0;
+    let mapMeasureModeV106 = false;
+    let mapMeasurePtsV106 = [];
+    let mapDroppedPinV106 = null;
+    let mapLongPressTimerV106 = null;
+    let voiceCoachEnabledV106 = false;
+    const voiceLastSpokenV106 = {};
+    const PRIVACY_PIN_KEY_V106 = 'ev_privacy_pin_hash_v106';
+    const PRIVACY_STATE_KEY_V106 = 'ev_privacy_locked_v106';
+    const DRV_SETTLE_KEY_V106 = 'ev_driver_settlements_v106';
+    let appBootElapsedMsV106 = 0;
+    const OSRM_CACHE_KEY_V107 = 'ev_osrm_dem_cache_v107';
+    const LIVE_AC_TIMER_KEY_V107 = 'ev_live_ac_timer_v107';
+    let liveAcTimerStateV107 = { running: false, startTs: null, elapsedBeforeMs: 0, startSoc: 27, startClockStr: '' };
+    let liveAcTimerTickV107 = null;
+    const LOW_DATA_KEY_V107 = 'ev_low_data_mode_v107';
+    const OLC_ALPHABET_V108 = '23456789CFGHJMPQRVWX';
+    let mapRepinStationIdV108 = null;
+    let mapFollowWatchIdV109 = null;
+    let mapFollowAutoCenterV109 = true;
+    let mapFollowLastFixV109 = null;
+    let mapFollowLastAnchorV109 = null;
+    let lastIosSelfAuditV109 = null;
+    let activeTabViewTransitionV109 = null;
+
     const todayStr = getLocalIsoDate();
 
     safeRun(initThemeMode);
@@ -40125,63 +40294,7 @@
       } catch (e) {}
     }
 
-    const SPINE_HUBS_V105 = {
-      cbe: [11.0247, 76.8980], avinashi: [11.1926, 77.2686], perundurai: [11.2756, 77.5873],
-      erode: [11.3410, 77.7172], bhavani: [11.4455, 77.6820], mettur: [11.7863, 77.8008],
-      sankari: [11.4748, 77.8712], salem: [11.6643, 78.1460], omalur: [11.7418, 78.0468],
-      thoppur: [11.9390, 78.0650], dharmapuri: [12.1211, 78.1582], krishnagiri: [12.5186, 78.2137],
-      hosur: [12.7409, 77.8253], blr: [12.9716, 77.5946],
-      palladam: [10.9912, 77.2865], kangeyam: [11.0059, 77.5618], dharapuram: [10.7383, 77.5322],
-      karur: [10.9601, 78.0766], trichy: [10.7905, 78.7047], thanjavur: [10.7870, 79.1378],
-      kumbakonam: [10.9617, 79.3881], ulundurpet: [11.6908, 79.2906], villupuram: [11.9401, 79.4861],
-      chennai: [12.9249, 80.1000], vellore: [12.9165, 79.1325], chittoor: [13.2172, 79.1003],
-      tirupati: [13.6288, 79.4192], pollachi: [10.6589, 77.0087], valparai: [10.3270, 76.9554],
-      palani: [10.4500, 77.5200], dindigul: [10.3673, 77.9803], theni: [10.0104, 77.4768],
-      cumbum: [9.7366, 77.2846], madurai: [9.9252, 78.1198], kovilpatti: [9.1717, 77.8696],
-      tirunelveli: [8.7139, 77.7567], tenkasi: [8.9590, 77.3152], kanniyakumari: [8.0883, 77.5385],
-      palakkad: [10.7867, 76.6548], thrissur: [10.5276, 76.2144], kochi: [9.9312, 76.2673],
-      muvattupuzha: [9.9894, 76.5790], alappuzha: [9.4981, 76.3388], kozhikode: [11.2588, 75.7804],
-      mtp: [11.2990, 76.9350], ooty: [11.4102, 76.6950], gudalur: [11.5030, 76.4910],
-      sathy: [11.5052, 77.2384], mysuru: [12.2958, 76.6394], namakkal: [11.2189, 78.1677],
-      kolar: [13.1362, 78.1291]
-    };
-
-    const SPINE_EDGES_V105 = [
-      ['cbe', 'avinashi', 45, 1.0], ['avinashi', 'perundurai', 38, 1.0], ['perundurai', 'erode', 17, 1.0],
-      ['perundurai', 'sankari', 40, 1.0], ['erode', 'sankari', 26, 1.05], ['sankari', 'salem', 42, 1.0],
-      ['salem', 'omalur', 17, 1.0], ['omalur', 'thoppur', 25, 1.0], ['thoppur', 'dharmapuri', 26, 1.0],
-      ['dharmapuri', 'krishnagiri', 48, 1.0], ['krishnagiri', 'hosur', 51, 1.0], ['hosur', 'blr', 37, 1.0],
-      ['perundurai', 'bhavani', 25, 1.12], ['erode', 'bhavani', 15, 1.12], ['bhavani', 'sankari', 22, 1.12],
-      ['bhavani', 'mettur', 42, 1.45], ['mettur', 'thoppur', 38, 1.50], ['mettur', 'omalur', 42, 1.45],
-      ['sathy', 'bhavani', 52, 1.35],
-      ['cbe', 'palladam', 44, 1.05], ['palladam', 'kangeyam', 32, 1.05], ['kangeyam', 'karur', 62, 1.05],
-      ['karur', 'trichy', 79, 1.0], ['trichy', 'thanjavur', 57, 1.0], ['thanjavur', 'kumbakonam', 39, 1.05],
-      ['salem', 'namakkal', 52, 1.0], ['namakkal', 'karur', 36, 1.0], ['namakkal', 'trichy', 88, 1.05],
-      ['salem', 'ulundurpet', 142, 1.0], ['trichy', 'ulundurpet', 124, 1.0],
-      ['ulundurpet', 'villupuram', 38, 1.0], ['villupuram', 'chennai', 135, 1.0],
-      ['krishnagiri', 'vellore', 110, 1.0], ['vellore', 'chennai', 116, 1.0],
-      ['vellore', 'chittoor', 36, 1.05], ['chittoor', 'tirupati', 64, 1.05],
-      ['hosur', 'kolar', 75, 1.05], ['kolar', 'chittoor', 110, 1.05], ['blr', 'kolar', 68, 1.0],
-      ['cbe', 'pollachi', 45, 1.0], ['pollachi', 'valparai', 63, 1.60],
-      ['pollachi', 'dharapuram', 58, 1.25], ['palladam', 'dharapuram', 44, 1.22],
-      ['dharapuram', 'karur', 74, 1.20], ['dharapuram', 'palani', 36, 1.20],
-      ['pollachi', 'palani', 64, 1.08], ['palani', 'dindigul', 58, 1.08], ['pollachi', 'dindigul', 122, 1.05],
-      ['dindigul', 'madurai', 63, 1.0], ['dindigul', 'theni', 74, 1.08],
-      ['madurai', 'theni', 76, 1.05], ['theni', 'cumbum', 42, 1.12],
-      ['karur', 'dindigul', 75, 1.0], ['trichy', 'madurai', 132, 1.0],
-      ['madurai', 'kovilpatti', 98, 1.0], ['kovilpatti', 'tirunelveli', 58, 1.0],
-      ['tirunelveli', 'kanniyakumari', 85, 1.0], ['tirunelveli', 'tenkasi', 58, 1.12],
-      ['madurai', 'tenkasi', 158, 1.10],
-      ['cbe', 'palakkad', 52, 1.0], ['palakkad', 'thrissur', 66, 1.0], ['thrissur', 'kochi', 74, 1.0],
-      ['kochi', 'muvattupuzha', 41, 1.15], ['muvattupuzha', 'thrissur', 72, 1.15],
-      ['kochi', 'alappuzha', 54, 1.10], ['palakkad', 'kozhikode', 128, 1.15], ['thrissur', 'kozhikode', 118, 1.15],
-      ['cbe', 'mtp', 36, 1.05], ['mtp', 'ooty', 50, 1.65], ['ooty', 'gudalur', 50, 1.55],
-      ['gudalur', 'mysuru', 105, 1.50], ['gudalur', 'kozhikode', 102, 1.50],
-      ['cbe', 'sathy', 68, 1.25], ['sathy', 'mysuru', 134, 1.85], ['mysuru', 'blr', 142, 1.0],
-      ['erode', 'karur', 65, 1.08], ['erode', 'kangeyam', 46, 1.15], ['avinashi', 'sathy', 46, 1.25]
-    ];
-
-    let spineCacheV105 = null;
+    // (hoisted above boot: SPINE_HUBS_V105/EDGES/spineCacheV105)
     function getSpineGraphV105() {
       if (spineCacheV105) return spineCacheV105;
       const keys = Object.keys(SPINE_HUBS_V105);
@@ -40644,9 +40757,7 @@
         </div>`;
     }
 
-    const PHOTO_IDB_NAME_V105 = 'ev_master_photos_v105';
-    const PHOTO_IDB_STORE_V105 = 'photos';
-    let cachedPhotoVaultV105 = [];
+    // (hoisted above boot: PHOTO_IDB/cachedPhotoVaultV105)
 
     function openPhotoVaultDbV105() {
       return new Promise((resolve, reject) => {
@@ -40814,8 +40925,7 @@
       }
     }
 
-    let syncChannelV105 = null;
-    const syncSenderIdV105 = 'tab_' + Math.random().toString(36).slice(2, 9);
+    // (hoisted above boot: syncChannelV105/syncSenderIdV105)
     function initBroadcastSyncV105() {
       try {
         if (typeof BroadcastChannel === 'undefined') return;
@@ -40831,8 +40941,7 @@
       } catch (e) {}
     }
 
-    const syncBootTsV107 = Date.now();
-    let lastBroadcastHashV107 = '';
+    // (hoisted above boot: syncBootTsV107/lastBroadcastHashV107)
 
     function computeFastHashV107(str) {
       let h = 2166136261;
@@ -40956,7 +41065,7 @@
       }
     }
 
-    let swTileCacheCountV106 = 0;
+    // (hoisted above boot: swTileCacheCountV106)
     function lonLatToTileXYV106(lat, lng, z) {
       const n = Math.pow(2, z);
       const x = Math.floor(((lng + 180) / 360) * n);
@@ -41037,10 +41146,7 @@
       });
     }
 
-    let mapMeasureModeV106 = false;
-    let mapMeasurePtsV106 = [];
-    let mapDroppedPinV106 = null;
-    let mapLongPressTimerV106 = null;
+    // (hoisted above boot: mapMeasure/DroppedPinV106)
 
     function toggleMapMeasureToolV106() {
       if (typeof mapRepinStationIdV108 !== 'undefined' && mapRepinStationIdV108 && typeof cancelStationRepinModeV108 === 'function') {
@@ -41267,8 +41373,7 @@
       return out;
     }
 
-    let voiceCoachEnabledV106 = false;
-    const voiceLastSpokenV106 = {};
+    // (hoisted above boot: voiceCoachV106)
 
     function toggleVoiceCoachV106() {
       if (typeof window.speechSynthesis === 'undefined') {
@@ -41307,8 +41412,7 @@
       } catch (e) {}
     }
 
-    const PRIVACY_PIN_KEY_V106 = 'ev_privacy_pin_hash_v106';
-    const PRIVACY_STATE_KEY_V106 = 'ev_privacy_locked_v106';
+    // (hoisted above boot: PRIVACY_KEYS_V106)
 
     async function sha256HexV106(str) {
       if (typeof crypto !== 'undefined' && crypto.subtle) {
@@ -41773,7 +41877,7 @@
       const bmsDays = parseInt(document.getElementById('bms-days-since-ac')?.value, 10) || 0;
       const bmsDc = parseInt(document.getElementById('bms-dc-consecutive')?.value, 10) || 0;
       const h = computeVehicleHealthBreakdownV106();
-      return `// EV Master Command Suite v109.28 — iOS Home Screen Widget (Scriptable)
+      return `// EV Master Command Suite v109.32 — iOS Home Screen Widget (Scriptable)
 // Paste into Apple's free "Scriptable" app and add a Small/Medium Widget!
 const data = {
   car: "MG Windsor EV",
@@ -41828,7 +41932,7 @@ Script.complete();`;
       showStatusToast('⬇️ Ready to save / share EV_Master_iOS_Widget.js for iOS Scriptable!', 'info');
     }
 
-    const DRV_SETTLE_KEY_V106 = 'ev_driver_settlements_v106';
+    // (hoisted above boot: DRV_SETTLE_KEY_V106)
 
     function getDriverSettlementsV106() {
       const arr = safeJsonParse(safeStorageGet(DRV_SETTLE_KEY_V106), []);
@@ -41947,7 +42051,7 @@ Script.complete();`;
       }
     }
 
-    let appBootElapsedMsV106 = 0;
+    // (hoisted above boot: appBootElapsedMsV106)
     function refreshRuntimePerfTelemetryV106() {
       const el = document.getElementById('v106-perf-metrics');
       if (!el) return;
@@ -41971,7 +42075,7 @@ Script.complete();`;
       safeRun(initV107MagnumOpusFinale);
     }
 
-    const OSRM_CACHE_KEY_V107 = 'ev_osrm_dem_cache_v107';
+    // (hoisted above boot: OSRM_CACHE_KEY_V107)
 
     function getAbrpRouteCacheKeyV107(sol) {
       if (!sol || !Array.isArray(sol.legs) || !sol.legs.length) return '';
@@ -42034,9 +42138,7 @@ Script.complete();`;
       } catch (e) {}
     }
 
-    const LIVE_AC_TIMER_KEY_V107 = 'ev_live_ac_timer_v107';
-    let liveAcTimerStateV107 = { running: false, startTs: null, elapsedBeforeMs: 0, startSoc: 27, startClockStr: '' };
-    let liveAcTimerTickV107 = null;
+    // (hoisted above boot: LIVE_AC_TIMER_V107)
 
     function loadLiveAcTimerStateV107() {
       const saved = safeJsonParse(safeStorageGet(LIVE_AC_TIMER_KEY_V107), null);
@@ -42348,7 +42450,7 @@ Script.complete();`;
       }
     }
 
-    const LOW_DATA_KEY_V107 = 'ev_low_data_mode_v107';
+    // (hoisted above boot: LOW_DATA_KEY_V107)
 
     function isLowDataModeV107() {
       return safeStorageGet(LOW_DATA_KEY_V107) === '1';
@@ -42382,8 +42484,7 @@ Script.complete();`;
     // =========================================================================
     // V108.0 MAGNUM OPUS — OFFLINE PLUS CODE DECODER & 1-TAP ROOFTOP REPIN ENGINE
     // =========================================================================
-    const OLC_ALPHABET_V108 = '23456789CFGHJMPQRVWX';
-    let mapRepinStationIdV108 = null;
+    // (hoisted above boot: OLC_ALPHABET/mapRepinStationIdV108)
 
     function decodeFullPlusCodeV108(code) {
       const clean = String(code || '').toUpperCase().replace(/\s+/g, '');
@@ -42956,10 +43057,7 @@ Script.complete();`;
     }
 
     // 4. Live Follow-Me GPS + Heading Cone on Tab 4 Map (Auto-Pauses Off-Tab / Free-Pan Unlock)
-    let mapFollowWatchIdV109 = null;
-    let mapFollowAutoCenterV109 = true;
-    let mapFollowLastFixV109 = null;
-    let mapFollowLastAnchorV109 = null;
+    // (hoisted above boot: mapFollowV109)
 
     function computeGpsBearingDegV109(la1, ln1, la2, ln2) {
       const toRad = d => d * Math.PI / 180.0;
@@ -43080,6 +43178,249 @@ Script.complete();`;
       }
     }
 
+
+    // =========================================================================
+    // V109.29: ON-DEVICE READ-ONLY iOS SAFARI SELF-AUDIT PROBE (ALL 9 TABS)
+    // =========================================================================
+    async function runIosSelfAuditV109() {
+      if (typeof activeTabViewTransitionV109 !== 'undefined' && activeTabViewTransitionV109) {
+        try { activeTabViewTransitionV109.skipTransition(); } catch (e) {}
+        activeTabViewTransitionV109 = null;
+        await new Promise(r => requestAnimationFrame(r));
+      }
+      const box = document.getElementById('data-integrity-report');
+      if (box) {
+        box.style.display = 'block';
+        box.style.borderColor = 'rgba(56, 189, 248, 0.5)';
+        box.innerHTML = '<strong style="color:var(--primary);">🧪 Running read-only on-device iOS Self-Audit across all 9 tabs...</strong>';
+      }
+
+      const prevTab = document.querySelector('.tab-pane.active')?.id || 'tab-tco';
+      const prevScrollY = window.scrollY || 0;
+      const allCards = Array.from(document.querySelectorAll('.tab-pane .card'));
+      const prevCollapsed = allCards.map(c => c.classList.contains('collapsed'));
+
+      // Measure real safe-area insets in pixels via a temporary offscreen probe
+      let safeTop = 0, safeBottom = 0;
+      try {
+        const probe = document.createElement('div');
+        probe.style.cssText = 'position:fixed; top:0; left:0; width:0; height:0; padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px); visibility:hidden; pointer-events:none;';
+        document.body.appendChild(probe);
+        const pcs = getComputedStyle(probe);
+        safeTop = parseFloat(pcs.paddingTop) || 0;
+        safeBottom = parseFloat(pcs.paddingBottom) || 0;
+        probe.remove();
+      } catch (e) {}
+
+      let swCaches = [];
+      try {
+        if (typeof caches !== 'undefined') swCaches = await caches.keys();
+      } catch (e) {}
+
+      let lsBytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k) lsBytes += (k.length + String(localStorage.getItem(k) || '').length) * 2;
+        }
+      } catch (e) {}
+
+      const tabIds = ['tab-highway', 'tab-trips', 'tab-hotel', 'tab-wallets', 'tab-maint', 'tab-battery', 'tab-solar', 'tab-aero', 'tab-tco'];
+      const tabResults = {};
+      let totalIssues = 0;
+
+      const isVis = (el) => {
+        if (!el || el.nodeType !== 1) return false;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0.5 && r.height > 0.5;
+      };
+      const hasHScroll = (el) => {
+        let cur = el.parentElement;
+        while (cur && cur !== document.body && cur !== document.documentElement) {
+          const cs = getComputedStyle(cur);
+          if (/(auto|scroll)/.test(cs.overflowX) && cur.scrollWidth > cur.clientWidth + 2) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      };
+      const descEl = (el) => {
+        const tag = el.tagName.toLowerCase();
+        const id = el.id ? '#' + el.id : '';
+        const cls = (typeof el.className === 'string' && el.className.trim()) ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+        return `${tag}${id}${cls}`;
+      };
+
+      try {
+        // Temporarily expand cards in DOM only (read-only: never writes to localStorage)
+        allCards.forEach(c => c.classList.remove('collapsed'));
+
+        for (const tid of tabIds) {
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === tid));
+          if (tid === 'tab-wallets' && typeof renderOfflineChargerMap === 'function') safeRun(renderOfflineChargerMap);
+          window.scrollTo(0, 0);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+          const pane = document.getElementById(tid);
+          const vw = window.innerWidth;
+          const issues = [];
+          const docOv = Math.round(document.documentElement.scrollWidth - vw);
+          if (docOv > 1) issues.push({ kind: 'doc_overflow', msg: `scrollWidth ${document.documentElement.scrollWidth}px > ${vw}px (+${docOv}px)` });
+
+          if (pane) {
+            // Bad values (NaN / Infinity / undefined)
+            const tw = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT);
+            let badC = 0;
+            while (tw.nextNode() && badC < 8) {
+              const v = (tw.currentNode.nodeValue || '').trim();
+              if (!v || !/\b(NaN|Infinity|undefined)\b/.test(v)) continue;
+              const p = tw.currentNode.parentElement;
+              if (!p || p.closest('script, style, code, pre') || !isVis(p)) continue;
+              badC++;
+              issues.push({ kind: 'bad_value', el: descEl(p), msg: v.slice(0, 60) });
+            }
+
+            // Viewport clipping
+            let clipC = 0;
+            pane.querySelectorAll('button, input, select, textarea, table, .card, .badge, .stat-val, .hero-val').forEach(el => {
+              if (clipC >= 10 || !isVis(el) || hasHScroll(el)) return;
+              const r = el.getBoundingClientRect();
+              if (r.right > vw + 3 || r.left < -3) {
+                clipC++;
+                issues.push({ kind: 'viewport_clip', el: descEl(el), msg: `[${Math.round(r.left)}..${Math.round(r.right)}] > ${vw}px` });
+              }
+            });
+
+            // Orphan collapse chevrons
+            pane.querySelectorAll('.card-title .card-collapse-chevron').forEach(chev => {
+              if (!isVis(chev)) return;
+              const parent = chev.parentElement;
+              if (!parent) return;
+              const cr = chev.getBoundingClientRect();
+              const sibs = Array.from(parent.children).filter(c => c !== chev && isVis(c));
+              if (sibs.length && !sibs.some(s => { const sr = s.getBoundingClientRect(); return !(cr.top >= sr.bottom - 2 || cr.bottom <= sr.top + 2); })) {
+                issues.push({ kind: 'orphan_chevron', el: descEl(chev.closest('.card') || parent) });
+              }
+            });
+
+            // Editable inputs < 16px (iOS Safari auto-zoom)
+            let zoomC = 0;
+            pane.querySelectorAll('input, select, textarea').forEach(el => {
+              if (zoomC >= 8 || !isVis(el) || el.readOnly || el.disabled) return;
+              if (el.tagName === 'INPUT' && ['checkbox', 'radio', 'file', 'range', 'hidden', 'button', 'submit'].includes((el.type || '').toLowerCase())) return;
+              const fs = parseFloat(getComputedStyle(el).fontSize);
+              if (Number.isFinite(fs) && fs < 15.9) {
+                zoomC++;
+                issues.push({ kind: 'ios_autozoom', el: descEl(el), msg: `font-size ${fs.toFixed(1)}px` });
+              }
+            });
+
+            // Truncated selects / map controls
+            let trC = 0;
+            pane.querySelectorAll('select, .v105-layer-btn, .v105-map-attr').forEach(el => {
+              if (trC >= 8 || !isVis(el)) return;
+              if (el.scrollWidth > el.clientWidth + 3) {
+                trC++;
+                issues.push({ kind: 'truncation', el: descEl(el), msg: `${el.scrollWidth}px > ${el.clientWidth}px` });
+              }
+            });
+
+            // Tab 4 map overlay collisions
+            if (tid === 'tab-wallets') {
+              const idsM = ['svg-map-layer-bar', 'svg-map-attr', 'svg-map-legend', 'svg-map-zoom-pill', 'svg-map-scale-bar'];
+              const mBoxes = idsM.map(oid => {
+                const oel = document.getElementById(oid);
+                return (oel && isVis(oel)) ? { id: oid, el: oel, r: oel.getBoundingClientRect() } : null;
+              }).filter(Boolean);
+              for (let i = 0; i < mBoxes.length; i++) {
+                for (let j = i + 1; j < mBoxes.length; j++) {
+                  const a = mBoxes[i], b = mBoxes[j];
+                  if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+                  const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+                  const iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+                  if (ix > 2 && iy > 2) issues.push({ kind: 'map_collision', el: `#${a.id} vs #${b.id}`, msg: `${Math.round(ix)}x${Math.round(iy)}px` });
+                }
+              }
+            }
+          }
+
+          totalIssues += issues.length;
+          tabResults[tid] = {
+            docScrollWidth: document.documentElement.scrollWidth,
+            docScrollHeight: document.documentElement.scrollHeight,
+            issueCount: issues.length,
+            issues
+          };
+        }
+      } finally {
+        // Strictly restore original collapsed state, active tab & scroll position
+        allCards.forEach((c, idx) => c.classList.toggle('collapsed', Boolean(prevCollapsed[idx])));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === prevTab));
+        window.scrollTo(0, prevScrollY);
+      }
+
+      lastIosSelfAuditV109 = {
+        app_version: document.getElementById('header-version-pill')?.innerText?.trim() || 'v109.32',
+        timestamp: new Date().toISOString(),
+        device: {
+          userAgent: navigator.userAgent,
+          standalonePwa: Boolean(window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)),
+          viewportW: window.innerWidth,
+          viewportH: window.innerHeight,
+          devicePixelRatio: window.devicePixelRatio || 1,
+          safeAreaTopPx: Math.round(safeTop),
+          safeAreaBottomPx: Math.round(safeBottom),
+          theme: document.body.classList.contains('light-theme') ? 'light' : 'dark',
+          privacyLocked: document.body.classList.contains('privacy-locked'),
+          lowDataMode: typeof isLowDataModeV107 === 'function' ? isLowDataModeV107() : false
+        },
+        storage: {
+          localStorageKB: Number((lsBytes / 1024).toFixed(1)),
+          swCaches,
+          stationCount: typeof getChargerScorecard === 'function' ? getChargerScorecard().length : 0
+        },
+        totalIssues,
+        tabs: tabResults
+      };
+
+      if (box) {
+        const d = lastIosSelfAuditV109.device;
+        box.style.borderColor = totalIssues === 0 ? 'rgba(34, 197, 94, 0.5)' : 'rgba(245, 158, 11, 0.55)';
+        const issueHtml = totalIssues === 0
+          ? `<div style="color:var(--success); font-weight:700; margin-top:0.3rem;">✅ All 9 tabs passed cleanly on-device (0 overflow, 0 clipping, 0 orphan chevrons, 0 auto-zoom inputs, 0 map collisions)!</div>`
+          : `<div style="color:var(--warning); font-weight:700; margin-top:0.3rem;">⚠️ Detected ${totalIssues} on-device layout item(s) across 9 tabs — export JSON below to inspect.</div>` +
+            Object.entries(tabResults).filter(([, r]) => r.issueCount > 0).map(([tid, r]) =>
+              `<div style="margin-top:0.2rem; color:var(--text-muted);">• <strong>${tid}</strong>: ${r.issues.map(x => `${x.kind}${x.el ? ' ' + escHtml(x.el) : ''}${x.msg ? ' (' + escHtml(x.msg) + ')' : ''}`).join('; ')}</div>`
+            ).join('');
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
+            <strong style="color:var(--primary);">🧪 On-Device iOS Self-Audit (${escHtml(lastIosSelfAuditV109.app_version)})</strong>
+            <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+              <button type="button" class="btn-edit" style="border-color:var(--wallet); color:var(--wallet);" onclick="downloadIosSelfAuditJsonV109()">⬇️ Export ios_real_audit.json</button>
+              <button type="button" class="btn-edit" onclick="copyIosSelfAuditJsonV109()">📋 Copy JSON</button>
+            </div>
+          </div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.25rem;">
+            ${d.viewportW}&times;${d.viewportH} @${d.devicePixelRatio}x &bull; ${d.standalonePwa ? 'Standalone PWA' : 'Browser'} &bull; Safe Area: Top ${d.safeAreaTopPx}px / Bot ${d.safeAreaBottomPx}px &bull; Theme: ${d.theme} &bull; LS: ${lastIosSelfAuditV109.storage.localStorageKB} KB &bull; Caches: ${swCaches.length}
+          </div>
+          ${issueHtml}
+        `;
+      }
+      showStatusToast(totalIssues === 0 ? '✅ On-Device iOS Self-Audit: 0 issues across all 9 tabs!' : `🧪 iOS Self-Audit complete: ${totalIssues} item(s) ready to export.`, totalIssues === 0 ? 'info' : 'warn');
+    }
+
+    function downloadIosSelfAuditJsonV109() {
+      if (!lastIosSelfAuditV109) return showStatusToast('Run iOS Self-Audit first.', 'warn');
+      triggerBlobDownload(JSON.stringify(lastIosSelfAuditV109, null, 2), 'application/json', `ios_real_audit_${getLocalIsoDate()}.json`);
+      showStatusToast('⬇️ Ready to save / share ios_real_audit.json', 'info');
+    }
+
+    function copyIosSelfAuditJsonV109() {
+      if (!lastIosSelfAuditV109) return showStatusToast('Run iOS Self-Audit first.', 'warn');
+      copyTextSafe(JSON.stringify(lastIosSelfAuditV109, null, 2), '📋 Copied ios_real_audit.json to clipboard!', 'Copy failed.');
+    }
+
     if (typeof requestIdleCallback === 'function') {
       requestIdleCallback(runDeferredTabsInit, { timeout: 350 });
     } else {
@@ -43088,4 +43429,4 @@ Script.complete();`;
 </script>
 </body>
 </html>
-<!-- v109-28-final-apex-gold-frozen -->
+<!-- v109-32-final-apex-gold-frozen -->
