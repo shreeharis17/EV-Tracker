@@ -2,7 +2,7 @@
   "id": "./",
   "name": "EV Master Command Suite",
   "short_name": "EV Master",
-  "description": "Offline-First MG Windsor EV Excite Magnum Opus (v107-10): South India Highway Spine Graph Offline ABRP Auto-Router (357 Stops & 218 Towns • Dest City Roaming • 4-Corridor Live Strip), Touch-Scrubbing SVG Charts with Terrain Elevation Ribbon, Full Equivalent Cycles (FEC) & Calendar-vs-Cycle LFP Aging Model, 3/5/8/10-Year Resale & True Depreciation Comparator, Embedded-SVG Printable A4 PDF Dossier, Compressed IndexedDB Photo Receipt/Odo Vault, 3-Way Auto/Dark/Sunlight Theme, iOS Splash Screens & Taptic Haptics, AES-256-GCM Vault & Multi-Tab BroadcastChannel Sync",
+  "description": "Offline-First MG Windsor EV Excite Final Apex (v109-27): Instant Cache-First iOS Cold-Launch, 357 Verified Rooftop GPS Charger Pins + 575-Point 90m Copernicus DEM Altitude Mesh, ABRP Dual-Axis Terrain + Sawtooth SoC Chart, DEM-Aware 2-Point Map Ruler, Live Follow-Me GPS + Heading Cone, Optimal Highway Speed Cannonball Optimizer, User-Verified 24x7 & LHS/RHS Tags, 1-Tap Map Repin & Offline Plus Code Calibrator, View Transitions API, Embedded-SVG A4 PDF Dossier & AES-256-GCM Vault",
   "lang": "en-IN",
   "dir": "ltr",
   "start_url": "./",
@@ -54,22 +54,22 @@
       "url": "./?action=quicklog"
     },
     {
+      "name": "ABRP Auto-Router",
+      "short_name": "ABRP Route",
+      "description": "Plan elevation-aware South India route across 357 rooftop stops",
+      "url": "./?action=abrp"
+    },
+    {
+      "name": "Live Charger Map",
+      "short_name": "Charger Map",
+      "description": "Open zoomable 357-stop map with Follow-Me GPS & Satellite view",
+      "url": "./?action=map"
+    },
+    {
       "name": "Highway Road HUD",
       "short_name": "Road HUD",
       "description": "Open Highway Briefing HUD with live GPS & ETA itinerary",
       "url": "./?action=hud"
-    },
-    {
-      "name": "30 vs 60 kW DC Matrix",
-      "short_name": "DC Matrix",
-      "description": "Compare 30 kW vs 60 kW charging times & CPO tariffs",
-      "url": "./?action=dcmatrix"
-    },
-    {
-      "name": "3-Schedule Service Hub",
-      "short_name": "Service",
-      "description": "Track MG Official, Alignment 2.5k & Balancing 5k schedules",
-      "url": "./?action=service"
     }
   ]
 }
