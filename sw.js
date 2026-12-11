@@ -1,6 +1,6 @@
-// EV Master Command Suite v109.27 Magnum Opus — Offline-First PWA Service Worker
+// EV Master Command Suite v109.28 Magnum Opus — Offline-First PWA Service Worker
 // Features: App Shell Cache + Bounded Cross-Origin Map Tile LRU Cache (Esri & OSM) + 4-Corridor Pre-Cacher
-const CACHE_NAME = 'ev-master-command-v109-27';
+const CACHE_NAME = 'ev-master-command-v109-28';
 const TILE_CACHE_NAME = 'ev-map-tiles-v1';
 const MAX_CACHED_TILES = 380;
 const APP_SHELL = ['./', './index.html', './manifest.json'];
@@ -124,7 +124,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
-    // V109.27 Final Apex: Instant Cache-First (<120ms cold launch even on 1-bar highway signal) + Silent Background Revalidate
+    // V109.28 Final Apex: Instant Cache-First (<120ms cold launch even on 1-bar highway signal) + Silent Background Revalidate
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match('./index.html').then((cachedIdx) =>
@@ -168,4 +168,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-// v109-27-final-apex-gold-frozen
+// v109-28-final-apex-gold-frozen
